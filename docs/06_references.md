@@ -45,3 +45,7 @@
   - **PARI/GP `nflist`** (cubic fields by discriminant): IMPORTED as complete for the scan of §3.3.
   - Standard facts used without proof: Euler's lemma Z[ρ]^∨ = f′(ρ)⁻¹Z[ρ]; the norm-2 vectors of an integral lattice
     without norm-1 vectors form an ADE root system; disc of the trace form = N(δ^r 𝔳M)|d_K|^r.
+- **R8 (docs/16_R8.md §5):** Tinková 2105.04204 §5 (PDF read; prior art for Thm 15.6(i),(iii)); Kala–Tinková 2005.12312 Prop. 7.2
+  (prior art for Thm 15.1(a)/(c)); Kala–Yatsyna–Żmija 2302.12080 Thm 3.1; Kala–Kominers–Oller–Yatsyna 2611.37744 (classical
+  Kitaoka, real quadratic); Kominers 2606.29321; Daans–Kala–Man–Widmer–Yatsyna 2409.11082 Thm 3.2; Duke–Schulze-Pillot,
+  Invent. Math. 99 (1990); Blomer, Acta Arith. 114 (2004); Rosser–Schoenfeld (π(y) bound); Cohen GTM 138 Thm 6.1.4 (Dedekind).
