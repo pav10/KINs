@@ -23,7 +23,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.environ.get("SAILS_PATH", os.path.join(HERE, "..", "..", "sails")))
 import cypari2
 pari = cypari2.Pari()
-pari.allocatemem(2 * 10 ** 9, silent=True)
 from sails.compute import compute_field
 
 
@@ -76,18 +75,21 @@ class Order:
 
 
 def _qfminim(Gr, den, bound):
-    """All v with v^T Gr v <= den*bound (one of each +-v).  Exact integer Fincke-Pohst when PARI can do it,
-    otherwise PARI's floating-point version at 200 digits on Gr/den with a slack (callers re-check exactly)."""
-    try:
+    """All v with v^T Gr v <= den*bound (one of each +-v).  Exact integer Fincke-Pohst when the entries are
+    small; otherwise PARI's floating-point version at 200 digits on Gr/den with a slack (callers re-check
+    exactly).  The choice is made up front: catching PARI's "precision too low" error and continuing
+    corrupts cypari2 >= 2.2.9 (double free, pitfall P19)."""
+    n = len(Gr)
+    big = max(abs(int(Gr[i, j])) for i in range(n) for j in range(n)) * 1.0 * max(den * bound, 1)
+    if big < 2.0 ** 48:
         return pari.qfminim(Gr, den * bound)[2]
-    except cypari2.PariError:
-        old = pari.default("realprecision")
-        pari.set_real_precision(200)
-        try:
-            R = Gr * pari("1.") / den
-            return pari.qfminim(R, bound + pari("1e-20"), flag=2)[2]
-        finally:
-            pari.set_real_precision(int(old))
+    old = pari.default("realprecision")
+    pari.set_real_precision(200)
+    try:
+        R = Gr * pari("1.") / den
+        return pari.qfminim(R, bound + pari("1e-20"), flag=2)[2]
+    finally:
+        pari.set_real_precision(int(old))
 
 
 def field_data(coeffs, order_zk=None, label=None):
@@ -200,7 +202,10 @@ def min_trace_box(O, alpha, m):
     roots = [float(pari.real(r)) for r in pari.polroots(O.pol)]
     ev = lambda z: [float(pari.subst(pari.lift(z), "x", r)) for r in roots]
     G = np.array([ev(alpha * w) for w in O.dual])
-    U = pari.qflllgram(pari.matrix(O.n, O.n, [float(t) for t in (G @ G.T).ravel()]))
+    g = [alpha * w for w in O.dual]                  # exact Gram Tr(xy) for the LLL step (floats lose precision)
+    Ge = [[_fr(pari.trace(u * v)) for v in g] for u in g]
+    den = lcm(*[x.denominator for r in Ge for x in r])
+    U = pari.qflllgram(pari.matrix(O.n, O.n, [int(x * den) for r in Ge for x in r]))
     U = np.array([[int(U[i, j]) for j in range(O.n)] for i in range(O.n)])
     Gl = U.T @ G
     Gd = np.linalg.inv(Gl).T
@@ -239,6 +244,7 @@ def zrho_basis(coeffs):
 
 
 if __name__ == "__main__":
+    pari.allocatemem(2 * 10 ** 9, silent=True)   # only as a script: moving the stack under live Gens double-frees (P19)
     mode = sys.argv[1]
     lo, hi = int(sys.argv[2]), int(sys.argv[3])
     if mode == "fields":

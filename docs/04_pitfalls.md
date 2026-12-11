@@ -72,3 +72,8 @@ P18. **cypari2 pitfalls (R7).**
 - `qfminim(G, B, 0, 2)` returns the count but NO vectors (m = 0 means "return none"). Pass `flag=2` by keyword.
 - Integer `qfminim` fails with "precision too low" once the scaled Gram entries reach about 10^15 (cubic codifferent lattices at disc ≳ 10^8). LLL-reduce first, then fall back to flag = 2 at 200 digits and re-check every candidate exactly.
 - Before quoting a classical-lattice bound, check whether it used kissing numbers (non-classical) or orthonormality (classical): the factor-3 slack in L1.5 survived six rounds (C30).
+
+P19. **cypari2 2.2.9 (Python 3.13) double-frees** (`free(): double free detected`, SIGABRT from `gunclone`) during ordinary `scripts/r7_cubic.py` min-trace loops, e.g. on disc 14229.
+- Use `pip install cypari2==2.2.4` (binary wheel); 2.2.0 does not build on Python 3.13.
+- Do not call `pari.allocatemem` at import time: moving the PARI stack under live Gens is unsafe. r7_cubic now does it only when run as a script.
+- Float Gram matrices in `qflllgram` can fail with "precision too low": LLL the exact integer Gram instead.

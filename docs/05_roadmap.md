@@ -100,7 +100,9 @@ Decide sup_K T(K) (square-full points on the sail): construct (via prescribed CF
 ## R7 — (original text)
 Degree 3 (t_3 ≤ 3; enumerate T_δ vectors of norm ≤ 3), rank 3, Kitaoka connections.
 
-## R8 — Next candidates (each states what its outcome would prove)
+## R8 — DONE (docs/16_R8.md, ledger L14): (a) PROVED (≤ 2 per non-unit edge, S ≤ 2s); (b) PROVED (t₃ = ∞);
+## unboundedness PROVED under (P) (Theorem 16.9); constructive routes capped (16.10–16.12). Next: docs/16_R8.md §6.
+## R8 — Next candidates (original text)
 - (a) **Per-edge ≤ 2 when s is even** (data: yes for every maximal lattice, D ≤ 100). A proof gives S(K,2) ≤ 2s
   for N(ε) = +1, and would locate the extremal fields among N(ε) = −1. A counterexample needs a classical
   binary M with (M, T_δ) ⊇ Z³ — search the Z³ ⊥ ⟨m⟩ shapes directly.

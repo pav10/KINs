@@ -14,7 +14,7 @@ python3 scripts/scan_exact.py 43 43 600 /tmp/o.jsonl   # S(Q(√43),2) ≥ 8, ex
 Requirements: Python ≥ 3.9, numpy not required, pytest for tests. No Sage/PARI needed
 (`legacy/real_quadratic_gram.py` is the corrected Sage original, reference only).
 
-Headline status: s□(M) ≤ 4·s proved and attained (s = CF period; R7, was 12s); R1 done: S(K,2) computed exactly
+Headline status: S(K,2) ≤ 2s (+2 for odd s) proved and attained (R8; was 4s, 12s); unboundedness proved under a principal-small-primes hypothesis (docs/16_R8.md); R1 done: S(K,2) computed exactly
 (provably complete search, docs/09_R1_complete.md) for all D ≤ 100 — max 8 (D = 43, 67, 86) —
 and long-period fields. R2 (docs/10_R2.md) gives the mechanism behind large s□: for
 D ≡ 3 mod 4 the represented indecomposables are norms of ideals in one class of Cl(K(√−2)), so the
@@ -38,6 +38,12 @@ R6 (docs/14_R6.md):
 - sup_K T(K) = ∞ is proved, so the count mod unit squares is not uniform in any rank;
 - T(K) ≤ 3s (R7: 2s);
 - an exact witness test for indecomposability.
+
+R8 (docs/16_R8.md), multi-agent round:
+- S(K,2) ≤ 2s (s even), ≤ 2s + 2 (s odd), by a p-rank lemma; sharp at s ≤ 2;
+- t₃ = ∞ proved unconditionally (Thomas's family with b = 2a + 3 is monogenic when Q, R are squarefree);
+- S(K,2) unbounded under hypothesis (P) (small primes principal in infinitely many Q(√p)); four constructive routes are capped;
+- prior art and attribution fixes (C34).
 
 R7 (docs/15_R7.md):
 - sharp per-face lemma for classical lattices: ≤ rd values per functional, equality iff (M, Tr δB) ≅ Z^{rd};
