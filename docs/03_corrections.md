@@ -129,3 +129,13 @@ C32. **"t₃ ≤ 3 (IMPORTED Kala–Tinková)" (L5.6, docs/06_references.md).** 
 - For maximal orders: t(K) = 4 at disc 3137 and t(K) = 5 at disc 14229 (complete scan to disc 20000).
 - t(K) ≥ a in Thomas's family whenever Z[ρ] = O_K (Theorem 15.6). CERTIFIED for a ≤ 100, so sup t(K) ≥ 100.
 - Whether t₃ = ∞ over maximal orders is HEURISTIC; the gap is infinitely many monogenic parameters.
+
+C33. **"S(K,2) ≤ 3s when N(ε) = +1", "≤ 2r − 1 values per edge unless N(μ_E) = −1" (Cor. 15.2, L13.2), and "T(K) ≤ 2s".** Not sharp.
+- A non-unit edge carries ≤ r values (Theorem 16.1, p-rank lemma). So S(K,2) ≤ 2s (s even) and ≤ 2s + 2 (s odd), and equality holds at s = 2. Also T(K) ≤ s + [s odd].
+- Universal classical rank r: u_E ≤ r − 1 on non-unit edges (was 2r − 2).
+
+C34. **Attributions in docs/15_R7.md.**
+- "Not checked whether her family is this one" (§3.1) is wrong: Tinková 2105.04204 §5 treats exactly Thomas's family. Theorem 15.6(i),(iii) are special cases of her Prop. 5.3 / Cor. 5.5.
+- "The orthonormal-frame form … above are ours" (§4) is overstated: the inequality of Theorem 15.1(a)/(c) is Kala–Tinková 2005.12312 Prop. 7.2.
+- Ours: the equality case 15.1(b), the per-lattice s□ application, Theorem 16.1, and t₃ = ∞ for maximal orders (Theorem 16.6).
+- L13.3's counts: see Kala–Yatsyna–Żmija 2302.12080 Thm 3.1 for the sharp C(r, 1) and C(r, 2).

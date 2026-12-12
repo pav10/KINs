@@ -54,4 +54,9 @@
    - Packing makes the degree-d per-functional count uniform in M (C31).
    - Cubic min traces: "t₃ ≤ 3" was misattributed and is false (t = 4 at disc 3137). In Thomas's family t(K) ≥ a whenever Z[ρ] = O_K, proved by an interlacing description of the totally positive codifferent; certified to a = 100.
    - Kitaoka: the trace test gives u_E ≤ 2r − 1, and cannot decide finiteness by itself (D = n² − 1).
-
+17. R8: multi-agent round (5 parallel agents).
+   - Upper bound: S ≤ 2s via the p-rank lemma (sharp at s ≤ 2); per-edge methods are now exhausted.
+   - t₃ = ∞ is PROVED through b = 2a + 3 of Thomas's family, where the cubic becomes y³ − Qy − Q and is Eisenstein at primes exactly dividing Q.
+   - Growth of S is PROVED under a principal-small-primes hypothesis (P); (G2) is gone.
+   - Four constructive routes are capped.
+   - Literature check: Theorem 15.6(i),(iii) are Tinková's and Theorem 15.1(a) is Kala–Tinková's (C34). Classical Kitaoka for real quadratic fields is KKOY 2611.37744.

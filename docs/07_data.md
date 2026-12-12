@@ -136,3 +136,8 @@ Both runs need cypari2 and the sails package (read-only; SAILS_PATH, default ../
   - Command: `scripts/r7_cubic.py thomas 3 100 12 40`, ≈ 2 min.
 - Families, printed only: `scripts/r7_cubic.py simplest -1 40` and `scripts/r7_cubic.py ennola 3 16`. Both give t = 2 throughout.
 
+## L. R8 (docs/16_R8.md), scripts in scripts/r8/
+- `t3_thomas_2a3.py sym | index AMAX | mt AMIN AMAX [BOX] [SAILS] | density X`: Theorem 16.6 checks. `mt 3 199 30 12` takes about 7 min; `density 1000000` gives 845228.
+- `edge_q.py out.jsonl D…`: per-edge counts against Q_E over all maximal R1 lattices (≈ 6 min for D ≤ 100). `snf_check.py D…`: the invariant-factor check of Cor. 16.2(e).
+- `cubic_rho.py data/r7_cubic_fields.jsonl out.jsonl`: ρ per distance-1 facet (needs sails, read-only).
+- `routeB_t1.py … routeB_t5.py`: Lemma 16.7 (t1), κ_Q shapes (t2), the Prop. B lower bound (t3), the run/root correspondence (t4), and r_{u²+2x²+4y²}(p) = 2h(−8p) (t5).

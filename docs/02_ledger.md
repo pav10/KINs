@@ -190,7 +190,7 @@ constructions suggest sup_K T(K) = ∞, which would make s_u non-uniform already
 EMPIRICAL support that square classes contain several unit orbits: κ□ < 2ι for D = 19 (10 < 14),
 D = 31 (12 < 16) with N(ε) = +1.
 
-**L5.2 OPEN — central dichotomy (reformulated after L6.3; sub-question (i) settled by L7.4).**
+**L5.2 OPEN — central dichotomy [R8: S ≤ 2s (+2) PROVED; growth PROVED under (P), L14.4] (reformulated after L6.3; sub-question (i) settled by L7.4).**
 Is S(K,2) bounded, or ≍ s? (Exact values: L7.2, 09_R1_complete.md.)
 The earlier "faces-touched lemma" (one lattice meets O(1) edges) is contradicted by data:
 extremal lattices meet all or almost all edges of a period (L6.3). What stays small is the number
@@ -510,3 +510,17 @@ Setting: D ≡ 2, 3 (mod 4) squarefree, O = Z[√D].
   - Real quadratic: u_E ≤ 2r − 1 on every edge; ternary: u_E ≤ 5.
   - Cubic: 721 of the 832 fields have μ₁ > 9, so no classical universal ternary (CERTIFIED facet data).
   - The indecomposables cannot decide Kitaoka in degree 2: for D = n² − 1, I(K) = {η^k}, while CKR (IMPORTED) leaves only D = 2, 3, 5.
+
+---------------------------------------------------------------------------------------------
+## L14 R8 — multi-agent round  (docs/16_R8.md)
+- **L14.1 PROVED (Theorem 16.1, p-rank lemma).** For classical M and any δ: ≤ r(d − ρ(δ𝔡)) represented α with Tr(δα) = 1.
+  - Real quadratic: a non-unit edge carries ≤ r values.
+  - S(K,2) ≤ 2s (s even), ≤ 2s + 2 (s odd). Equality is CERTIFIED at D = 38, 51, 66, 82, 83, 93.
+  - T(K) ≤ s + [s odd]. Universal classical rank r forces u_E ≤ r − 1 on non-unit edges.
+  - Per-edge methods are exhausted (Remark 16.3): an o(s) bound needs the fibre problem L5.3.
+- **L14.2 PROVED (Theorem 16.6).** t₃ = ∞ unconditionally, via b = 2a + 3: f(y + a + 1) = y³ − Qy − Q, and Q, R squarefree ⇒ Z[ρ] = O_K, which holds for ≥ 0.635X values a ≤ X. Moreover t(K) > (d_K/4)^{1/6} − 2 infinitely often.
+- **L14.3 PROVED (Lemma 16.7).** No collisions: for p prime, an indecomposable γ hits exactly ρ₂(Nγ) classes of A.
+- **L14.4 PROVED modulo IMPORTED (Theorem 16.9).** (P) ⇒ sup S(K,2) = ∞, where (P) says: for every y, infinitely many p ≡ 3 (mod 8) have all odd q ≤ y split into principal ideals. This removes (G2); (G1) becomes (G1′). (P) itself is HEURISTIC/OPEN.
+- **L14.5 PROVED (Theorems 16.10–16.12).** Diagonal norm forms, principal-class biquadratic constructions, rational classes and finite generator sets are capped by 2, 2^{ω(Δ)+1}, 2^{ω(Δ)} and 2^{|G|+1}.
+  - CERTIFIED/EMPIRICAL: ν* = 8 along D = (3^n ∓ 1)² + 3 for s = 10..46.
+- **L14.6 IMPORTED (prior art, C34).** Tinková 2105.04204 §5; Kala–Tinková Prop. 7.2; Kala–Yatsyna–Żmija Thm 3.1; Kala–Kominers–Oller–Yatsyna 2611.37744 (classical Kitaoka for real quadratic fields); Kominers 2606.29321.

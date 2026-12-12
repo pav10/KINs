@@ -16,7 +16,8 @@ Collaborator: Pavlo Yatsyna (Charles University). Read docs in this order before
 → `docs/12_R4.md` (R4: imported claims re-checked — Thm 22 table, Thm 4, Prop 5, Thm 17)
 → `docs/13_R5.md` (R5: genus of ⟨1, ε⟩ = ideal classes of A; genus sum of s□; average vs maximum)
 → `docs/14_R6.md` (R6: indecomposable squares, exact witness test, T(K) → ∞, s_u not uniform)
-→ `docs/15_R7.md` (R7: sharp per-face lemma ⇒ S ≤ 4s, attained; degree d; cubic min traces: t₃ ≥ 100; Kitaoka).
+→ `docs/15_R7.md` (R7: sharp per-face lemma ⇒ S ≤ 4s, attained; degree d; cubic min traces: t₃ ≥ 100; Kitaoka)
+→ `docs/16_R8.md` (R8: S ≤ 2s via p-rank lemma; t₃ = ∞ proved; growth of S under hypothesis (P); obstructions; prior art C34).
 Data: `docs/07_data.md`. History: `docs/08_history.md`.
 
 ## Working standards (non-negotiable)
@@ -64,14 +65,16 @@ scripts/r5_genus.py      R5: genus of <1,eps> (p prime) vs R1's complete enumera
 scripts/r6_squares.py    R6: witness test for indecomposability, T1 (class of 1) in O(s), D = n^2+3 family
 scripts/r7_cubic.py      R7: exact min traces m(alpha) over the codifferent (any order), cubic scans (nflist),
                          Thomas/Ennola/simplest families; needs cypari2 + sails (read-only, SAILS_PATH)
+scripts/r8/              R8 checks: t3_thomas_2a3.py (t_3 = infinity), edge_q.py / snf_check.py (per-edge p-rank),
+                         cubic_rho.py, routeB_t1..t5.py (Lemma 16.7, runs vs ternary counts)
 legacy/real_quadratic_gram.py   Sage version (corrected) — reference only
 ```
 Tests: `python3 -m pytest -q -m "not slow"` (~30 s); `python3 -m pytest -q -m slow` (~15 min).
-Optional: `pip install cypari2` (the manylinux wheel bundles PARI) enables the PARI/sails tests.
+Optional: `pip install cypari2==2.2.4 numpy mpmath` enables the PARI/sails tests (2.2.9 double-frees, P19).
 Conventions: ω = √D (D ≡ 2,3 mod 4) or (1+√D)/2 (D ≡ 1 mod 4); Δ = 4D or D;
 η = generator > 1 of totally positive units (η = ε if N(ε)=+1 else ε²).
 Dress–Scharlau: indecomposables have N(α) ≤ Δ/4.
-Per-face (R7, classical M): ≤ rd represented α with Tr(δα) = 1 for each δ ∈ O^{∨,+}; S(K,2) ≤ 4s (not 12s).
+Per-face (R7/R8, classical M): ≤ r(d − ρ(δ𝔡)) represented α with Tr(δα) = 1; S(K,2) ≤ 2s (s even), 2s+2 (s odd).
 PARI via cypari2: `nf[6]` is NOT nf.zk when the index is > 1 (it is scaled); use `nfbasis(pol)`.
 `qfminim(G, B, 0, 2)` returns no vectors (m = 0); pass `flag=2` by keyword.
 Blomer–Kala count (verified D<300 in tests): #indecomposables mod O^{×,+} =
