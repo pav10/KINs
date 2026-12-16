@@ -139,3 +139,16 @@ C34. **Attributions in docs/15_R7.md.**
 - "The orthonormal-frame form … above are ours" (§4) is overstated: the inequality of Theorem 15.1(a)/(c) is Kala–Tinková 2005.12312 Prop. 7.2.
 - Ours: the equality case 15.1(b), the per-lattice s□ application, Theorem 16.1, and t₃ = ∞ for maximal orders (Theorem 16.6).
 - L13.3's counts: see Kala–Yatsyna–Żmija 2302.12080 Thm 3.1 for the sharp C(r, 1) and C(r, 2).
+
+C35. **"Indecomposables lie on the sail" in degree ≥ 3** (R8 §6.2 sketch).
+- False. Kala–Man prove only sail ⇒ indecomposable; the converse holds only for d = 2.
+- In degree 3 there are Σ_F (r_F − 1)A_F off-sail indecomposables (Lemma 17.5).
+- Also REFUTED: the per-facet "m(α) ≤ r_F".
+
+C36. **"S = κ□ only for the families n²−1, n²−4 and finitely many sporadic D (2, 33)"** (R8 §6.3).
+- Incomplete. D = 2 belongs to κ□ ≤ 2, not to the sporadic list.
+- Sporadic S = κ□ = 4 also occurs at D = 2145, 62985, 418285, 1038345, so finiteness is OPEN.
+
+C37. **"½τ₄ = 12 values per edge" for non-classical lattices** (L1.4). Sharp only when Q_E ≤ 2. In general the bound is min(u_E + 1, p(Q_E)), with p = 3 on generic edges (Theorem 17.11).
+
+C38. **R8 §3, "composite D fails because Φ is not injective (C25)".** Mis-stated. The lower bound does not need injectivity and extends to D = m·p. The real obstruction is that no small ramified prime is principal (Prop. 17.19), together with Theorem 17.18.

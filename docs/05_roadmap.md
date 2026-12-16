@@ -116,3 +116,5 @@ Degree 3 (t_3 ≤ 3; enumerate T_δ vectors of norm ≤ 3), rank 3, Kitaoka conn
 - More winner-search plateaus on fixed reps (lower bounds only; superseded by R1).
 - Geometry-of-numbers / Pareto / spherical-code bounds (L3.3, L3.5).
 - Capped Fincke–Pohst class counts as final answers (use exact_sq_classes).
+
+## R9 — DONE (docs/17_R9.md, ledger L15): all six R8 §6 directions attacked; see the docs/17 table. Next: docs/17_R9.md §7.

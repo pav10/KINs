@@ -1,0 +1,35 @@
+{"D": 105, "s": 6, "kappa": 4, "eq": false, "reason": "class without non-unit rep", "us": [1, 1, 1, 1, 1, 9], "vn": [4, 4]}
+{"D": 1785, "s": 6, "kappa": 4, "eq": false, "reason": "class without non-unit rep", "us": [1, 1, 1, 1, 1, 41], "vn": [16, 16]}
+{"D": 2145, "s": 10, "kappa": 4, "eq": true, "reason": "witness", "frame": ["(47/2+-1/2*sqrt2145)", "(139/2+3/2*sqrt2145)", "(-1+0*sqrt2145)"], "gens": [[0, 0, 0, 4]], "per_edge": [0, 1, 1, 1, 1, 0, 1, 1, 1, 1], "frames": 2, "lattices": 2, "sec": 0.4, "us": [1, 1, 1, 10, 1, 10, 1, 1, 1, 45], "vn": [16, 4, 4, 16]}
+{"D": 4389, "s": 6, "kappa": 4, "eq": false, "reason": "class without non-unit rep", "us": [1, 1, 1, 1, 1, 65], "vn": [25, 25]}
+{"D": 5005, "s": 6, "kappa": 4, "eq": false, "reason": "class without non-unit rep", "us": [1, 6, 1, 6, 1, 69], "vn": [9, 9]}
+{"D": 5865, "s": 6, "kappa": 4, "eq": false, "reason": "class without non-unit rep", "us": [1, 3, 1, 3, 1, 75], "vn": [16, 16]}
+{"D": 23023, "s": 6, "kappa": 4, "eq": false, "reason": "class without non-unit rep", "us": [1, 2, 1, 2, 1, 302], "vn": [81, 81]}
+{"D": 28985, "s": 6, "kappa": 4, "eq": false, "reason": "class without non-unit rep", "us": [1, 1, 1, 1, 1, 169], "vn": [64, 64]}
+{"D": 29785, "s": 6, "kappa": 4, "eq": false, "reason": "class without non-unit rep", "us": [1, 3, 1, 3, 1, 171], "vn": [36, 36]}
+{"D": 57057, "s": 6, "kappa": 4, "eq": false, "reason": "class without non-unit rep", "us": [1, 13, 1, 13, 1, 237], "vn": [16, 16]}
+{"D": 60865, "s": 6, "kappa": 4, "eq": false, "reason": "class without non-unit rep", "us": [1, 5, 1, 5, 1, 245], "vn": [36, 36]}
+{"D": 62985, "s": 14, "kappa": 4, "eq": true, "reason": "witness", "frame": ["(62993/2+-251/2*sqrt62985)", "(992077/2+3953/2*sqrt62985)", "(-1+0*sqrt62985)"], "gens": [[0, 0, 0, 2]], "per_edge": [0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0, 0], "frames": 2, "lattices": 2, "sec": 0.8, "us": [1, 61, 1, 2, 1, 14, 1, 14, 1, 2, 1, 61, 1, 249], "vn": [4, 64, 16, 16, 64, 4]}
+{"D": 70889, "s": 6, "kappa": 4, "eq": false, "reason": "class without non-unit rep", "us": [1, 1, 1, 1, 1, 265], "vn": [100, 100]}
+{"D": 85215, "s": 6, "kappa": 4, "eq": false, "reason": "class without non-unit rep", "us": [1, 10, 1, 10, 1, 582], "vn": [49, 49]}
+{"D": 103845, "s": 6, "kappa": 4, "eq": false, "reason": "class without non-unit rep", "us": [1, 1, 1, 1, 1, 321], "vn": [121, 121]}
+{"D": 150997, "s": 6, "kappa": 4, "eq": false, "reason": "class without non-unit rep", "us": [1, 3, 1, 3, 1, 387], "vn": [81, 81]}
+{"D": 177859, "s": 6, "kappa": 4, "eq": false, "reason": "class without non-unit rep", "us": [1, 2, 1, 2, 1, 842], "vn": [225, 225]}
+{"D": 358701, "s": 6, "kappa": 4, "eq": false, "reason": "class without non-unit rep", "us": [1, 22, 1, 22, 1, 597], "vn": [25, 25]}
+{"D": 418285, "s": 10, "kappa": 4, "eq": true, "reason": "witness", "frame": ["(647/2+-1/2*sqrt418285)", "(2587+4*sqrt418285)", "(-1+0*sqrt418285)"], "gens": [[0, 0, 0, 9]], "per_edge": [0, 1, 1, 1, 1, 0, 1, 1, 1, 1], "frames": 2, "lattices": 2, "sec": 0.6, "us": [1, 6, 1, 70, 1, 70, 1, 6, 1, 645], "vn": [81, 9, 9, 81]}
+{"D": 465465, "s": 6, "kappa": 4, "eq": false, "reason": "class without non-unit rep", "us": [1, 1, 1, 1, 1, 681], "vn": [256, 256]}
+{"D": 581145, "s": 10, "kappa": 4, "eq": false, "reason": "search", "best_restricted": 2, "frames": 8, "lattices": 12, "sec": 5.2, "us": [1, 1, 1, 46, 1, 46, 1, 1, 1, 761], "vn": [256, 16, 16, 256]}
+{"D": 593285, "s": 6, "kappa": 4, "eq": false, "reason": "class without non-unit rep", "us": [1, 1, 1, 1, 1, 769], "vn": [289, 289]}
+{"D": 609765, "s": 6, "kappa": 4, "eq": false, "reason": "class without non-unit rep", "us": [1, 14, 1, 14, 1, 779], "vn": [49, 49]}
+{"D": 652783, "s": 6, "kappa": 4, "eq": false, "reason": "class without non-unit rep", "us": [1, 18, 1, 18, 1, 1614], "vn": [81, 81]}
+{"D": 784771, "s": 6, "kappa": 4, "eq": false, "reason": "class without non-unit rep", "us": [1, 6, 1, 6, 1, 1770], "vn": [225, 225]}
+{"D": 884697, "s": 6, "kappa": 4, "eq": false, "reason": "class without non-unit rep", "us": [1, 3, 1, 3, 1, 939], "vn": [196, 196]}
+{"D": 983535, "s": 6, "kappa": 4, "eq": false, "reason": "class without non-unit rep", "us": [1, 2, 1, 2, 1, 1982], "vn": [529, 529]}
+{"D": 1038345, "s": 18, "kappa": 4, "eq": true, "reason": "witness", "frame": ["(1058077631/2+-1038357/2*sqrt1038345)", "(259843/2+255/2*sqrt1038345)", "(1019/2+-1/2*sqrt1038345)"], "gens": [[0, 0, 2, 0], [0, 1, 0, 1]], "per_edge": [0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0], "frames": 12, "lattices": 12, "sec": 10.2, "us": [1, 253, 1, 2, 1, 62, 1, 14, 1, 14, 1, 62, 1, 2, 1, 253, 1, 1017], "vn": [4, 256, 16, 64, 64, 16, 256, 4]}
+{"D": 1294755, "s": 6, "kappa": 4, "eq": false, "reason": "class without non-unit rep", "us": [1, 6, 1, 6, 1, 2274], "vn": [289, 289]}
+{"D": 1342605, "s": 6, "kappa": 4, "eq": false, "reason": "class without non-unit rep", "us": [1, 5, 1, 5, 1, 1157], "vn": [169, 169]}
+{"D": 1584937, "s": 6, "kappa": 4, "eq": false, "reason": "class without non-unit rep", "us": [1, 33, 1, 33, 1, 1257], "vn": [36, 36]}
+{"D": 1629705, "s": 10, "kappa": 4, "eq": false, "reason": "search", "best_restricted": 2, "frames": 6, "lattices": 10, "sec": 5.9, "us": [1, 3, 1, 78, 1, 78, 1, 3, 1, 1275], "vn": [256, 16, 16, 256]}
+{"D": 1664745, "s": 6, "kappa": 4, "eq": false, "reason": "class without non-unit rep", "us": [1, 1, 1, 1, 1, 1289], "vn": [484, 484]}
+{"D": 1666357, "s": 6, "kappa": 4, "eq": false, "reason": "class without non-unit rep", "us": [1, 14, 1, 14, 1, 1289], "vn": [81, 81]}
+{"D": 1988805, "s": 6, "kappa": 4, "eq": false, "reason": "class without non-unit rep", "us": [1, 1, 1, 1, 1, 1409], "vn": [529, 529]}

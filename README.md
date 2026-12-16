@@ -39,6 +39,12 @@ R6 (docs/14_R6.md):
 - T(K) ≤ 3s (R7: 2s);
 - an exact witness test for indecomposability.
 
+R9 (docs/17_R9.md), multi-agent round on the R8 directions:
+- s = 1: S(K,2) ≤ 2 + [h > 1] + [2 | h] via a quaternion model of edge-saturating lattices, with equality for all 201 fields D ≤ 89405 except 6;
+- cubic fields: N_2 ≤ 252·#facets (independent of t(K)); Thomas fields have N_2 ∈ {4, 6, 8} while t grows;
+- S = κ□ classified for D ≤ 5000; sporadic fields 33, 2145, 62985, 418285, 1038345;
+- non-classical: sharp per-edge bound, S_nc ≤ 3s + O(1); hypothesis (P) weakened, and polynomial families provably cannot give it.
+
 R8 (docs/16_R8.md), multi-agent round:
 - S(K,2) ≤ 2s (s even), ≤ 2s + 2 (s odd), by a p-rank lemma; sharp at s ≤ 2;
 - t₃ = ∞ proved unconditionally (Thomas's family with b = 2a + 3 is monogenic when Q, R are squarefree);

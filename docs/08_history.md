@@ -60,3 +60,10 @@
    - Growth of S is PROVED under a principal-small-primes hypothesis (P); (G2) is gone.
    - Four constructive routes are capped.
    - Literature check: Theorem 15.6(i),(iii) are Tinková's and Theorem 15.1(a) is Kala–Tinková's (C34). Classical Kitaoka for real quadratic fields is KKOY 2611.37744.
+18. R9: multi-agent round on R8 §6 (6 agents).
+   - Matrix model, giving exact S for s = 1 (governed by h(K)).
+   - Degree-3 off-sail structure and a per-facet count independent of t.
+   - S = κ□ classification: the element version is done; the class version has more sporadic fields.
+   - Non-classical per-edge bound p(Q_E) and S_nc ≤ 3s + O(1).
+   - Thomas fields: N_2 flat while t grows.
+   - (P) weakened to (P♮), with polynomial families ruled out.
