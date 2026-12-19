@@ -17,7 +17,8 @@ Collaborator: Pavlo Yatsyna (Charles University). Read docs in this order before
 → `docs/13_R5.md` (R5: genus of ⟨1, ε⟩ = ideal classes of A; genus sum of s□; average vs maximum)
 → `docs/14_R6.md` (R6: indecomposable squares, exact witness test, T(K) → ∞, s_u not uniform)
 → `docs/15_R7.md` (R7: sharp per-face lemma ⇒ S ≤ 4s, attained; degree d; cubic min traces: t₃ ≥ 100; Kitaoka)
-→ `docs/16_R8.md` (R8: S ≤ 2s via p-rank lemma; t₃ = ∞ proved; growth of S under hypothesis (P); obstructions; prior art C34).
+→ `docs/16_R8.md` (R8: S ≤ 2s via p-rank lemma; t₃ = ∞ proved; growth of S under hypothesis (P); obstructions; prior art C34)
+→ `docs/17_R9.md` (R9: matrix model, exact S for s = 1; degree-3 facet counts; S = κ□; non-classical bound; Thomas N_2; (P♮)).
 Data: `docs/07_data.md`. History: `docs/08_history.md`.
 
 ## Working standards (non-negotiable)
@@ -66,7 +67,9 @@ scripts/r6_squares.py    R6: witness test for indecomposability, T1 (class of 1)
 scripts/r7_cubic.py      R7: exact min traces m(alpha) over the codifferent (any order), cubic scans (nflist),
                          Thomas/Ennola/simplest families; needs cypari2 + sails (read-only, SAILS_PATH)
 scripts/r8/              R8 checks: t3_thomas_2a3.py (t_3 = infinity), edge_q.py / snf_check.py (per-edge p-rank),
-                         cubic_rho.py, routeB_t1..t5.py (Lemma 16.7, runs vs ternary counts)
+                         cubic_rho.py, routeB_t1..t5.py (Lemma 16.7, runs vs ternary counts), sign_check.py
+scripts/r9/              R9: matrix/ (s=1 exact S), facets/ (cubic sails), kappa/ (S = kappa), noncl/ (S_nc, R1 for
+                         B ⊆ ½O), thomas/ (complete N_2 for Thomas fields); data in data/r9/
 legacy/real_quadratic_gram.py   Sage version (corrected) — reference only
 ```
 Tests: `python3 -m pytest -q -m "not slow"` (~30 s); `python3 -m pytest -q -m slow` (~15 min).

@@ -141,3 +141,16 @@ Both runs need cypari2 and the sails package (read-only; SAILS_PATH, default ../
 - `edge_q.py out.jsonl D…`: per-edge counts against Q_E over all maximal R1 lattices (≈ 6 min for D ≤ 100). `snf_check.py D…`: the invariant-factor check of Cor. 16.2(e).
 - `cubic_rho.py data/r7_cubic_fields.jsonl out.jsonl`: ρ per distance-1 facet (needs sails, read-only).
 - `routeB_t1.py … routeB_t5.py`: Lemma 16.7 (t1), κ_Q shapes (t2), the Prop. B lower bound (t3), the run/root correspondence (t4), and r_{u²+2x²+4y²}(p) = 2h(−8p) (t5).
+
+## M. R9 (docs/17_R9.md), scripts in scripts/r9/
+- **data/r9/s1_exact.jsonl**: exact S(K,2) for all s = 1 fields with m ≤ 300.
+  - Command: `scripts/r9/matrix/fast.py 1 300`, ≈ 30 min. Brute-force cross-check: `matrix/model.py`, `matrix/runmodel.py`.
+- **data/r9/kappa_5000.jsonl**: decision S = κ□ for squarefree 100 < D ≤ 5000.
+  - Command: `scripts/r9/kappa/run_range.py a b out`, ≈ 45 CPU-min.
+  - data/r9/kappa_k2_tested.jsonl: the D ≤ 2·10⁶ prefilter survivors (`kappa/scan_k2.py`, `kappa/test_k2hits.py`).
+- **data/r9/nc_S.jsonl**: complete non-classical S_nc, D ≤ 66 (`scripts/r9/noncl/nc_complete.py D`). `noncl/a2_check.py N` checks Theorem 17.12; `noncl/run_x.py` is the X-model search.
+- `scripts/r9/facets/` (needs sails, read-only):
+  - pp.py / ppB.py: off-sail points and levels;
+  - fac.py, fana.py: per-facet data;
+  - ana.py: the numbers of §2.
+- `scripts/r9/thomas/s7.py a workers`: complete N_2 for Thomas b = 2a+3. a = 9 takes ≈ 20 min on 4 workers; use worker recycling, since RSS grows.

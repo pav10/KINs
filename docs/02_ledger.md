@@ -208,7 +208,7 @@ a *random* placement would give max fibre ≍ log H/log log H → ∞ slowly. So
 needs STRUCTURE (sail geometry, L1.4), not just equidistribution. Data (max 6) suggests strong
 structure.
 
-**L5.4 OPEN.** Which invariant separates Q(√26) (S = 2) from Q(√19) (S = 6)? Same h = 1,
+**L5.4 RESOLVED for s = 1 (L15.2: h(K) parity and h > 1, plus square-norm accidents); OPEN for s ≥ 2.** Original: **L5.4 OPEN.** Which invariant separates Q(√26) (S = 2) from Q(√19) (S = 6)? Same h = 1,
 h⁺ = 2, 2 ramified. (IMPORTED data.)
 
 **L5.5 PROVED for the genus of ⟨1, ε⟩ (D ≡ 3 mod 4, (H); docs/13_R5.md Theorem 13.3); OPEN for other genera.** Original: Genus average: Σ_{M' ∈ gen(M)} s□(M') ≤ κ□(K)·max_α #{ideals of E of norm (α)}
@@ -524,3 +524,32 @@ Setting: D ≡ 2, 3 (mod 4) squarefree, O = Z[√D].
 - **L14.5 PROVED (Theorems 16.10–16.12).** Diagonal norm forms, principal-class biquadratic constructions, rational classes and finite generator sets are capped by 2, 2^{ω(Δ)+1}, 2^{ω(Δ)} and 2^{|G|+1}.
   - CERTIFIED/EMPIRICAL: ν* = 8 along D = (3^n ∓ 1)² + 3 for s = 10..46.
 - **L14.6 IMPORTED (prior art, C34).** Tinková 2105.04204 §5; Kala–Tinková Prop. 7.2; Kala–Yatsyna–Żmija Thm 3.1; Kala–Kominers–Oller–Yatsyna 2611.37744 (classical Kitaoka for real quadratic fields); Kominers 2606.29321.
+
+---------------------------------------------------------------------------------------------
+## L15 R9 — the R8 §6 directions  (docs/17_R9.md)
+- **L15.1 PROVED (Thms 17.1–17.3).**
+  - Self-adjoint matrix model for classical lattices with a fixed edge functional, plus the Gram criterion for jointly represented edge values.
+  - s = 1: 4 values on the edge ⟺ unimodular ⟺ quaternion pair (A, B) with |A|²|B|² = D.
+- **L15.2 PROVED modulo Biró (IMPORTED) (Cor. 17.4).** For s = 1: S(K,2) ≤ 2 + [h > 1] + [2 | h]; S_free ≤ 3.
+  - CERTIFIED: equality for all 201 fields with D ≤ 89405 except D = 5, 10, 26, 85, 365, 5333. This answers L5.4 for s = 1.
+- **L15.3 PROVED (Lemma 17.5, Thms 17.6–17.7).**
+  - Degree-3 off-sail indecomposables are described explicitly.
+  - t(K) ≤ 2·max r_F − 1, so facet distances are unbounded on cubic fields.
+  - N_r(K) ≤ (2^{3r} − 1)·#(facets mod O^{×2}), and N_2 ≤ 252·#(facets mod U⁺): independent of t(K).
+  - t(K) ≤ max r_F stays EMPIRICAL.
+- **L15.4 PROVED / CERTIFIED (Thms 17.8–17.10).**
+  - A classical lattice representing a unit splits it off.
+  - r_I ≤ 2 ⟺ κ□ ≤ 2 ⟺ D ∈ {2, 5} ∪ {n²−1, n even} ∪ {n²−4, n odd}; the case s ≡ 2 mod 4, s ≥ 6 is OPEN (CERTIFIED for D ≤ 2·10⁶).
+  - S = κ□ for D ≤ 5000 ⟺ families ∪ {2, 33, 2145}.
+  - Sporadic S = κ□ = 4 also at 62985, 418285, 1038345. Finiteness OPEN.
+- **L15.5 PROVED (Thms 17.11–17.13).**
+  - Non-classical per-edge bound min(u_E + 1, p(Q_E)), with p = 12, 12, 6, 6, 4, 3 for Q_E = 1, 2, 3, 4, 6, other. 3 values are attained on long generic edges.
+  - S_nc ≤ 3s + 68.
+  - CERTIFIED: complete S_nc for D ≤ 66, e.g. S_nc(38) = 12 against S = 4.
+- **L15.6 CERTIFIED / EMPIRICAL.** Thomas b = 2a+3: N_2 = 4, 6, 6, 6, 8, 6, 6 for a = 3..9 while t = a. Bounded along the family if it has 2 facets mod U⁺ for every a (EMPIRICAL; CERTIFIED for a ≤ 12).
+- **L15.7 PROVED (Lemma 17.15, Thms 17.16–17.18, Prop. 17.19).**
+  - (P) weakens to (P♮): unbounded Σ 1/q over principal split q ≡ 3 (mod 4).
+  - (P♮) ⇒ (G1).
+  - Polynomial families cannot give (P_y) for y ≥ 7.
+  - Composite D gives nothing.
+  - Unconditional (P♮) is OPEN.
