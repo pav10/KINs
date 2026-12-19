@@ -1,0 +1,25 @@
+0
+{"q": 2, "n": 2, "A": 1, "D": 105, "s": 6, "kappa": 4, "eq": false, "reason": "class without non-unit rep"}
+{"q": 2, "n": 2, "A": 3, "D": 2145, "s": 10, "kappa": 4, "eq": true, "reason": "witness"}
+{"q": 2, "n": 4, "A": 1, "D": 62985, "s": 14, "kappa": 4, "eq": true, "reason": "witness"}
+{"q": 2, "n": 5, "A": 1, "D": 1038345, "s": 18, "kappa": 4, "eq": true, "reason": "witness"}
+{"q": 2, "n": 5, "A": 3, "D": 9426945, "s": 22, "kappa": 4, "eq": true, "reason": "witness"}
+{"q": 3, "n": 2, "A": 1, "D": 5005, "s": 6, "kappa": 4, "eq": false, "reason": "class without non-unit rep"}
+{"q": 3, "n": 2, "A": 8, "D": 418285, "s": 10, "kappa": 4, "eq": true, "reason": "witness"}
+{"q": 3, "n": 3, "A": 8, "D": 33997645, "s": 14, "kappa": 4, "eq": true, "reason": "witness"}
+{"q": 3, "n": 4, "A": 1, "D": 42915565, "s": 14, "kappa": 4, "eq": true, "reason": "witness"}
+{"q": 3, "n": 5, "A": 8, "D": 223153020685, "s": 22, "timeout": true}
+{"q": 4, "n": 2, "A": 1, "D": 57057, "s": 6, "kappa": 4, "eq": false, "reason": "class without non-unit rep"}
+{"q": 4, "n": 2, "A": 3, "D": 581145, "s": 10, "kappa": 4, "eq": false, "reason": "search"}
+{"q": 4, "n": 2, "A": 5, "D": 1629705, "s": 10, "kappa": 4, "eq": false, "reason": "search"}
+{"q": 4, "n": 3, "A": 1, "D": 16638177, "s": 10, "kappa": 4, "eq": false, "reason": "search"}
+{"q": 4, "n": 3, "A": 15, "D": 3774734337, "s": 14, "kappa": 4, "eq": true, "reason": "witness"}
+{"q": 4, "n": 4, "A": 3, "D": 38652477465, "s": 18, "timeout": true}
+{"q": 4, "n": 4, "A": 5, "D": 107371954185, "s": 18, "timeout": true}
+{"q": 4, "n": 4, "A": 15, "D": 966365413377, "s": 18, "timeout": true}
+{"q": 5, "n": 2, "A": 1, "D": 358701, "s": 6, "kappa": 4, "eq": false, "reason": "class without non-unit rep"}
+{"q": 5, "n": 3, "A": 3, "D": 2196453189, "s": 14, "timeout": true}
+{"q": 5, "n": 3, "A": 8, "D": 15624187509, "s": 14, "timeout": true}
+{"q": 5, "n": 3, "A": 24, "D": 140624187501, "s": 14, "timeout": true}
+{"q": 5, "n": 4, "A": 3, "D": 1373270703189, "s": 18, "timeout": true}
+{"q": 5, "n": 5, "A": 1, "D": 95366923828701, "s": 18, "timeout": true}

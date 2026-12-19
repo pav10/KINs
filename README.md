@@ -39,6 +39,12 @@ R6 (docs/14_R6.md):
 - T(K) ≤ 3s (R7: 2s);
 - an exact witness test for indecomposability.
 
+R10 (docs/18_R10.md), multi-agent round on the R9 directions:
+- s = 2: exact model; S decided by the primes ≡ 1 mod 4 dividing the partial quotient u; S = 3 occurs (D = 791);
+- Thomas fields b = 2a+3: the sail is two triangles for every a, so N_2 ≤ 134 while the min trace t → ∞; class-group model over K(√−ρ) gives N_2 ≤ 8 for a ≤ 150 (GRH);
+- infinitely many fields with S(K,2) = κ□ = 4 (explicit family D_q, s = 10);
+- non-classical per-edge maxima 12, 12, 6, 3 (Q_E = 1, 2, 3, ≥ 4), all attained (12 at D = 187).
+
 R9 (docs/17_R9.md), multi-agent round on the R8 directions:
 - s = 1: S(K,2) ≤ 2 + [h > 1] + [2 | h] via a quaternion model of edge-saturating lattices, with equality for all 201 fields D ≤ 89405 except 6;
 - cubic fields: N_2 ≤ 252·#facets (independent of t(K)); Thomas fields have N_2 ∈ {4, 6, 8} while t grows;

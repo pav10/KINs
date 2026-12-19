@@ -67,3 +67,9 @@
    - Non-classical per-edge bound p(Q_E) and S_nc ≤ 3s + O(1).
    - Thomas fields: N_2 flat while t grows.
    - (P) weakened to (P♮), with polynomial families ruled out.
+19. R10: multi-agent round on R9 §7 (5 agents).
+   - s = 2 model: u's primes ≡ 1 mod 4 decide S.
+   - Thomas sail = two triangles, so N₂ ≤ 134 while t → ∞.
+   - Exact class-group model over K(√−ρ): N₂ stays ≤ 8 (GRH, a ≤ 150).
+   - Infinitely many S = κ□ = 4 fields.
+   - Sharp non-classical per-edge table, with 12 values at Q_E = 2 (D = 187).

@@ -18,7 +18,8 @@ Collaborator: Pavlo Yatsyna (Charles University). Read docs in this order before
 → `docs/14_R6.md` (R6: indecomposable squares, exact witness test, T(K) → ∞, s_u not uniform)
 → `docs/15_R7.md` (R7: sharp per-face lemma ⇒ S ≤ 4s, attained; degree d; cubic min traces: t₃ ≥ 100; Kitaoka)
 → `docs/16_R8.md` (R8: S ≤ 2s via p-rank lemma; t₃ = ∞ proved; growth of S under hypothesis (P); obstructions; prior art C34)
-→ `docs/17_R9.md` (R9: matrix model, exact S for s = 1; degree-3 facet counts; S = κ□; non-classical bound; Thomas N_2; (P♮)).
+→ `docs/17_R9.md` (R9: matrix model, exact S for s = 1; degree-3 facet counts; S = κ□; non-classical bound; Thomas N_2; (P♮))
+→ `docs/18_R10.md` (R10: s = 2 model; Thomas two-facet sail, N_2 ≤ 134; class-group model over K(√−ρ); infinitely many S = κ□ = 4; sharp non-classical table).
 Data: `docs/07_data.md`. History: `docs/08_history.md`.
 
 ## Working standards (non-negotiable)
@@ -70,10 +71,12 @@ scripts/r8/              R8 checks: t3_thomas_2a3.py (t_3 = infinity), edge_q.py
                          cubic_rho.py, routeB_t1..t5.py (Lemma 16.7, runs vs ternary counts), sign_check.py
 scripts/r9/              R9: matrix/ (s=1 exact S), facets/ (cubic sails), kappa/ (S = kappa), noncl/ (S_nc, R1 for
                          B ⊆ ½O), thomas/ (complete N_2 for Thomas fields); data in data/r9/
+scripts/r10/             R10: s2/ (s = 2 model), thomas_facets/ (two-facet proof, sympy), thomas_cg/ (K(√−ρ)
+                         class-group model), sporadic/ (S = κ□ = 4 families, sympy), noncl/ (Q_E = 2 D4 model); data/r10/
 legacy/real_quadratic_gram.py   Sage version (corrected) — reference only
 ```
 Tests: `python3 -m pytest -q -m "not slow"` (~30 s); `python3 -m pytest -q -m slow` (~15 min).
-Optional: `pip install cypari2==2.2.4 numpy mpmath` enables the PARI/sails tests (2.2.9 double-frees, P19).
+Optional: `pip install cypari2==2.2.4 numpy mpmath sympy` enables the PARI/sails tests (2.2.9 double-frees, P19).
 Conventions: ω = √D (D ≡ 2,3 mod 4) or (1+√D)/2 (D ≡ 1 mod 4); Δ = 4D or D;
 η = generator > 1 of totally positive units (η = ε if N(ε)=+1 else ε²).
 Dress–Scharlau: indecomposables have N(α) ≤ Δ/4.

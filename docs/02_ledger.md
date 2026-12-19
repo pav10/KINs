@@ -546,10 +546,28 @@ Setting: D ≡ 2, 3 (mod 4) squarefree, O = Z[√D].
   - Non-classical per-edge bound min(u_E + 1, p(Q_E)), with p = 12, 12, 6, 6, 4, 3 for Q_E = 1, 2, 3, 4, 6, other. 3 values are attained on long generic edges.
   - S_nc ≤ 3s + 68.
   - CERTIFIED: complete S_nc for D ≤ 66, e.g. S_nc(38) = 12 against S = 4.
-- **L15.6 CERTIFIED / EMPIRICAL.** Thomas b = 2a+3: N_2 = 4, 6, 6, 6, 8, 6, 6 for a = 3..9 while t = a. Bounded along the family if it has 2 facets mod U⁺ for every a (EMPIRICAL; CERTIFIED for a ≤ 12).
+- **L15.6 [R10: boundedness PROVED, N₂ ≤ 134 (L16.2)] CERTIFIED / EMPIRICAL.** Thomas b = 2a+3: N_2 = 4, 6, 6, 6, 8, 6, 6 for a = 3..9 while t = a. Bounded along the family if it has 2 facets mod U⁺ for every a (EMPIRICAL; CERTIFIED for a ≤ 12).
 - **L15.7 PROVED (Lemma 17.15, Thms 17.16–17.18, Prop. 17.19).**
   - (P) weakens to (P♮): unbounded Σ 1/q over principal split q ≡ 3 (mod 4).
   - (P♮) ⇒ (G1).
   - Polynomial families cannot give (P_y) for y ≥ 7.
   - Composite D gives nothing.
   - Unconditional (P♮) is OPEN.
+
+---------------------------------------------------------------------------------------------
+## L16 R10 — the R9 §7 directions  (docs/18_R10.md)
+- **L16.1 PROVED (Thms 18.1–18.3).** Two T_E-orthonormal vectors give (M, T_E) = I₂ ⊥ Q_E·G₀ for any edge; Cor. 16.2(e) is now PROVED.
+  - s = 2: exact (u, k) matrix model.
+  - u ≤ 2 or u = 4 ⇒ S = 2; u = 3 criterion.
+  - Density dichotomy: u has a prime factor ≡ 1 mod 4 ⇒ S = 4 generically; otherwise S = 4 is rare.
+  - CERTIFIED for all 1966 s = 2 fields with D ≤ 2·10⁵. S = 3 occurs (D = 791, 9823).
+- **L16.2 PROVED (Thm 18.4, Cor. 18.5, Thm 18.5′).** Thomas b = 2a+3: the sail of Z[ρ] is two V-orbits of triangles at distances 1 and a, for every a ≥ 2.
+  - The indecomposable list follows independently.
+  - N₂(K_a) ≤ 134 uniformly, while t(K_a) → ∞.
+- **L16.3 PROVED / CERTIFIED / GRH (Thm 18.6).** Exact det-ρ ideal-class model over E = K(√−ρ), with O_E = O_K[√−ρ].
+  - N₂^{det ρ} ∈ {4, 6, 8} for good a ≤ 150 (GRH).
+  - N₂ ≥ 8 CERTIFIED at a = 7, 10, 15, 49, 100.
+- **L16.4 PROVED (Thms 18.7–18.8).** Infinitely many S = κ□ = 4 fields via D_q (s = 10), modulo Erdős–Hooley; E_q family (s = 14) for each squarefree q. D = 33 unexplained.
+- **L16.5 PROVED (Thms 18.9–18.10).** Sharp non-classical table 12, 12, 6, 3 (Q_E = 1, 2, 3, ≥ 4).
+  - The Q_E = 2 D4 quaternion structure and the reflection criterion.
+  - 12 values attained at D = 187.
