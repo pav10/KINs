@@ -154,3 +154,12 @@ Both runs need cypari2 and the sails package (read-only; SAILS_PATH, default ../
   - fac.py, fana.py: per-facet data;
   - ana.py: the numbers of §2.
 - `scripts/r9/thomas/s7.py a workers`: complete N_2 for Thomas b = 2a+3. a = 9 takes ≈ 20 min on 4 workers; use worker recycling, since RSS grows.
+
+## N. R10 (docs/18_R10.md), scripts in scripts/r10/
+- **data/r10/s2_model.jsonl**: S(K,2) for all 1966 s = 2 fields with D ≤ 2·10⁵.
+  - Command: `s2/model3.py out D…`, ≈ 40 min.
+  - `s2/certify.py`: Gram certificates. `s2/compare.py`: comparison against R1 (data/r10/s2_r1.jsonl).
+- **data/r10/thomas_facets_2_80.txt**: `thomas_facets/ordchk.py 2..80` (sails with order Z[ρ], read-only), ≈ 1 min. Symbolic proof: `proof_sym.py`, `fine.py`.
+- **data/r10/thomas_cg_scan.jsonl**: `thomas_cg/scan.py`, 60–350 s per a (GRH; bnfinit). `thomas_cg/cert.py a`: GRH-free N₂ ≥ 8 certificate. Validation against the complete enumeration: `validate.py`, `val2.py` (needs the R9 pickles from `scripts/r9/thomas/s7.py`).
+- **data/r10/sporadic_cert60.jsonl, sporadic_famAn.jsonl**: `sporadic/cert.py 60 30`, `sporadic/famAn.py`. Symbolic proofs: `sym.py`, `sym2.py`.
+- **data/r10/noncl_q2_scan.txt**: `noncl/qscan.py`. `noncl/cert187.py 187 1 3,1,1 -4,-1,0 1` gives the D = 187 certificate.
