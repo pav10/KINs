@@ -152,3 +152,7 @@ C36. **"S = κ□ only for the families n²−1, n²−4 and finitely many spora
 C37. **"½τ₄ = 12 values per edge" for non-classical lattices** (L1.4). Sharp only when Q_E ≤ 2. In general the bound is min(u_E + 1, p(Q_E)), with p = 3 on generic edges (Theorem 17.11).
 
 C38. **R8 §3, "composite D fails because Φ is not injective (C25)".** Mis-stated. The lower bound does not need injectivity and extends to D = m·p. The real obstruction is that no small ramified prime is principal (Prop. 17.19), together with Theorem 17.18.
+
+C39. **"Finiteness of sporadic S = κ□ = 4 is OPEN, data lean against it" (C36 / R9 §3).** Settled. There are infinitely many such fields, D_q = ((q−1)²q⁴−1)((q+1)²q⁴−1) (Theorem 18.7; PROVED modulo the IMPORTED Erdős–Hooley result).
+
+C40. **The non-classical table p(4) = 6, p(6) = 4 (Thm 17.11) and "at most 7 values seen at Q_E = 2" (R9 §4).** Neither is sharp. The true maxima are 3 at Q_E = 4 and Q_E = 6, and 12 at Q_E = 2, attained at D = 187 (Theorem 18.9–18.10).

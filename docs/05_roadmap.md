@@ -118,3 +118,5 @@ Degree 3 (t_3 ≤ 3; enumerate T_δ vectors of norm ≤ 3), rank 3, Kitaoka conn
 - Capped Fincke–Pohst class counts as final answers (use exact_sq_classes).
 
 ## R9 — DONE (docs/17_R9.md, ledger L15): all six R8 §6 directions attacked; see the docs/17 table. Next: docs/17_R9.md §7.
+
+## R10 — DONE (docs/18_R10.md, ledger L16): all five R9 §7 items attacked; Thomas N₂ ≤ 134 PROVED; infinitely many S = κ□ = 4; sharp non-classical table; s = 2 model. Next: docs/18_R10.md §6.
