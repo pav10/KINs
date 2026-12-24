@@ -156,3 +156,33 @@ C38. **R8 §3, "composite D fails because Φ is not injective (C25)".** Mis-stat
 C39. **"Finiteness of sporadic S = κ□ = 4 is OPEN, data lean against it" (C36 / R9 §3).** Settled. There are infinitely many such fields, D_q = ((q−1)²q⁴−1)((q+1)²q⁴−1) (Theorem 18.7; PROVED modulo the IMPORTED Erdős–Hooley result).
 
 C40. **The non-classical table p(4) = 6, p(6) = 4 (Thm 17.11) and "at most 7 values seen at Q_E = 2" (R9 §4).** Neither is sharp. The true maxima are 3 at Q_E = 4 and Q_E = 6, and 12 at Q_E = 2, attained at D = 187 (Theorem 18.9–18.10).
+
+C41. **"Equality S = 2s only at s ≤ 2" (Cor. 16.2(c), C33).** False. S = 8 = 2s at s = 4 for D = 1393, 1705, 6285, 9430, 21073, 25955 (Theorem 19.2 data).
+
+C42. **"N₂ ≤ 8 for Thomas fields" (R10 §6 item 1) and "other det classes never exceed det ρ" (R10 §3).** REFUTED beyond a ≤ 9. N₂(K₁₄) ≥ 9 and N₂(K₃₄) ≥ 10, from unimodular non-free lattices of det class outside {1, ρ}. The proved bound is N₂ ≤ 32 (Theorem 19.4), replacing 134.
+
+C43. **The sporadic scheme "A ∈ {1, q² − 1}" (R10 §4).** Too narrow, and the conjecture was mis-stated. The proved condition is: B = (q² − 1)/A is a perfect square, or A = 1 and n ≥ 4 (Theorem 19.7). "D = 33 unexplained" is settled by Prop. 19.8.
+
+C44. **S_nc ≤ 3s + 43 / 3s + 68 (Cor. 17.13).** Not sharp. The bounds are 3s + 27 / 3s + 48 (Theorem 19.9).
+
+C45. **"S_nc ≤ 11 at s = 1; the edge symmetry forces 11 classes" (R9 §4).** False. S_nc = 12 at D = 362.
+
+C46. **Theorem 18.10's "c ∈ {1, ½}" and "half-unit condition" at Q_E = 2.** c = ½ never occurs, and validity is a pure congruence on (A, B) (Theorem 19.11).
+
+C47. **"Is S(K,2) bounded?" / "growth only under hypothesis (P)" (L5.2, L14.4, C22).** Settled: S(K,2) is unbounded unconditionally, S ≥ (s − 2)/4 on run families (Theorem 21.3). The invariant is the longest flanked constant run of the continued fraction. "S grows at most like log" readings of the R3 data are not supported: S ≥ s is certified up to s = 88.
+
+C48. **"The sail vertices of one period are not jointly representable" (side remark in L5.2).** True for the small fields tested there, false in general: r + 1 consecutive vertices of a constant run are represented by one lattice (Theorem 21.1).
+
+C49. **"S = 2s + 2 is not attained at s = 3 (maximum 6)" (R11 data).** False: S = 8 at D = 24701, 35113, 44581, 58145 (Theorem 20.2).
+
+C50. **Thomas fields "N₂(K_a) ≤ 32" (Thm 19.4) and "rank ≤ 4 EMPIRICAL".** Superseded: rank ≤ 4 and ≤ 8 targets per cone are PROVED, N₂ ≤ 12 (Theorems 20.13–20.15). Do not use Hadamard/volume arguments here; the structure is the signature (4, 2) of the coefficient form p.
+
+C51. **"S_nc ≤ 3s + 27 for odd s" (Thm 19.9).** Not sharp: 3s + 17 (Theorem 20.23). Also: do not state μ_EM = rad_Q(L_E) without gcd(n, Q_E) = 1.
+
+C52. **"Few two-value edges" (R11/R12 data: m₂ ≤ 10) and the bound m₂ ≤ 2log₂Δ + 2 − log₂n without primitivity.** False: m₂ = s on D = (2^m + 1)(2^m + 9), and m₂ = 28 > 27.58 at D = 7081. "Frame points Ξ are nearly constant" is an artefact of the ε-symmetry.
+
+C53. **"√d(v, w) lies below the sail for vectors on different edges."** False (half of all pairs fail); only the normalised form μ_E′μ_{E′}′d holds and it is vacuous.
+
+C54. **Sporadic scheme "S = κ□ = 4 iff B square or (A = 1, n ≥ 4)" was EMPIRICAL in R11 §3.** Now PROVED (Theorem 20.18). The frame-level route via determinant classes is unnecessary: three classes force m² = B.
+
+C55. **Theorem 21.5's certificates.** D = 160881, 811921 are instances of the conclusion (class conditions hold) but not of the squarefree hypothesis; and the import is Hooley-type density for cubic factors, not Erdős 1953.

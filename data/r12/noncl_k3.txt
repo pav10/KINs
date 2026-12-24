@@ -1,0 +1,39 @@
+{"D": 2037, "nX": 1440, "classes": 12, "w": {"A": "(Fraction(-1, 1), (Fraction(-2, 1), Fraction(0, 1)))", "B": "(Fraction(9, 1), (Fraction(-4, 1), Fraction(-8, 1)))", "per_edge": [6, 6]}, "u": 15, "sec": 8.3}
+{"D": 579, "nX": 3072, "classes": 0, "w": null, "u": 16, "sec": 1.2}
+{"D": 2613, "nX": 1632, "classes": 12, "w": {"A": "(Fraction(-3, 1), (Fraction(2, 1), Fraction(4, 1)))", "B": "(Fraction(1, 1), (Fraction(-8, 1), Fraction(-8, 1)))", "per_edge": [6, 6]}, "u": 17, "sec": 6.7}
+{"D": 3261, "nX": 432, "classes": 0, "w": null, "u": 19, "sec": 2.1}
+{"D": 903, "nX": 9600, "classes": 12, "w": {"A": "(Fraction(-1, 1), (Fraction(-2, 1), Fraction(0, 1)))", "B": "(Fraction(6, 1), (Fraction(-4, 1), Fraction(-5, 1)))", "per_edge": [6, 6]}, "u": 20, "sec": 4.2}
+{"D": 3981, "nX": 720, "classes": 0, "w": null, "u": 21, "sec": 3.2}
+{"D": 4773, "nX": 2208, "classes": 12, "w": {"A": "(Fraction(-3, 1), (Fraction(0, 1), Fraction(-4, 1)))", "B": "(Fraction(3, 1), (Fraction(-8, 1), Fraction(2, 1)))", "per_edge": [6, 6]}, "u": 23, "sec": 7.8}
+{"D": 1299, "nX": 4608, "classes": 0, "w": null, "u": 24, "sec": 2.0}
+{"D": 5637, "nX": 1296, "classes": 0, "w": null, "u": 25, "sec": 4.5}
+{"D": 6573, "nX": 2592, "classes": 12, "w": {"A": "(Fraction(-1, 1), (Fraction(-2, 1), Fraction(0, 1)))", "B": "(Fraction(-13, 1), (Fraction(12, 1), Fraction(24, 1)))", "per_edge": [6, 6]}, "u": 27, "sec": 12.7}
+{"D": 1767, "nX": 13440, "classes": 12, "w": {"A": "(Fraction(1, 1), (Fraction(4, 1), Fraction(6, 1)))", "B": "(Fraction(4, 1), (Fraction(-3, 1), Fraction(0, 1)))", "per_edge": [6, 6]}, "u": 28, "sec": 7.3}
+{"D": 8661, "nX": 1200, "classes": 0, "w": null, "u": 31, "sec": 5.8}
+{"D": 2307, "nX": 6144, "classes": 0, "w": null, "u": 32, "sec": 3.1}
+{"D": 9813, "nX": 1296, "classes": 0, "w": null, "u": 33, "sec": 5.8}
+{"D": 11037, "nX": 3264, "classes": 12, "w": {"A": "(Fraction(-3, 1), (Fraction(2, 1), Fraction(4, 1)))", "B": "(Fraction(-3, 1), (Fraction(16, 1), Fraction(16, 1)))", "per_edge": [6, 6]}, "u": 35, "sec": 16.0}
+{"D": 2919, "nX": 18432, "classes": 12, "w": {"A": "(Fraction(-1, 1), (Fraction(-2, 1), Fraction(0, 1)))", "B": "(Fraction(-10, 1), (Fraction(-3, 1), Fraction(9, 1)))", "per_edge": [6, 6]}, "u": 36, "sec": 8.1}
+{"D": 12333, "nX": 1872, "classes": 0, "w": null, "u": 37, "sec": 7.9}
+{"D": 13701, "nX": 1584, "classes": 0, "w": null, "u": 39, "sec": 8.4}
+{"D": 3603, "nX": 7680, "classes": 0, "w": null, "u": 40, "sec": 3.2}
+{"D": 16653, "nX": 8256, "classes": 12, "w": {"A": "(Fraction(-1, 1), (Fraction(-2, 1), Fraction(0, 1)))", "B": "(Fraction(3, 1), (Fraction(-8, 1), Fraction(44, 1)))", "per_edge": [6, 6]}, "u": 43, "sec": 33.1}
+{"D": 4359, "nX": 11328, "classes": 0, "w": null, "u": 44, "sec": 5.8}
+{"D": 18237, "nX": 2736, "classes": 0, "w": null, "u": 45, "sec": 11.1}
+{"D": 19893, "nX": 4416, "classes": 12, "w": {"A": "(Fraction(-1, 1), (Fraction(4, 1), Fraction(0, 1)))", "B": "(Fraction(9, 1), (Fraction(-32, 1), Fraction(-10, 1)))", "per_edge": [6, 6]}, "u": 47, "sec": 20.0}
+{"D": 5187, "nX": 46080, "classes": 12, "w": {"A": "(Fraction(-1, 1), (Fraction(-2, 1), Fraction(0, 1)))", "B": "(Fraction(8, 1), (Fraction(12, 1), Fraction(-15, 1)))", "per_edge": [6, 6]}, "u": 48, "sec": 26.6}
+{"D": 21621, "nX": 1392, "classes": 0, "w": null, "u": 49, "sec": 8.2}
+{"D": 23421, "nX": 5184, "classes": 12, "w": {"A": "(Fraction(3, 1), (Fraction(-8, 1), Fraction(2, 1)))", "B": "(Fraction(7, 1), (Fraction(-8, 1), Fraction(0, 1)))", "per_edge": [6, 6]}, "u": 51, "sec": 27.8}
+{"D": 6087, "nX": 11712, "classes": 0, "w": null, "u": 52, "sec": 7.2}
+{"D": 25293, "nX": 2832, "classes": 0, "w": null, "u": 53, "sec": 14.7}
+{"D": 27237, "nX": 5952, "classes": 12, "w": {"A": "(Fraction(-1, 1), (Fraction(-2, 1), Fraction(0, 1)))", "B": "(Fraction(-9, 1), (Fraction(56, 1), Fraction(-8, 1)))", "per_edge": [6, 6]}, "u": 55, "sec": 28.6}
+{"D": 7059, "nX": 30720, "classes": 12, "w": {"A": "(Fraction(0, 1), (Fraction(-3, 1), Fraction(-4, 1)))", "B": "(Fraction(3, 1), (Fraction(10, 1), Fraction(26, 1)))", "per_edge": [6, 6]}, "u": 56, "sec": 14.3}
+{"D": 31341, "nX": 7776, "classes": 12, "w": {"A": "(Fraction(1, 1), (Fraction(4, 1), Fraction(6, 1)))", "B": "(Fraction(-15, 1), (Fraction(4, 1), Fraction(20, 1)))", "per_edge": [6, 6]}, "u": 59, "sec": 24.9}
+{"D": 8103, "nX": 29952, "classes": 12, "w": {"A": "(Fraction(2, 1), (Fraction(5, 1), Fraction(5, 1)))", "B": "(Fraction(-3, 1), (Fraction(16, 1), Fraction(8, 1)))", "per_edge": [6, 6]}, "u": 60, "sec": 18.1}
+{"D": 33501, "nX": 6144, "classes": 12, "w": {"A": "(Fraction(-3, 1), (Fraction(2, 1), Fraction(4, 1)))", "B": "(Fraction(-5, 1), (Fraction(12, 1), Fraction(32, 1)))", "per_edge": [6, 6]}, "u": 61, "sec": 33.5}
+{"D": 35733, "nX": 6624, "classes": 12, "w": {"A": "(Fraction(-3, 1), (Fraction(0, 1), Fraction(-4, 1)))", "B": "(Fraction(7, 1), (Fraction(-12, 1), Fraction(-30, 1)))", "per_edge": [6, 6]}, "u": 63, "sec": 33.7}
+{"D": 9219, "nX": 32256, "classes": 12, "w": {"A": "(Fraction(-1, 1), (Fraction(-2, 1), Fraction(0, 1)))", "B": "(Fraction(6, 1), (Fraction(-32, 1), Fraction(5, 1)))", "per_edge": [6, 6]}, "u": 64, "sec": 20.3}
+{"D": 38037, "nX": 4896, "classes": 12, "w": {"A": "(Fraction(1, 1), (Fraction(4, 1), Fraction(6, 1)))", "B": "(Fraction(-19, 1), (Fraction(12, 1), Fraction(0, 1)))", "per_edge": [6, 6]}, "u": 65, "sec": 30.8}
+{"D": 40413, "nX": 8448, "classes": 12, "w": {"A": "(Fraction(-1, 1), (Fraction(4, 1), Fraction(0, 1)))", "B": "(Fraction(-3, 1), (Fraction(-50, 1), Fraction(-40, 1)))", "per_edge": [6, 6]}, "u": 67, "sec": 34.6}
+{"D": 10407, "nX": 14400, "classes": 0, "w": null, "u": 68, "sec": 7.6}
+{"D": 42861, "nX": 12096, "classes": 12, "w": {"A": "(Fraction(-1, 1), (Fraction(-2, 1), Fraction(0, 1)))", "B": "(Fraction(-13, 1), (Fraction(24, 1), Fraction(-60, 1)))", "per_edge": [6, 6]}, "u": 69, "sec": 60.3}

@@ -163,3 +163,40 @@ Both runs need cypari2 and the sails package (read-only; SAILS_PATH, default ../
 - **data/r10/thomas_cg_scan.jsonl**: `thomas_cg/scan.py`, 60–350 s per a (GRH; bnfinit). `thomas_cg/cert.py a`: GRH-free N₂ ≥ 8 certificate. Validation against the complete enumeration: `validate.py`, `val2.py` (needs the R9 pickles from `scripts/r9/thomas/s7.py`).
 - **data/r10/sporadic_cert60.jsonl, sporadic_famAn.jsonl**: `sporadic/cert.py 60 30`, `sporadic/famAn.py`. Symbolic proofs: `sym.py`, `sym2.py`.
 - **data/r10/noncl_q2_scan.txt**: `noncl/qscan.py`. `noncl/cert187.py 187 1 3,1,1 -4,-1,0 1` gives the D = 187 certificate.
+
+## O. R11 (docs/19_R11.md), scripts in scripts/r11/
+- **edges/**
+  - `edgemodel.py out D…`: S₂ for any s.
+  - `verify.py`: rebuilds witnesses with R1 code.
+  - `checkC.py`: visibility lemma.
+  - `survey.py`, `ana.py`: duality on R1 lattices.
+  - Data: data/r11/edges_s4_scan.jsonl (756 fields, ≈ 2 min), edges_s3_scan.jsonl, edges_s56_scan.jsonl, edges_r1_s34.jsonl (R1 exact).
+- **thomas/**
+  - `cert_ec.py data/r11/cert{14,19,26,34,43}.json`: pure-integer certificates.
+  - `scan_ec.py`, `run_ec.py`: seed scan (log in data/r11/thomas_seed_scan.log).
+  - `lemmaA.py`, `symB.py`, `geneq.py`, `certB.py`.
+  - `s8.py`: complete enumeration with per-cone statistics; needs `th.py` here.
+- **sporadic/**
+  - `sym_scheme.py N`: symbolic proof for n ≤ N.
+  - `sweep.py`, `verify.py`, `frames.py`, `sym33.py`, `scanD.py`.
+  - Data: sporadic_sweep.jsonl, sporadic_inter.jsonl.
+- **noncl_s1/**
+  - `d4fast.py`, `r4.py`, `a3.py`, `a2a1.py`, `assemble.py`: produce data/r11/noncl_s1_exact.jsonl (A4 and A2² runs ≈ 40 min each).
+  - `cert362.py 38`, `part1.py`, `family.py`.
+- **noncl_q2/**
+  - `cert.py D A B sg full`, `famcheck.py T`, `t1.py`.
+  - `crit.py lo hi`: produces data/r11/noncl_q2_crit_140000.txt.
+
+## P. R12 (docs/20_R12.md), scripts in scripts/r12/
+- **s34/**: `unimod.py out D…` (unimodular maximum, s = 3), `cert_uni.py` (S = 8 certificates), `s1model.py out D…` (S₁*), `validate.py` (vs R1), `star.py`, `par4.py`, `fam8.py`, `chk_formula.py`.
+  - Data: data/r12/s3_unimodular.jsonl (221 fields), s4_exact.jsonl (756 fields), s3_S1.jsonl.
+- **visibility/**: `verify12.py 2 150` (Thms 20.7, 20.8, Lemma 20.11; ≈ 3 min), `m2run.py`, `pts.py`. Data: data/r12/m2_101_655.jsonl.
+- **thomas/**: `sym1.py`, `sym2.py` (symbolic facts), `scan2.py 1|2 a…`, `scan3.py 2|3 a…` (seed scans with Theorem 20.13 asserted), `check2.py`, `an.py cert.json`. Log: data/r12/thomas_seed_scans.log.
+- **sporadic/**: `check_ineq.py` (20 976 criterion cases), `check_frames.py A,q,n…`, `s3.py`, `gramtest.py D…` (exact S = κ□ test), `val5000.py`, `scan.py`, `scan34.py`. Data: data/r12/sporadic_scan_20000.jsonl, sporadic_scan34.jsonl.
+- **noncl/**: `s2nc.py D…` (exact S_nc, s = 2), `k2d4.py`, `k3.py`, `verify.py D…`, `d4all.py`, `d4q3.py`. Data: data/r12/noncl_s2.jsonl, noncl_k2.txt, noncl_k3.txt, noncl_d4_3729.txt.
+
+## Q. R13 (docs/21_R13.md), scripts in scripts/r13/
+- **runs/**: `runtest2.py U a b r_lo r_hi members out` (run-lattice class counts with R1 code; record: `2 1 1 42 42 1`), `indep_check.py r[:member]…` (coordinator's independent check), `verify_run.py`, `normforms.py`, `construct.py`, `famB_sym.py`, `famB_cert.py`, `uni.py`, `scan.py`.
+  - Data: data/r13/run_211.jsonl (56 fields), run_big.jsonl (records), runvar.jsonl, uni_u3.jsonl.
+- **referee/**: independent re-derivation: `thmR.py` (4374 cases), `thmU.py`, `thmU2.py` (CRT construction end to end), `thmA*.py`, `cross.py`, `brute.py`.
+- **frames/**: `ident.py 2 200` (Thm 21.7), `lemma.py`, `famF2.py m…` (m₂ = s family), `uni.py out 1 D`, `xi.py`, `one.py`. Data: data/r13/frames_unimodular.jsonl, frames_fam2.jsonl.

@@ -1,0 +1,7 @@
+{"A": 3, "q": 4, "n": 2, "B": 5, "D": 581145, "even": false, "s": 10, "kappa": 4, "eq": false, "reason": "search", "best_restricted": 2, "sec": 3}
+{"A": 5, "q": 4, "n": 2, "B": 3, "D": 1629705, "even": false, "s": 10, "kappa": 4, "eq": false, "reason": "search", "best_restricted": 2, "sec": 4}
+{"A": 4, "q": 7, "n": 2, "B": 12, "D": 22999215, "even": true, "s": 10, "kappa": 4, "eq": false, "reason": "search", "best_restricted": 2, "sec": 90}
+{"A": 5, "q": 6, "n": 2, "B": 7, "D": 41894545, "even": false, "s": 10, "kappa": 4, "eq": false, "reason": "search", "best_restricted": 2, "sec": 2}
+{"A": 7, "q": 6, "n": 2, "B": 5, "D": 82205305, "even": false, "s": 10, "kappa": 4, "eq": false, "reason": "search", "best_restricted": 2, "sec": 2}
+{"A": 3, "q": 7, "n": 2, "B": 16, "D": 51643365, "even": false, "s": 10, "kappa": 4, "eq": true, "reason": "witness", "frame": ["(7187/2+-1/2*sqrt51643365)", "(21559/2+3/2*sqrt51643365)", "(-4+0*sqrt51643365)"], "gens": [[0, 0, 0, 245]], "sec": 14}
+{"A": 3, "q": 8, "n": 2, "B": 21, "D": 150462905, "even": false, "s": 10, "kappa": 4, "eq": false, "reason": "search", "best_restricted": 2, "sec": 482}

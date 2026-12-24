@@ -1,0 +1,281 @@
+PROOFS: N_2(K_a) <= 13 for Thomas's cubic fields (R12, agent TR)
+=================================================================
+Self-contained notes for an auditor who has docs/18_R10.md (Thm 18.4, Cor 18.5, Lemma 18.6b) and
+docs/19_R11.md (Lemma A, reduction s_sq(M) <= tau_0 + tau_1).  Symbolic identities: sym1.py, sym2.py
+(same directory).  Machine checks of the lemmas on seed lattices: scan2.py, check2.py.
+
+0. SETTING AND WHAT IS IMPORTED
+-------------------------------
+K = K_a = Q(rho), f(x) = x(x-a)(x-b) - 1, b = 2a+3, a "good" (O_K = Z[rho]); roots rho_1 < rho_2 < rho_3.
+u = rho^{-1}.  Basis of O = Z[rho]:  1, phi = a - rho, theta = rho(rho - a).   (c,m,n) := c + m phi + n theta.
+M = classical totally positive definite binary O-lattice (B(M,M) in O), Q(v) = B(v,v);  M ~ Z^6.
+Write  Q = p + q phi + r theta,  p,q,r integral quadratic forms on M with integral bilinear forms
+p(v,w), q(v,w), r(v,w) (coefficients of B(v,w)), so p(v+w) = p(v)+p(w)+2p(v,w) etc.
+T := a p + q  ( = Tr(delta_2 Q), the level of R10 Thm 18.4).
+IMPORTED (R10 Thm 18.4):  (I1)  T(y) >= a for every y in O^+ (totally positive, nonzero).
+IMPORTED (R10 Cor 18.5 / R11): the indecomposables mod U^2 are rho^k x, k in {0,1}, x in the list
+   x = (1,m,n):  m = 0, 0 <= n <= a+2 ("edge type", e_n := 1 + n theta);  or 1 <= m <= a-1, 1 <= n <= a+3.
+   U^+ = rho^Z U^2.  A "cone-k target vector" is v in M with Q(v) = rho^k x, x in the list.
+IMPORTED (R11 reduction):  s_sq(M) <= tau_0 + tau_1,  tau_k := number of square classes of values of cone-k
+   target vectors (if M represents eps^2 rho^k x then eps^{-1}v represents rho^k x, since eps M = M).
+Cone 1 of (M,Q) is cone 0 of (M, Q') with Q' := uQ (again a classical lattice; u is a unit), and cone 0 of
+(M,Q) is, via v -> rho v, cone 1 of (M,Q') (Q'(rho v) = rho Q(v)).  So every statement about the ordered pair
+(cone 0, cone 1) also holds for (cone 1, cone 0).  Notation p_1, q_1, r_1, T_1 for the forms of Q'.
+
+1. SYMBOLIC FACTS F1-F5
+-----------------------
+F1 (sym1.py, sym2.py; direct reduction mod f).
+   rho*(c,m,n) = (ac+n, -c, bn-m);       u*(c,m,n) = (-m, bc+abm-n, c+am);
+   phi*(c,m,n) = (-n, c+am, m-(a+3)n);   phi^2 = (0,a,1);  (1-phi)^2 = (1,a-2,1);  rho phi = -theta;
+   u e_j = (0, b-j, 1);   rho phi^2 = e_{a+3}.
+   Consequence:  p_1 = -q,  q_1 = bp + ab q - r,  r_1 = p + a q.
+F2 (sym1.py).  A linear functional l = (t0,t1,t2) (l(c,m,n) = t0 c + t1 m + t2 n) is positive on O^+ iff the
+   Gram matrix [l(b_i b_j)] (b = (1,phi,theta)) is positive definite (l = Tr(xi .), and Tr(xi x^2) is positive
+   definite iff xi >> 0).  The leading minors are polynomials in a whose coefficients in s = a-3 are all >= 0
+   with positive constant term, for  (1,1,0), (a,1,0), (1,a-1,0), (ab-1,1,0), (a-1,0,1).  Hence for a >= 3 and
+   y = (c,m,n) in O^+ (integer values of positive functionals are >= 1):
+       c + m >= 1,      (ab-1)c + m >= 1,      (a-1)c + n >= 1.
+F3 (sym2.py).  For the functional (1,lam,0), i.e. the form F_lam := p + lam q: the Gram matrix on O is
+   [[1,lam,0],[lam,a lam,-1],[0,-1,b-lam]], leading minors 1, lam(a-lam), f(lam).  f > 0 exactly on
+   (rho_1,rho_2) u (rho_3,oo), and 0 < rho_1, rho_2 < a.  So F_lam is positive definite on M (x) R iff
+   rho_1 < lam < rho_2.  At lam = 0: p-Gram on O = [[1,0,0],[0,0,-1],[0,-1,b]], det -1, signature (2,1); so p is
+   nondegenerate of signature (4,2) on M (M (x) R = sum of three planes, p = sum pi_i Q_i with signs of pi
+   (+,+,-) up to order).  Likewise q = -p_1 is nondegenerate of signature (2,4).
+   Location of roots:  f(0) = -1 < 0 < f(1/(ab-1))  [numerator 4a^4+6a^3-10a^2-12a+5 > 0],  so
+   0 < rho_1 < 1/(ab-1);   f(a) = -1 and f(a - a^{-2}) = a^{-2}(a - a^{-2})(a+3+a^{-2}) - 1 > 0, so
+   a - a^{-2} < rho_2 < a.   Similarly f(b) = -1 < 0, so rho_3 > b.
+F4.  Let y = (c,m,n) in O^+, a >= 3.
+   (a) T(y) = ac + m >= (a-1)c + 1                                   [c + m >= 1].
+   (b) c <= -1  =>  m >= 1 + (ab-1)|c|,  T(y) >= 1 + (ab-a-1)|c| >= 2a^2+2a;   c <= -2 => T(y) >= 4a^2+4a-1.
+   (c) c = 0  =>  y = m phi + n theta = phi(m - n rho) [rho phi = -theta]; phi has signs (+,+,-) at
+       (rho_1,rho_2,rho_3), so y >> 0 iff n rho_2 < m < n rho_3; this forces n >= 1 (n <= 0 gives m > n rho_2
+       >= n rho_3 > m or m>0>m).  Hence m = T(y) > n rho_2 > n(a - a^{-2}); so T(y) >= a, and if T(y) <= 4a-1
+       then n <= 3 and T(y) >= a n.   Notation: such y = (0,mu,nu), mu >= a nu, nu >= 1.
+F5.  rho*(0,mu,nu) = (nu, 0, b nu - mu).  So if Q'(d) = (0,mu,nu) (d is p_1-isotropic) then
+   Q(d) = rho Q'(d) = nu + (b nu - mu) theta:   p(d) = nu, q(d) = 0, T(d) = a nu.
+   Same for bilinear values: if B'(d,x) = (0,s,t) then B(d,x) = (t, 0, bt - s), so q(d,x) = 0, p(d,x) = t.
+
+2. ONE CONE: LEMMAS R1, R2 AND THEOREM R  (a >= 4)
+--------------------------------------------------
+S_1 := { v in M : p(v) = 1, T(v) <= 2a-1 }  (contains all cone-0 target vectors: (p,q) = (1,m), 0<=m<=a-1;
+        also vectors of value e_{a+3}).      S_0 := { d != 0 : p(d) = 0, T(d) <= 2a-1 }.
+For v != 0, Q(v) in O^+, so I1 and F4 apply to Q(v).  Parallelogram law: T(v+w)+T(v-w) = 2T(v)+2T(w).
+
+Lemma R1.  v,w in S_1, v != +-w, P := p(v,w).  Then P in {0,+1,-1}; and if P = eps != 0 then d := v - eps w
+ satisfies p(d) = 0, a <= T(d) <= 4a-1, hence Q(d) = (0,mu,nu) with nu <= 3 (F4c).
+ Proof.  If |P| >= 2, say P >= 2 (replace w by -w): p(v-w) = 2-2P <= -2, so T(v-w) >= 4a^2+4a-1 (F4b), but
+ T(v-w) <= 2T(v)+2T(w) <= 8a-4 < 4a^2+4a-1.  If P = eps: p(d) = 0, d != 0, so T(d) >= a (F4c);
+ p(v+eps w) = 4 so T(v+eps w) >= 4a-3 (F4a); T(d) = 2T(v)+2T(w)-T(v+eps w) <= 2(4a-2)-(4a-3) = 4a-1.  qed
+
+Lemma R2.  Let d != 0 with p(d) = 0 and T(d) < a^2 + a/2 (e.g. T(d) <= 4a-1 and a >= 4, or T(d) <= 4a+6 and
+ a >= 5).  Then p(d,v) = 0 for all v in S_1.
+ Proof.  Suppose c := p(v,d) >= 1 (replace d by -d).  v +- d != 0.  p(v-d) = 1-2c <= -1, so T(v-d) >= 2a^2+2a;
+ p(v+d) = 1+2c >= 3, so T(v+d) >= 3a-2.  Sum = 2T(v)+2T(d) <= 4a-2+2T(d).  So T(d) >= a^2+a/2.  qed
+
+Lemma R2'.  d,d' with p(d) = p(d') = 0 and T(d),T(d') <= tau:  p(d,d') = 0, provided 4a^2+4a-1 > 4 tau
+ (true for tau = 4a-1 and a >= 3; for tau = 4a+6 and a >= 5).
+ Proof.  If p(d,d') = c >= 1 then d != d', p(d-d') = -2c <= -2, so T(d-d') >= 4a^2+4a-1 (F4b), but
+ T(d-d') <= 2T(d)+2T(d') <= 4 tau.  qed
+
+Structure.  (i) If v ~ w (P = eps != 0) then d = v - eps w is p-orthogonal to every u in S_1 (R1+R2, a >= 4),
+ so p(v,u) = eps p(w,u) for all u.  Hence "~" is an equivalence relation on S_1/+-, and vectors in different
+ classes are p-orthogonal.  (ii) Fix a class C and v_C in C; replace each w in C by +-w so that p(v_C,w) = 1;
+ then for w,w' in C: p(w,w') = p(v_C,w') = 1 (as v_C - w is orthogonal to w'), so w - w' is p-isotropic with
+ T <= 4a-1 (R1).  (iii) Let N_Q := Q-span of S_0 and of all in-class differences (over all classes; for a >= 5 one may
+ add any further p-isotropic vectors of T <= 4a+6), N := M n N_Q.  By R2, R2': N_Q is totally p-isotropic
+ and p-orthogonal to S_1.  As p has signature (4,2): r := rank N <= 2.
+Minkowski mod 2 (R11).  v,w in S_1, v != +-w  =>  v - w not in 2M: else z = (v-w)/2 and v - z = (v+w)/2 are
+ nonzero in M with T(z)+T(v-z) = (T(v)+T(w))/2 < 2a, contradicting I1.
+
+Theorem R (a >= 4).  Let k be the number of classes.  Then k <= 4 - r, each class has at most 2^r elements,
+ #(S_1/+-) <= (4-r) 2^r <= 8, rank_Z span(S_1) <= k + r <= 4.  In particular tau_0 <= 8; applying this to
+ (M,uQ): tau_1 <= 8, and N_2(K_a) <= 16.
+ Proof.  The class representatives are p-orthonormal and lie in N^perp; N^perp/N is nondegenerate of
+ signature (4-r,2-r), and their images are still orthonormal, so k <= 4-r.  A class is v_C + (subset of N),
+ its elements pairwise incongruent mod 2M, hence mod 2N (N saturated): <= 2^r.  qed
+Remark (shapes).  7 or 8 vectors => r = 2, k = 2, class sizes (4,3) or (4,4).  5 or 6 => (r,k) = (2,2) or (1,3).
+
+3. CROSS-CONE LEMMAS  (a >= 5 throughout)
+-----------------------------------------
+N_1 := the lattice N of Section 2 for (M,Q') (cone 1), enlarged by all v in M with p_1(v) = 0, T_1(v) <= 4a+6
+(still totally p_1-isotropic and p_1-orthogonal to S_1(cone 1) by R2 [4a+6 < a^2+a/2 for a >= 5] and R2').
+By F5:  N_1 is totally q-isotropic (q = -p_1), every cone-1 target w has q(w,N_1) = 0, and for n in N_1\0:
+Q'(n) = (0,mu,nu), p(n) = nu >= 1, T(n) = a nu.  So H_1 := p|N_1 is a positive definite integral form,
+T|N_1 = a H_1, q|N_1 = 0.  Generators coming from differences of cone-1 targets have nu <= 3 (R1).
+
+Lemma X1 (edge targets).  (a) Every cone-0 edge target vector v (Q(v) = e_j, 0<=j<=a+2) lies in N_1, with
+ p(v) = 1.  (b) Two cone-0 edge target vectors v != +-v' satisfy p(v,v') = q(v,v') = 0.  (c) Each cone has at
+ most 2 edge target vectors up to sign; if there are 2, rank N_1 = 2 and H_1 = I_2 (N_1 = Zv + Zv').
+ Proof.  (a) Q'(v) = u e_j = (0,b-j,1): p_1 = 0, T_1 = b-j <= 2a+3.  (b) q(v,v') = 0 since N_1 is q-isotropic.
+ P := p(v,v') in {0,+-1} by R1 (v,v' in S_1(cone 0), T = a).  If P = eps != 0, d = v - eps v' != 0 has p(d) = 0
+ and q(d) = q(v)+q(v')-2 eps q(v,v') = 0, contradicting T(d) = q(d) >= a (F4c).  (c) edge vectors are
+ p-orthonormal, hence independent, inside N_1 of rank <= 2; two orthonormal vectors span a unimodular
+ sublattice of the saturated N_1, hence all of it.  For cone 1 use the symmetry of Section 0.  qed
+
+Lemma X2 (P*).  Assume rank N_1 = 2.  If v in M has q(v,N_1) = 0 and q(v) >= 0, then v in N_1 (and q(v) = 0).
+ Consequently (i) a cone-0 target vector v not in N_1 has s(v) := (q(v,d_1),q(v,d_2)) != 0 (d_1,d_2 a basis of
+ N_1); a cone-0 target vector lying in N_1 has q = m = 0, i.e. is an edge target;
+ (ii) every d != 0 with p(d) = 0 has s(d) != 0 [q(d) = T(d) >= a > 0, and p(d) = 0 excludes d in N_1].
+ Proof.  N_1 is q-isotropic of rank 2 and q has signature (2,4), so N_1^{perp q}/N_1 is negative definite
+ (signature (0,2)).  q(v) >= 0 forces the image of v to be 0: v in M n (N_1 (x) Q) = N_1.  qed
+
+Lemma X3 (Bessel in the pencil, B*).  Let d_1,d_2 be a basis of a rank-2 sublattice N' of N_1, H := p|N',
+ ||x||^2 := x^T H^{-1} x.  For v in M put c := (p(v,d_k))_k, s := (q(v,d_k))_k (integer vectors).  Then
+     || c + lam s ||^2 <= p(v) + lam q(v)      for all lam in [rho_1, rho_2].                       (B*)
+ Proof.  For rho_1 < lam < rho_2, F_lam is positive definite (F3), F_lam|N' = H (q|N' = 0), F_lam(v,d_k) =
+ c_k + lam s_k; (B*) is Bessel's inequality for the F_lam-orthogonal projection of v on N' (x) R; the closed
+ interval follows by continuity.  qed
+ Numerical consequences for v in S_1(cone 0) (p = 1, q = m <= a-1), a >= 5:
+   at rho_2:  rho_2||s|| - ||c|| <= sqrt(1 + rho_2 m) < sqrt(a^2-a+1) < a - 1/2 + 1/a;
+   at rho_1:  ||c|| <= sqrt(1 + rho_1 m) + rho_1||s|| < 1 + 1/(4a) + rho_1||s||   [rho_1 m < 1/(2a)];
+   so (rho_2-rho_1)||s|| < a + 1/2 + 5/(4a), rho_2 - rho_1 > a - 1/8, giving ||s|| < 1.18, ||s||^2 < 1.40,
+   and ||c|| < 1.07, ||c||^2 < 1.15.                                                                 (N1)
+   Expanding (B*) at lam = rho_2:   rho_2 ||s||^2 + 2<c,s> - m <= (1 - ||c||^2)/rho_2.                 (N2)
+ For d != 0 with p(d) = 0, T(d) = mu_0 <= 4a-1 (so (B*) reads ||c+lam s||^2 <= lam mu_0):
+   ||c|| <= sqrt(rho_1 mu_0) + rho_1||s||,  rho_2||s|| <= ||c|| + sqrt(rho_2 mu_0) < ||c|| + 2a,
+   rho_1 mu_0 < (4a-1)/(ab-1) <= 19/64 (a >= 5), so ||s|| < 2.2, ||c|| < 0.58, ||c||^2 < 0.34.          (N3)
+
+Lemma X5 (shapes of classes).  Let C be a class of cone 1 (Section 2 applied to Q').
+ (a) If #C >= 3 then rank N_1 = 2 and N_1 has a basis n_1,n_2 with H_1 one of (up to GL_2(Z)):
+     I = [[1,0],[0,1]],  D12 = [[1,0],[0,2]],  hex = [[2,1],[1,2]],  F5 = [[2,1],[1,3]]   (det 1,2,3,5).
+ (b) If #C = 4 then H_1 = I ("type I") or D12 ("type II").
+ Proof.  (a) Take w, w+n_1, w+n_2 in C (normalised signs).  n_1, n_2, n_1-n_2 are differences of class
+ members: not in 2N_1, and nu(.) = p(.) in {1,2,3}.  So n_1,n_2 are independent mod 2, the index of
+ N' = <n_1,n_2> in N_1 is odd.  p|N' = [[nu_1,h],[h,nu_2]], h = (nu_1+nu_2-nu_3)/2 in Z, positive definite.
+ All triples: (1,1,2): I; (1,2,1),(2,1,1): ~I; (1,2,3),(1,3,2),(2,3,1) and permutations: det 2, ~D12;
+ (2,2,2): hex; (2,3,3),(3,3,2) and permutations: det 5, ~F5; no others ((1,1,*),(3,3,*),(1,3,*),(2,2,*) need
+ nu_3 even and < 4; (3,3,2): [[3,2],[2,3]] ~ F5).  det p|N' = index^2 det H_1 and det is squarefree, so
+ N' = N_1.  (b) the four members are w + {0,n_1,n_2,n_3}, n_3 = +-n_1 +- n_2 mod 2N_1, all six differences of
+ nu <= 3.  hex: vectors of norm <= 3 are the 6 minimal ones; n_3 in {+-(n_1+n_2)} or {+-(n_1-n_2)} whichever is
+ minimal; in each case one of n_3-n_1, n_3-n_2 has norm 6.  F5 (basis e_1,e_2, norms 2,3): vectors of norm
+ <= 3: +-e_1, +-e_2, +-(e_1-e_2); any admissible quadruple {0,x,y,z} of them has a difference of norm
+ >= 7 (e_1-2e_2: 10; e_2-2e_1: 7; e_1+e_2: 7).  qed
+
+Lemma X4 (type I: H_1 = I, basis d_1,d_2 of N_1, p(d_k) = 1).  Let v be a cone-0 target vector not in N_1.
+ Then, for one k and suitable signs d_k' = +-d_k:  p(v,d_k') = 1, q(v,d_k') = -1, p(v,d_l) = q(v,d_l) = 0
+ (l != k), m in {a-2,a-1}, and d := v - d_k' satisfies p(d) = 0, Q(d) = (0,m+2,1).  Moreover:
+ (a) if m = a-2 then Q(v) is in the square class of 1 = Q(d_k) (no new square class);
+ (b) if m = a-1 then w_e := rho d is a cone-1 edge target vector with Q'(w_e) = e_{a+2}; the cone-1 class of
+     w_e has at most 3 elements; and v is determined up to sign by +-w_e.
+ Proof.  s != 0 by X2.  By (N1) ||s||^2 = 1, ||c||^2 <= 1 (integers), s = sigma e_k.  (N2): m >= rho_2 +
+ 2 sigma c_k - (1-||c||^2)/rho_2.  If sigma c_k >= 0: m >= rho_2 - 1/rho_2 > a-1, impossible.  So sigma c_k =
+ -1, c = -s, and m >= rho_2 - 2 > a-3.  Put d_k' = c_k d_k.  p(d) = 1+1-2 = 0, q(d) = m+0+2, d != 0.  By F4c
+ Q(d) = (0,m+2,nu) with a nu <= m+2 <= a+1 < 2a: nu = 1.
+ (a) m = a-2: Q(d) = (0,a,1) = phi^2.  z := phi^{-1} d in M, Q(z) = 1 = e_0: an edge target, so z in N_1,
+ p(z) = 1, z in {+-d_1,+-d_2}.  If z = +-d_l, l != k: q(v,d_l) = q(d_k',d_l) +- q(phi Q(d_l)) = 0 +- q(phi) =
+ +-1, contradicting s_l = 0.  So z = +-d_k, Q(d_k) = 1, v = (1 +- phi) d_k', Q(v) = (1 +- phi)^2.
+ (b) m = a-1: Q(d) = (0,a+1,1) = u e_{a+2}; Q'(rho d) = u rho^2 Q(d) = e_{a+2} = (1,0,a+2).  B'(w_e,x) =
+ u B(rho d,x) = B(d,x).  B(d,d_k') = B(v,d_k') - Q(d_k') = (0,-1,*);  B(d,d_l) = B(v,d_l) - B(d_k',d_l) =
+ (0,0,*).  So T_1(w_e,d_k') = -1, T_1(w_e,d_l) = 0, T_1(w_e) = a.  Members of the class of w_e (signs
+ normalised) are w_e + n, n = x d_k' + y d_l in N_1, with T_1(w_e+n) = a + T_1(n) - 2x <= 2a-1 and
+ T_1(n) >= a for n != 0 (F4c for Q'): x >= 1; and p(n) = x^2+y^2 <= 3 (R1): n in {d_k', d_k'+d_l, d_k'-d_l},
+ the last two congruent mod 2N_1.  So <= 3 members.  Given +-w_e: d = +-u w_e; k is the index with
+ q(d,d_k) != 0; the sign of d_k' is fixed by q(d,d_k') = -1; v = d_k' + d.  qed
+
+Theorem S (a >= 5).  If rank N_1 = 2 and H_1 = I, then tau_0 + tau_1 <= 10.  (Same with cones exchanged.)
+ Proof.  Cone-0 targets in N_1 are among +-d_1,+-d_2 (p = 1): <= 2 classes.  Other cone-0 targets are as in
+ X4; those of type (a) give no new square class; those of type (b) inject into the cone-1 edge targets; by X1
+ (for cone 1) there are E <= 2 of these, pairwise p_1-orthogonal, hence in E distinct cone-1 classes, each of
+ size <= 3.  Cone 1 has <= 2 classes (r_1 = 2) of size <= 4.  So tau_0 <= 2+E, tau_1 <= 8-E.  qed
+ Corollaries: if a cone contains two edge targets (X1c), or a class of size 4 over a type-I lattice,
+ or a class of size 3 whose triangle has two sides of nu = 1, the total is <= 10.
+
+Lemma X6 (type II: H_1 = D12, basis d_1,d_2, p(d_1) = 1, p(d_2) = 2, p(d_1,d_2) = 0).  ||x||^2 = x_1^2+x_2^2/2.
+ Let v be a cone-0 target vector not in N_1.  Then exactly one of:
+ (E) "exceptional": s = -c = +-e_1; then, as in X4 with k = 1: m in {a-2,a-1}; m = a-2 gives the square class
+     of Q(d_1) = 1; m = a-1 gives a cone-1 edge target w_e = rho(v - d_1') whose cone-1 class has <= 3 elements
+     and which determines v up to sign;
+ (Y) s = (0,+-1), c in {(0,0),(0,1),(0,-1)}, and m >= rho_2/2 - 1 - 1/(2 rho_2).
+ In particular a cone-0 target v != +-d_1 with p(v,d_1) != 0 is of type (E).
+ Proof.  s != 0 (X2); by (N1) ||s||^2, ||c||^2 in {0,1/2,1}: s in {+-e_1,+-e_2}, c in {0,+-e_1,+-e_2}.
+ s = sigma e_1: (N2) with ||s|| = 1 as in X4: sigma c_1 = -1, then ||c||^2 <= 1 gives c = -s.  d = v - d_1':
+ p = 0, q = m+2, nu = 1.  m = a-2: z = phi^{-1}d has Q = 1, lies in N_1 with p(z) = 1: z = +-d_1 (the only
+ vectors of norm 1 in D12), v = (1+-phi)d_1'.  m = a-1: as X4(b) with T_1(w_e,d_1') = -1, T_1(w_e,d_2) =
+ q(v,d_2) - q(d_1',d_2) = 0; class members w_e + x d_1' + y d_2 need x >= 1, x^2+2y^2 <= 3: n in
+ {d_1', d_1'+d_2, d_1'-d_2}, <= 3 members.
+ s = sigma e_2 (||s||^2 = 1/2): if c = +-e_1 then P(v,d_1) = +-1 with d_1 in S_1(cone 0) (p = 1, T = a), and
+ d = v -+ d_1 != 0 has p(d) = 0, q(d) = m - 2(+-s_1) = m <= a-1 < a, contradicting F4c.  So c_1 = 0.  (N2):
+ rho_2/2 + sigma c_2 - m <= (1 - c_2^2/2)/rho_2, i.e. m >= rho_2/2 + sigma c_2 - (1-c_2^2/2)/rho_2.  qed
+
+Lemma X7 (square determinant).  Assume rank N_1 = 2, H_1 in {I, D12, hex, F5}, and cone 0 has r_0 = 2 and
+ k_0 = 2 classes (representatives v_1,v_2).  Then H_1 = I (so the total is <= 10 by Theorem S).
+ Proof.  Let d_0 run over generators of N_0 (p(d_0) = 0, T(d_0) <= 4a-1).  By (N3), ||c(d_0)||^2 < 0.34, while
+ the minimum of H_1^{-1} on Z^2\0 is 1, 1/2, 2/3, 2/5 respectively; so c(d_0) = 0: p(N_0,N_1) = 0.
+ X := N_0^{perp p} (x) Q has dimension 4 and contains N_0, v_1, v_2, N_1; X/N_0 is positive definite of rank 2
+ with orthonormal basis v_1,v_2; N_1 -> X/N_0 is injective (p > 0 on N_1\0).  Hence for d,d' in N_1:
+ p(d,d') = sum_i p(d,v_i) p(d',v_i), i.e. H_1 = C^T C with C = (p(d_k,v_i)) in M_2(Z): det H_1 is a square.  qed
+
+4. THEOREM T:  N_2(K_a) <= 13  (good a >= 5; a = 3,4 by the complete enumerations of R10/R11)
+----------------------------------------------------------------------------------------------
+Let (tau_1,tau_0) be the numbers for the two cones; by symmetry assume tau_1 >= tau_0.  Suppose
+tau_0 + tau_1 >= 14.  Then tau_1 >= 7, so (Thm R) r_1 = 2, k_1 = 2, class sizes (4,4) or (4,3), and by X5
+N_1 is of type I or II.  Type I gives total <= 10 (Thm S).  So N_1 is of type II, basis d_1,d_2.
+Count cone 0.  d_1 lies in S_1(cone 0) (p = 1, T = a), so it defines one of the k_0 <= 4 - r_0 classes of cone 0.
+ * Targets in the class C(d_1): d_1 itself (if its value e_i has i <= a+2), and vectors v != +-d_1 with
+   p(v,d_1) != 0, which are of type (E) (X6); those with m = a-2 give no new square class; those with m = a-1
+   inject into cone-1 edge targets w_e lying in a cone-1 class of size <= 3.  Cone-1 edge targets lie in
+   distinct classes (X1); so the number E of them is 0 if tau_1 = 8, and <= 1 if tau_1 = 7.  (Type (E) needs
+   d in S_0(cone 0), hence r_0 >= 1.)
+ * Targets outside C(d_1): at most k_0 - 1 <= 3 - r_0 classes of size <= 2^{r_0}: at most 3,4,4 for r_0 = 0,1,2.
+So tau_0 <= 1 + E + 4.   tau_1 = 8: tau_0 <= 5, total <= 13.   tau_1 = 7: tau_0 <= 6, total <= 13.   qed
+
+Further exclusions (a >= 5):
+ (7,6) is impossible.  tau_1 = 7 type II, tau_0 = 6 forces E = 1, C(d_1) = {d_1, v_E = d_1' + d}, and 4 more
+   targets.  If r_0 = 2 these 4 form one class and k_0 = 2: X7 gives H_1 = I, contradiction.  If r_0 = 1:
+   N_0 = Z d_0, mu_0 := T(d_0) >= a; in-class differences are k d_0 with k^2 mu_0 <= 4a-1, so +-d_0; d in
+   S_0 c N_0 gives d = +-d_0, and s(d_0) = +-(s(v_E) - s(d_1')) = +-e_1.  The other 4 targets form two classes
+   {v, v+eps d_0}; none of them is in N_1 (targets of N_1 are +-d_1) nor of type (E) (those lie in C(d_1)), so
+   all are of type (Y): s = (0,+-1); but s(v + eps d_0) - s(v) = eps s(d_0) = (+-1,0).  Contradiction.
+ (8,5) is NOT excluded; it forces: cone 1 = two full type-II classes; E = 0; r_0 = 1 (r_0 = 2 would give
+   k_0 = 2 and X7); cone 0 = {d_1} u {v, v+eps d_0} u {v', v'+eps' d_0}, all four of type (Y), s(d_0) = (0,+-2),
+   mu_0 >= 2 rho_2 (from (B*) for d_0); and, since d_2 is p-orthogonal to d_0 (N3) and to d_1, and d_0^perp/d_0
+   has signature (3,1) with orthonormal d_1,v,v':  2 = p(d_2) = p(d_2,v)^2 + p(d_2,v')^2 - (>=0), so
+   p(d_2,v), p(d_2,v') = +-1 and d_2 = +-v +-v' + kappa d_0, kappa in Q.
+Summary of what a lattice with N_2 >= 11 must look like: (tau_1,tau_0) in {(8,3..5),(7,4..5),(6,5..6)};
+ the big cone is not of type I: it has a type-II 4-class, or sizes (3,3) over D12/hex/F5, or (2,2,2) with
+ r_1 = 1; and the two cones are not both (r,k) = (2,2).
+
+5. MACHINE CHECKS (CERTIFIED, reproducible)
+-------------------------------------------
+scan2.py asserts Theorem R's structure (P in {0,+-1}; equivalence; <= 4 classes; rank <= 4; <= 8 vectors;
+class size <= 4) for both cones of every maximal classical overlattice of the seed lattices
+[[e_i, t theta],[t theta, nu + k theta]] (nu = 1: 40 834 lattices, 18 good a in 7..31; nu = 2: 66 409 lattices,
+a in {7,10..16,18,19,30}).  check2.py asserts X2, X4, X6 and q(w,N) = 0 for cone-1 targets on 5 134 (nu = 1)
+and 8 323 (nu = 2) of these lattices.  0 failures.
+
+6. ADDENDUM (second pass):  N_2(K_a) <= 12  (good a >= 5)
+---------------------------------------------------------
+Lemma X8 (small vectors orthogonal to N_1).  Assume rank N_1 = 2, a >= 5.  If z in M, z != 0, q(z,N_1) = 0 and
+ p(z) <= 4, then z in N_1 (so q(z) = 0 and p(z) = H_1(z) >= 1).
+ Proof.  Suppose z not in N_1.  By X2, j := -q(z) >= 1.  By F4a, T(z) = a p(z) - j >= (a-1)p(z) + 1, so
+ j <= p(z) - 1 <= 3, P := p(z) in {2,3,4}.  y := Q(z) = P - j phi + r theta in O^+.  At rho_1:
+ phi_1 = a - rho_1 > a - 1/64 and theta_1 = rho_1(rho_1 - a) < 0;  y_1 = P - j phi_1 + r theta_1 > 0 with
+ j phi_1 > 4 >= P forces r <= -1.  At rho_3 (> b): phi_3 = -(rho_3 - a) < 0, theta_3 = rho_3(rho_3 - a) > 0;
+ y_3 = P + j(rho_3 - a) - |r| theta_3 > 0 gives |r| < P/(rho_3(rho_3-a)) + j/rho_3 < 4/(b(a+3)) + 3/b < 1.
+ Contradiction.  qed
+ Corollary X8'.  Let v != +-v' in S_1(cone 0) with s(v) = eta s(v'), eta = +-1.  Then z := v - eta v' lies in
+ N_1, p(z) = 2 - 2 eta p(v,v') in {2,4} (p(z) = 0 is impossible in N_1\0), and z is not in 2M (Minkowski).
+
+Lemma X9 (type II, continuation of X6).  H_1 = D12.  There are at most two Y-type cone-0 target vectors up to
+ sign; two of them, v and v', are p-orthogonal and satisfy v - eta v' = +-d_2.
+ Proof.  Y-type vectors have s in {(0,1),(0,-1)}, so X8' applies to any two of them: z = v - eta v' in N_1 with
+ p(z) in {2,4}.  In D12 (x^2+2y^2) the vectors of norm 4 are +-2d_1 (in 2M, excluded) and those of norm 2 are
+ +-d_2.  So z = +-d_2, p(z) = 2, p(v,v') = 0.  For three, v - eta v' = e d_2 and v - eta' v'' = e' d_2: e = e'
+ gives v' = +-v''; e = -e' gives 2v = eta v' + eta' v'', and the p-product with v gives 2 = 0.  qed
+
+Theorem T' (a >= 5).  (a) If some cone has a rank-2 isotropic lattice of type II then tau_0 + tau_1 <= 11.
+ (b) N_2(K_a) <= 12.  (c) tau_0 + tau_1 = 12 forces (tau_0,tau_1) = (6,6), no cone with a rank-2 isotropic
+ lattice of type I or II, and class shapes {(2,2,2),(2,2,2)} or {(3,3) over hex or F5, (2,2,2)}.
+ Proof.  (a) Say N_1 is of type II.  Cone-0 targets: d_1 (at most), E targets of type (E) with m = a-1
+ (X6; they inject into cone-1 edge targets, which lie in E distinct cone-1 classes of size <= 3, E <= 2),
+ and <= 2 of type (Y) (X9).  So tau_0 <= 3 + E, tau_1 <= 8 - E.
+ (b),(c) Suppose the total is >= 12; say tau_1 >= tau_0, so tau_1 >= 6.  If tau_1 >= 7, cone 1 has a class of
+ size 4, N_1 is of type I or II (X5), total <= 11 (Thm S, (a)).  So tau_1 = tau_0 = 6.  A cone with 6 targets
+ has shape (4,2) or (3,3) (r = 2, k = 2) or (2,2,2) (r = 1, k = 3).  (4,2): type I or II, total <= 11.
+ (3,3): H in {I, D12, hex, F5} (X5), and I, D12 give <= 11; so hex or F5.  If both cones have r = 2, k = 2,
+ X7 gives type I, total <= 10.  Hence at least one cone is (2,2,2).  qed
+
+Remaining patterns (OPEN), all needing a solution of the Diophantine rank-2 condition:
+ total 12:  (2,2,2)+(2,2,2);  (3,3)[hex or F5] + (2,2,2).
+ total 11:  type II with (tau_1,tau_0) = (8,3) [cone 0 = {d_1, v, v'}, d_2 = +-v +- v'], (7,4), (6,5);
+            (6,5) with the 6-cone of shape (3,3)[hex/F5] or (2,2,2).
