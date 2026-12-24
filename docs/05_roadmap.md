@@ -121,4 +121,8 @@ Degree 3 (t_3 ≤ 3; enumerate T_δ vectors of norm ≤ 3), rank 3, Kitaoka conn
 
 ## R10 — DONE (docs/18_R10.md, ledger L16): all five R9 §7 items attacked; Thomas N₂ ≤ 134 PROVED; infinitely many S = κ□ = 4; sharp non-classical table; s = 2 model. Next: docs/18_R10.md §6.
 
-## R11 — DONE (docs/19_R11.md, ledger L17): S = 2s at s = 4; Thomas 10 ≤ sup N₂ ≤ 32; sporadic scheme proved; non-classical s = 1 exact, S_nc = 24 family. Next: docs/19_R11.md §6 (R12 in progress).
+## R11 — DONE (docs/19_R11.md, ledger L17): S = 2s at s = 4; Thomas 10 ≤ sup N₂ ≤ 32; sporadic scheme proved; non-classical s = 1 exact, S_nc = 24 family. Next: docs/19_R11.md §6.
+
+## R12 — DONE (docs/20_R12.md, ledger L18): S = 2s + 2 at s = 3; exact S at s = 4; Thomas 10 ≤ sup N₂ ≤ 12; sporadic scheme settled; S_nc ≤ 3s + 17 (s odd), s = 2 exact.
+
+## R13 — DONE (docs/21_R13.md, ledger L19): **S(K,2) is unbounded (PROVED)**: run lattices, S ≥ (s − 2)/4; records S ≥ s up to s = 88; S = 2s infinitely often at s = 4. Next: docs/21_R13.md §7 (limsup S/s; growth against D; rank r and degree d).

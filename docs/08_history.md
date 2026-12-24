@@ -78,3 +78,9 @@
    - Thomas N₂ ≤ 8 refuted (≥ 10), and the bound proved down to 32.
    - Sporadic scheme proved for general n; D = 33 explained.
    - Non-classical: exact s = 1 theory; S_nc = 12 at D = 362; S_nc = 24 on D = 100t² + 2.
+21. R12: multi-agent round on R11 §6 (6 agents).
+   - S = 2s + 2 = 8 at s = 3; exact S for all s = 4 fields to 30000.
+   - Thomas sup N₂ ∈ [10, 12]; sporadic scheme settled; non-classical S_nc ≤ 3s + 17 (s odd).
+22. R13: follow-up agents and two referee agents.
+   - **S(K,2) is unbounded** (run lattices; S ≥ (s − 2)/4); record S ≥ 88; S = 2s infinitely often at s = 4.
+   - Two-value edges unbounded; "few frame points" refuted.

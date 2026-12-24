@@ -1,0 +1,10 @@
+{"done_to": 326000, "cnt": {"prepass": 917, "kappa>4": 815, "class without non-unit rep/k4/N+1": 89, "kappa<3": 13}, "sec": 84}
+{"done_to": 346000, "cnt": {"prepass": 1814, "kappa>4": 1618, "class without non-unit rep/k4/N+1": 173, "kappa<3": 23}, "sec": 173}
+{"done_to": 366000, "cnt": {"prepass": 2668, "kappa>4": 2382, "class without non-unit rep/k4/N+1": 251, "kappa<3": 35}, "sec": 263}
+{"done_to": 386000, "cnt": {"prepass": 3508, "kappa>4": 3120, "class without non-unit rep/k4/N+1": 341, "kappa<3": 47}, "sec": 351}
+{"done_to": 406000, "cnt": {"prepass": 4373, "kappa>4": 3899, "class without non-unit rep/k4/N+1": 419, "kappa<3": 55}, "sec": 435}
+{"D": 418285, "s": 10, "kappa": 4, "Neps": 1, "eq": true, "reason": "witness", "sec": 0.01}
+{"done_to": 426000, "cnt": {"prepass": 5205, "kappa>4": 4642, "class without non-unit rep/k4/N+1": 496, "kappa<3": 66, "witness/k4/N+1": 1}, "sec": 519}
+{"done_to": 446000, "cnt": {"prepass": 6026, "kappa>4": 5373, "class without non-unit rep/k4/N+1": 575, "kappa<3": 77, "witness/k4/N+1": 1}, "sec": 616}
+{"done_to": 466000, "cnt": {"prepass": 6784, "kappa>4": 6053, "class without non-unit rep/k4/N+1": 642, "kappa<3": 88, "witness/k4/N+1": 1}, "sec": 693}
+{"done_to": 486000, "cnt": {"prepass": 7557, "kappa>4": 6747, "class without non-unit rep/k4/N+1": 710, "kappa<3": 99, "witness/k4/N+1": 1}, "sec": 743}

@@ -14,7 +14,7 @@ python3 scripts/scan_exact.py 43 43 600 /tmp/o.jsonl   # S(Q(√43),2) ≥ 8, ex
 Requirements: Python ≥ 3.9, numpy not required, pytest for tests. No Sage/PARI needed
 (`legacy/real_quadratic_gram.py` is the corrected Sage original, reference only).
 
-Headline status: S(K,2) ≤ 2s (+2 for odd s) proved and attained (R8; was 4s, 12s); unboundedness proved under a principal-small-primes hypothesis (docs/16_R8.md); R1 done: S(K,2) computed exactly
+Headline status: **S(K,2) is unbounded** (R13, docs/21_R13.md: (s − 2)/4 ≤ S on explicit families, proved unconditionally; S ≥ s certified up to s = 88); S(K,2) ≤ 2s (+2 for odd s) proved and attained at s ≤ 4 (R8, R11, R12); R1 done: S(K,2) computed exactly
 (provably complete search, docs/09_R1_complete.md) for all D ≤ 100 — max 8 (D = 43, 67, 86) —
 and long-period fields. R2 (docs/10_R2.md) gives the mechanism behind large s□: for
 D ≡ 3 mod 4 the represented indecomposables are norms of ideals in one class of Cl(K(√−2)), so the
@@ -38,6 +38,17 @@ R6 (docs/14_R6.md):
 - sup_K T(K) = ∞ is proved, so the count mod unit squares is not uniform in any rank;
 - T(K) ≤ 3s (R7: 2s);
 - an exact witness test for indecomposability.
+
+R13 (docs/21_R13.md), follow-ups with independent referees:
+- **S(K,2) is unbounded**: a flanked constant run of length r in the continued fraction gives one free classical lattice representing r + 3 indecomposables; S ≥ ⌈(r+1)/2⌉ for infinitely many fields with s = 2r + 4;
+- records: S ≥ s at s = 16, …, 88; S = 2s for infinitely many s = 4 fields;
+- two-value edges are unbounded (m_2 = s on D = (2^m+1)(2^m+9)); "few frame points" refuted.
+
+R12 (docs/20_R12.md), multi-agent round on the R11 directions:
+- S = 2s + 2 = 8 at s = 3 (D = 24701, …); exact S for all 756 period-4 fields with D ≤ 30000;
+- Thomas fields: 10 ≤ sup N_2 ≤ 12;
+- sporadic scheme settled (S = κ□ = 4 iff B square or A = 1, n ≥ 4);
+- non-classical: S_nc ≤ 3s + 17 (s odd); period 2 exact; 3s attained at s = 2.
 
 R11 (docs/19_R11.md), multi-agent round on the R10 directions:
 - several edges: conjugate-edge duality and vertex sharing; S = 2s is attained at s = 4 (D = 1393, 1705, …);

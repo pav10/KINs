@@ -190,7 +190,7 @@ constructions suggest sup_K T(K) = ∞, which would make s_u non-uniform already
 EMPIRICAL support that square classes contain several unit orbits: κ□ < 2ι for D = 19 (10 < 14),
 D = 31 (12 < 16) with N(ε) = +1.
 
-**L5.2 OPEN — central dichotomy [R8: S ≤ 2s (+2) PROVED; growth PROVED under (P), L14.4] (reformulated after L6.3; sub-question (i) settled by L7.4).**
+**L5.2 SETTLED (R13, L19.1): S(K,2) is UNBOUNDED — PROVED unconditionally (Theorem 21.3: S ≥ (s − 2)/4 on explicit families; S ≤ 2s (+2) by R8). What remains OPEN is limsup S/s ∈ [1/4, 2] and the growth against D. Original entry — central dichotomy [R8: S ≤ 2s (+2) PROVED; growth PROVED under (P), L14.4] (reformulated after L6.3; sub-question (i) settled by L7.4).**
 Is S(K,2) bounded, or ≍ s? (Exact values: L7.2, 09_R1_complete.md.)
 The earlier "faces-touched lemma" (one lattice meets O(1) edges) is contradicted by data:
 extremal lattices meet all or almost all edges of a period (L6.3). What stays small is the number
@@ -594,3 +594,33 @@ Setting: D ≡ 2, 3 (mod 4) squarefree, O = Z[√D].
 - **L17.6 PROVED (Thms 19.11–19.13).** Complete D4 parametrisation at Q_E = 2.
   - Unconditional family D = 100t² + 2 with 12 values per edge and S_nc = 24 exactly.
   - Criterion C(D) for 12 values (modulo Siegel).
+
+## L18 R12 — the R11 §6 directions  (docs/20_R12.md)
+- **L18.1 PROVED (Thm 20.1).** Unit-edge quaternion theorem for all fields with N(ε) = −1; value formula on non-unit edges.
+- **L18.2 PROVED / CERTIFIED (Thms 20.2–20.6).** s = 3: S ≤ 8, non-unimodular ≤ 6; **S = 2s + 2 = 8 at D = 24701, 35113, 44581, 58145** (only these for D < 60000).
+  - S = max(2, S₂, S₁*); exact S for all 756 fields with s = 4, D ≤ 30000 (2/3/4/6/8 at 577/33/114/26/6).
+  - s = 4, u = 1 ⇒ S = 2; criterion (★); family b = n = 1 with S = 8 (infinitude HEURISTIC; superseded by L19.3).
+- **L18.3 PROVED (Thms 20.7–20.9, Prop. 20.10, Lemma 20.11, Prop. 20.12).** Two-value edges: norm formula H = GG′, tensor rigidity d_E ≡ α_E² mod μ_E, frame points in one fixed triangle; visibility alone cannot give o(s); packing bound s□(M) ≪ √(Δ log Δ)·n^{−1/4}.
+  - REFUTED: "√d(v, w) below the sail for v, w on different edges".
+  - CERTIFIED: m₂ ≤ 10 for 101 ≤ D ≤ 655. No sublinear bound (and none exists: L19.1).
+- **L18.4 PROVED (Thms 20.13–20.15; proofs docs/20a_thomas_proofs.txt).** Thomas fields: ≤ 8 targets per cone, Z-rank ≤ 4; type I ⇒ total ≤ 10; **N₂(K_a) ≤ 12**, so 10 ≤ sup N₂ ≤ 12.
+  - HEURISTIC: sup = 10 (gap: Diophantine rank condition in the surviving patterns).
+- **L18.5 PROVED (Thms 20.17–20.19).** Sporadic scheme settled: S = κ□ = 4 ⟺ B square or (A = 1, n ≥ 4); S = 2 for A ≥ 2, B non-square; S = 3 for A = 1, n = 3.
+  - Gram-configuration criterion and exact test; CERTIFIED: for D < 20000, S = κ□ ⟺ κ□ ≤ 2 or D ∈ {33, 2145}; κ□ ∈ {3, 4}, D < 466000: only 33, 2145, 62985, 418285.
+  - OPEN: the converse (S = κ□ ≥ 3 ⇒ κ□ = 4, N(ε) = +1); existence of S = κ□ ≥ 5.
+- **L18.6 PROVED / CERTIFIED (Thms 20.20–20.23).** Non-classical duality (Q-partial dual), orthogonality for Q_E ≥ 5; coefficient 3 only for n ∈ {1, 9}; **S_nc ≤ 3s + 17 for odd s**.
+  - s = 2 exact: k = 2 ≤ 24 (first at D = 678), k = 3 ≤ 12 (attained, D = 903, …), k ≥ 5 ≤ 6 (attained, D = 230, …).
+  - REFUTED: "D4 at Q = 2 excludes A2² at Q = 3" (D = 2641). OPEN: attainment of 3s + 48 / 3s + 17.
+
+## L19 R13 — follow-ups: S(K,2) is unbounded  (docs/21_R13.md)
+- **L19.1 PROVED (Thms 21.1, 21.3; Lemmas 21.0, 21.2). sup_K S(K,2) = ∞.**
+  - Run lattice: a flanked constant run (a, b)^r, a = bc², gives a free classical lattice representing r + 3 indecomposables (r + 1 consecutive vertices and two flank points).
+  - For every r ≢ 0 (mod 3): infinitely many squarefree D with s = 2r + 4 and S ≥ ⌈(r+1)/2⌉ ≥ (s − 2)/4. No imported input (D = L₁L₂, elementary sieve).
+  - Re-derived by an independent referee agent; construction re-checked by the coordinator with separate code.
+- **L19.2 CERTIFIED.** r + 3 classes on 56 run fields; S ≥ s at s = 16, 22, 28, 40, 46, 52, 64, 70, 76, 88; **record S ≥ 88** at D = 8294787044090984307694187102091365409.
+  - EMPIRICAL: all r + 3 run values are in distinct classes; unimodular first members when 3 | r. OPEN: limsup S/s ≥ 1.
+- **L19.3 PROVED modulo IMPORTED (Thm 21.5).** S = 8 = 2s for infinitely many s = 4 fields (import: positive density of squarefree values for polynomials with irreducible factors of degree ≤ 3, Hooley).
+- **L19.4 PROVED (Prop. 21.6).** Self-similarities have unit multipliers; symmetry orbits on edges have size ≤ 4. EMPIRICAL: S = 2s not found for s ≥ 5 (best 10 at s = 6).
+- **L19.5 PROVED (Thm 21.7, Lemma 21.8, Prop. 21.9).** Frame-point identity 4d_Eμ_E′² = (T_E ± √Δ)² − 𝔇_EQ_E²; common-divisor mechanism; ≤ 2log₂Δ + 2 − log₂n − 2log₂N𝔣 edges per index ideal.
+  - REFUTED: "few frame points per lattice"; "m₂ ≤ 2log₂Δ + 2 − log₂n" (D = 7081: m₂ = 28).
+  - CERTIFIED: m₂ = s = 2m + 2 for D = (2^m + 1)(2^m + 9), 13 values of m ≤ 47. OPEN: m₂ ≪ Δ^ε.

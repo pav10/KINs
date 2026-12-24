@@ -6,6 +6,8 @@ totally positive definite quadratic lattice can represent.
 **Step 1 (this repo): binary lattices over real quadratic fields K = Q(√D).**
 Target theorem: decide whether S(K,2) := max_M s□(M) is bounded by an absolute
 constant, and if so prove it; if not, identify the governing invariant and growth rate.
+**Answer (R13, docs/21_R13.md): unbounded.** (s − 2)/4 ≤ S on run families, S ≤ 2s (+2) always; the invariant is the
+longest flanked constant run of the continued fraction. Open: limsup S/s, growth against D.
 Long-term: rank r, degree d — N_r(K) ≤ c(r,d)? (docs/01_problem.md).
 
 Collaborator: Pavlo Yatsyna (Charles University). Read docs in this order before work:
@@ -20,7 +22,9 @@ Collaborator: Pavlo Yatsyna (Charles University). Read docs in this order before
 → `docs/16_R8.md` (R8: S ≤ 2s via p-rank lemma; t₃ = ∞ proved; growth of S under hypothesis (P); obstructions; prior art C34)
 → `docs/17_R9.md` (R9: matrix model, exact S for s = 1; degree-3 facet counts; S = κ□; non-classical bound; Thomas N_2; (P♮))
 → `docs/18_R10.md` (R10: s = 2 model; Thomas two-facet sail, N_2 ≤ 134; class-group model over K(√−ρ); infinitely many S = κ□ = 4; sharp non-classical table)
-→ `docs/19_R11.md` (R11: edge duality, S = 2s at s = 4; Thomas 10 ≤ sup N_2 ≤ 32; sporadic scheme proved; non-classical s = 1 exact; S_nc = 24 family).
+→ `docs/19_R11.md` (R11: edge duality, S = 2s at s = 4; Thomas 10 ≤ sup N_2 ≤ 32; sporadic scheme proved; non-classical s = 1 exact; S_nc = 24 family)
+→ `docs/20_R12.md` (R12: S = 2s + 2 at s = 3, exact s = 4; two-value edges; Thomas sup N_2 ≤ 12; sporadic scheme settled; S_nc ≤ 3s + 17)
+→ `docs/21_R13.md` (R13: **S(K,2) unbounded** — run lattices, S ≥ (s − 2)/4; records S ≥ s to s = 88; m_2 unbounded).
 Data: `docs/07_data.md`. History: `docs/08_history.md`.
 
 ## Working standards (non-negotiable)
@@ -76,6 +80,10 @@ scripts/r10/             R10: s2/ (s = 2 model), thomas_facets/ (two-facet proof
                          class-group model), sporadic/ (S = κ□ = 4 families, sympy), noncl/ (Q_E = 2 D4 model); data/r10/
 scripts/r11/             R11: edges/ (general edge model, any s), thomas/ (N_2 certificates, rectangle identity),
                          sporadic/ (general-n scheme), noncl_s1/ (exact S_nc, s = 1), noncl_q2/ (D4 families); data/r11/
+scripts/r12/             R12: s34/ (unimodular + one-value models, s = 3, 4), visibility/ (two-value edges), thomas/ (N_2 ≤ 12
+                         checks), sporadic/ (frame classification, gramtest.py), noncl/ (s = 2 exact); data/r12/
+scripts/r13/             R13: runs/ (run lattice, unboundedness, records), referee/ (independent re-derivation),
+                         frames/ (frame points, m_2 families); data/r13/
 legacy/real_quadratic_gram.py   Sage version (corrected) — reference only
 ```
 Tests: `python3 -m pytest -q -m "not slow"` (~30 s); `python3 -m pytest -q -m slow` (~15 min).
@@ -84,6 +92,7 @@ Conventions: ω = √D (D ≡ 2,3 mod 4) or (1+√D)/2 (D ≡ 1 mod 4); Δ = 4D 
 η = generator > 1 of totally positive units (η = ε if N(ε)=+1 else ε²).
 Dress–Scharlau: indecomposables have N(α) ≤ Δ/4.
 Per-face (R7/R8, classical M): ≤ r(d − ρ(δ𝔡)) represented α with Tr(δα) = 1; S(K,2) ≤ 2s (s even), 2s+2 (s odd).
+Run lattice (R13): Gram [[α_1, cμ_1],[cμ_1, α_2]] on a flanked run (a = bc², b)^r represents r + 3 indecomposables.
 PARI via cypari2: `nf[6]` is NOT nf.zk when the index is > 1 (it is scaled); use `nfbasis(pol)`.
 `qfminim(G, B, 0, 2)` returns no vectors (m = 0); pass `flag=2` by keyword.
 Blomer–Kala count (verified D<300 in tests): #indecomposables mod O^{×,+} =

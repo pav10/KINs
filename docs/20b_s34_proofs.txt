@@ -1,0 +1,201 @@
+# R12-S1 — statements and proofs (periods s = 3, 4; unit edge for all odd s)
+
+Self-contained given docs/15–19. Notation as there: K = Q(√D), O = Z + Zω, Δ = disc; edge E with
+endpoint α_E, direction μ_E (O = Zα_E + Zμ_E, N(μ_E) = −Q_E), functional δ_E ∈ O^∨ (Tr(δ_E α_E) = 1,
+Tr(δ_E μ_E) = 0), T_E(x, y) = Tr(δ_E B(x, y)); k_E = number of ± pairs of T_E-norm-1 vectors of M.
+M is always a classical (B(M, M) ⊆ O) totally positive binary O-lattice. Used without proof:
+Thm 15.1 (T_E-norm-1 vectors are orthonormal; their values are exactly the represented points of E),
+Thm 16.1 (≤ 2 values on a non-unit edge, ≤ 4 on a unit edge), Thm 17.1 (matrix model), Thm 18.1,
+Thm 19.1(a) (conjugate-edge duality and its corollaries), Thm 19.2 (edge model, S₂).
+Facts: δ_E = ±μ_E′/√Δ, so N(δ_E) = Q_E/Δ; the Gram determinant of (M, T_E) is Q_E²·N(𝔳M).
+
+## 1. Theorem U (unit edge; every field with N(ε) = −1)   — PROVED
+
+Setup. N(ε) = −1 (so D ≡ 1, 2 mod 4). Fix a unit ε₀ with δ₀ := ε₀/√Δ ≻ 0. Then δ₀O = O^∨,
+N(δ₀) = 1/Δ, and δ₀ is the functional of the unit edge E₀ (Q = 1) up to (O^×)². Put
+T(x, y) = Tr(δ₀ B(x, y)). The unit edge is {(y + √Δ)/(2ε₀) : y ∈ Z, |y| < √Δ, y ≡ Δ mod 2}.
+
+(a) Classical binary M ⟷ triples (Z⁴, T, X): T integral positive definite, X T-self-adjoint with
+    f_ω(X) = 0 (X = multiplication by ω). det T = N(𝔳M). Hence
+    M unimodular ⟺ (M, T) ≅ I₄ ⟺ k_{E₀} = 4.
+(b) Let W be the matrix of √D in a T-orthonormal basis of a unimodular M (W = 2X − I if D ≡ 1 mod 4,
+    W = X if D ≡ 2 mod 4). Unimodular M, up to isometry, ⟷ W ∈ Sym₄(Z) with tr W = 0, W² = D·I and
+    (D odd) W ≡ I mod 2, up to O₄(Z)-conjugation. These W are exactly
+        W = L_A R_B  (x ↦ AxB on Z⁴ = Z1 + Zi + Zj + Zk),
+    A, B primitive pure integral quaternions, |A|²|B|² = D, and A ≡ B mod 2 when D ≡ 1 mod 4.
+(c) Put Ŷ = matrix of √Δ (Ŷ = W, resp. 2W), Ŷ(x) = xᵀŶx. Then for x ∈ M = Z⁴
+        ε₀·Q(x) = (Ŷ(x) + |x|²√Δ)/2.
+    The unit-edge values are y_i = Ŷ_ii; diag W = (−A·B, A·B − 2a₁b₁, A·B − 2a₂b₂, A·B − 2a₃b₃).
+(d) Let E be a non-unit edge and λ_E := δ_E/δ₀ = (c + d√Δ)/2. Then λ_E ∈ O, λ_E ≻ 0, N(λ_E) = Q_E =: q,
+    d ≠ 0, T_E = (cI + dŶ)/2, and a T_E-norm-1 vector x with |x|² = n has
+        Q(x) = (y + √Δ)/(2 ε₀ λ_E),   y = (c − 2qn)/d.
+    So on a non-unit edge the value is a function of the Euclidean length n alone; two orthonormal
+    vectors give two distinct values iff their lengths differ.
+
+Proof.
+(a) Theorem 17.1 with Q_E = 1 (congruence (★) vacuous, any generator θ of O may be used: T(cx, y) =
+    Tr(cβ) defines β ∈ O^∨ = δ₀O, B = β/δ₀ ∈ O). det T = Q_E² N(𝔳M) = N(𝔳M). A positive definite
+    unimodular Z-lattice of rank 4 is Z⁴ (IMPORTED, standard, as in Thm 17.3); the ±e_i are its only
+    norm-1 vectors.
+(b) Step 1 (real linear algebra). The nine maps L_p R_q (p, q ∈ {i, j, k}) are symmetric, traceless
+    and linearly independent, hence a basis of the 9-dimensional space of traceless symmetric 4×4
+    matrices: W = Σ c_pq L_p R_q, C = (c_pq) ∈ M₃(R). Conjugating W by x ↦ p x q̄ (unit quaternions)
+    replaces C by R₁ C R₂ᵀ with (R₁, R₂) ∈ SO(3)², so (SVD) we may take C = diag(s₁, s₂, s₃). The
+    maps L_iR_i, L_jR_j, L_kR_k commute, square to I, and (L_iR_i)(L_jR_j) = −L_kR_k (cyclically).
+    So W² = (s₁² + s₂² + s₃²)I − 2(s₁s₂ L_kR_k + s₂s₃ L_iR_i + s₁s₃ L_jR_j) is scalar iff
+    s₁s₂ = s₂s₃ = s₁s₃ = 0 iff rank C ≤ 1 iff W = L_A R_B with A, B real pure; then W² = |A|²|B|².
+    Step 2 (integrality). The entries of W are: W₀₀ = −tr C, W_pp = tr C − 2c_pp, W_{0r} = c_pq − c_qp,
+    W_{pq} = −(c_pq + c_qp) (p ≠ q, {p, q, r} = {1, 2, 3}, up to sign). So W ∈ M₄(Z) forces 2C ∈ M₃(Z);
+    being of rank 1, 2C = g·abᵀ with a, b primitive integer vectors, g ≥ 1, and g²|a|²|b|² = 4D.
+    D squarefree gives g ∈ {1, 2}.
+    g = 1: |a|²|b|² = 4D; a primitive sum of three squares is ≢ 0 mod 4, so |a|² ≡ |b|² ≡ 2 mod 4, D is
+    odd, and a, b each have exactly two odd coordinates. Integrality of (a_p b_q + a_q b_p)/2 forces the
+    odd positions to agree, say a ≡ b ≡ (1, 1, 0). Then W₁₁ − W₀₀ = a·b − a₁b₁ is odd, contradicting
+    W ≡ I mod 2. So g = 1 is impossible.
+    g = 2: W = L_A R_B with A = a, B = b integral primitive, |A|²|B|² = D; W is integral. If D is odd
+    we need W ≡ I mod 2, i.e. A·B odd and a_p b_q + a_q b_p even for p ≠ q. Both |A|², |B|² are odd, so
+    A has 1 or 3 odd coordinates. If A ≡ (1,1,1): b_p + b_q even for all p ≠ q, so B ≡ (1,1,1). If
+    A ≡ (1,0,0): b₂, b₃ even, so B ≡ (1,0,0). Conversely A ≡ B gives a_p b_q + a_q b_p ≡ 2a_p a_q ≡ 0 and
+    A·B ≡ |A|² ≡ 1. Hence the condition is A ≡ B mod 2. Conversely every such W gives X, hence M.
+(c) Tr(δ₀ Q(x)) = |x|² and Tr(δ₀ √Δ Q(x)) = Ŷ(x); β := ε₀Q(x) has Tr(β/√Δ) = |x|², Tr β = Ŷ(x).
+    For x = e_i: |x|² = 1. The diagonal of L_A R_B is read off from Step 2 with c_pq = a_p b_q.
+(d) δ_E ∈ O^∨ = δ₀O gives λ_E ∈ O; λ_E ≻ 0 as a quotient of totally positive elements;
+    N(λ_E) = N(δ_E)Δ = q. μ_E is primitive in O, hence so is λ_E = ±μ_E′/ε₀; with q > 1 this gives
+    d ≠ 0. T_E(x, y) = T(λ_E x, y) gives T_E = (cI + dŶ)/2. With β = (Ŷ(x) + n√Δ)/2:
+    λ_E β = [(cŶ(x) + dnΔ) + (cn + dŶ(x))√Δ]/4 and T_E(x) = Tr(λ_E β/√Δ) = (cn + dŶ(x))/2 = 1.
+    So λ_E β = (y + √Δ)/2 with y = (cŶ(x) + dnΔ)/2, Ŷ(x) = (2 − cn)/d, and using c² − d²Δ = 4q:
+    y = (2c − n(c² − d²Δ))/(2d) = (c − 2qn)/d.  ∎
+CERTIFIED: (c), (d) on 17112 vectors (chk_formula.py); the enumeration agrees with the Thm 19.2
+edge model on 29 fields with s = 3.
+
+## 2. Theorem 3 (s = 3)   — PROVED
+
+s = 3 forces N(ε) = −1. Edges mod (O^×)²: E₀ (unit) and E₁, E₂ = σE₁ (the unit edge is the unique
+σ-fixed edge), Q_{E₁} = Q_{E₂} = q > 1.
+(i)  S(K,2) ≤ 8.
+(ii) If M is not unimodular then s□(M) ≤ 6.
+(iii) S ≥ 7 ⟺ some quaternion pair (A, B) of Theorem U represents ≥ 7 classes. S = 8 ⟺ some (A, B)
+     has k = (k₁, k₀, k₂) = (2, 4, 2), the four y_i = Ŷ_ii in four classes, the two T_{E₁}-norm-1
+     vectors of different lengths (ditto E₂), and the 8 values in 8 classes.
+Proof. (i) k₀ ≤ 4, k₁, k₂ ≤ 2 (Thm 16.1) and s□ ≤ k₀ + k₁ + k₂. (ii) k₀ = 4 ⟺ unimodular (U(a)), so
+k₀ ≤ 3; k₁ + k₂ ≤ 3 by Thm 19.1(a). (iii) By (ii), ≥ 7 classes needs a unimodular M, and these are
+the pairs (A, B); 8 classes needs 4 + 2 + 2 distinct values; use U(c), U(d).  ∎
+CERTIFIED: S = 8 at D = 24701, 35113, 44581, 58145 (cert_uni.py, R1's exact_sq_classes); no other
+field with s = 3, D < 60000 has a unimodular lattice with ≥ 7 classes (221 fields, uni3_all.jsonl).
+Hence sup over s = 3 fields of S(K,2) is 8 = 2s + 2.  OPEN: a criterion in CF parameters.
+
+## 3. Theorem S1 (lattices with at most one vector pair per edge)   — PROVED
+
+Let s ∈ {3, 4}, κ□(K) ≥ 2. S₂ := max s□(M) over M with some k_E ≥ 2 (Thm 19.2, exact).
+A *configuration* is a set of indecomposables with a symmetric matrix over O having them on the
+diagonal, all 2×2 principal minors ≻ 0, and rank 2 over K:
+  s = 4: α ∈ E₀, β ∈ E₂, optionally γ ∈ E₁, optionally γ′ ∈ E₃ (fixed representatives of the edges);
+  s = 3: α ∈ E₁, β ∈ E₂, γ ∈ E₀.
+S₁* := max number of square classes among the diagonal entries of a configuration. Then
+        S(K,2) = max(2, S₂, S₁*).
+Proof. (≥) S ≥ 2 since κ□ ≥ 2 (⟨1⟩ ⊥ ⟨γ⟩); S ≥ S₂ trivially. A configuration is a totally positive
+semidefinite Gram matrix of rank 2 with entries in O (rank 2 + positive 2×2 minors ⇒ PSD), i.e. the
+Gram matrix of generators of a classical binary lattice, which represents its diagonal.
+(≤) Let s□(M) ≥ 3 with all k_E ≤ 1 (otherwise s□(M) ≤ max(2, S₂)). Choose represented indecomposables
+β₁, β₂, β₃ in three distinct classes and vectors v_i with Q(v_i) = β_i; rescaling v_i by units we may
+move each β_i inside its (O^×)²-orbit. Let A_i ⊆ Z/s be the set of edges containing β_i mod (O^×)²
+(one edge, or two adjacent edges if β_i is a vertex). Since k_E ≤ 1, each edge carries at most one
+value, so the A_i are pairwise disjoint and nonempty.
+ s = 3: A_i are the three singletons; take α, β on E₁, E₂ and γ on E₀.
+ s = 4: sizes (1,1,1) or (1,1,2). In both cases two of the A_i contain opposite edges j, j + 2
+ ((1,1,1): three of four edges contain an opposite pair; (1,1,2): {j, j+1} and the singletons j+2,
+ j+3). Symmetries: Galois conjugation M ↦ M^σ and scaling the form by ε preserve classical lattices,
+ s□ and the multiset of k_E, and permute the edges: ε·E_j = E_{j+2}, and σE₀ = E₃ (the sail symmetry
+ x ↦ εx′ reverses the path 1, α₁, ε, so σ maps [1, α₁] to ε⁻¹[α₁, ε] ≡ ε[α₁, ε] = E₃), hence
+ σ{E₀, E₂} = {E₁, E₃}. So after a symmetry the opposite pair is (E₀, E₂); the third value (and any
+ fourth value in a new class) lies on E₁ or E₃, at most one on each.
+Vectors with values in distinct classes are K-independent, so all 2×2 minors are ≻ 0; three or four
+vectors in a plane have Gram matrix of rank 2. Hence the chosen values form a configuration and
+s□(M) ≤ S₁* whenever s□(M) ≤ 4; and s□(M) ≤ (number of edges) = s ≤ 4 as all k_E ≤ 1.  ∎
+
+Completeness of the evaluator (s1model.py). For fixed γ on the third edge it lists all (α, b₁) with
+αγ − b₁² ≻ 0 and all (β, b₂) with βγ − b₂² ≻ 0 (R1's exact admissible_b, both signs of b). The 3×3
+determinant vanishes iff γb² − 2b₁b₂b + (αb₂² + βb₁² − αβγ) = 0, whose discriminant/4 is
+(αγ − b₁²)(βγ − b₂²). So the triples are exactly: this product = r² with r ∈ O, b = (b₁b₂ ± r)/γ ∈ O,
+αβ − b² ≻ 0 (exact square test in O; bucketing by the squarefree part of the norm is only a filter).
+For a fourth vector z′ with pairings (c₁, c₂) to (v, w): B(z, z′) = (b₁, b₂)·adj(G)·(c₁, c₂)ᵀ/det G,
+G = [[α, b], [b, β]], and the 4×4 matrix is a configuration iff this lies in O (γγ′ − B(z,z′)² ≻ 0 is
+automatic for independent vectors, and dependent ones add no class). Every configuration arises.
+CERTIFIED: max(2, S₂, S₁*) = R1's complete_S on all 77 fields with s ∈ {3, 4} having R1 data.
+
+## 4. Period 4: parametrisation   — PROVED (one direction)
+
+Let s = 4 (so N(ε) = +1). Sail vertices mod (O^×)²: 1, α₁, ε, εα₁; edges E₀ = [1, α₁], E₁ = [α₁, ε],
+E₂ = εE₀, E₃ = εE₁. Write E₀ = {1 + xμ : 0 ≤ x ≤ u}; O = Z + Zμ, μ² = tμ + Q, Q = −N(μ) = Q_{E₀};
+ω = [a₀; \overline{u, b, u, c}], α₂ = μ + bα₁, ε = α₃ = α₁ + uα₂ = (1 + ub) + u(2 + ub)μ.
+(i)  α₁² = εQ′ with Q′ := N(α₁); Q′ is squarefree; ε ≡ Q′ mod K^{×2}.
+(ii) Q′(1 + ub) = 1 + u²Q and Q′(2 + ub) = 2 + ut. Consequently there is n ∈ Z with
+     Q′ = 1 − ub + u²n,  Q = n + b(un − b),  t = 2un − b − ub² + u²bn,  Δ = t² + 4Q.
+(iii) All four edges have the same (u_E, Q_E).
+Proof. (i) τ: x ↦ εx′ preserves O⁺, swaps 1 and ε and reverses the sail between them, so it fixes the
+middle vertex: εα₁′ = α₁, i.e. α₁² = εα₁α₁′. If p² | Q′ then (α₁/p)² ∈ O, so α₁/p ∈ O, contradicting
+α₁ = 1 + uμ primitive. (ii) Compare coefficients of 1 and μ in α₁² = (1 + u²Q) + (2u + u²t)μ = Q′ε.
+The first equation gives Q′ ≡ 1 mod u; write Q′ = 1 + um, then u | m + b, m = un − b; substitute.
+(iii) ⟨σ, ·ε⟩ is transitive on the edges (§3) and preserves u_E, Q_E.  ∎
+Not claimed: which triples (u, b, n) give a fundamental Δ of period exactly 4.
+
+## 5. Theorem 4.1 (s = 4, u = 1 ⇒ S(K,2) = 2)   — PROVED
+
+Proof. With u = 1 every indecomposable is a unit square times one of the vertices 1, α₁, ε, εα₁,
+which form a 4-cycle under "joined by an edge". Suppose M represents three classes; take three
+represented indecomposables in distinct classes. They are three distinct vertices mod (O^×)², so two
+of them are adjacent; after rescaling the vectors by units they are the two endpoints P, P + μ_E of
+one edge E. By a symmetry in ⟨σ, ·ε⟩ (§3; it preserves s□) we may take E = E₀, values 1 and 1 + μ,
+vectors z, v. They are T_{E₀}-orthonormal and independent, so B(z, v) = aμ, a ∈ Z (Thm 17.2), with
+Gram I + μX, X = [[0, a], [a, 1]], totally positive definite.
+Claim: a = 0. Order the embeddings so that μ > 0 > μ′ (N(μ) = −Q < 0). Since [1, 1 + μ] is a full
+edge of the sail, 1 − μ and 1 + 2μ are not totally positive, so μ > 1 and μ′ < −1/2. I + μX is
+totally positive definite iff 1 + λμ > 0 and 1 + λμ′ > 0 for both eigenvalues λ± = (1 ± √(1 + 4a²))/2
+of X. If a ≠ 0 then λ₋ ≤ −1/φ and λ₊ ≥ φ (φ = (1 + √5)/2), so μ < φ and |μ′| < 1/φ, whence
+Q = μ|μ′| < 1, impossible. So a = 0.
+Hence M ⊇ L = Oz ⊥ Ov ≅ ⟨1⟩ ⊥ ⟨α₁⟩ and M ⊆ L^# = Oz ⊥ α₁⁻¹Ov. For x = cz + dv ∈ M, c = B(x, z) ∈ O,
+so dv ∈ M: M = Oz ⊥ 𝔟v with O ⊆ 𝔟 and 𝔟²α₁ ⊆ O. If a prime 𝔭 divides 𝔟⁻¹ then 𝔭² | (α₁), so
+𝔭⁴ | (α₁)² = (Q′), impossible for squarefree Q′ (§4(i)). So M = ⟨1⟩ ⊥ ⟨α₁⟩; x² + α₁y² is
+indecomposable only if xy = 0, so s□(M) = 2. Contradiction; S ≤ 2, and S ≥ 2 as ε ∉ K^{×2}.  ∎
+CERTIFIED consistent on all 510 fields with s = 4, u = 1, D ≤ 30000 (and no admissible a ≠ 0 there).
+
+## 6. Theorem 4.2 (criterion (★); every field with N(ε) = +1)   — PROVED
+
+Let α be indecomposable, m ∈ Z, d := N(α) − m² > 0, and assume dε ∈ K^{×2}. Then there is a classical
+binary lattice representing α, α′, α/ε, εα′ (all indecomposable). These lie in 4 distinct classes
+iff N(α) ∉ K^{×2} ∪ εK^{×2}.
+For s = 4: dε ∈ K^{×2} ⟺ sqf(d) ∈ {Q′, sqf(Q′D)}, and the class condition is
+sqf(N(α)) ∉ {1, D, Q′, sqf(Q′D)} (§4(i)); (★) := such (α = 1 + xμ, m) exists. Then S(K,2) ≥ 4.
+Proof. Let κ ∈ K, κ² = dε; κ ∈ O (integrally closed), N(κ)² = d², N(κ) = ±d, κ′² = d/ε.
+F = [[α, m], [m, α′]] is totally positive definite (α ≻ 0, det F = d > 0 rational); let v, z be a
+basis with Gram F and put  w := (αz − mv)/κ,  w₂ := (α′v − mz)/κ′.  Then
+  B(αz − mv, v) = 0,  B(αz − mv, z) = d,  Q(αz − mv) = α²α′ − 2αm² + αm² = αd,  and symmetrically;
+  Q(w) = αd/κ² = α/ε,   Q(w₂) = α′d/κ′² = εα′,   B(w, v) = 0,   B(w₂, z) = 0,
+  B(w, z) = d/κ = κ/ε,   B(w₂, v) = d/κ′ = εκ′,
+  B(w, w₂) = [mαα′ − mαα′ − mαα′ + m³]/(κκ′) = −md/N(κ) = ∓m.
+All lie in O, so Ov + Oz + Ow + Ow₂ is classical and represents the four values. Classes: α ≁ εα and
+α′ ≁ εα′ (ε ∉ K^{×2}); α ∼ α′ ⟺ εα ∼ εα′ ⟺ N(α) ∈ K^{×2}; α ∼ εα′ ⟺ α′ ∼ εα ⟺ εN(α) ∈ K^{×2}.  ∎
+CERTIFIED (star.py): (★) holds at 140 of the 756 fields (s = 4, 101 ≤ D ≤ 30000) and S₁* = 4 at all
+of them. EMPIRICAL: converse fails only at D = 1885, 4009, 7973, 13321 (S₁* = 4 without (★)).
+
+## 7. Proposition 4.3 (a family with k = (2,2,2,2))   — PROVED as stated
+
+Let K have s = 4 with b = 1, n = 1 in §4, i.e. Q = u, t = u² + u − 1, Δ = (u² + u − 1)² + 4u, and let
+x + y = u + 1, xy = a² + 1 (x, y ≥ 1, a ∈ Z). Put G = I + μ·[[x, a], [a, y]], M the free lattice.
+(i)  det G = (u + 1) + u(u + 2)μ = ε. So M is unimodular with det a non-square unit.
+(ii) Q(M) = ε·Q(M), and k_E = 2 on all four edges.
+(iii) s□(M) = 8 iff the eight values (1 + xμ, 1 + yμ, the two values on E₃ = σE₀, and ε times these)
+     lie in eight classes; then S(K,2) = 8 = 2s.
+Proof. (i) det G = 1 + (x + y)μ + (xy − a²)μ² = 1 + (u + 1)μ + (tμ + u) = (u + 1) + (u + 1 + t)μ, and
+u + 1 + t = u(u + 2); this is ε by §4 with b = 1. G is totally positive definite: 1 + xμ ≻ 0
+(1 ≤ x ≤ u) and det G = ε ≻ 0. (ii) M = M^# has Gram G⁻¹ = adj(G)/ε in the dual basis, and adj(G) is
+the Gram of the basis (e₂, −e₁) of M; so there is a bijection φ of M with Q(φx) = Q(x)/ε. Thus Q(M)
+is stable under ε^{±1}. k_{E₀} = 2 (the basis vectors; ≤ 2 by Thm 16.1), k_{E₂} = 2 by ε-stability,
+k_{E₃} = k_{σE₀} = 2 by Thm 19.1(a) (M unimodular), k_{E₁} = 2 by ε-stability. (iii) ≤ 8 values in
+total, all listed.  ∎
+CERTIFIED: S₂ = 8 at u = 6 (D = 1705), u = 14 (D = 43737), u = 17 (D = 93093). Solutions exist for
+u = (a² + 3)/2, a odd (x = 2). HEURISTIC: infinitely many such fields with S = 8 (gaps: Δ squarefree,
+period exactly 4, the eight classes distinct). In general det(I + μX) = ε iff
+det X·Q = ub and tr X + det X·t = u(2 + ub) (compare coefficients); D = 21073 has b = u − 1, n = 1.
+Remark (REFUTED as a general statement): "unimodular ⇒ k = (2,2,2,2)" — unimodular S₂-witnesses with
+k = (2,0,0,2) and (2,1,1,2) occur; ε-stability needs det M ∈ ε(O^×)² and M free.
