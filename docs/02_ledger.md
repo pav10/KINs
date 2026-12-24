@@ -561,7 +561,7 @@ Setting: D ≡ 2, 3 (mod 4) squarefree, O = Z[√D].
   - u ≤ 2 or u = 4 ⇒ S = 2; u = 3 criterion.
   - Density dichotomy: u has a prime factor ≡ 1 mod 4 ⇒ S = 4 generically; otherwise S = 4 is rare.
   - CERTIFIED for all 1966 s = 2 fields with D ≤ 2·10⁵. S = 3 occurs (D = 791, 9823).
-- **L16.2 PROVED (Thm 18.4, Cor. 18.5, Thm 18.5′).** Thomas b = 2a+3: the sail of Z[ρ] is two V-orbits of triangles at distances 1 and a, for every a ≥ 2.
+- **L16.2 [R11: bound improved to 32; N₂ ≤ 8 refuted, L17.3] PROVED (Thm 18.4, Cor. 18.5, Thm 18.5′).** Thomas b = 2a+3: the sail of Z[ρ] is two V-orbits of triangles at distances 1 and a, for every a ≥ 2.
   - The indecomposable list follows independently.
   - N₂(K_a) ≤ 134 uniformly, while t(K_a) → ∞.
 - **L16.3 PROVED / CERTIFIED / GRH (Thm 18.6).** Exact det-ρ ideal-class model over E = K(√−ρ), with O_E = O_K[√−ρ].
@@ -571,3 +571,26 @@ Setting: D ≡ 2, 3 (mod 4) squarefree, O = Z[√D].
 - **L16.5 PROVED (Thms 18.9–18.10).** Sharp non-classical table 12, 12, 6, 3 (Q_E = 1, 2, 3, ≥ 4).
   - The Q_E = 2 D4 quaternion structure and the reflection criterion.
   - 12 values attained at D = 187.
+
+---------------------------------------------------------------------------------------------
+## L17 R11 — the R10 §6 directions  (docs/19_R11.md)
+- **L17.1 PROVED (Thm 19.1).**
+  - Conjugate-edge duality T_{σE} = T_E(μ·, μ·)/Q_E; non-unimodular ⇒ s□ ≤ 3s/2; S = 2s forces unimodular.
+  - Vertex sharing: S ≤ s + ½Σ min(u_E − 1, 2).
+  - Visibility lemma: primitive edges number ≤ 2log₂Δ + 2 − log₂N(d_M).
+- **L17.2 PROVED / CERTIFIED (Thm 19.2).** General edge model (any s), with evaluator S₂.
+  - S = 2s = 8 at s = 4 for six fields.
+  - REFUTED: bounded number of edges with two orthonormal vectors.
+  - OPEN: non-primitive frames.
+- **L17.3 PROVED (Lemma 19.3, Thm 19.4).** Thomas fields: N₂(K_a) ≤ 32.
+  - CERTIFIED (Thm 19.5): N₂ ≥ 9 at a = 14, 19, 26 and N₂ ≥ 10 at a = 34, 43.
+  - PROVED (Thm 19.6): rectangle identity; N₂ ≥ 8 without GRH at 13 values of a.
+- **L17.4 PROVED (Thm 19.7, Prop. 19.8).** Sporadic scheme for general n: κ□ = 4 for every divisor A; S = 4 when B is a square, or A = 1 and n ≥ 4.
+  - D = 33 explained.
+  - The converse is OPEN.
+- **L17.5 PROVED / CERTIFIED (Thms 19.9–19.10).** S_nc ≤ 3s + 27 / 3s + 48.
+  - Exact s = 1 theory: m even ≤ 12, m odd ≤ 10, and ≤ 6 unless 5 | D.
+  - Exact S_nc for 201 fields. S_nc = 12 at D = 362.
+- **L17.6 PROVED (Thms 19.11–19.13).** Complete D4 parametrisation at Q_E = 2.
+  - Unconditional family D = 100t² + 2 with 12 values per edge and S_nc = 24 exactly.
+  - Criterion C(D) for 12 values (modulo Siegel).

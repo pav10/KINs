@@ -39,6 +39,12 @@ R6 (docs/14_R6.md):
 - T(K) ≤ 3s (R7: 2s);
 - an exact witness test for indecomposability.
 
+R11 (docs/19_R11.md), multi-agent round on the R10 directions:
+- several edges: conjugate-edge duality and vertex sharing; S = 2s is attained at s = 4 (D = 1393, 1705, …);
+- Thomas fields: N_2 ≤ 8 is false (N_2 ≥ 10 at a = 34, 43); proved N_2 ≤ 32;
+- the S = κ□ = 4 scheme is proved for general n (B = (q²−1)/A a square, or A = 1 and n ≥ 4); D = 33 explained;
+- non-classical: S_nc ≤ 3s + 27 / 3s + 48; exact s = 1 theory (S_nc = 12 at D = 362); S_nc = 24 exactly on D = 100t² + 2.
+
 R10 (docs/18_R10.md), multi-agent round on the R9 directions:
 - s = 2: exact model; S decided by the primes ≡ 1 mod 4 dividing the partial quotient u; S = 3 occurs (D = 791);
 - Thomas fields b = 2a+3: the sail is two triangles for every a, so N_2 ≤ 134 while the min trace t → ∞; class-group model over K(√−ρ) gives N_2 ≤ 8 for a ≤ 150 (GRH);

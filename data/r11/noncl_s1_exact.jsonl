@@ -1,0 +1,201 @@
+{"m": 1, "D": 5, "kappa": 1, "S_cl": 1, "S_nc": 1, "exact": true, "parts": {"cl": 1, "A4": 1, "A2A2": 1, "A3": 0, "A2A1": 1}, "open": []}
+{"m": 2, "D": 2, "kappa": 2, "S_cl": 2, "S_nc": 2, "exact": true, "parts": {"cl": 2, "D4": 2, "A4": 0, "A2A2": 1, "A3": 2, "A2A1": 2}, "open": []}
+{"m": 3, "D": 13, "kappa": 3, "S_cl": 2, "S_nc": 3, "exact": true, "parts": {"cl": 2, "A4": 0, "A2A2": 2, "A3": 3, "A2A1": 2}, "open": []}
+{"m": 5, "D": 29, "kappa": 5, "S_cl": 2, "S_nc": 3, "exact": true, "parts": {"cl": 2, "A4": 0, "A2A2": 2, "A3": 3, "A2A1": 2}, "open": []}
+{"m": 6, "D": 10, "kappa": 5, "S_cl": 2, "S_nc": 4, "exact": true, "parts": {"cl": 2, "D4": 4, "A4": 0, "A2A2": 3, "A3": 4}, "open": []}
+{"m": 7, "D": 53, "kappa": 7, "S_cl": 2, "S_nc": 3, "exact": true, "parts": {"cl": 2, "A4": 0, "A2A2": 2, "A3": 3, "A2A1": 2}, "open": []}
+{"m": 9, "D": 85, "kappa": 8, "S_cl": 3, "S_nc": 3, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 3, "A3": 3, "A2A1": 3}, "open": []}
+{"m": 10, "D": 26, "kappa": 9, "S_cl": 2, "S_nc": 6, "exact": true, "parts": {"cl": 2, "D4": 6, "A4": 0, "A2A2": 5, "A3": 6}, "open": []}
+{"m": 13, "D": 173, "kappa": 13, "S_cl": 2, "S_nc": 4, "exact": true, "parts": {"cl": 2, "A4": 0, "A2A2": 2, "A3": 3, "A2A1": 4}, "open": []}
+{"m": 15, "D": 229, "kappa": 15, "S_cl": 3, "S_nc": 4, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 3, "A2A1": 4}, "open": []}
+{"m": 17, "D": 293, "kappa": 17, "S_cl": 2, "S_nc": 3, "exact": true, "parts": {"cl": 2, "A4": 0, "A2A2": 2, "A3": 3, "A2A1": 2}, "open": []}
+{"m": 18, "D": 82, "kappa": 17, "S_cl": 4, "S_nc": 11, "exact": true, "parts": {"cl": 4, "D4": 11, "A4": 0, "A2A2": 3, "A3": 6}, "open": []}
+{"m": 19, "D": 365, "kappa": 18, "S_cl": 3, "S_nc": 6, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 6, "A3": 3}, "open": []}
+{"m": 21, "D": 445, "kappa": 20, "S_cl": 4, "S_nc": 5, "exact": true, "parts": {"cl": 4, "A4": 5, "A2A2": 3, "A3": 5}, "open": []}
+{"m": 22, "D": 122, "kappa": 21, "S_cl": 4, "S_nc": 11, "exact": true, "parts": {"cl": 4, "D4": 11, "A4": 0, "A2A2": 6, "A3": 6}, "open": []}
+{"m": 23, "D": 533, "kappa": 22, "S_cl": 4, "S_nc": 5, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 5, "A3": 3}, "open": []}
+{"m": 25, "D": 629, "kappa": 24, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6, "A3": 3}, "open": []}
+{"m": 26, "D": 170, "kappa": 23, "S_cl": 4, "S_nc": 11, "exact": true, "parts": {"cl": 4, "D4": 11, "A4": 0, "A2A2": 6, "A3": 6}, "open": []}
+{"m": 27, "D": 733, "kappa": 27, "S_cl": 3, "S_nc": 3, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 3, "A2A1": 3}, "open": []}
+{"m": 30, "D": 226, "kappa": 29, "S_cl": 4, "S_nc": 11, "exact": true, "parts": {"cl": 4, "D4": 11, "A4": 0, "A2A2": 5, "A3": 6}, "open": []}
+{"m": 31, "D": 965, "kappa": 30, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6, "A3": 3}, "open": []}
+{"m": 33, "D": 1093, "kappa": 33, "S_cl": 3, "S_nc": 5, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 5}, "open": []}
+{"m": 34, "D": 290, "kappa": 31, "S_cl": 4, "S_nc": 11, "exact": true, "parts": {"cl": 4, "D4": 11, "A4": 0, "A2A2": 6, "A3": 6}, "open": []}
+{"m": 35, "D": 1229, "kappa": 35, "S_cl": 3, "S_nc": 4, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 3, "A2A1": 4}, "open": []}
+{"m": 37, "D": 1373, "kappa": 37, "S_cl": 3, "S_nc": 4, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 3, "A2A1": 4}, "open": []}
+{"m": 38, "D": 362, "kappa": 37, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6, "A3": 6}, "open": []}
+{"m": 41, "D": 1685, "kappa": 40, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6, "A3": 3}, "open": []}
+{"m": 42, "D": 442, "kappa": 39, "S_cl": 4, "S_nc": 11, "exact": true, "parts": {"cl": 4, "D4": 11, "A4": 0, "A2A2": 6, "A3": 6}, "open": []}
+{"m": 43, "D": 1853, "kappa": 42, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6, "A3": 3}, "open": []}
+{"m": 45, "D": 2029, "kappa": 45, "S_cl": 3, "S_nc": 6, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 6}, "open": []}
+{"m": 46, "D": 530, "kappa": 43, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6, "A3": 6}, "open": []}
+{"m": 47, "D": 2213, "kappa": 47, "S_cl": 3, "S_nc": 6, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 6}, "open": []}
+{"m": 49, "D": 2405, "kappa": 46, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6, "A3": 3}, "open": []}
+{"m": 50, "D": 626, "kappa": 49, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6, "A3": 6}, "open": []}
+{"m": 51, "D": 2605, "kappa": 50, "S_cl": 4, "S_nc": 8, "exact": true, "parts": {"cl": 4, "A4": 8, "A2A2": 6, "A3": 6}, "open": []}
+{"m": 53, "D": 2813, "kappa": 52, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6, "A3": 3}, "open": []}
+{"m": 54, "D": 730, "kappa": 51, "S_cl": 4, "S_nc": 11, "exact": true, "parts": {"cl": 4, "D4": 11, "A4": 0, "A2A2": 6, "A3": 6}, "open": []}
+{"m": 55, "D": 3029, "kappa": 54, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6, "A3": 6}, "open": []}
+{"m": 57, "D": 3253, "kappa": 57, "S_cl": 3, "S_nc": 6, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 6}, "open": []}
+{"m": 58, "D": 842, "kappa": 57, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6, "A3": 6}, "open": []}
+{"m": 59, "D": 3485, "kappa": 56, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6, "A3": 3}, "open": []}
+{"m": 62, "D": 962, "kappa": 59, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6, "A3": 6}, "open": []}
+{"m": 63, "D": 3973, "kappa": 62, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6, "A3": 6}, "open": []}
+{"m": 65, "D": 4229, "kappa": 65, "S_cl": 3, "S_nc": 6, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 6}, "open": []}
+{"m": 66, "D": 1090, "kappa": 63, "S_cl": 4, "S_nc": 11, "exact": true, "parts": {"cl": 4, "D4": 11, "A4": 0, "A2A2": 6, "A3": 6}, "open": []}
+{"m": 67, "D": 4493, "kappa": 67, "S_cl": 3, "S_nc": 4, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 3, "A2A1": 4}, "open": []}
+{"m": 69, "D": 4765, "kappa": 68, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6, "A3": 6}, "open": []}
+{"m": 70, "D": 1226, "kappa": 69, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6, "A3": 6}, "open": []}
+{"m": 71, "D": 5045, "kappa": 70, "S_cl": 4, "S_nc": 10, "exact": true, "parts": {"cl": 4, "A4": 10, "A2A2": 6, "A3": 6}, "open": []}
+{"m": 73, "D": 5333, "kappa": 73, "S_cl": 2, "S_nc": 6, "exact": true, "parts": {"cl": 2, "A4": 0, "A2A2": 2, "A3": 6}, "open": []}
+{"m": 74, "D": 1370, "kappa": 71, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6, "A3": 6}, "open": []}
+{"m": 75, "D": 5629, "kappa": 74, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6, "A3": 6}, "open": []}
+{"m": 77, "D": 5933, "kappa": 76, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6, "A3": 6}, "open": []}
+{"m": 78, "D": 1522, "kappa": 77, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6, "A3": 6}, "open": []}
+{"m": 79, "D": 6245, "kappa": 78, "S_cl": 4, "S_nc": 10, "exact": true, "parts": {"cl": 4, "A4": 10, "A2A2": 6, "A3": 6}, "open": []}
+{"m": 81, "D": 6565, "kappa": 78, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6, "A3": 6}, "open": []}
+{"m": 83, "D": 6893, "kappa": 82, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6, "A3": 6}, "open": []}
+{"m": 85, "D": 7229, "kappa": 85, "S_cl": 3, "S_nc": 6, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 6}, "open": []}
+{"m": 87, "D": 7573, "kappa": 87, "S_cl": 3, "S_nc": 6, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 6}, "open": []}
+{"m": 90, "D": 2026, "kappa": 89, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6, "A3": 6}, "open": []}
+{"m": 91, "D": 8285, "kappa": 90, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6, "A3": 3}, "open": []}
+{"m": 93, "D": 8653, "kappa": 92, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6, "A3": 6}, "open": []}
+{"m": 94, "D": 2210, "kappa": 87, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6, "A3": 6}, "open": []}
+{"m": 95, "D": 9029, "kappa": 95, "S_cl": 3, "S_nc": 6, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 6}, "open": []}
+{"m": 97, "D": 9413, "kappa": 97, "S_cl": 3, "S_nc": 4, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 3, "A2A1": 4}, "open": []}
+{"m": 98, "D": 2402, "kappa": 97, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6, "A3": 6}, "open": []}
+{"m": 99, "D": 9805, "kappa": 96, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6, "A3": 6}, "open": []}
+{"m": 101, "D": 10205, "kappa": 98, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 102, "D": 2602, "kappa": 101, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 103, "D": 10613, "kappa": 103, "S_cl": 3, "S_nc": 6, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 6}, "open": []}
+{"m": 105, "D": 11029, "kappa": 104, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 106, "D": 2810, "kappa": 103, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 107, "D": 11453, "kappa": 106, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 109, "D": 11885, "kappa": 108, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 110, "D": 3026, "kappa": 107, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 113, "D": 12773, "kappa": 112, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 115, "D": 13229, "kappa": 115, "S_cl": 3, "S_nc": 6, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 6}, "open": []}
+{"m": 117, "D": 13693, "kappa": 117, "S_cl": 3, "S_nc": 6, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 6}, "open": []}
+{"m": 118, "D": 3482, "kappa": 117, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 119, "D": 14165, "kappa": 118, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 121, "D": 14645, "kappa": 118, "S_cl": 4, "S_nc": 10, "exact": true, "parts": {"cl": 4, "A4": 10, "A2A2": 6}, "open": []}
+{"m": 122, "D": 3722, "kappa": 121, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 123, "D": 15133, "kappa": 122, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 125, "D": 15629, "kappa": 125, "S_cl": 3, "S_nc": 6, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 6}, "open": []}
+{"m": 126, "D": 3970, "kappa": 123, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 127, "D": 16133, "kappa": 124, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 129, "D": 16645, "kappa": 128, "S_cl": 4, "S_nc": 10, "exact": true, "parts": {"cl": 4, "A4": 10, "A2A2": 6}, "open": []}
+{"m": 130, "D": 4226, "kappa": 129, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 131, "D": 17165, "kappa": 130, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 133, "D": 17693, "kappa": 132, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 134, "D": 4490, "kappa": 131, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 135, "D": 18229, "kappa": 135, "S_cl": 3, "S_nc": 6, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 6}, "open": []}
+{"m": 137, "D": 18773, "kappa": 137, "S_cl": 3, "S_nc": 6, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 6}, "open": []}
+{"m": 138, "D": 4762, "kappa": 137, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 141, "D": 19885, "kappa": 138, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 142, "D": 5042, "kappa": 141, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 143, "D": 20453, "kappa": 142, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 145, "D": 21029, "kappa": 144, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 146, "D": 5330, "kappa": 139, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 147, "D": 21613, "kappa": 147, "S_cl": 3, "S_nc": 6, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 6}, "open": []}
+{"m": 149, "D": 22205, "kappa": 148, "S_cl": 4, "S_nc": 10, "exact": true, "parts": {"cl": 4, "A4": 10, "A2A2": 6}, "open": []}
+{"m": 150, "D": 5626, "kappa": 147, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 151, "D": 22805, "kappa": 150, "S_cl": 4, "S_nc": 10, "exact": true, "parts": {"cl": 4, "A4": 10, "A2A2": 6}, "open": []}
+{"m": 153, "D": 23413, "kappa": 152, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 154, "D": 5930, "kappa": 151, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 155, "D": 24029, "kappa": 155, "S_cl": 3, "S_nc": 6, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 6}, "open": []}
+{"m": 157, "D": 24653, "kappa": 156, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 158, "D": 6242, "kappa": 157, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 159, "D": 25285, "kappa": 156, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 162, "D": 6562, "kappa": 159, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 163, "D": 26573, "kappa": 163, "S_cl": 3, "S_nc": 6, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 6}, "open": []}
+{"m": 165, "D": 27229, "kappa": 164, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 166, "D": 6890, "kappa": 159, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 167, "D": 27893, "kappa": 167, "S_cl": 3, "S_nc": 6, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 6}, "open": []}
+{"m": 169, "D": 28565, "kappa": 166, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 170, "D": 7226, "kappa": 169, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 171, "D": 29245, "kappa": 170, "S_cl": 4, "S_nc": 10, "exact": true, "parts": {"cl": 4, "A4": 10, "A2A2": 6}, "open": []}
+{"m": 173, "D": 29933, "kappa": 172, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 174, "D": 7570, "kappa": 171, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 175, "D": 30629, "kappa": 174, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 177, "D": 31333, "kappa": 177, "S_cl": 3, "S_nc": 6, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 6}, "open": []}
+{"m": 178, "D": 7922, "kappa": 175, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 179, "D": 32045, "kappa": 172, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 181, "D": 32765, "kappa": 180, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 182, "D": 8282, "kappa": 179, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 183, "D": 33493, "kappa": 183, "S_cl": 3, "S_nc": 6, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 6}, "open": []}
+{"m": 185, "D": 34229, "kappa": 184, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 187, "D": 34973, "kappa": 186, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 190, "D": 9026, "kappa": 189, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 191, "D": 36485, "kappa": 190, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 193, "D": 37253, "kappa": 193, "S_cl": 3, "S_nc": 6, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 6}, "open": []}
+{"m": 194, "D": 9410, "kappa": 191, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 195, "D": 38029, "kappa": 194, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 197, "D": 38813, "kappa": 196, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 201, "D": 40405, "kappa": 200, "S_cl": 4, "S_nc": 10, "exact": true, "parts": {"cl": 4, "A4": 10, "A2A2": 6}, "open": []}
+{"m": 202, "D": 10202, "kappa": 201, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 203, "D": 41213, "kappa": 203, "S_cl": 3, "S_nc": 6, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 6}, "open": []}
+{"m": 205, "D": 42029, "kappa": 202, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 206, "D": 10610, "kappa": 203, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 207, "D": 42853, "kappa": 207, "S_cl": 3, "S_nc": 6, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 6}, "open": []}
+{"m": 209, "D": 43685, "kappa": 208, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 210, "D": 11026, "kappa": 207, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 215, "D": 46229, "kappa": 215, "S_cl": 3, "S_nc": 6, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 6}, "open": []}
+{"m": 217, "D": 47093, "kappa": 217, "S_cl": 3, "S_nc": 6, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 6}, "open": []}
+{"m": 218, "D": 11882, "kappa": 215, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 219, "D": 47965, "kappa": 216, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 221, "D": 48845, "kappa": 220, "S_cl": 4, "S_nc": 10, "exact": true, "parts": {"cl": 4, "A4": 10, "A2A2": 6}, "open": []}
+{"m": 222, "D": 12322, "kappa": 219, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 223, "D": 49733, "kappa": 222, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 225, "D": 50629, "kappa": 224, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 226, "D": 12770, "kappa": 223, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 227, "D": 51533, "kappa": 226, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 229, "D": 52445, "kappa": 226, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 230, "D": 13226, "kappa": 227, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 231, "D": 53365, "kappa": 228, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 233, "D": 54293, "kappa": 233, "S_cl": 3, "S_nc": 6, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 6}, "open": []}
+{"m": 235, "D": 55229, "kappa": 235, "S_cl": 3, "S_nc": 6, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 6}, "open": []}
+{"m": 237, "D": 56173, "kappa": 234, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 238, "D": 14162, "kappa": 235, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 241, "D": 58085, "kappa": 240, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 242, "D": 14642, "kappa": 241, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 243, "D": 59053, "kappa": 243, "S_cl": 3, "S_nc": 6, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 6}, "open": []}
+{"m": 245, "D": 60029, "kappa": 245, "S_cl": 3, "S_nc": 6, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 6}, "open": []}
+{"m": 246, "D": 15130, "kappa": 239, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 247, "D": 61013, "kappa": 244, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 249, "D": 62005, "kappa": 248, "S_cl": 4, "S_nc": 10, "exact": true, "parts": {"cl": 4, "A4": 10, "A2A2": 6}, "open": []}
+{"m": 250, "D": 15626, "kappa": 247, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 251, "D": 63005, "kappa": 250, "S_cl": 4, "S_nc": 10, "exact": true, "parts": {"cl": 4, "A4": 10, "A2A2": 6}, "open": []}
+{"m": 253, "D": 64013, "kappa": 253, "S_cl": 3, "S_nc": 6, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 6}, "open": []}
+{"m": 254, "D": 16130, "kappa": 251, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 255, "D": 65029, "kappa": 255, "S_cl": 3, "S_nc": 6, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 6}, "open": []}
+{"m": 257, "D": 66053, "kappa": 256, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 258, "D": 16642, "kappa": 255, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 259, "D": 67085, "kappa": 258, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 262, "D": 17162, "kappa": 261, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 263, "D": 69173, "kappa": 260, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 265, "D": 70229, "kappa": 265, "S_cl": 3, "S_nc": 6, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 6}, "open": []}
+{"m": 266, "D": 17690, "kappa": 259, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 267, "D": 71293, "kappa": 267, "S_cl": 3, "S_nc": 6, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 6}, "open": []}
+{"m": 269, "D": 72365, "kappa": 266, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 270, "D": 18226, "kappa": 267, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 271, "D": 73445, "kappa": 268, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 273, "D": 74533, "kappa": 272, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 274, "D": 18770, "kappa": 271, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 275, "D": 75629, "kappa": 275, "S_cl": 3, "S_nc": 6, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 6}, "open": []}
+{"m": 277, "D": 76733, "kappa": 277, "S_cl": 3, "S_nc": 6, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 6}, "open": []}
+{"m": 278, "D": 19322, "kappa": 277, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 279, "D": 77845, "kappa": 278, "S_cl": 4, "S_nc": 10, "exact": true, "parts": {"cl": 4, "A4": 10, "A2A2": 6}, "open": []}
+{"m": 281, "D": 78965, "kappa": 278, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 282, "D": 19882, "kappa": 281, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 283, "D": 80093, "kappa": 280, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 285, "D": 81229, "kappa": 284, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 287, "D": 82373, "kappa": 287, "S_cl": 3, "S_nc": 6, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 6}, "open": []}
+{"m": 290, "D": 21026, "kappa": 289, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 291, "D": 84685, "kappa": 290, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 293, "D": 85853, "kappa": 293, "S_cl": 3, "S_nc": 6, "exact": true, "parts": {"cl": 3, "A4": 0, "A2A2": 2, "A3": 6}, "open": []}
+{"m": 294, "D": 21610, "kappa": 291, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 295, "D": 87029, "kappa": 294, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 297, "D": 88213, "kappa": 296, "S_cl": 4, "S_nc": 6, "exact": true, "parts": {"cl": 4, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 298, "D": 22202, "kappa": 295, "S_cl": 4, "S_nc": 12, "exact": true, "parts": {"cl": 4, "D4": 12, "A4": 0, "A2A2": 6}, "open": []}
+{"m": 299, "D": 89405, "kappa": 298, "S_cl": 4, "S_nc": 10, "exact": true, "parts": {"cl": 4, "A4": 10, "A2A2": 6}, "open": []}

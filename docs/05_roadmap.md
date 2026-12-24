@@ -120,3 +120,5 @@ Degree 3 (t_3 ≤ 3; enumerate T_δ vectors of norm ≤ 3), rank 3, Kitaoka conn
 ## R9 — DONE (docs/17_R9.md, ledger L15): all six R8 §6 directions attacked; see the docs/17 table. Next: docs/17_R9.md §7.
 
 ## R10 — DONE (docs/18_R10.md, ledger L16): all five R9 §7 items attacked; Thomas N₂ ≤ 134 PROVED; infinitely many S = κ□ = 4; sharp non-classical table; s = 2 model. Next: docs/18_R10.md §6.
+
+## R11 — DONE (docs/19_R11.md, ledger L17): S = 2s at s = 4; Thomas 10 ≤ sup N₂ ≤ 32; sporadic scheme proved; non-classical s = 1 exact, S_nc = 24 family. Next: docs/19_R11.md §6 (R12 in progress).

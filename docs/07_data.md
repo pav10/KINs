@@ -163,3 +163,26 @@ Both runs need cypari2 and the sails package (read-only; SAILS_PATH, default ../
 - **data/r10/thomas_cg_scan.jsonl**: `thomas_cg/scan.py`, 60–350 s per a (GRH; bnfinit). `thomas_cg/cert.py a`: GRH-free N₂ ≥ 8 certificate. Validation against the complete enumeration: `validate.py`, `val2.py` (needs the R9 pickles from `scripts/r9/thomas/s7.py`).
 - **data/r10/sporadic_cert60.jsonl, sporadic_famAn.jsonl**: `sporadic/cert.py 60 30`, `sporadic/famAn.py`. Symbolic proofs: `sym.py`, `sym2.py`.
 - **data/r10/noncl_q2_scan.txt**: `noncl/qscan.py`. `noncl/cert187.py 187 1 3,1,1 -4,-1,0 1` gives the D = 187 certificate.
+
+## O. R11 (docs/19_R11.md), scripts in scripts/r11/
+- **edges/**
+  - `edgemodel.py out D…`: S₂ for any s.
+  - `verify.py`: rebuilds witnesses with R1 code.
+  - `checkC.py`: visibility lemma.
+  - `survey.py`, `ana.py`: duality on R1 lattices.
+  - Data: data/r11/edges_s4_scan.jsonl (756 fields, ≈ 2 min), edges_s3_scan.jsonl, edges_s56_scan.jsonl, edges_r1_s34.jsonl (R1 exact).
+- **thomas/**
+  - `cert_ec.py data/r11/cert{14,19,26,34,43}.json`: pure-integer certificates.
+  - `scan_ec.py`, `run_ec.py`: seed scan (log in data/r11/thomas_seed_scan.log).
+  - `lemmaA.py`, `symB.py`, `geneq.py`, `certB.py`.
+  - `s8.py`: complete enumeration with per-cone statistics; needs `th.py` here.
+- **sporadic/**
+  - `sym_scheme.py N`: symbolic proof for n ≤ N.
+  - `sweep.py`, `verify.py`, `frames.py`, `sym33.py`, `scanD.py`.
+  - Data: sporadic_sweep.jsonl, sporadic_inter.jsonl.
+- **noncl_s1/**
+  - `d4fast.py`, `r4.py`, `a3.py`, `a2a1.py`, `assemble.py`: produce data/r11/noncl_s1_exact.jsonl (A4 and A2² runs ≈ 40 min each).
+  - `cert362.py 38`, `part1.py`, `family.py`.
+- **noncl_q2/**
+  - `cert.py D A B sg full`, `famcheck.py T`, `t1.py`.
+  - `crit.py lo hi`: produces data/r11/noncl_q2_crit_140000.txt.

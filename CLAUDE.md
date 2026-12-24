@@ -19,7 +19,8 @@ Collaborator: Pavlo Yatsyna (Charles University). Read docs in this order before
 → `docs/15_R7.md` (R7: sharp per-face lemma ⇒ S ≤ 4s, attained; degree d; cubic min traces: t₃ ≥ 100; Kitaoka)
 → `docs/16_R8.md` (R8: S ≤ 2s via p-rank lemma; t₃ = ∞ proved; growth of S under hypothesis (P); obstructions; prior art C34)
 → `docs/17_R9.md` (R9: matrix model, exact S for s = 1; degree-3 facet counts; S = κ□; non-classical bound; Thomas N_2; (P♮))
-→ `docs/18_R10.md` (R10: s = 2 model; Thomas two-facet sail, N_2 ≤ 134; class-group model over K(√−ρ); infinitely many S = κ□ = 4; sharp non-classical table).
+→ `docs/18_R10.md` (R10: s = 2 model; Thomas two-facet sail, N_2 ≤ 134; class-group model over K(√−ρ); infinitely many S = κ□ = 4; sharp non-classical table)
+→ `docs/19_R11.md` (R11: edge duality, S = 2s at s = 4; Thomas 10 ≤ sup N_2 ≤ 32; sporadic scheme proved; non-classical s = 1 exact; S_nc = 24 family).
 Data: `docs/07_data.md`. History: `docs/08_history.md`.
 
 ## Working standards (non-negotiable)
@@ -73,6 +74,8 @@ scripts/r9/              R9: matrix/ (s=1 exact S), facets/ (cubic sails), kappa
                          B ⊆ ½O), thomas/ (complete N_2 for Thomas fields); data in data/r9/
 scripts/r10/             R10: s2/ (s = 2 model), thomas_facets/ (two-facet proof, sympy), thomas_cg/ (K(√−ρ)
                          class-group model), sporadic/ (S = κ□ = 4 families, sympy), noncl/ (Q_E = 2 D4 model); data/r10/
+scripts/r11/             R11: edges/ (general edge model, any s), thomas/ (N_2 certificates, rectangle identity),
+                         sporadic/ (general-n scheme), noncl_s1/ (exact S_nc, s = 1), noncl_q2/ (D4 families); data/r11/
 legacy/real_quadratic_gram.py   Sage version (corrected) — reference only
 ```
 Tests: `python3 -m pytest -q -m "not slow"` (~30 s); `python3 -m pytest -q -m slow` (~15 min).

@@ -156,3 +156,15 @@ C38. **R8 §3, "composite D fails because Φ is not injective (C25)".** Mis-stat
 C39. **"Finiteness of sporadic S = κ□ = 4 is OPEN, data lean against it" (C36 / R9 §3).** Settled. There are infinitely many such fields, D_q = ((q−1)²q⁴−1)((q+1)²q⁴−1) (Theorem 18.7; PROVED modulo the IMPORTED Erdős–Hooley result).
 
 C40. **The non-classical table p(4) = 6, p(6) = 4 (Thm 17.11) and "at most 7 values seen at Q_E = 2" (R9 §4).** Neither is sharp. The true maxima are 3 at Q_E = 4 and Q_E = 6, and 12 at Q_E = 2, attained at D = 187 (Theorem 18.9–18.10).
+
+C41. **"Equality S = 2s only at s ≤ 2" (Cor. 16.2(c), C33).** False. S = 8 = 2s at s = 4 for D = 1393, 1705, 6285, 9430, 21073, 25955 (Theorem 19.2 data).
+
+C42. **"N₂ ≤ 8 for Thomas fields" (R10 §6 item 1) and "other det classes never exceed det ρ" (R10 §3).** REFUTED beyond a ≤ 9. N₂(K₁₄) ≥ 9 and N₂(K₃₄) ≥ 10, from unimodular non-free lattices of det class outside {1, ρ}. The proved bound is N₂ ≤ 32 (Theorem 19.4), replacing 134.
+
+C43. **The sporadic scheme "A ∈ {1, q² − 1}" (R10 §4).** Too narrow, and the conjecture was mis-stated. The proved condition is: B = (q² − 1)/A is a perfect square, or A = 1 and n ≥ 4 (Theorem 19.7). "D = 33 unexplained" is settled by Prop. 19.8.
+
+C44. **S_nc ≤ 3s + 43 / 3s + 68 (Cor. 17.13).** Not sharp. The bounds are 3s + 27 / 3s + 48 (Theorem 19.9).
+
+C45. **"S_nc ≤ 11 at s = 1; the edge symmetry forces 11 classes" (R9 §4).** False. S_nc = 12 at D = 362.
+
+C46. **Theorem 18.10's "c ∈ {1, ½}" and "half-unit condition" at Q_E = 2.** c = ½ never occurs, and validity is a pure congruence on (A, B) (Theorem 19.11).

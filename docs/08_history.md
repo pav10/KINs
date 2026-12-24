@@ -73,3 +73,8 @@
    - Exact class-group model over K(√−ρ): N₂ stays ≤ 8 (GRH, a ≤ 150).
    - Infinitely many S = κ□ = 4 fields.
    - Sharp non-classical per-edge table, with 12 values at Q_E = 2 (D = 187).
+20. R11: multi-agent round on R10 §6 (5 agents).
+   - Edge duality and vertex sharing; S = 2s at s = 4.
+   - Thomas N₂ ≤ 8 refuted (≥ 10), and the bound proved down to 32.
+   - Sporadic scheme proved for general n; D = 33 explained.
+   - Non-classical: exact s = 1 theory; S_nc = 12 at D = 362; S_nc = 24 on D = 100t² + 2.
