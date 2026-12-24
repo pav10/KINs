@@ -603,7 +603,7 @@ Setting: D ≡ 2, 3 (mod 4) squarefree, O = Z[√D].
 - **L18.3 PROVED (Thms 20.7–20.9, Prop. 20.10, Lemma 20.11, Prop. 20.12).** Two-value edges: norm formula H = GG′, tensor rigidity d_E ≡ α_E² mod μ_E, frame points in one fixed triangle; visibility alone cannot give o(s); packing bound s□(M) ≪ √(Δ log Δ)·n^{−1/4}.
   - REFUTED: "√d(v, w) below the sail for v, w on different edges".
   - CERTIFIED: m₂ ≤ 10 for 101 ≤ D ≤ 655. No sublinear bound (and none exists: L19.1).
-- **L18.4 PROVED (Thms 20.13–20.15; proofs docs/20a_thomas_proofs.txt).** Thomas fields: ≤ 8 targets per cone, Z-rank ≤ 4; type I ⇒ total ≤ 10; **N₂(K_a) ≤ 12**, so 10 ≤ sup N₂ ≤ 12.
+- **L18.4 PROVED (Thms 20.13–20.15; proofs docs/20a_thomas_proofs.txt).** Thomas fields: ≤ 8 targets per cone, Z-rank ≤ 4; type I ⇒ total ≤ 10; **N₂(K_a) ≤ 12**, so 10 ≤ sup N₂ ≤ 12. Independently refereed (docs/20_R12.md §3): no gap; ≈ 190 000 lattices as consistency check.
   - HEURISTIC: sup = 10 (gap: Diophantine rank condition in the surviving patterns).
 - **L18.5 PROVED (Thms 20.17–20.19).** Sporadic scheme settled: S = κ□ = 4 ⟺ B square or (A = 1, n ≥ 4); S = 2 for A ≥ 2, B non-square; S = 3 for A = 1, n = 3.
   - Gram-configuration criterion and exact test; CERTIFIED: for D < 20000, S = κ□ ⟺ κ□ ≤ 2 or D ∈ {33, 2145}; κ□ ∈ {3, 4}, D < 466000: only 33, 2145, 62985, 418285.
