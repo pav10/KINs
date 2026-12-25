@@ -40,3 +40,12 @@ def test_thm5_consistency():
     """Theorem 22.5 data: generic members give exactly s classes (a = 9)."""
     recs = _records(os.path.join(DATA, "thm5_check.jsonl"))
     assert len(recs) >= 20 and all(r["classes"] == r["s"] for r in recs)
+
+
+@pytest.mark.parametrize("a,best", [(5, 4), (7, 8)])
+def test_thomas_domino_pairs(a, best):
+    """Section 6: maximum of tau_0 + tau_1 over lattices containing a domino pair (complete N_2 is 6 and 8)."""
+    pytest.importorskip("numpy")
+    out = _run("thomas", "pairs_lat.py", str(a))
+    line = next(l for l in out.splitlines() if l.startswith(f"a {a} pairs"))
+    assert "skipped 0" in line and line.split("(total, cone0, cone1, #vec0, #vec1) (")[1].startswith(f"{best},")

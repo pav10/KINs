@@ -87,3 +87,4 @@
 23. R14: one agent + referee + coordinator check.
    - limsup S/s ≥ 1 proved (frame lattices of a run, mirror lemma).
    - S(K,2) = 2s certified at 16 periods up to s = 58; record S = 116.
+   - Thomas fields: domino-pair reduction gives N₂ ≤ 10 for a ≤ 46.

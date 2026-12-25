@@ -633,3 +633,4 @@ Setting: D ≡ 2, 3 (mod 4) squarefree, O = Z[√D].
 - **L20.5 CERTIFIED.** S(K,2) = 2s at s = 6, 8, 12, 14, 18, 20, 22, 28, 30, 32, 36, 42, 46, 52, 54, 58; record S = 116. Squarefree by proven-prime factorisation (referee).
 - Independently refereed (no gap; one overclaim downgraded: "> 3s/2 impossible for CRT families" is PROVED only for frame lattices, HEURISTIC beyond).
 - OPEN: limsup S/s = 2 (needs squarefree values on the sparse J = 1 family); 3/2 via non-unimodular lattices; odd s; c > 1; higher rank.
+- **L20.6 (Thomas, docs/22_R14.md §6).** Lemma P (N₂ ≥ 11 ⇒ a cone-0 domino pair exists) and Lemma Q: PROVED, not refereed. N₂(K_a) ≤ 10 for all good a ∈ [5, 46]: CERTIFIED, with a floating-point prefilter followed by exact verification. sup N₂ = 10: EMPIRICAL; the bound 10 ≤ sup N₂ ≤ 12 still stands for general a.

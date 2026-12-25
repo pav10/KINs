@@ -85,7 +85,7 @@ scripts/r12/             R12: s34/ (unimodular + one-value models, s = 3, 4), vi
                          checks), sporadic/ (frame classification, gramtest.py), noncl/ (s = 2 exact); data/r12/
 scripts/r13/             R13: runs/ (run lattice, unboundedness, records), referee/ (independent re-derivation),
                          frames/ (frame points, m_2 families); data/r13/
-scripts/r14/             R14: frames/ (frame lattices, unimodular S = 2s certificates), referee/; data/r14/
+scripts/r14/             R14: frames/ (frame lattices, unimodular S = 2s certificates), referee/, thomas/ (domino pairs, N_2 ≤ 10 for a ≤ 46); data/r14/
 legacy/real_quadratic_gram.py   Sage version (corrected) — reference only
 ```
 Tests: `python3 -m pytest -q -m "not slow"` (~30 s); `python3 -m pytest -q -m slow` (~15 min).
