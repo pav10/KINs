@@ -1,0 +1,228 @@
+R16/IN — structure of lattices with many values: planes, pencils, frame transfer.  Proofs.
+==========================================================================================
+Work dir: scripts/r16/planes   (scripts named below live there; they import
+/home/user/KINs/src and /home/user/KINs/scripts/r11/edges read-only).
+
+Notation (docs/19_R11.md, 20_R12.md, 21_R13.md).  K = Q(sqrt D), O = O_K, Delta = disc, sigma = conjugation, phi =
+golden ratio.  Edges E of the sail of O^+ with Z-basis (alpha_E, mu_E) of O, Q_E = |N mu_E|, and the edge functional
+delta_E in O^v, totally positive, Tr(delta_E alpha_E) = 1, Tr(delta_E mu_E) = 0, N(delta_E) = Q_E/Delta
+(delta_E = -mu_E^sigma/sqrt(Delta), Lemma 21.0).  M is a classical totally positive binary O-lattice in V (dim_K V = 2),
+B its form, Q(x) = B(x,x), T_E(x,y) = Tr(delta_E B(x,y)) (Z-valued on M).  Indecomposable values on E are exactly the
+Q(x) with T_E(x) = 1 (L6.1).  A FRAME on E is a K-independent pair v1, v2 in M with T_E(v_i,v_j) = delta_ij; then
+B(v_i,v_j) = delta_ij alpha_E + X_ij mu_E with X in Sym_2(Z) (the kernel of Tr(delta_E .) on O is Z mu_E).
+Imported from the repo (PROVED there): Dress–Scharlau N(gamma) <= Delta/4 for indecomposable gamma (IMPORTED, as in
+L1.5); Thm 20.8(d): 0 < disc X < Delta/Q_E^2 for a non-scalar frame.  For u, w in O put <u,w> := (u w^sigma - u^sigma w)
+/sqrt(Delta) in Z (the determinant of coordinates in a Z-basis of O, up to sign).  For P in K (x) R = R^2 (embeddings
+sigma_1, sigma_2) N(P) := sigma_1(P) sigma_2(P).
+
+A RATIONAL PLANE of M is L = P ∩ M where P is a 2-dimensional Q-subspace of V with K·P = V (equivalently L is
+spanned over Z by two K-independent vectors, saturated in M).  Every pair of K-independent values spans one.
+
+----------------------------------------------------------------------------------------------------------------
+1. The pencil lemma and plane rigidity (PROVED)
+----------------------------------------------------------------------------------------------------------------
+Lemma 1 (pencil).  Let L be a rational plane, E any edge, F0 := T_E|L (positive definite, integral) and write
+B|L = alpha_E F0 + mu_E G0 (G0 integral: B(L,L) ⊆ O = Z alpha_E + Z mu_E).  For every totally positive tau in O^v,
+  T_tau|L = Tr(tau alpha_E) F0 + Tr(tau mu_E) G0.
+In particular, if L contains a frame on E with matrix X, then for every edge E′
+  T_{E′}|(Z v1 + Z v2) = p I + q X,   p = Tr(delta_{E′} alpha_E),  q = Tr(delta_{E′} mu_E)   (integers).
+Proof.  Tr(tau ·) is Q-linear and B(x,y) = alpha_E F0(x,y) + mu_E G0(x,y) with F0, G0 rational.  ∎
+(p, q) determine delta_{E′} (its values on the basis alpha_E, mu_E), hence E′.
+
+Lemma 2 (plane rigidity).  If v1, v2 is a frame on E and P = Q v1 + Q v2, then P ∩ M = Z v1 + Z v2.
+Proof.  L0 = Zv1 + Zv2 is T_E-unimodular, T_E is integral on M, so M = L0 ⊥ (L0^⊥ ∩ M) (orthogonal for T_E).  For
+x in P ∩ M write x = y + z (y in L0, z ⊥ L0); z = x - y lies in P and is T_E-orthogonal to P; T_E is positive definite
+on P, so z = 0.  ∎
+Consequence: every frame of M lying in P (on ANY edge) is a Z-basis of the same lattice L0.
+
+----------------------------------------------------------------------------------------------------------------
+2. Frame transfer inside one plane (PROVED) — the "rational" half of question (1)
+----------------------------------------------------------------------------------------------------------------
+Theorem 3.  Let v1, v2 be a frame on E with Gram alpha I + mu X (alpha = alpha_E, mu = mu_E), A = tr X, B = det X,
+DD := A^2 - 4B (> 0 for non-scalar X), lambda± the eigenvalues, Z[lambda] the order of discriminant DD.  For an edge
+E′ put zeta := p + q lambda+ in Z[lambda], zeta′ := p + q lambda-, with (p, q) as in Lemma 1.  Then:
+ (a) zeta, zeta′ > 0 always (T_{E′} is positive definite on L0), and N(zeta) = zeta zeta′ = det T_{E′}|L0 in Z_{>=1}.
+ (b) M has a frame on E′ inside P = Qv1 + Qv2  <=>  L0 has a T_{E′}-orthonormal basis  <=>  zeta is a totally
+     positive unit of norm 1 of Z[lambda].
+ (c) In that case the frame on E′ is (w1, w2) = T (v1, v2) with T in GL_2(Z), T^T T = zeta(X) := pI + qX, its matrix
+     X′ satisfies Z[lambda′] = Z[lambda], so disc X′ = DD: the discriminant DD and the order Z[lambda] are invariants of
+     the plane.  lambda′ = (x2 + y2 lambda) zeta′ where alpha = x1 alpha_{E′} + x2 mu_{E′}, mu = y1 alpha_{E′} + y2 mu_{E′}.
+ (d) Theorem C (docs/23c §3, block propagation) and the run/frame lattices (Thms 21.1, 22.4) are exactly the case
+     T in Z[X] (zeta = w^2 with w in Z[lambda]^x, T = w(X)); Theorem 3 shows that every rational frame transfer is of the
+     form T^T T = zeta(X), zeta a totally positive unit — T need not lie in Z[X] when zeta is not a square in Z[lambda]^x.
+ (e) If DD is a perfect square then no edge E′ ≠ E carries a frame inside P.
+Proof.  (a) T_{E′}|L0 = pI + qX (Lemma 1) has eigenvalues zeta, zeta′.  (b) The first equivalence is Lemma 2 applied
+at E′.  An integral positive definite binary form of determinant 1 is equivalent to I (reduction: a <= c, |2b| <= a,
+ac - b^2 = 1 force a = c = 1, b = 0), so L0 has a T_{E′}-orthonormal basis iff det(pI + qX) = N(zeta) = 1; an element of
+norm 1 of the order Z[lambda] is a unit; positivity is (a).  (c) With T^T (pI+qX) T = I, the Gram of w is
+T^T(alpha I + mu X)T = alpha_{E′} T^T F′ T + mu_{E′} T^T G′ T, F′ = x1 I + y1 X (= pI + qX), G′ = x2 I + y2 X, so
+X′ = T^T G′ T is conjugate to F′^{-1}G′, with eigenvalue (x2 + y2 lambda)/(x1 + y1 lambda) = (x2 + y2 lambda) zeta′ in
+Z[lambda]; by symmetry (E′ as base) Z[lambda] ⊆ Z[lambda′], so the orders and their discriminants agree.  (d) If T = w(X)
+then T^T T = w(X)^2; conversely T^T T = zeta(X) = w(X)^T w(X) gives T w(X)^{-1} in O_2(Z).  (e) If DD is a square,
+lambda± are rational integers and zeta, zeta′ positive integers with product 1, so zeta = zeta′ = 1, q(lambda+ - lambda-)
+= 0, q = 0, p = 1: delta_{E′} = delta_E.  ∎
+
+Corollary 4 (window; PROVED).  In the situation of Theorem 3 with DD not a square, let eta_DD > 1 generate the totally
+positive norm-1 units of Z[lambda].  The number of edges E′ of the WHOLE sail (all edges, not modulo units) on which M
+has a frame inside P is at most
+   1 + log( Delta / (4 sqrt(N(d_E))) ) / log eta_DD,      d_E = det(alpha I + mu X) in O,
+and log eta_DD >= log((sqrt(DD + 4) + sqrt DD)/2) >= max(2 log phi, (1/2) log DD).  Hence <= 1 + 1.039 log(Delta/4).
+Proof.  Let Λ± := alpha + lambda± mu in K (x) R; positivity of alpha I + mu X at both places says Λ± >> 0, and
+Λ+ Λ- = d_E.  zeta = Tr(delta′ Λ+) = sigma_1(delta′)sigma_1(Λ+) + sigma_2(delta′)sigma_2(Λ+) >= 2 sqrt(N(delta′) N(Λ+))
+>= 2 sqrt(N(Λ+)/Delta) (N(delta′) = Q_{E′}/Delta >= 1/Delta), and likewise zeta′ >= 2 sqrt(N(Λ-)/Delta).  On a frame edge
+zeta′ = 1/zeta, so zeta lies in [2 sqrt(N Λ+/Delta), sqrt(Delta)/(2 sqrt(N Λ-))], an interval of logarithmic length
+log(Delta/(4 sqrt(N(d_E)))).  Distinct edges give distinct (p, q), hence distinct zeta = eta_DD^k (lambda irrational).
+Units: zeta = (x + y sqrt DD)/2 with x^2 - DD y^2 = 4, x > 0 (total positivity), y >= 1 for zeta > 1.  ∎
+Remark.  This is a general form of the ceilings of docs/23c (Lemma B, B′, Cor. B1, Lemma 23.8): every propagation of
+ONE frame through a CF (runs, Theorem C stretches, Theorem D) stays in one plane (T rational), hence visits <= 1 + 1.04
+log(Delta/4) edges.  For runs (X = [[0,1],[1,a]], DD = a^2 + 4, eta = rho_a^2) the bound is 1 + log(Delta/4)/(2 log rho_a);
+Lemma B is sharper by a factor 2 for runs, Corollary 4 holds for every frame plane.
+
+----------------------------------------------------------------------------------------------------------------
+3. All values in one plane form a continued-fraction chain (PROVED) — the inverse structure
+----------------------------------------------------------------------------------------------------------------
+Setting.  L a rational plane, F0, G0 as in Lemma 1 for some reference edge E.  F0 > 0, so there is a real basis
+(e+, e-) of L (x) R, F0-orthonormal, with G0 e± = lambda± F0 e±.  Coordinates x = y+ e+ + y- e-.  Then
+   Q(x) = Λ+ y+^2 + Λ- y-^2,  Λ± := alpha_E + lambda± mu_E >> 0 in K (x) R,     T_{E′}(x) = zeta+ y+^2 + zeta- y-^2,
+zeta± = Tr(delta_{E′} Λ±) > 0.  Define R_L(x) := <B(x,f1), B(x,f2)> for a Z-basis f1, f2 of L.  This is an integral
+binary quadratic form, independent of the basis and of E up to sign; DD_L := disc R_L and d_L := det Gram_K(f1,f2) in O.
+Computation (expand B = alpha F0 + mu G0; <alpha, mu> = ±1):
+   R_L(x) = ± det[F0 x, G0 x],  |R_L(x)| = sqrt(DD_L/det F0) |y+ y-|,  DD_L = (lambda+ - lambda-)^2 det(F0)^2,
+   N(d_L) = det(F0)^2 N(Λ+) N(Λ-).
+Call L non-split if DD_L is not a square (equivalently: no point of L on the eigenlines; equivalently R_L is anisotropic
+over Q).  For a frame plane (Theorem 3), F0 = I, G0 = X, DD_L = DD, d_L = d_E.
+
+Lemma 5 (values are strict relative minima).  Let L be non-split and x in L with Q(x) indecomposable, Q(x) on E′.
+If x′ in L \ {0} has |y±(x′)| <= |y±(x)|, then x′ = ±x.
+Proof.  T_{E′}(x′) = zeta+ y+(x′)^2 + zeta- y-(x′)^2 <= T_{E′}(x) = 1, and T_{E′}(x′) is a positive integer, so equality
+holds termwise: x′ in {±x, ±x~} with x~ = y+ e+ - y- e-.  If x~ were in L then x + x~ = 2y+ e+ in L would lie on an
+eigenline: impossible.  ∎
+
+Lemma 6 (growth along relative minima; PROVED).  Let L ⊂ R^2 be a lattice with no nonzero point on the axes, and
+m_k (k in Z) its strict relative minima ordered by |first coordinate| (so |second coordinate| decreases).  Normalise
+m_k = (x_k, ±y_k), x_k, y_k > 0.  Then (i) the open box |z1| < x_{k+1}, |z2| < y_k contains no nonzero point of L;
+(ii) the second coordinates of m_k, m_{k+1} have opposite signs; (iii) x_{k+2} >= x_{k+1} + x_k and y_k >= y_{k+1} +
+y_{k+2}; (iv) (m_k, m_{k+1}) is a Z-basis of L and m_{k+2} = a_k m_{k+1} + m_k with a_k in Z_{>=1}.
+Proof.  (i) A nonzero point z in the box yields a strict relative minimum m with |m1| <= |z1|, |m2| <= |z2| (minimise
+|·1| then |·2| over the closed box of z; uniqueness up to sign as in Lemma 5 since no axis points).  |m1| < x_{k+1}
+forces m = ±m_i, i <= k, so |m2| >= y_k > |z2|: contradiction.  (ii) If the signs agreed, m_{k+1} - m_k would be a
+nonzero point of the box (i).  (iii) With m_k = (x0, y0), m_{k+1} = (x1, -y1), m_{k+2} = (x2, y2): z = m_{k+2} - m_k
+has |z1| = x2 - x0 < x2 and |z2| = y0 - y2 < y0; by (i) for the pair (k+1, k+2), y0 - y2 >= y1; by (i) for the pair
+(k, k+1), x2 - x0 >= x1.  (iv) Every coset of Z m_k + Z m_{k+1} meets {s m_k + t m_{k+1} : |s|, |t| <= 1/2}, which lies in
+the box (i); so the index is 1.  Both (m_k, m_{k+1}) and (m_{k+1}, m_{k+2}) are bases with determinants x0 y1 + x1 y0 and
+x1 y2 + x2 y1 of equal absolute value; solving gives m_{k+2} = a m_{k+1} + m_k, a = (x2 y0 - y2 x0)/(x0 y1 + x1 y0) > 0.  ∎
+
+Theorem 7 (one-plane bound; PROVED).  Let L be a non-split rational plane of M.  The vectors x in L (mod ±) with Q(x)
+indecomposable are strict relative minima of L in the eigen-coordinates, they occur along the minima chain in
+SAIL ORDER, all inside the sail sector between the directions of Λ- and Λ+, and their number j satisfies
+   j <= 2 + log( sqrt(Delta · DD_L) / (2 N(d_L)^{1/4}) ) / log phi          (index-free: DD_L and N(d_L)^{1/2} scale alike).
+For a frame plane (L contains a frame on E): j <= 2 + log(Delta/(2 Q_E N(d_E)^{1/4}))/log phi <= 2 + 2.078 ln Delta - 1.44.
+Proof.  Lemma 5 gives minimality.  Order by |y+|: x_1, ..., x_j = m_a, ..., m_b with b - a >= j - 1; Lemma 6(iii) gives
+|y+(x_j)| >= F_{b-a+1} |y+(x_1)| >= phi^{j-2} |y+(x_1)|.  Upper end: sigma_i(Q(x)) >= sigma_i(Λ+) y+^2, so N(Λ+) y+^4 <=
+N(Q(x)) <= Delta/4 (Dress–Scharlau).  Lower end: R_L(x) is a nonzero integer (non-split), so |y+ y-| >= sqrt(det F0/DD_L),
+and |y-| <= (Delta/(4 N(Λ-)))^{1/4}.  So phi^{j-2} <= (Delta/4)^{1/2} (N(Λ+)N(Λ-))^{-1/4} sqrt(DD_L/det F0)
+= sqrt(Delta DD_L)/(2 N(d_L)^{1/4}).  Sail order: sigma_1 Q(x)/sigma_2 Q(x) = (a1 r + b1)/(a2 r + b2), r = y+^2/y-^2,
+a_i = sigma_i Λ+, b_i = sigma_i Λ-, is strictly monotone in r (a1 b2 ≠ a2 b1 since Λ+/Λ- is not real-proportional...
+i.e. Λ+ and Λ- are not R-proportional because lambda+ ≠ lambda- and (alpha, mu) is R-independent), and r increases strictly
+along the chain; r -> 0, ∞ give the directions of Λ-, Λ+.  Frame planes: DD < Delta/Q_E^2 (Thm 20.8(d)).  ∎
+
+Corollary 8 (inverse structure; PROVED).  (a) Every set of values of M lying in one non-split plane L is a subset of
+the chain m_{k+2} = a_k m_{k+1} + m_k of relative minima of L (Lemma 6(iv)); the sequence (a_k) is periodic, because
+the units g of the order {g in Q[F0^{-1}G0] : gL = L} act on L by (y+, y-) -> (g+ y+, g- y-), map boxes to boxes and
+hence shift the chain (classically (a_k) is the continued fraction of the eigen-slope, i.e. the cycle of R_L:
+IMPORTED, Voronoi/Klein, not needed).  Run lattices realise chains with a_k = bc (Thm 21.1: v_{j+2} = bc v_{j+1} + v_j,
+all v_j in the plane Z e1 + Z e2); frame lattices and Theorem D are chains in frame planes.  "Constant-shape propagation" is therefore not a
+special mechanism: it is what every 3-value plane looks like.
+(b) Consequently, for any family 𝓛 of non-split planes covering a set V′ of value vectors (one per class),
+   #classes(V′) <= Σ_{L in 𝓛} (2 + log(sqrt(Delta DD_L)/(2 N(d_L)^{1/4}))/log phi).
+With 𝓛 = the frame planes: the two-value edges of M whose frames lie in k planes carry <= 2k (1 + 1.04 log(Delta/4))
+values (Corollary 4).  The general "s□ <= C·(#stretches) + Σ lengths" holds with stretches = planes with >= 3 values,
+length <= 2.08 ln Delta + log(DD_L)/(2 log phi) + O(1), and the remainder = values in no 3-value plane.
+(c) The remainder is NOT small in general: CERTIFIED (r3planes.py, exact) for the stored R3 certificate lattices
+p = 691, 5419, 12511, 98179, 294319, 636931, 814531, 7956859 (20, 28, 36, 52, 56, 60, 64, 76 classes; r3planes.log): for the stored class
+representatives v_1..v_n, no v_l lies in Q v_i + Q eta^k v_j after rescaling by any units (test: the K-coefficients of
+v_l in the basis v_i, v_j must both lie in Q^x O^x ∪ {0}); i.e. every plane through two represented classes contains
+no third one.  So the R3 growth is entirely "pairwise generic": it
+cannot be explained by runs, stretches or any chain mechanism, and an upper bound for S in terms of D must control
+configurations of values in general position (genus arithmetic, docs/23c §5).
+
+Lemma 9 (lines; PROVED).  Values Q(x), x in M ∩ K y (a K-line), lie in one square class (Q(c y) = c^2 Q(y)).
+Corollary 9′ (PROVED).  If frames on several edges have diagonal matrices X′ = diag(x1′, x2′), x1′ ≠ x2′, and pairwise
+commuting operators (one split frame algebra, §4), then their vectors lie on the two common eigenlines, so they carry at
+most 2 square classes in total, however many edges are involved.  This explains the R13 EMPIRICAL observation
+"lattices with m_2 >= 14 have s□ = 2" wherever the frames are orthogonal with common lines (the D_m family,
+docs/21_R13.md §6, is built from <alpha_0> ⊥ <alpha_0 + mu_0>): CERTIFIED that every split group with all frames
+diagonal carries <= 2 classes for D <= 600 (classdetail.py, field sp_ncl).
+
+----------------------------------------------------------------------------------------------------------------
+4. Frame algebras (EMPIRICAL / CERTIFIED) — the "irrational" half of question (1)
+----------------------------------------------------------------------------------------------------------------
+A frame on E defines the B-self-adjoint operator phi_E of V (matrix X in the frame basis, extended K-linearly) and the
+commutative algebra K[phi_E] ⊂ End_K V (a quadratic étale K-algebra K(sqrt DD) or K x K).  Two frames lie in one plane
+=> same algebra (Thm 3(c)); the converse fails (D = 1705: one split algebra, 4 frame edges, 4 planes mod units; the
+transfers are diag(c, 1) and antidiagonal with c = (-43 + sqrt 1705)/12, a non-integral norm-1 element).
+CERTIFIED (algebras.py / classdetail.py: complete edge model = all classical binary lattices with a two-value edge,
+every squarefree D <= 600; files alg_2_400.jsonl, cd_2_600.jsonl; frames with distinct values, non-unit edges):
+the frames of one lattice generate at most 2 frame algebras for every D <= 600 except D = 571 (s = 42), where one
+lattice has 3 algebras (discriminants 149, 36 (split, orthogonal frame), 269), each carrying a single edge.  So
+"<= 2 algebras" is REFUTED; two algebras are common (D = 129, 139, 177, 201, 209, ...; not orthogonal in the space of
+traceless self-adjoint operators, twoalg.py).  Non-split algebras met <= 4 planes mod units and <= 8 edges (D <= 600);
+split groups with all frames diagonal carried <= 2 classes (Cor 9′).  On unit edges (s odd) frames are not unique
+(Cor 16.2(a)) and more algebras occur (excluded above).
+OPEN (precise targets): (F) the number of frame algebras of M is O(log Delta) (or bounded by a function of the number
+of planes meeting >= 2 edges); (F′) a non-split algebra meets O(1) planes modulo units.  (F)+(F′)+Corollary 4 would give
+m_2-contribution to s□ = O((log Delta)^2), and an O(1) bound in (F) would give O(log Delta).
+This is the precise form of the inverse theorem left open.
+
+----------------------------------------------------------------------------------------------------------------
+5. Questions (2), (3): status after this round
+----------------------------------------------------------------------------------------------------------------
+- PROVED (Cor. 4, Thm 7): any construction whose values lie in k planes with DD_L <= Delta^{O(1)} has
+  s□ <= k·(C log Delta).  So S >= (log D)^{1+δ} (if true) needs >= (log D)^δ planes, i.e. values in essentially
+  general position, as in the R3 lattices (Cor 8(c)).  The single-plane ceiling 2.08 ln Delta + O(1) covers ALL values
+  of a plane (one- and two-value edges), not only frame propagation.
+- OPEN: an upper bound better than 2s + 2 in terms of D; S >= (log D)^{1+δ}; average of S.  No proof was found for
+  either side; the obstruction is the pairwise-generic regime (the R3 lattices have no 3 coplanar classes), where only
+  genus arithmetic (bounds for max_c n(c), docs/16_R8.md §3) can decide.
+- Not computed: exact S distributions for D up to a few thousand (no lemma here would be tested by it).
+
+----------------------------------------------------------------------------------------------------------------
+6. Certificates / reproduce
+----------------------------------------------------------------------------------------------------------------
+cd scripts/r16/planes
+python3 planes.py 2 250        # Thm 3(b) checked on every pair of frames in a common strict plane (pencil_bad = 0)
+python3 planecheck.py 2 150    # Thm 7 bound vs exact counts on all edge-model lattices (unit multiples |k| <= 1); viol = 0
+python3 algebras.py range 2 400 > alg_2_400.jsonl    # <= 2 frame algebras on non-unit edges (~20 min)
+python3 classdetail.py range 2 600                   # per-algebra planes/edges/classes; split-diagonal groups <= 2 classes
+python3 r3planes.py /home/user/KINs/data/certificates/D12511_form.json   # max classes in one plane = 2 (likewise others)
+python3 detail.py 1705 0 "[[0,0],[0,1]]" "[[1,0],[0,6]]"                # the split example
+
+----------------------------------------------------------------------------------------------------------------
+7. Sharpness remarks
+----------------------------------------------------------------------------------------------------------------
+- Run lattices (data/r13/run_big.jsonl, a = b = 1, X = [[0,1],[1,1]], DD = 5): r = 15, D = 8.9·10^14, N(d) = 4:
+  r + 3 = 18 values in the plane Z e1 + Z e2; Thm 7 bound 37.3, Cor 4 bound 34.6 frame edges (r + 2 = 17 used).
+  r = 18, D = 7.2·10^16: 21 values per plane (40 classes = two planes, the second the eps-similitude image);
+  bounds 42.6 / 39.9.  So Thm 7 / Cor 4 are within a factor ~2 of the best plane chains known; Lemma B (docs/23c) is
+  sharp for runs but specific to them.
+- Small fields (planecheck.py, all edge-model lattices, D <= 149): max 4 values per non-split plane, max ratio
+  j/bound = 0.62, no violation.
+- Split planes (DD_L a square) are not covered by Thm 7; for frame planes Thm 3(e) gives one frame edge per plane,
+  and Cor 9′ covers orthogonal frames with common lines.
+
+-------------------------------------------------------------------------------------------------
+Referee corrections (independent referee, R16; scripts/r16/referee/planes; these take precedence)
+-------------------------------------------------------------------------------------------------
+- Thm 3(c): the identity is inverted. Read T^T T = zeta(X)^{-1} = (p + qA) I - q X; this holds on 650/650 frame
+  pairs. With this fix (d) holds as written, and Theorem C (docs/23c) is the case zeta^{-1} = w^2, T ∈ O_2(Z) w(X).
+  No example of T outside Z[X] within one plane is given.
+- Cor 8(a): the values are chain members but not necessarily consecutive ones, and (a_k) is periodic, not constant.
+  Cor 8(b): the proof gives 1.04 ln Delta + 1.04 ln D_L - 0.52 ln N(d_L) + O(1), i.e. half the stated Delta coefficient.
+- Cor 8(c) / the R3 claim: r3planes.py tests one stored representative per class, and only 5 of the 8 fields were
+  run. Five fields have more unit orbits of value vectors than classes. The referee's complete enumeration
+  (r3full.py, r3fast.py, t_r3j.py) over all vectors with T_E = 1, at all 8 fields, gives the same conclusion: at
+  most 2 classes per rational plane. CERTIFIED by that enumeration.
+- §5: the k-plane bound holds only for NON-SPLIT planes; split planes are not covered by any proof.
+- Cor 9': it bounds only the classes of the frame vectors, so as an explanation of "m2 large => s_sq = 2" it is
+  HEURISTIC.
+- All other items (Lemmas 1, 2, 5, 6, 9; Cor 4; Thm 7) are CORRECT.

@@ -136,3 +136,15 @@ Degree 3 (t_3 ≤ 3; enumerate T_δ vectors of norm ≤ 3), rank 3, Kitaoka conn
 - S ≥ 0.2597 log D infinitely often; the longest-run invariant is refuted as an upper bound.
 
 Next: odd s (2s + 2?), odd rank (unimodular ternary?), upper bounds in D, degree d ≥ 3.
+
+## R16 — DONE (docs/24_R16.md, ledger L22)
+- Rank 3: S(K,3) ≤ 2s + 20 when q < L (s even); limsup S(K,3)/s ≤ 2 along Reg = o(s log Δ).
+- Odd s: fixed shapes give ≤ 3(s+1)/2 off a Pell-sparse set; CM structure of unimodular lattices; still limsup ≥ 1/2.
+- Planes: ≤ 1.04 ln Δ + O(log 𝔇) values per non-split plane; the R3 records are pairwise generic.
+- Thomas: Lemma B (rest pairs only); (S1)/(S2) open.
+- Degree 3: N₂ ≥ 23 for one cubic field (unconditional); unbounded under (H).
+
+Next: prove (H) (narrow principality along the cubic family) or another route to unbounded N₂ in degree 3;
+odd s beyond 3s/2 (varying shapes); rank 3 over large-regulator fields; pairwise-generic values (genus arithmetic)
+for upper bounds in D; Thomas (S1).
+

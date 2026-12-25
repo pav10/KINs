@@ -8,8 +8,10 @@ Target theorem: decide whether S(K,2) := max_M s□(M) is bounded by an absolute
 constant, and if so prove it; if not, identify the governing invariant and growth rate.
 **Answer (R13–R15): unbounded, and limsup S/s = 2** (docs/23_R15.md): S = 2s for infinitely many K of every even
 period s ≥ 4; S ≤ 2s (+2) always. Lower-bound mechanism: frames along flanked runs or square-transfer stretches
-(the longest run does NOT bound S, C60). Open: odd s (limsup ≥ 1/2), upper bounds in terms of D.
-Rank r (d = 2): limsup S(K,r)/s = r for even r, r − 1 ≤ limsup ≤ r for odd r.
+(the longest run does NOT bound S, C60). Open: odd s (limsup ≥ 1/2; fixed shapes ≤ 3s/2 off Pell-sparse t, R16),
+upper bounds in terms of D (one non-split plane carries ≤ 1.04 ln Δ + O(log 𝔇) values; R3 records are pairwise generic).
+Rank r (d = 2): limsup S(K,r)/s = r for even r, r − 1 ≤ limsup ≤ r for odd r; S(K,3) ≤ 2s + 20 when q < L (s even).
+Degree 3: N₂(K) ≥ 23 for one totally real cubic field (CERTIFIED), so no uniform c(2,3) ≤ 22; unbounded under (H) (R16).
 Long-term: rank r, degree d — N_r(K) ≤ c(r,d)? (docs/01_problem.md).
 
 Collaborator: Pavlo Yatsyna (Charles University). Read docs in this order before work:
@@ -28,7 +30,8 @@ Collaborator: Pavlo Yatsyna (Charles University). Read docs in this order before
 → `docs/20_R12.md` (R12: S = 2s + 2 at s = 3, exact s = 4; two-value edges; Thomas sup N_2 ≤ 12; sporadic scheme settled; S_nc ≤ 3s + 17)
 → `docs/21_R13.md` (R13: **S(K,2) unbounded** — run lattices, S ≥ (s − 2)/4; records S ≥ s to s = 88; m_2 unbounded)
 → `docs/22_R14.md` (R14: **limsup S/s ≥ 1**; frame lattices; S = 2s at 16 periods up to 58, S = 116)
-→ `docs/23_R15.md` (R15: **limsup S/s = 2**; even rank r gives r·s; odd s ≥ 1/2; S ≥ 0.2597 log D).
+→ `docs/23_R15.md` (R15: **limsup S/s = 2**; even rank r gives r·s; odd s ≥ 1/2; S ≥ 0.2597 log D)
+→ `docs/24_R16.md` (R16: S(K,3) ≤ 2s + 20; odd-s Pell obstruction; plane bound; Thomas Lemma B; cubic N₂ ≥ 23).
 Data: `docs/07_data.md`. History: `docs/08_history.md`.
 
 ## Working standards (non-negotiable)
@@ -92,6 +95,9 @@ scripts/r14/             R14: frames/ (frame lattices, unimodular S = 2s certifi
 scripts/r15/             R15: limsup/ (unimodular overlattices), odd_c/ (odd s, c > 1), growth/ (S vs D), rank/ (rank r),
                          referee/, coordinator/ (ovchk.py, cchk.py), thomas/ (exact domino pairs, N_2 ≤ 10 for a ≤ 46);
                          data next to the scripts
+scripts/r16/             R16: ternary/ (Thue lemma, block bound), odd/ (CM structure, Pell obstruction), planes/ (frame
+                         transfer, plane chains), thomas/ (rest pairs, Lemma B), cubic/ (cubic run lattices), referee/
+                         (incl. referee/cubic/aud.py, mn.py: unconditional cubic certificates)
 legacy/real_quadratic_gram.py   Sage version (corrected) — reference only
 ```
 Tests: `python3 -m pytest -q -m "not slow"` (~30 s); `python3 -m pytest -q -m slow` (~15 min).

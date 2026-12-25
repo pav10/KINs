@@ -94,3 +94,9 @@
    - Odd s: limsup ≥ 1/2.
    - S ≥ 0.2597 log D infinitely often.
    - The longest-run invariant is refuted as an upper bound.
+25. R16: five agents, four referees.
+   - Rank 3: S(K,3) ≤ 2s + 20 when q < L (s even).
+   - Odd s: fixed shapes are capped at 3(s+1)/2 off a Pell-sparse set; CM structure of unimodular lattices.
+   - Planes: ≤ 1.04 ln Δ + O(log 𝔇) values per non-split plane; the R3 records are pairwise generic.
+   - Thomas: Lemma B.
+   - Degree 3: N₂ ≥ 23 for one totally real cubic field, unconditional (beyond the Thomas bound 12); unbounded under (H).

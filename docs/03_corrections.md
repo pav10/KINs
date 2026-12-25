@@ -203,3 +203,36 @@ C61. **Author claims corrected by the R15 referees.**
 - Rank r: two "collision" examples were script artefacts (non-unimodular sublattices); on the true overlattices they give 4s.
 
 C62. **R14 §6 certificate "N₂(K_a) ≤ 10 for a ≤ 46" (L20.6).** GAP: `scripts/r14/thomas/dom.py` never paired a domino with itself, so it omitted the "self-pairs" (w = −s_d(v)). It also used a floating-point prefilter. Both are fixed by the exact rerun `scripts/r15/thomas/domx.py`, which gives the same conclusion and maxima (docs/23_R15.md §6). In docs/22b, Cor. Q′ needs the witness ρd₀ for d₀.
+
+C63. **R16 rank-3 author claims (docs/24a).**
+- "Theorem 4.1 / Cor. 4.2 hold for s odd as well": GAP, odd s OPEN.
+- The lower bound 2s + 1 cites F1/D4 only (not D3 or Thm 22.5).
+- "s□ ≥ 2s + 2 forces orthogonally indecomposable" holds for s even; for s odd the threshold is 2s + 4.
+- The hypothesis u_max = Δ^{o(1)} in Cor. 4.2(c) is unnecessary (referee).
+
+C64. **R16 odd-period author claims (docs/24b).**
+- Cor. 2.3 needs Z[y] = O_K (not "D squarefree") and covers classical lattices only. Its constant depends on P, so
+  it does NOT give limsup_{s odd} S/s ≤ 3/2.
+- Prop. 4.1: an extra hypothesis is needed, and the count is a lower bound "≥ #distinct classes", not "≤ 4r + 8".
+- Lemma 3.1: "exactly 1/2" is proved only for O(1) blocks.
+- Lemma 4.2 is EMPIRICAL/HEURISTIC beyond Thm 2.2.
+
+C65. **R16 planes author claims (docs/24c).**
+- Thm 3: "TᵀT = ζ(X)" is wrong; it is TᵀT = ζ(X)⁻¹.
+- The R3 "pairwise generic" certificate (r3planes.py) tested one representative per class and only 5 of the 8 fields.
+  It is replaced by the referee's complete enumeration, which gives the same conclusion.
+- Cor. 8(b) overstates the Δ coefficient by a factor 2.
+- "Every 3-value plane is constant-shape propagation" overstates: the chain is periodic and the values need not be
+  consecutive.
+- The k-plane bound holds for non-split planes only.
+
+C66. **R15 Thomas wording "(2,2,2) configurations: 0" (docs/23_R15.md §6).** Read "no (2,2,2) configuration with
+three distinct domino data": `domx.triples()` never links a domino to itself. Such configurations have a repeated
+value, so N₂ is unaffected.
+
+C67. **R16 cubic author claims (docs/24e).**
+- The certificates for n ≥ 10⁶ were stated as certified, but rested on unexpanded PARI output, and "h = 1" is
+  GRH-conditional. Now unconditional (referee mn.py); h = 1 is not used.
+- Lemma 9 holds only for det X = −1.
+- Lemma 10's consequence is HEURISTIC.
+- The row "n = 202..210" is not certified.

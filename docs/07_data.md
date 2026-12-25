@@ -229,3 +229,36 @@ Both runs need cypari2 and the sails package (read-only; SAILS_PATH, default ../
 - **coordinator/**:
   - `ovchk.py D a i mX m`: overlattice via HNF, repo R1 evaluator;
   - `cchk.py D b c i m`: c > 1 frame lattice.
+
+## T. R16 (docs/24_R16.md), scripts in scripts/r16/ (each agent's data next to its scripts)
+- **ternary/**: `t2check.py X1 | X1+1 | X1+X2` (Theorem 2.1 Thue identities, D4 field D = 1735874858046);
+  `blocks.py D …` (block count of Thm 4.1); `cubtr.py` (Z[g]-stable unimodular ternaries, a dead end, s□ ≤ 1).
+- **odd/**:
+  - `cmchk.py`, `genchk.py`: CM structure and Cor 1.1;
+  - `pellchk.py`: Pell structure of F, 8863 frames;
+  - `ovodd.py`, `maxov2.py`: overlattices;
+  - `pell*.py`, `pscan*.py`, `k0.py`: Pell points;
+  - `scan.py`, `s5scan.py`, `qsamp.py`: odd-period S_uni data (`sc_*.jsonl`, `s5_*.jsonl`, `qs_*.jsonl`).
+- **planes/**:
+  - `planes.py Dmin Dmax`: Thm 3 frame pairs;
+  - `planecheck.py`: Thm 7 bound;
+  - `algebras.py`, `twoalg.py`, `classdetail.py`: frame algebras, D = 571;
+  - `r3planes.py`: superseded by the referee's complete enumeration.
+- **thomas/**:
+  - `runall.sh A…`: exact domx enumeration → `pairsx_A.json`;
+  - `cls.py A…`: self / family A / repeated value / rest;
+  - `restlat.py A`: overlattices of rest pairs, ≤ 2 s;
+  - `path2.py`, `pencil_check.py` (Lemma K).
+- **cubic/**:
+  - `cert2.py a t c1 c0 N0 COUNT`: fast certificate;
+  - `cert.py`: explicit G;
+  - `verify_beta.py`;
+  - `sailschk.py`: read-only sails cross-check, needs SAILS_PATH;
+  - frequency of (N): `narrow2.py`, `punit*.py`.
+- **referee/**:
+  - `ternary/`: duality and sail geometry;
+  - `odd/thm22.py SEED N`, `odd/cm*.py`, `odd/chain.py`;
+  - `planes/`: `r3full.py`, `r3fast.py`, `t_r3j.py` (complete R3 plane test), `t_frames.py`, `t_runs.py D`, `t_ov.py`;
+  - `cubic/aud.py n [Kmax]`: exact interval enumeration;
+  - `cubic/mn.py n…`: unconditional (M) and (N);
+  - `cubic/big.py`: n = 10⁹ + 6 (`big_1e9.txt`).

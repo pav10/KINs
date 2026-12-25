@@ -650,3 +650,32 @@ Setting: D ≡ 2, 3 (mod 4) squarefree, O = Z[√D].
   - N₂(K_a) ≤ 10 for good a ∈ [5, 46]: CERTIFIED exactly. This supersedes the L20.6 certificate, which omitted self-pairs.
   - Lemmas S, A, A′ and Cor. A″: PROVED.
   - sup N₂ = 10: EMPIRICAL. OPEN for a > 46.
+
+## L22 R16 (docs/24_R16.md; proofs docs/24a–24e; headline items independently refereed)
+- **L22.1 PROVED for s even (Thm 4.1, Cor. 4.2; c(3) = 10 IMPORTED from Bennett, not re-verified).**
+  - S(K,3) ≤ 2s + 20 whenever q < L.
+  - 2s + 1 ≤ S(K,3) ≤ 2s + 20 on all but finitely many members of each fixed-shape even-s family.
+  - limsup S(K,r)/s ≤ r − 1 for odd r along Reg = o(s log Δ); odd r ≥ 5 rests on Evertse / Bombieri–Schmidt.
+  - Decomposable ternary lattices: s□ ≤ S(K,2) + 1 (PROVED).
+  - OPEN: odd s (C63); a construction above 2s + 20.
+- **L22.2 PROVED (Thm 2.2, Cor. 2.3).** Fixed palindrome shape P (odd s, Z[y] = O_K): S(K_t,2) ≤ max(⌊3(s+1)/2⌋, s + 5)
+  outside O_P(log T) admissible t ≤ T. This is not a limsup bound.
+  - PROVED: CM structure of unimodular lattices (Thm 1: det ≡ d₁, never free for 1 < d₁ < D); Cor. 1.1; Prop. 4.3
+    (mod-8 obstruction).
+  - EMPIRICAL: s□ ≤ s + 5 at odd s ≥ 5 in all data.
+  - HEURISTIC/OPEN: limsup_{s odd} S/s ≥ 1.
+- **L22.3 PROVED (Thm 3 with TᵀT = ζ(X)⁻¹, Cor. 4, Thm 7, Cor. 8).** A non-split rational plane holds
+  ≤ 1.04 ln Δ + 1.04 ln 𝔇_L + O(1) values, in sail order on a periodic chain of relative minima; for frame planes
+  ≤ 2.08 ln Δ.
+  - CERTIFIED (complete enumeration by the referee): the 8 R3 records have ≤ 2 classes per rational plane.
+  - REFUTED: ≤ 2 frame algebras per lattice (D = 571 has 3).
+  - OPEN: split planes; (F), (F′); any upper bound in D.
+- **L22.4 (Thomas).** Lemma B / Cor. B′: PROVED and refereed (family A and self-pairs drop out). Lemmas K, Z: PROVED,
+  not refereed. CERTIFIED (consistency): rest-pair overlattices reproduce the R15 maxima for good a ≤ 43.
+  OPEN: (S1) ⇒ N₂ ≤ 11; (S2) ⇒ N₂ ≤ 10.
+- **L22.5 CERTIFIED, unconditional: sup over totally real cubic K of N₂(K) ≥ 23** (n = 10⁹ + 6,
+  d_K ≈ 5.0·10³⁶; also 19, 16, 14, 11 at smaller n).
+  - Thm 6 (cubic run lattice): PROVED.
+  - N₂ unbounded in degree 3, N₂ ≫ log d_K: PROVED conditional on (H). (H) is EMPIRICAL and contains a
+    C55-type squarefree input.
+  - OPEN: any upper bound in terms of d_K.
