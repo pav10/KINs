@@ -224,6 +224,7 @@ Both runs need cypari2 and the sails package (read-only; SAILS_PATH, default ../
   - `tern.py`: rank-r exact enumerator;
   - `t_ovsum.py U a r n [one]`: rank-4 and rank-5 overlattice sums;
   - `t_rank4.py`, `t_sum.py`, `search3frame.py`, `t_nb.py`.
+- **thomas/**: `pairs_latx.py A` (exact domino pairs, self-pairs included, plus overlattices; about 1 s at a = 5, up to about 15 CPU-min at a = 46), `cmp.py` (exact vs float pair sets), `lemP_check.py`, `lemU_check.py`; logs/plx_A.log.
 - **referee/{limsup,odd_c,growth,rank}/**: independent re-derivations and re-certifications.
 - **coordinator/**:
   - `ovchk.py D a i mX m`: overlattice via HNF, repo R1 evaluator;

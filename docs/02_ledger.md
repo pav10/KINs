@@ -645,3 +645,8 @@ Setting: D ≡ 2, 3 (mod 4) squarefree, O = Z[√D].
   - A run has length r ≤ 1 + log(6Δ)/(4 log φ), so one stretch gives at most ≈ 1.04 ln Δ + O(1) values.
   - Frames also propagate along square-transfer blocks, giving S ≥ s/3 with no flanked constant run, so S is not bounded by any function of the longest flanked constant run.
   - HEURISTIC: S = (log Δ)^{O(1)}. OPEN: any upper bound better than 2s + 2 in terms of D.
+- **L21.6 (Thomas, docs/23_R15.md §6).**
+  - Lemmas P, Q, U: PROVED and refereed. Cor. Q′: PROVED, with the witness fix.
+  - N₂(K_a) ≤ 10 for good a ∈ [5, 46]: CERTIFIED exactly. This supersedes the L20.6 certificate, which omitted self-pairs.
+  - Lemmas S, A, A′ and Cor. A″: PROVED.
+  - sup N₂ = 10: EMPIRICAL. OPEN for a > 46.

@@ -90,7 +90,8 @@ scripts/r13/             R13: runs/ (run lattice, unboundedness, records), refer
                          frames/ (frame points, m_2 families); data/r13/
 scripts/r14/             R14: frames/ (frame lattices, unimodular S = 2s certificates), referee/, thomas/ (domino pairs, N_2 ≤ 10 for a ≤ 46); data/r14/
 scripts/r15/             R15: limsup/ (unimodular overlattices), odd_c/ (odd s, c > 1), growth/ (S vs D), rank/ (rank r),
-                         referee/, coordinator/ (ovchk.py, cchk.py); data next to the scripts
+                         referee/, coordinator/ (ovchk.py, cchk.py), thomas/ (exact domino pairs, N_2 ≤ 10 for a ≤ 46);
+                         data next to the scripts
 legacy/real_quadratic_gram.py   Sage version (corrected) — reference only
 ```
 Tests: `python3 -m pytest -q -m "not slow"` (~30 s); `python3 -m pytest -q -m slow` (~15 min).

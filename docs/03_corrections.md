@@ -201,3 +201,5 @@ C61. **Author claims corrected by the R15 referees.**
 - Growth: the ceiling "0.71 ln Δ for run constructions" is wrong; the correct ceiling is ≈ 1.04 ln Δ + O(1), and the R13 records reach 1.035. The constant is "every c < 0.2597", not "c = 0.2598".
 - c > 1 certificates: 87 lattices with S = 2s, not 93; six give 2s − 2.
 - Rank r: two "collision" examples were script artefacts (non-unimodular sublattices); on the true overlattices they give 4s.
+
+C62. **R14 §6 certificate "N₂(K_a) ≤ 10 for a ≤ 46" (L20.6).** GAP: `scripts/r14/thomas/dom.py` never paired a domino with itself, so it omitted the "self-pairs" (w = −s_d(v)). It also used a floating-point prefilter. Both are fixed by the exact rerun `scripts/r15/thomas/domx.py`, which gives the same conclusion and maxima (docs/23_R15.md §6). In docs/22b, Cor. Q′ needs the witness ρd₀ for d₀.

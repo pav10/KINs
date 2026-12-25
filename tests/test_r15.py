@@ -48,3 +48,13 @@ def test_rank4_overlattice_sum():
     pytest.importorskip("cypari2")
     r = json.loads(_run("rank", "t_ovsum.py", "30", "29", "1", "1").strip().split("\n")[-1])
     assert r["s"] == 6 and r["rank"] == 4 and r["classes"] == 24 and r["per"] == [4] * 6
+
+
+@pytest.mark.parametrize("a,pairs,best", [(5, 16, 4), (7, 34, 8)])
+def test_thomas_exact_pairs(a, pairs, best):
+    """Section 6: exact domino-pair enumeration (self-pairs included); max tau_0 + tau_1 as in R14."""
+    pytest.importorskip("numpy"); pytest.importorskip("cypari2")
+    out = _run("thomas", "pairs_latx.py", str(a))
+    line = next(l for l in out.splitlines() if l.startswith(f"a {a} pairs"))
+    assert f"pairs {pairs} " in line and "skipped 0" in line
+    assert line.split("(total, cone0, cone1, #vec0, #vec1) (")[1].startswith(f"{best},")
