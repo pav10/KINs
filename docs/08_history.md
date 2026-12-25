@@ -84,3 +84,6 @@
 22. R13: follow-up agents and two referee agents.
    - **S(K,2) is unbounded** (run lattices; S ≥ (s − 2)/4); record S ≥ 88; S = 2s infinitely often at s = 4.
    - Two-value edges unbounded; "few frame points" refuted.
+23. R14: one agent + referee + coordinator check.
+   - limsup S/s ≥ 1 proved (frame lattices of a run, mirror lemma).
+   - S(K,2) = 2s certified at 16 periods up to s = 58; record S = 116.

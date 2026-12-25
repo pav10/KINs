@@ -186,3 +186,9 @@ C53. **"√d(v, w) lies below the sail for vectors on different edges."** False 
 C54. **Sporadic scheme "S = κ□ = 4 iff B square or (A = 1, n ≥ 4)" was EMPIRICAL in R11 §3.** Now PROVED (Theorem 20.18). The frame-level route via determinant classes is unnecessary: three classes force m² = B.
 
 C55. **Theorem 21.5's certificates.** D = 160881, 811921 are instances of the conclusion (class conditions hold) but not of the squarefree hypothesis; and the import is Hooley-type density for cubic factors, not Erdős 1953.
+
+C56. **"S = 2s not found for any s ≥ 5" and the "best S per period" table (docs/21_R13.md §5).** Superseded: S(K,2) = 2s at sixteen periods from 6 to 58 (docs/22_R14.md §5). The R13 table recorded lower bounds from incomplete scans.
+
+C57. **"Mirror vertices have equal norms, so norm arguments give only ⌈(r+1)/2⌉ classes" (Theorem 21.3 remark).** The limitation is removed by ε ≡ ht + 2g + 2 mod squares (Lemma 22.2): all r + 3 run values are in distinct classes generically (Cor. 22.6), and limsup S/s ≥ 1 (Theorem 22.5).
+
+C58. **R13 EMPIRICAL items "N(det M) is a square", "unimodular first member iff 3 | r except r ≡ 3 mod 12", "frames on all edges".** Now PROVED (Prop. 22.7).

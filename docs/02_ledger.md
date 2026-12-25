@@ -190,7 +190,7 @@ constructions suggest sup_K T(K) = ∞, which would make s_u non-uniform already
 EMPIRICAL support that square classes contain several unit orbits: κ□ < 2ι for D = 19 (10 < 14),
 D = 31 (12 < 16) with N(ε) = +1.
 
-**L5.2 SETTLED (R13, L19.1): S(K,2) is UNBOUNDED — PROVED unconditionally (Theorem 21.3: S ≥ (s − 2)/4 on explicit families; S ≤ 2s (+2) by R8). What remains OPEN is limsup S/s ∈ [1/4, 2] and the growth against D. Original entry — central dichotomy [R8: S ≤ 2s (+2) PROVED; growth PROVED under (P), L14.4] (reformulated after L6.3; sub-question (i) settled by L7.4).**
+**L5.2 SETTLED (R13, L19.1): S(K,2) is UNBOUNDED — PROVED unconditionally (Theorem 21.3: S ≥ (s − 2)/4 on explicit families; S ≤ 2s (+2) by R8). R14 (L20): limsup S/s ≥ 1 PROVED and S = 2s CERTIFIED at 16 periods up to s = 58. What remains OPEN is limsup S/s ∈ [1, 2] and the growth against D. Original entry — central dichotomy [R8: S ≤ 2s (+2) PROVED; growth PROVED under (P), L14.4] (reformulated after L6.3; sub-question (i) settled by L7.4).**
 Is S(K,2) bounded, or ≍ s? (Exact values: L7.2, 09_R1_complete.md.)
 The earlier "faces-touched lemma" (one lattice meets O(1) edges) is contradicted by data:
 extremal lattices meet all or almost all edges of a period (L6.3). What stays small is the number
@@ -624,3 +624,12 @@ Setting: D ≡ 2, 3 (mod 4) squarefree, O = Z[√D].
 - **L19.5 PROVED (Thm 21.7, Lemma 21.8, Prop. 21.9).** Frame-point identity 4d_Eμ_E′² = (T_E ± √Δ)² − 𝔇_EQ_E²; common-divisor mechanism; ≤ 2log₂Δ + 2 − log₂n − 2log₂N𝔣 edges per index ideal.
   - REFUTED: "few frame points per lattice"; "m₂ ≤ 2log₂Δ + 2 − log₂n" (D = 7081: m₂ = 28).
   - CERTIFIED: m₂ = s = 2m + 2 for D = (2^m + 1)(2^m + 9), 13 values of m ≤ 47. OPEN: m₂ ≪ Δ^ε.
+
+## L20 R14 — limsup S/s  (docs/22_R14.md; proofs docs/22a_limsup_proofs.txt)
+- **L20.1 PROVED (Lemmas 22.1–22.3).** Mirror lemma β_{n−1−i} = ±εσ(β_i); ε ≡ ht + 2g + 2 mod K^{×2}; norm forms of all sail points have a common root iff mirrors.
+- **L20.2 PROVED (Thm 22.4).** Frame lattices G_X = α₁I + μ₁X (tr X = a, det X = −1) on a run (a, a)^r with flanks U > a: frames on all r + 2 edges; interior X gives two interior values per edge.
+- **L20.3 PROVED (Thm 22.5, Cor. 22.6). limsup S/s ≥ 1**, unconditionally (S ≥ s for infinitely many K of each even period s ≥ 6). R13 run lattices: r + 3 distinct classes generically.
+- **L20.4 PROVED (Prop. 22.7).** N(det G_X) = J²; J = 1 ⇒ det = ε, ε-self-similar, two values on all s edges. Explains the R13 unimodular pattern.
+- **L20.5 CERTIFIED.** S(K,2) = 2s at s = 6, 8, 12, 14, 18, 20, 22, 28, 30, 32, 36, 42, 46, 52, 54, 58; record S = 116. Squarefree by proven-prime factorisation (referee).
+- Independently refereed (no gap; one overclaim downgraded: "> 3s/2 impossible for CRT families" is PROVED only for frame lattices, HEURISTIC beyond).
+- OPEN: limsup S/s = 2 (needs squarefree values on the sparse J = 1 family); 3/2 via non-unimodular lattices; odd s; c > 1; higher rank.

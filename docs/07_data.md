@@ -200,3 +200,8 @@ Both runs need cypari2 and the sails package (read-only; SAILS_PATH, default ../
   - Data: data/r13/run_211.jsonl (56 fields), run_big.jsonl (records), runvar.jsonl, uni_u3.jsonl.
 - **referee/**: independent re-derivation: `thmR.py` (4374 cases), `thmU.py`, `thmU2.py` (CRT construction end to end), `thmA*.py`, `cross.py`, `brute.py`.
 - **frames/**: `ident.py 2 200` (Thm 21.7), `lemma.py`, `famF2.py m…` (m₂ = s family), `uni.py out 1 D`, `xi.py`, `one.py`. Data: data/r13/frames_unimodular.jsonl, frames_fam2.jsonl.
+
+## R. R14 (docs/22_R14.md), scripts in scripts/r14/
+- **frames/**: `search2.py`, `search3.py` (unimodular frame lattices), `indep.py data/r14/unimodular_s2.jsonl data/r14/unimodular_s3.jsonl` (R1-free certificate, ≈ 1 min), `coordinator_check.py D a i m` (R1 evaluator on a field built from D), `t5.py`, `t8.py`, `t11.py`, `t12.py`, `t13.py` (checks of Prop. 22.7, Lemmas 22.1/22.3, family formulas).
+- **referee/**: `lem123.py`, `thm4.py`, `thm5.py` (CRT construction end to end), `cor7.py`, `prop10.py`, `senum.py`/`cert.py`/`batch.py` (own enumerator), `fac.py` (proven-prime factorisation of D).
+- Data: data/r14/unimodular_s2.jsonl, unimodular_s3.jsonl (19 lattices), thm5_check.jsonl.

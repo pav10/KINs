@@ -126,3 +126,5 @@ Degree 3 (t_3 ≤ 3; enumerate T_δ vectors of norm ≤ 3), rank 3, Kitaoka conn
 ## R12 — DONE (docs/20_R12.md, ledger L18): S = 2s + 2 at s = 3; exact S at s = 4; Thomas 10 ≤ sup N₂ ≤ 12; sporadic scheme settled; S_nc ≤ 3s + 17 (s odd), s = 2 exact.
 
 ## R13 — DONE (docs/21_R13.md, ledger L19): **S(K,2) is unbounded (PROVED)**: run lattices, S ≥ (s − 2)/4; records S ≥ s up to s = 88; S = 2s infinitely often at s = 4. Next: docs/21_R13.md §7 (limsup S/s; growth against D; rank r and degree d).
+
+## R14 — DONE (docs/22_R14.md, ledger L20): **limsup S/s ≥ 1 PROVED**; frame lattices; S = 2s CERTIFIED at 16 periods up to 58 (S = 116). Next: limsup = 2 (sparse squarefree problem), 3/2 via non-unimodular lattices, growth against D, rank r / degree d.

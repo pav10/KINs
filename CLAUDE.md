@@ -6,8 +6,8 @@ totally positive definite quadratic lattice can represent.
 **Step 1 (this repo): binary lattices over real quadratic fields K = Q(√D).**
 Target theorem: decide whether S(K,2) := max_M s□(M) is bounded by an absolute
 constant, and if so prove it; if not, identify the governing invariant and growth rate.
-**Answer (R13, docs/21_R13.md): unbounded.** (s − 2)/4 ≤ S on run families, S ≤ 2s (+2) always; the invariant is the
-longest flanked constant run of the continued fraction. Open: limsup S/s, growth against D.
+**Answer (R13–R14): unbounded.** limsup S/s ≥ 1 (docs/22_R14.md), S = 2s attained at 16 periods, S ≤ 2s (+2) always; the invariant is the
+longest flanked constant run of the continued fraction. Open: limsup S/s ∈ [1, 2], growth against D.
 Long-term: rank r, degree d — N_r(K) ≤ c(r,d)? (docs/01_problem.md).
 
 Collaborator: Pavlo Yatsyna (Charles University). Read docs in this order before work:
@@ -24,7 +24,8 @@ Collaborator: Pavlo Yatsyna (Charles University). Read docs in this order before
 → `docs/18_R10.md` (R10: s = 2 model; Thomas two-facet sail, N_2 ≤ 134; class-group model over K(√−ρ); infinitely many S = κ□ = 4; sharp non-classical table)
 → `docs/19_R11.md` (R11: edge duality, S = 2s at s = 4; Thomas 10 ≤ sup N_2 ≤ 32; sporadic scheme proved; non-classical s = 1 exact; S_nc = 24 family)
 → `docs/20_R12.md` (R12: S = 2s + 2 at s = 3, exact s = 4; two-value edges; Thomas sup N_2 ≤ 12; sporadic scheme settled; S_nc ≤ 3s + 17)
-→ `docs/21_R13.md` (R13: **S(K,2) unbounded** — run lattices, S ≥ (s − 2)/4; records S ≥ s to s = 88; m_2 unbounded).
+→ `docs/21_R13.md` (R13: **S(K,2) unbounded** — run lattices, S ≥ (s − 2)/4; records S ≥ s to s = 88; m_2 unbounded)
+→ `docs/22_R14.md` (R14: **limsup S/s ≥ 1**; frame lattices; S = 2s at 16 periods up to 58, S = 116).
 Data: `docs/07_data.md`. History: `docs/08_history.md`.
 
 ## Working standards (non-negotiable)
@@ -84,6 +85,7 @@ scripts/r12/             R12: s34/ (unimodular + one-value models, s = 3, 4), vi
                          checks), sporadic/ (frame classification, gramtest.py), noncl/ (s = 2 exact); data/r12/
 scripts/r13/             R13: runs/ (run lattice, unboundedness, records), referee/ (independent re-derivation),
                          frames/ (frame points, m_2 families); data/r13/
+scripts/r14/             R14: frames/ (frame lattices, unimodular S = 2s certificates), referee/; data/r14/
 legacy/real_quadratic_gram.py   Sage version (corrected) — reference only
 ```
 Tests: `python3 -m pytest -q -m "not slow"` (~30 s); `python3 -m pytest -q -m slow` (~15 min).
