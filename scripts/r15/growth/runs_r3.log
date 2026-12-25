@@ -1,0 +1,14 @@
+19 s= 6 nu*= 6 r_max<= 1 ln(4p)=4.33 nu*/ln4p=1.39 max quotient 3
+43 s= 10 nu*= 8 r_max<= 1 ln(4p)=5.15 nu*/ln4p=1.55 max quotient 5
+163 s= 18 nu*= 12 r_max<= 1 ln(4p)=6.48 nu*/ln4p=1.85 max quotient 11
+331 s= 34 nu*= 20 r_max<= 2 ln(4p)=7.19 nu*/ln4p=2.78 max quotient 17
+2731 s= 102 nu*= 24 r_max<= 1 ln(4p)=9.30 nu*/ln4p=2.58 max quotient 51
+5419 s= 122 nu*= 28 r_max<= 2 ln(4p)=9.98 nu*/ln4p=2.80 max quotient 73
+12511 s= 224 nu*= 36 r_max<= 2 ln(4p)=10.82 nu*/ln4p=3.33 max quotient 111
+30871 s= 364 nu*= 38 r_max<= 2 ln(4p)=11.72 nu*/ln4p=3.24 max quotient 175
+44851 s= 450 nu*= 40 r_max<= 2 ln(4p)=12.10 nu*/ln4p=3.31 max quotient 211
+61051 s= 614 nu*= 48 r_max<= 2 ln(4p)=12.41 nu*/ln4p=3.87 max quotient 247
+98179 s= 730 nu*= 52 r_max<= 2 ln(4p)=12.88 nu*/ln4p=4.04 max quotient 313
+294319 s= 1316 nu*= 56 r_max<= 2 ln(4p)=13.98 nu*/ln4p=4.01 max quotient 541
+636931 s= 1858 nu*= 60 r_max<= 2 ln(4p)=14.75 nu*/ln4p=4.07 max quotient 797
+814531 s= 1966 nu*= 64 r_max<= 3 ln(4p)=15.00 nu*/ln4p=4.27 max quotient 901

@@ -1,0 +1,10 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+{"U": 11, "a": 9, "r": 12, "i": 1, "s": 28, "t": 22580680402331715182346643, "m": 2, "D": "509887127432247590638231439013404846719865170011317", "squarefree": "PARI", "classical": true, "unimodular": true, "values_ok": true, "nvalues": 56, "distinct": 56, "classes": 56, "R1_classes": 56, "R1_per_edge_min": 2, "nedges": 28, "sec": 0.5}
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+{"U": 10, "a": 9, "r": 13, "i": 1, "s": 30, "t": 57932365329680582156409525453, "m": 8, "D": "3356158952691576746484493687051984811386838757827403092805", "squarefree": "PARI", "classical": true, "unimodular": true, "values_ok": true, "nvalues": 60, "distinct": 60, "classes": 60, "R1_classes": 60, "R1_per_edge_min": 2, "nedges": 30, "sec": 1.2}
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+{"U": 10, "a": 9, "r": 14, "i": 1, "s": 32, "t": 4807688240710798754989615005005, "m": 8, "D": "23113866219868895231245661633476848218857360352121518932065605", "squarefree": "PARI", "classical": true, "unimodular": true, "values_ok": true, "nvalues": 64, "distinct": 64, "classes": 64, "R1_classes": 64, "R1_per_edge_min": 2, "nedges": 32, "sec": 1.7}
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+{"U": 11, "a": 9, "r": 15, "i": 1, "s": 34, "t": 12905716915748355207085484215843, "m": 2, "D": "166557529109433238134582958506717636751786601803276926407252885", "squarefree": "PARI", "classical": true, "unimodular": true, "values_ok": true, "nvalues": 68, "distinct": 68, "classes": 68, "R1_classes": 68, "R1_per_edge_min": 2, "nedges": 34, "sec": 4.7}
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+{"U": 11, "a": 9, "r": 18, "i": 1, "s": 40, "t": 7376107634570402757944891762572483699, "m": 2, "D": "54406963836767782230989299868700363766493323764492215878803054741229048565", "squarefree": "PARI", "classical": true, "unimodular": true, "values_ok": true, "nvalues": 80, "distinct": 80, "classes": 80, "R1_classes": 80, "R1_per_edge_min": 2, "nedges": 40, "sec": 1.9}

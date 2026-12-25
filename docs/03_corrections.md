@@ -192,3 +192,12 @@ C56. **"S = 2s not found for any s ≥ 5" and the "best S per period" table (doc
 C57. **"Mirror vertices have equal norms, so norm arguments give only ⌈(r+1)/2⌉ classes" (Theorem 21.3 remark).** The limitation is removed by ε ≡ ht + 2g + 2 mod squares (Lemma 22.2): all r + 3 run values are in distinct classes generically (Cor. 22.6), and limsup S/s ≥ 1 (Theorem 22.5).
 
 C58. **R13 EMPIRICAL items "N(det M) is a square", "unimodular first member iff 3 | r except r ≡ 3 mod 12", "frames on all edges".** Now PROVED (Prop. 22.7).
+
+C59. **"Infinitely many S = 2s needs squarefree values on the sparse J = 1 family" (docs/22_R14.md §7, end of docs/22a_limsup_proofs.txt; L20).** REFUTED: limsup S/s = 2 via unimodular overlattices of M_X whenever J = m² (Theorem 23.3). The 22a sentence "a unimodular ideal-type lattice forces J = 1" (tagged PROVED) is retracted: the overlattice M is Z[X]-stable with det ≡ ε. What remains true: M_X itself is unimodular iff J = 1 (Prop. 22.7).
+
+C60. **"The governing invariant is the longest flanked constant run" (docs/21_R13.md §6, CLAUDE.md).** REFUTED as an upper-bound statement: Theorem 23.9 gives S ≥ s/3 with no flanked constant run. Runs, and more generally square-transfer stretches, remain the lower-bound mechanism. The R3 records show a single lattice collecting values from many unrelated short pieces (S/ln Δ = 4.4).
+
+C61. **Author claims corrected by the R15 referees.**
+- Growth: the ceiling "0.71 ln Δ for run constructions" is wrong; the correct ceiling is ≈ 1.04 ln Δ + O(1), and the R13 records reach 1.035. The constant is "every c < 0.2597", not "c = 0.2598".
+- c > 1 certificates: 87 lattices with S = 2s, not 93; six give 2s − 2.
+- Rank r: two "collision" examples were script artefacts (non-unimodular sublattices); on the true overlattices they give 4s.

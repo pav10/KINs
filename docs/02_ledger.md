@@ -190,7 +190,7 @@ constructions suggest sup_K T(K) = ∞, which would make s_u non-uniform already
 EMPIRICAL support that square classes contain several unit orbits: κ□ < 2ι for D = 19 (10 < 14),
 D = 31 (12 < 16) with N(ε) = +1.
 
-**L5.2 SETTLED (R13, L19.1): S(K,2) is UNBOUNDED — PROVED unconditionally (Theorem 21.3: S ≥ (s − 2)/4 on explicit families; S ≤ 2s (+2) by R8). R14 (L20): limsup S/s ≥ 1 PROVED and S = 2s CERTIFIED at 16 periods up to s = 58. What remains OPEN is limsup S/s ∈ [1, 2] and the growth against D. Original entry — central dichotomy [R8: S ≤ 2s (+2) PROVED; growth PROVED under (P), L14.4] (reformulated after L6.3; sub-question (i) settled by L7.4).**
+**L5.2 SETTLED (R13, L19.1): S(K,2) is UNBOUNDED — PROVED unconditionally (Theorem 21.3: S ≥ (s − 2)/4 on explicit families; S ≤ 2s (+2) by R8). R14 (L20): limsup S/s ≥ 1 PROVED and S = 2s CERTIFIED at 16 periods up to s = 58. R15 (L21): **limsup S/s = 2 PROVED** (S = 2s infinitely often for every even s ≥ 4); S ≥ c log D infinitely often (c < 0.2597). OPEN: odd s (limsup ∈ [1/2, 2]) and upper bounds in terms of D. Original entry — central dichotomy [R8: S ≤ 2s (+2) PROVED; growth PROVED under (P), L14.4] (reformulated after L6.3; sub-question (i) settled by L7.4).**
 Is S(K,2) bounded, or ≍ s? (Exact values: L7.2, 09_R1_complete.md.)
 The earlier "faces-touched lemma" (one lattice meets O(1) edges) is contradicted by data:
 extremal lattices meet all or almost all edges of a period (L6.3). What stays small is the number
@@ -632,5 +632,16 @@ Setting: D ≡ 2, 3 (mod 4) squarefree, O = Z[√D].
 - **L20.4 PROVED (Prop. 22.7).** N(det G_X) = J²; J = 1 ⇒ det = ε, ε-self-similar, two values on all s edges. Explains the R13 unimodular pattern.
 - **L20.5 CERTIFIED.** S(K,2) = 2s at s = 6, 8, 12, 14, 18, 20, 22, 28, 30, 32, 36, 42, 46, 52, 54, 58; record S = 116. Squarefree by proven-prime factorisation (referee).
 - Independently refereed (no gap; one overclaim downgraded: "> 3s/2 impossible for CRT families" is PROVED only for frame lattices, HEURISTIC beyond).
-- OPEN: limsup S/s = 2 (needs squarefree values on the sparse J = 1 family); 3/2 via non-unimodular lattices; odd s; c > 1; higher rank.
+- [Superseded by L21.1: limsup S/s = 2 PROVED; the J = 1 obstruction applies only to M_X itself.] OPEN items moved to L21.
 - **L20.6 (Thomas, docs/22_R14.md §6).** Lemma P (N₂ ≥ 11 ⇒ a cone-0 domino pair exists) and Lemma Q: PROVED, not refereed. N₂(K_a) ≤ 10 for all good a ∈ [5, 46]: CERTIFIED, with a floating-point prefilter followed by exact verification. sup N₂ = 10: EMPIRICAL; the bound 10 ≤ sup N₂ ≤ 12 still stands for general a.
+
+## L21 R15 (docs/23_R15.md; proofs docs/23a–23d; all items independently refereed)
+- **L21.1 PROVED (Thm 23.3). limsup S(K,2)/s = 2.** For every even s ≥ 4 there are infinitely many K with S(K,2) = 2s. The lower bound imports nothing; S ≤ 2s carries the L1.5 sail-structure import. The construction: det G_X = Jε; J = m² on a quadratic progression; a unimodular overlattice of M_X (Lemmas 23.1–23.2). CERTIFIED at every even s from 4 to 34 and at s = 40. Found independently by two agents.
+- **L21.2 PROVED (Thm 23.6). Rank r:** limsup S(K,r)/s = r for even r; r − 1 ≤ limsup ≤ r for odd r. A non-unimodular M has s□ ≤ (2r−1)s/2. CERTIFIED: S(K,4) = 4s at s = 4, 6, 8, 10.
+- **L21.3 PROVED (Thm 23.4). limsup over odd s of S/s ≥ 1/2.** S is unbounded along odd periods. Frame lattices need a conic condition to exceed 3(s+1)/2 (PROVED); "not reachable along CRT families" is HEURISTIC. OPEN: 2s + 2 at odd s > 3.
+- **L21.4 PROVED.** Frame lattices for runs with c > 1, with det = Jε. CERTIFIED: 87 unimodular examples with S = 2s, s ≤ 48.
+- **L21.5 PROVED (Thm 23.7, Lemma 23.8, Thm 23.9).**
+  - S ≥ c log D infinitely often, for every c < 1/(8 log φ).
+  - A run has length r ≤ 1 + log(6Δ)/(4 log φ), so one stretch gives at most ≈ 1.04 ln Δ + O(1) values.
+  - Frames also propagate along square-transfer blocks, giving S ≥ s/3 with no flanked constant run, so S is not bounded by any function of the longest flanked constant run.
+  - HEURISTIC: S = (log Δ)^{O(1)}. OPEN: any upper bound better than 2s + 2 in terms of D.

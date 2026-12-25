@@ -1,0 +1,234 @@
+R15/GD — growth of S(K,2) against the discriminant: proofs
+==========================================================
+
+Notation as in docs/21_R13.md §1–2 and docs/22a_limsup_proofs.txt: y = [t; P, y], P a palindrome of odd
+length n, [[h, g],[g, h2]] the matrix of P, x0 = g/h, y^2 = t y + n0, t ≡ t0 (mod h), t = t0 + k h,
+beta_i = p_i - q_i y', alpha_j = beta_{2j-1}, mu_j = beta_{2j}, u_j = P_{2j+1}, b_j = P_{2j}.  A sail point
+x = alpha_j + q mu_j = p - A(x) y' (A(x) = its y-coefficient), xbar = eps sigma(x) its mirror.
+For t odd and h odd: D = t^2 + 4 n0 = L1(k) L2(k), L1 = (ht+2g-2)/h1^2, L2 = (ht+2g+2)/h2'^2,
+h1 = gcd(h, g-1), h2' = gcd(h, g+1), h = h1 h2'; L1, L2 odd and coprime (L2 h2'^2 - L1 h1^2 = 4); D ≡ 1 mod 4,
+and if D is squarefree then O_K = Z[y] and Delta = D.
+Imported (classical, textbook): tau(n) = n^{o(1)}, omega(n) = o(log n), pi(X) <= 2X/log X (X >= 2),
+#{m mod a : m^2 ≡ c} <= 2^{omega(a)+1} for gcd(c, a) = 1.
+
+----------------------------------------------------------------------------------------------------
+1. Theorem A (S >= c log D with an explicit constant; PROVED)
+----------------------------------------------------------------------------------------------------
+Theorem A.  For every c < 1/(8 log phi) = 0.2597... (phi the golden ratio) there are infinitely many real
+quadratic fields K = Q(sqrt D) with S(K,2) >= c log D.  Explicitly: for each r with 3 ∤ r and r large there is
+a squarefree D ≡ 1 (mod 4) with omega of period (2, 1^{2r+1}, 2, t), s = 2r + 4, S(K,2) >= r + 3 = s/2 + 1 and
+log D <= (8 + o(1)) r log phi.  Likewise (frame lattices, Thm 22.4 with a = 9) S(K,2) >= s >= c' log D for
+every c' < 1/(4 log theta_9) = 0.1131..., theta_9 = (9 + sqrt 85)/2.
+
+Why this is new.  Theorem 21.3 / Thm 22.5 / Cor. 22.6 choose k by CRT modulo prod_j l_j^2 with r + O(1)
+distinct primes l_j; that only bounds the smallest admissible k by exp((2 + o(1)) r log r), i.e. it proves
+s >> log D / log log D.  Theorem A removes the CRT: the class conditions fail for only o(X) of the k <= X.
+
+Setting.  P = (2, 1^{2r+1}, 2), 3 ∤ r, so h = F_{2r+6} is odd and log h = (2r + 6) log phi + O(1).  The run
+lattice of Thm 21.1 (a = b = c = 1, flanks 2) represents the r + 3 sail points
+  V = {(0,1), (1,0), ..., (r+1,0), (r+1,1)}   [i.e. 1 + mu_0, alpha_1..alpha_{r+1}, alpha_{r+1} + mu_{r+1}],
+which are closed under the mirror (j,q) -> (r+1-j, u_j - q) (Lemma 1 of 22a): (0,1) <-> (r+1,1),
+alpha_j <-> alpha_{r+2-j}; alpha_{(r+2)/2} is self-mirror when r is even.
+
+Step 1 (class conditions are norm conditions).  For x in V let N_x(k) := N(x) (a function of t = t0 + kh).
+A rational q is in K^{x2} iff q in Q^{x2} ∪ D Q^{x2}.  Two values x != z of V lie in one class mod K^{x2} only if
+  (a) z ∉ {x, xbar}: N_x N_z in Q^{x2}  (also for xbar vs z: N(xbar) = N(x));
+  (b) z = xbar != x: x xbar = eps N(x) ≡ (ht + 2g + 2) N_x = h2'^2 L2 N_x (Lemma 2 of 22a), so
+      L2 N_x in Q^{x2} or L2 N_x / D = N_x / L1 in Q^{x2}, i.e. L1 N_x in Q^{x2}.
+So all r + 3 values are in distinct classes as soon as none of the following integers is a perfect square:
+  N_x N_z (x, z in V, z ∉ {x, xbar}),   L1 N_x, L2 N_x (x in V, x != xbar).                         (C)
+There are at most (r+3)^2 conditions (C).
+
+Step 2 (the forms).  Lemma A2.  For every sail point x (other than 1, eps) of any odd palindrome P:
+ (i) N_x(k) = a_x k + b_x with a_x = A(x) A(xbar), 1 <= a_x <= h^2, |b_x| <= 2h^2;
+ (ii) gcd(N_x(k), a_x) = 1 for every integer k; in particular gcd(a_x, b_x) = 1;
+ (iii) for z ∉ {x, xbar}, N_x and N_z are non-proportional; N_x is not proportional to L1 or L2 unless x = xbar.
+Proof.  (i) Lemma 3 of 22a: N(x) = A^2 (c - x0)(t - tau(c)), slope in k = A(x)A(xbar); A is strictly increasing
+along the sail with A(eps) = h, so 1 <= A(x), A(xbar) < h.  At k = 0 (t = t0 in [0, h)): c, x0 in [0, 1],
+|tau(c)| <= |c + x0| + h^{-2}/(c - x0) = |c + x0| + A(x)/(h A(xbar)) <= 3, and A^2 (c - x0) = A(x)A(xbar)/h < h,
+so |b_x| <= h (h + 3) <= 2h^2.  (ii) N(x) = p^2 - t p A - n0 A^2 ≡ p^2 ≡ N^2 (mod A), with p = tA + N and
+c = N/A in lowest terms (N_{k-1}Q_k - N_k Q_{k-1} = ±1 for the mediants), so gcd(N(x), A(x)) = 1; the same for
+xbar, and N(xbar) = N(x).  (iii) is Lemma 3(iii) of 22a.  ∎
+Also L1 = h2'^2 k + L1(0), L2 = h1^2 k + L2(0), |L_i(0)| <= h^2 + 2h + 2 <= 2h^2, and gcd(L1(k), h2') = 1,
+gcd(L2(k), h1) = 1 (if p | h2' then p | g + 1, so h1^2 L1 ≡ 2g - 2 ≡ -4 mod p).
+CERTIFIED (exactly, r = 1..38, 3 ∤ r): (i), (ii), (iii) and nonzero resultants of all pairs in (C):
+`python3 thmA_check.py` (log thmA_check.log).
+
+Step 3 (square values).  Lemma A1.  Let l1 = a1 k + b1, l2 = a2 k + b2 in Z[k], R = a1 b2 - a2 b1 != 0, a1 >= 1,
+and gcd(l1(k), a1) = 1 for all k.  Then for X >= 1
+  #{1 <= k <= X : l1(k) l2(k) is a nonzero square} <= 2 tau(|R|) 2^{omega(a1)+1} (sqrt X + sqrt|b1| + 1).
+Proof.  If l1 l2 = y^2 != 0, write l1(k) = e m^2 with e squarefree (signed).  Then l2(k) = e n^2, and every
+p | e divides l1(k), l2(k) hence a2 l1 - a1 l2 = -R: e is one of <= 2 tau(|R|) signed squarefree divisors of R.
+gcd(e, a1) = 1, so m^2 ≡ b1 e^{-1} (mod a1), a unit: m lies in <= 2^{omega(a1)+1} classes mod a1, and
+0 <= m <= sqrt((a1 X + |b1|)/|e|) <= sqrt(a1 X) + sqrt|b1|, giving <= 2^{omega+1}(sqrt(X/a1) + sqrt|b1|/a1 + 1)
+values of m, each determining k.  ∎
+Apply with l1 = N_x (Lemma A2(ii)): every condition in (C) has an N-factor, the two factors are non-proportional
+(A2(iii)), |R| <= 4h^4, a1 <= h^2.  Since r <= log h, the number of k <= X violating (C) is
+  <= (r+3)^2 · h^{o(1)} · (sqrt X + 2h) = h^{o(1)} (sqrt X + h).                                    (1)
+
+Step 4 (squarefree D, X = h^{1+delta}).  Lemma A3.  Let L = alpha k + beta, alpha >= 1, gcd(alpha, beta) = 1,
+|beta| <= 2h^2, alpha <= h^2, X = h^{1+delta}.  Then #{k <= X : p^2 | L(k) for some prime p > z} <=
+X/(z-1) + 2X/log X + h^{1-delta+o(1)}.
+Proof.  Primes z < p <= X: p ∤ alpha (else p ∤ L(k)), one class mod p^2, <= X/p^2 + 1 values each: total
+<= X/(z-1) + pi(X).  Primes p > X: write L(k) = p^2 m, 1 <= m <= M0 := L_max/X^2, L_max := alpha X + 2h^2;
+gcd(m, alpha) = 1 and p^2 ≡ beta m^{-1} (mod alpha), so p lies in rho <= 2^{omega(alpha)+1} classes mod alpha
+and p <= sqrt(L_max/m).  Each (p, m) gives at most one k.  Number of pairs
+<= rho Σ_{m <= M0} (sqrt(L_max/m)/alpha + 1) <= rho (2 L_max/(alpha X) + M0) <= rho (2 + 4h^2/(alpha X) + 2h^2/X)
+= h^{1-delta+o(1)}.  ∎
+Small primes: for 3 <= p <= z let B_p = {k mod p^2 : p^2 | L1 L2(k)}; |B_p| <= 2, and |B_p| <= 1 if p | h
+(one L_i is a nonzero constant mod p).  Restrict to k ≡ k0 (mod 2) (t odd; D is then odd).  The k in [1, X] of
+that parity avoiding all B_p, p <= z, number >= (X/2) prod_{3<=p<=z}(1 - 2/p^2) - 2 prod_{p<=z} p^2 >= 0.32 X - O_z(1)
+(prod_{p>=3}(1 - 2/p^2) = 0.6452...).  With z = 50 and Lemma A3 for L1, L2 (coprime, so D squarefree iff no
+p^2 | L1 and no p^2 | L2), at least 0.32X - 4X/49 - 4X/log X - h^{1-delta+o(1)} >= 0.2 X values of k <= X give
+squarefree D, for h large.
+
+Step 5 (conclusion).  With X = h^{1+delta}, (1) is h^{1+o(1)} + h^{1/2+delta/2+o(1)} = o(X); so some k <= X gives
+squarefree D ≡ 1 (mod 4) and all of (C).  For it: O_K = Z[y], omega has primitive period (P, t), s = 2r + 4
+(R13 §2 Facts), Theorem 21.1 applies, the r + 3 values are indecomposable (Lemma 21.0) and in distinct classes:
+S(K,2) >= r + 3.  Size: n0 < t + 1, so D < (t + 2)^2 <= (h(X + 1) + 2)^2, log D <= (4 + 2delta) log h + O(1)
+= (4 + 2delta)(2r) log phi + O(1).  Hence S/log D >= (r + 3)/((8 + 4delta) r log phi + O(1)) -> 1/((8+4delta) log phi);
+delta -> 0 gives every c < 1/(8 log phi).  Infinitely many r give infinitely many fields (distinct s).
+Frame version: P = (U, 9^{2r+1}, U), U in {10, 11} (h odd), values A_j + i mu_j and mirrors (Thm 5 of 22a);
+same Steps 1-5 (Lemma A2 holds for every odd palindrome); s values, log h = (2r+1) log theta_9 + O(1).  ∎
+
+EMPIRICAL (thmA_check.log): the smallest admissible k is 1 for r = 1, 4, 5, 7, ..., 14 (5 for r = 2), so in
+practice D ≍ h^2 and (r + 3)/ln D = 0.523 at r = 14 -> 1/(4 log phi) = 0.5195; Lemma B below shows this is the
+largest possible rate for run lattices.  Proving it needs squarefree values of L1 L2 for k = h^{o(1)}: OPEN.
+
+----------------------------------------------------------------------------------------------------
+2. Lemma B (runs and periodic stretches are O(log Delta); PROVED)
+----------------------------------------------------------------------------------------------------
+Lemma B.  Let K have discriminant Delta >= 5 and let the CF of omega contain a constant run (a, b)^r followed by a
+deviation, i.e. a reduced complete quotient x = [a; b, a, b, ..., a, b, c, ...] (2r quotients a, b, then c != a).
+Then (ab + 1)^{2(r-1)} <= 6 Delta, and for a = b = 1: phi^{4(r-1)} <= 6 Delta.  Hence every flanked constant run has
+   r <= 1 + log(6 Delta)/(4 log phi) = 0.5195 log Delta + 1.93.
+Proof.  x is a root of f = A X^2 + B X + C in Z[X], B^2 - 4AC = Delta, with x > 1 > 0 > x' > -1, so
+0 < A x < A (x - x') = sqrt Delta.  z* := [a; b, a, b, ...] is the positive root of g = bZ^2 - abZ - a, and
+z*' = -a/(b z*) in (-1/b, 0).  z* != x (CFs differ at position 2r) and f, g are irreducible, so f(z*) != 0 and
+f(z*') != 0.  With z*^2 = a z* + a/b: f(z*) = U z* + V, U = Aa + B, V = Aa/b + C, and
+b^2 f(z*) f(z*') = -U^2 ab + U (bV) ab + (bV)^2 in Z \ {0}.  Hence |f(z*)| >= 1/(b^2 |f(z*')|), and
+|f(z*')| = A|z*' - x||z*' - x'| <= A(x + 1).  Also z* < a + 1 <= x + 1.  Therefore
+ |x - z*| = |f(z*)|/(A |z* - x'|) >= 1/(b^2 · A(x+1) · A(x+2)) >= 1/(b^2 · 2 sqrt Delta · 3 sqrt Delta) = 1/(6 b^2 Delta)
+(A x < sqrt Delta and A < sqrt Delta).  Conversely x and z* share their first 2r partial quotients, so
+|x - z*| <= 1/q_{2r-1}^2 for the convergent denominators of [a; b, a, ...]; q_1 = b and
+q_{i} >= (c_i c_{i-1} + 1) q_{i-2} give q_{2r-1} >= b (ab+1)^{r-1}; for a = b = 1, q_{2r-1} = F_{2r} >= phi^{2r-2}.
+Combine.  For ab >= 2: r <= 1 + log(6Delta)/(2 log 3), and 2 log 3 > 4 log phi.  ∎
+CERTIFIED consistent (`python3 lemmaB_check.py`): all squarefree D < 20000 (max r/bound = 0.66) and the R13 record
+fields (r = 42: bound 46.1 — nearly sharp, since those D are ≍ h^2).
+
+Corollary B1 (PROVED).  Values supplied by one run: Theorem 21.1 gives r + 3 <= 0.5195 log Delta + 4.93; Theorem 22.4
+(a >= 4, so ab + 1 >= 17) gives 2(r + 2) <= log(6Delta)/log 17 + 6 = 0.353 log Delta + O(1); with the eps-doubling of
+Prop. 22.7, 4(r + 2) <= 0.706 log Delta + O(1).  (Record S = 116 at log D = 232: 0.50.)  So no run-based
+construction gives more than (0.71 + o(1)) log Delta classes, and S >= Delta^delta is impossible through runs.
+
+Lemma B' (periodic stretches; PROVED).  If the CF contains, from a reduced complete quotient x, a block of 2l quotients
+repeated m times and then deviates, and C = [[c11,c12],[c21,c22]] is the block's sail transfer with c12 | c21,
+c12 | c22 - c11 (the situation of Theorem C), then c22^{2(m-1)} <= 6 Delta / c12^2, so m <= 1 + log(6 Delta)/(2 log c22).
+Proof.  zeta* = [overline block] is the root > 1 of z^2 - tau z - nu (Lemma C2; tau, nu integers), and
+zeta*' = lambda_- = -1/x* lies in (-1, 0).  With f as in Lemma B, f(zeta*) = U zeta* + V (U, V in Z), so
+f(zeta*) f(zeta*') = -nu U^2 + tau U V + V^2 in Z \ {0}, and as before |x - zeta*| >= 1/(6 Delta) (zeta* < u_j + 1).
+The second row of the block's CF matrix SCS = [[c22, c21],[c12, c11]] is (q_{2l-1}, q_{2l-2}) = (c12, c11), and each
+further block multiplies by SCS, so q_{2lm-1} >= c12 c22^{m-1}; |x - zeta*| <= 1/q_{2lm-1}^2.  ∎
+(For (3,1,1): c22 = 57, so a (3,1,1)-stretch has m <= 1 + log(6 Delta)/(2 log 57) blocks.)
+
+----------------------------------------------------------------------------------------------------
+3. Frame propagation along non-constant periodic stretches (Theorems C, D; PROVED)
+----------------------------------------------------------------------------------------------------
+Sail transfer.  (alpha_{j+1}, mu_{j+1}) = (alpha_j, mu_j) C(u_j, b_{j+1}), C(u, b) = [[1, b],[u, 1 + ub]]
+(alpha' = alpha + u mu, mu' = b alpha + (1+ub) mu).  For a block of l steps C := prod C(u_{j+i}, b_{j+i+1}).
+Since (alpha_j, mu_j) is a Z-basis of O, alpha I + mu X determines X.
+
+Lemma C1 (positivity; PROVED).  Let X in Sym_2(R) have eigenvalues lambda_- < 0 < lambda_+.  Then alpha_j I + mu_j X
+is totally positive definite iff lambda_+ < zeta_j := [u_j; b_{j+1}, u_{j+1}, ...] and |lambda_-| < 1/x_j,
+x_j := [b_j; u_{j-1}, b_{j-1}, ..., P_1, y].
+Proof.  At a real place G is definite iff sigma(alpha) + lambda sigma(mu) > 0 for both eigenvalues.  At the identity
+alpha_j, mu_j > 0 and mu_j/alpha_j = beta_{2j}/beta_{2j-1} = [P_{2j}; P_{2j-1}, ..., P_1, y] = x_j, so the condition
+is 1 + lambda_- x_j > 0.  At the conjugate place sigma(beta_i) = p_i - q_i y = (-1)^{i+1}/(q_i y_{i+1} + q_{i-1}),
+y_{i+1} = [P_{i+1}; P_{i+2}, ...], whence -sigma(beta_{i-1})/sigma(beta_i) = y_{i+1}; with i = 2j the condition
+sigma(alpha_j) + lambda_+ sigma(mu_j) > 0 reads lambda_+ < y_{2j+1} = zeta_j.  The two other conditions hold
+automatically by signs.  ∎  (This is the eigenvalue criterion of Thm 20.7 made explicit.)
+
+Theorem C (block propagation; PROVED).  Suppose c12 | c21, c12 | c22 - c11; put nu = c21/c12, tau = (c22 - c11)/c12,
+rho^2 = tau rho + nu, and suppose c11 + c12 rho = w^2, w = p + q rho in Z[rho].  Let X in Sym_2(Z), tr X = tau,
+det X = -nu, W := pI + qX (in GL_2(Z): det W = N(w) = ±1).  Then W^T (alpha I + mu X) W = alpha' I + mu' X with
+(alpha', mu') = (alpha, mu) C.  Hence if the CF repeats the block m times from u_j and G := alpha_j I + mu_j X is
+totally positive definite, the basis W^k (e1, e2) of M (Gram G) has Gram alpha_{j+kl} I + mu_{j+kl} X, k = 0..m,
+and M represents alpha_{j+kl} + X_ii mu_{j+kl} (i = 1, 2) whenever 0 <= X_ii <= u_{j+kl}: indecomposable
+(Lemma 21.0), two on each of the edges E_j, E_{j+l}, ..., E_{j+ml}.
+Proof.  W is symmetric and commutes with X; X^2 = tau X + nu I.  W^T W = W^2 = (p^2 + nu q^2) I + (2pq + tau q^2) X
+= c11 I + c12 X (that is w^2 = c11 + c12 rho), and W^T X W = X W^2 = c11 X + c12 (tau X + nu I) = c21 I + c22 X.
+So W^T(alpha I + mu X)W = (c11 alpha + c21 mu) I + (c12 alpha + c22 mu) X.  Positivity is a property of M.  ∎
+Lemma C2 (PROVED).  The block's CF matrix prod [[u,1],[1,0]][[b,1],[1,0]] equals S C S, S = [[0,1],[1,0]]
+(each pair: [[u,1],[1,0]][[b,1],[1,0]] = [[1+ub, u],[b, 1]] = S C(u,b) S).  Its Möbius fixed points satisfy
+c12 z^2 + (c11 - c22) z - c21 = 0, i.e. z^2 - tau z - nu = 0: the forward periodic value zeta* = [overline block]
+equals lambda_+; the reversed block has matrix (SCS)^T, whose positive fixed point is the backward periodic value
+x* = 1/|lambda_-|.  So Lemma C1 says: G is positive iff zeta_j > zeta* and x_j < x*, i.e. iff the forward and the
+backward continuations deviate from the periodic ones in the right direction (CF comparison at the first difference:
+larger quotient at an even offset means larger value).  Constant runs (l = 1, C(a,a), tau = a, nu = 1, w = rho)
+recover Theorems 21.1/22.4.
+Search (`python3 block_search2.py`, l <= 3, entries <= 30/9/5): besides constant blocks, exactly the blocks
+(3,1),(1,3),(1,1) [CF period (3,1,1)] with tau = 3, nu = 2, w = 1 + 2rho, C = [[9,16],[32,57]], and
+(5,1),(1,5),(1,1) [period (5,1,1)] with tau = 5, nu = 3.  (EMPIRICAL list; only the first is used.)
+
+Theorem D (S unbounded with NO flanked constant run; PROVED).  Let P_m = (2, 1, (3,1,1)^m, 3, 1, 2), m even,
+X = [[1,2],[2,2]].  For every even m there are infinitely many squarefree D ≡ 1 (mod 4) such that omega has period
+(P_m, t), s = 3m + 6, the CF of omega contains no flanked constant run (a = bc^2, b)^r with r >= 1, and
+   S(Q(sqrt D), 2) >= m + 2 = s/3.
+Moreover, for every c < 1/(2 log lambda_B) = 0.1193 (lambda_B = 33 + sqrt 1088 = 65.98, spectral radius of the
+(3,1,1)^2 block) infinitely many of these fields have S(K,2) >= c log D.
+Proof.  h = K(P_m) ≡ F_{3m+2} ≢ 0 (mod 2) (reduce P_m mod 2 to (0, 1^{3m+3}, 0); K(0, A, 0) = K(A with both ends
+removed)), so t odd gives D ≡ 1 mod 4 and the setting above.  Edges: u_1 = 3, b_2 = 1, u_2 = 1, b_3 = 3, u_3 = 1,
+b_4 = 1, u_4 = 3, ...: the block (3,1),(1,3),(1,1) of Theorem C repeats from j = 1, with frame edges E_{1+3k},
+k = 0..m/2 (u = 3 there, the last one being u_{(3m+2)/2} = P_{3m+3} = 3).  Positivity (Lemmas C1, C2): forward from
+P_3 the CF reads (3,1,1)^m, 3, 1, 2, ... against the periodic (3,1,1)^m, 3, 1, 1, ...: first difference at offset
+3m + 2 (even), 2 > 1, so zeta_1 > zeta*; backward x_1 = [1; 2, t, ...] against x* = [1; 1, 3, ...]: first difference
+at offset 1 (odd), 2 > 1, so x_1 < x*.  So M (Gram alpha_1 I + mu_1 X, classical: entries in O) represents the
+m + 2 sail points (1 + 3k, 1), (1 + 3k, 2), k = 0..m/2 (positions 1, 2 interior on u = 3 edges).  They are closed
+under the mirror ((j,q) -> ((n-1)/2 - j, 3 - q), (n-1)/2 = 3m/2 + 2, edge 1 + 3k -> 1 + 3(m/2 - k)) and none is
+self-mirror (3 is odd).  Steps 1–5 of Theorem A apply verbatim (Lemma A2 and Lemma 3 of 22a hold for every odd
+palindrome): S >= m + 2.  Size: log h = (m/2) log lambda_B + O(1), log D <= (4 + 2delta) log h + O(1).
+No constant run: a flanked run needs u_j = a = b c^2 with b_j = b_{j+1} = b.  In P_m the equal neighbouring b's are
+(b_{3i+1}, b_{3i+2}) = (1, 1), around u_{3i+1} = 3, not of the form 1·c^2; b_3i = 3 sits between b's equal to 1;
+at the ends u_0 = 2 has b_0 = t != b_1 = 1.  ∎
+CERTIFIED (`python3 thmD_check.py`, m <= 40, U in {2,4,6}): h odd, mirror closure, Lemma A2, nonzero resultants,
+total positivity, delta-trace 1 for every value; smallest admissible k in {1..5}.  CERTIFIED (`python3 block_test.py`,
+R1 evaluator, complete): m = 2, 4, 6 give 7, 10, 13 classes = 3m/2 + 4 (more than the m + 2 proved: the vertices
+between frame edges are also represented, per-edge pattern 1,2,1), constant-run length 0.
+
+Consequence.  The literal invariant "longest flanked constant run" (CLAUDE.md, R13) is REFUTED as the governing
+invariant: S is unbounded along fields without any flanked constant run.  What Theorems 21.1, 22.4 and D share is a
+long flanked periodic stretch whose transfer is a square w^2 in Z[rho]; Lemma B' still bounds its length by
+O(log Delta).
+
+----------------------------------------------------------------------------------------------------
+4. One lattice across many stretches (question 1); records
+----------------------------------------------------------------------------------------------------
+- CERTIFIED (R3 certificates, docs/11_R3.md §6) + this round (`python3 runs_r3.py`): S(Q(sqrt p), 2) >= 76 at
+  p = 7956859 (Delta = 4p, ln Delta = 17.28) while every 2-periodic stretch of the CF of sqrt p has <= 3 repetitions
+  (likewise r_max <= 3 at all R3 records, e.g. 64 classes at p = 814531).  By Corollary B1 no stretch-based lattice
+  can exceed 0.71 ln Delta + O(1) ≈ 12 there.  So single lattices DO collect values from many unrelated short pieces
+  of the period: S/ln Delta = 4.4 for the class-group (R3) lattices against <= 0.71 for any run/stretch mechanism.
+- EMPIRICAL (R3 records, max over D <= X; complete to 10^6, sample above): S/ln Delta = 1.4 (p = 19), 2.8 (331),
+  3.3 (12511), 4.0 (98179), 4.3 (814531), 4.4 (7956859); log-log slope of the record sequence ≈ 1.5.  Consistent
+  with M(X) := max_{D<=X} S(K,2) ≈ (log X)^{1.5} or log X · log log X; the data cannot separate these.
+- HEURISTIC (gap: equidistribution of values among lattices of a genus; no maximum bound).  A rank-4 lattice of
+  bounded determinant has ≍ Reg/sqrt(n) vectors with N(Q(v)) <= Delta/4 per unit period (volume), and an element of
+  norm ≍ Delta is indecomposable with "probability" ≍ iota/(sqrt(Delta) Reg) (iota = number of indecomposables mod
+  units), so the expected number of indecomposable values is ≍ iota/sqrt(Delta) <= (log Delta)^{2} (iota <= T(D)/2,
+  T(D) = Σ_{|u|<sqrt D} d(D - u^2)).  This matches R3's average n(c) ≈ 3.3 iota/sqrt(p).  The maximum over the genus
+  (size Delta^{1/2+o(1)}) should exceed the mean by at most a power of log Delta, so S(K,2) = (log Delta)^{O(1)} is
+  expected and S >= Delta^delta is not.
+
+----------------------------------------------------------------------------------------------------
+5. Upper bounds (question 2): status
+----------------------------------------------------------------------------------------------------
+- OPEN: any bound S(K,2) = o(s) for long-period fields, S << log D, or S << (longest stretch) + O(1).
+- PROVED here only within the propagation mechanism: values produced by Theorem C (incl. runs) from one stretch
+  number O(log Delta) (Lemma B, B', Cor. B1).  "S << longest flanked constant run + O(1)" is REFUTED (Theorem D);
+  "S << longest square-transfer stretch + O(1)" is contradicted in spirit by the R3 certificates (76 classes,
+  stretches <= 3 repetitions), though no finite set of examples refutes an O-statement.
+- Obstruction (why the R12 packing methods stop at sqrt Delta): two classes v, w in M give a nonzero d_vw = det(v, w)
+  in a box of area 4 sqrt(N alpha_v N alpha_w / n) <= Delta/sqrt(n) in O (covolume sqrt Delta); nothing in pairwise
+  information excludes ≍ sqrt Delta values (Prop. 20.10/20.12).  A log-type bound needs the arithmetic of the
+  genus (the R2/R3 class-group model), i.e. a uniform bound on max_c n(c) — comparable to bounding the maximal
+  multiplicity of norms (p - u^2)/Q in one ideal class of Cl(-8p): no tool for this is known to us.

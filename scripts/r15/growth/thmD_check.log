@@ -1,0 +1,34 @@
+{'U': 2, 'm': 2, 's': 12, 'values': 4, 'runmax_in_P': 0, 'h_digits': 4, 'k_min': 5, 'D': 182728733, 'S_lower_over_lnD': 0.2103}
+{'U': 2, 'm': 4, 's': 18, 'values': 6, 'runmax_in_P': 0, 'h_digits': 6, 'k_min': 1, 'D': 45108543277, 'S_lower_over_lnD': 0.2446}
+{'U': 2, 'm': 6, 's': 24, 'values': 8, 'runmax_in_P': 0, 'h_digits': 8, 'k_min': 3, 'D': 1327694300789997, 'S_lower_over_lnD': 0.2297}
+{'U': 2, 'm': 8, 's': 30, 'values': 10, 'runmax_in_P': 0, 'h_digits': 9, 'k_min': 3, 'D': 5780781002809772749, 'S_lower_over_lnD': 0.2315}
+{'U': 2, 'm': 10, 's': 36, 'values': 12, 'runmax_in_P': 0, 'h_digits': 11, 'k_min': 1, 'D': 3723301653738200843397, 'S_lower_over_lnD': 0.2416}
+{'U': 2, 'm': 12, 's': 42, 'values': 14, 'runmax_in_P': 0, 'h_digits': 13, 'k_min': 1, 'D': None, 'S_lower_over_lnD': 0.2412}
+{'U': 2, 'm': 16, 's': 54, 'values': 18, 'runmax_in_P': 0, 'h_digits': 17}
+{'U': 2, 'm': 20, 's': 66, 'values': 22, 'runmax_in_P': 0, 'h_digits': 20}
+{'U': 2, 'm': 30, 's': 96, 'values': 32, 'runmax_in_P': 0, 'h_digits': 29}
+{'U': 2, 'm': 40, 's': 126, 'values': 42, 'runmax_in_P': 0, 'h_digits': 38}
+U 3 h even
+{'U': 4, 'm': 2, 's': 12, 'values': 4, 'runmax_in_P': 1, 'h_digits': 4, 'k_min': 1, 'D': 104968597, 'S_lower_over_lnD': 0.2166}
+{'U': 4, 'm': 4, 's': 18, 'values': 6, 'runmax_in_P': 1, 'h_digits': 6, 'k_min': 2, 'D': 2098689441317, 'S_lower_over_lnD': 0.2115}
+{'U': 4, 'm': 6, 's': 24, 'values': 8, 'runmax_in_P': 1, 'h_digits': 8, 'k_min': 3, 'D': 10138374487600333, 'S_lower_over_lnD': 0.2171}
+{'U': 4, 'm': 8, 's': 30, 'values': 10, 'runmax_in_P': 1, 'h_digits': 10, 'k_min': 3, 'D': 63833662066701092757, 'S_lower_over_lnD': 0.2193}
+{'U': 4, 'm': 10, 's': 36, 'values': 12, 'runmax_in_P': 1, 'h_digits': 12, 'k_min': 2, 'D': 93157179358937907318357, 'S_lower_over_lnD': 0.2269}
+{'U': 4, 'm': 12, 's': 42, 'values': 14, 'runmax_in_P': 1, 'h_digits': 13, 'k_min': 1, 'D': None, 'S_lower_over_lnD': 0.2291}
+{'U': 4, 'm': 16, 's': 54, 'values': 18, 'runmax_in_P': 1, 'h_digits': 17}
+{'U': 4, 'm': 20, 's': 66, 'values': 22, 'runmax_in_P': 1, 'h_digits': 21}
+{'U': 4, 'm': 30, 's': 96, 'values': 32, 'runmax_in_P': 1, 'h_digits': 30}
+{'U': 4, 'm': 40, 's': 126, 'values': 42, 'runmax_in_P': 1, 'h_digits': 39}
+U 5 h even
+{'U': 6, 'm': 2, 's': 12, 'values': 4, 'runmax_in_P': 0, 'h_digits': 5, 'k_min': 1, 'D': 837945885, 'S_lower_over_lnD': 0.1947}
+{'U': 6, 'm': 4, 's': 18, 'values': 6, 'runmax_in_P': 0, 'h_digits': 7, 'k_min': 2, 'D': 6459340658781, 'S_lower_over_lnD': 0.2034}
+{'U': 6, 'm': 6, 's': 24, 'values': 8, 'runmax_in_P': 0, 'h_digits': 8, 'k_min': 4, 'D': 76193269357457757, 'S_lower_over_lnD': 0.2058}
+{'U': 6, 'm': 8, 's': 30, 'values': 10, 'runmax_in_P': 0, 'h_digits': 10, 'k_min': 2, 'D': 147999345853104793877, 'S_lower_over_lnD': 0.2153}
+{'U': 6, 'm': 10, 's': 36, 'values': 12, 'runmax_in_P': 0, 'h_digits': 12, 'k_min': 2, 'D': 481486956493152548457485, 'S_lower_over_lnD': 0.2201}
+{'U': 6, 'm': 12, 's': 42, 'values': 14, 'runmax_in_P': 0, 'h_digits': 14, 'k_min': 3, 'D': None, 'S_lower_over_lnD': 0.2209}
+{'U': 6, 'm': 16, 's': 54, 'values': 18, 'runmax_in_P': 0, 'h_digits': 17}
+{'U': 6, 'm': 20, 's': 66, 'values': 22, 'runmax_in_P': 0, 'h_digits': 21}
+{'U': 6, 'm': 30, 's': 96, 'values': 32, 'runmax_in_P': 0, 'h_digits': 30}
+{'U': 6, 'm': 40, 's': 126, 'values': 42, 'runmax_in_P': 0, 'h_digits': 39}
+U 7 h even
+Theorem D lemma checks OK

@@ -88,3 +88,9 @@
    - limsup S/s ≥ 1 proved (frame lattices of a run, mirror lemma).
    - S(K,2) = 2s certified at 16 periods up to s = 58; record S = 116.
    - Thomas fields: domino-pair reduction gives N₂ ≤ 10 for a ≤ 46.
+24. R15: five agents, four referees, coordinator checks.
+   - limsup S/s = 2 proved (unimodular overlattices; found twice independently).
+   - Rank r: limsup S(K,r)/s = r for even r.
+   - Odd s: limsup ≥ 1/2.
+   - S ≥ 0.2597 log D infinitely often.
+   - The longest-run invariant is refuted as an upper bound.

@@ -1,0 +1,27 @@
+{'r': 1, 's': 6, 'h_digits': 2, 'conditions': 12, 'k_min': 1, 'D_digits': 4, 's_over_lnD': 0.8146, 'S_lower': 4, 'Slow_over_lnD': 0.543}
+{'r': 2, 's': 8, 'h_digits': 2, 'conditions': 16, 'k_min': 5, 'D_digits': 6, 's_over_lnD': 0.6906, 'S_lower': 5, 'Slow_over_lnD': 0.4316}
+{'r': 4, 's': 12, 'h_digits': 3, 'conditions': 30, 'k_min': 1, 'D_digits': 6, 's_over_lnD': 0.906, 'S_lower': 7, 'Slow_over_lnD': 0.5285}
+{'r': 5, 's': 14, 'h_digits': 3, 'conditions': 40, 'k_min': 1, 'D_digits': 7, 's_over_lnD': 0.9227, 'S_lower': 8, 'Slow_over_lnD': 0.5272}
+{'r': 7, 's': 18, 'h_digits': 4, 'conditions': 60, 'k_min': 1, 'D_digits': 9, 's_over_lnD': 0.9461, 'S_lower': 10, 'Slow_over_lnD': 0.5256}
+{'r': 8, 's': 20, 'h_digits': 5, 'conditions': 70, 'k_min': 1, 'D_digits': 10, 's_over_lnD': 0.9547, 'S_lower': 11, 'Slow_over_lnD': 0.5251}
+{'r': 10, 's': 24, 'h_digits': 6, 'conditions': 96, 'k_min': 1, 'D_digits': 11, 's_over_lnD': 0.9677, 'S_lower': 13, 'Slow_over_lnD': 0.5242}
+{'r': 11, 's': 26, 'h_digits': 6, 'conditions': 112, 'k_min': 1, 'D_digits': 12, 's_over_lnD': 0.9729, 'S_lower': 14, 'Slow_over_lnD': 0.5239}
+{'r': 13, 's': 30, 'h_digits': 7, 'conditions': 144, 'k_min': 1, 'D_digits': 14, 's_over_lnD': 0.9812, 'S_lower': 16, 'Slow_over_lnD': 0.5233}
+{'r': 14, 's': 32, 'h_digits': 7, 'conditions': 160, 'k_min': 1, 'D_digits': 15, 's_over_lnD': 0.9846, 'S_lower': 17, 'Slow_over_lnD': 0.5231}
+{'r': 16, 's': 36, 'h_digits': 8, 'conditions': 198}
+{'r': 17, 's': 38, 'h_digits': 9, 'conditions': 220}
+{'r': 19, 's': 42, 'h_digits': 9, 'conditions': 264}
+{'r': 20, 's': 44, 'h_digits': 10, 'conditions': 286}
+{'r': 22, 's': 48, 'h_digits': 11, 'conditions': 336}
+{'r': 23, 's': 50, 'h_digits': 11, 'conditions': 364}
+{'r': 25, 's': 54, 'h_digits': 12, 'conditions': 420}
+{'r': 26, 's': 56, 'h_digits': 12, 'conditions': 448}
+{'r': 28, 's': 60, 'h_digits': 13, 'conditions': 510}
+{'r': 29, 's': 62, 'h_digits': 14, 'conditions': 544}
+{'r': 31, 's': 66, 'h_digits': 14, 'conditions': 612}
+{'r': 32, 's': 68, 'h_digits': 15, 'conditions': 646}
+{'r': 34, 's': 72, 'h_digits': 16, 'conditions': 720}
+{'r': 35, 's': 74, 'h_digits': 16, 'conditions': 760}
+{'r': 37, 's': 78, 'h_digits': 17, 'conditions': 840}
+{'r': 38, 's': 80, 'h_digits': 17, 'conditions': 880}
+L1-L3 OK

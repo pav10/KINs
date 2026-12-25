@@ -1,0 +1,208 @@
+R15/R3 — rank-r (esp. ternary) lattices over real quadratic fields: proofs
+=========================================================================
+Notation as in docs/21_R13.md, docs/22_R14.md, docs/22a_limsup_proofs.txt.  K = Q(sqrt D), s = period
+length, edges E mod (O^x)^2 (s of them), delta_E, mu_E, Q_E = |N(mu_E)|, T_E(v) = Tr(delta_E Q(v)),
+k_E = number of +-pairs v in M with T_E(v) = 1, n = N(vol M).  M always classical (B(M,M) ⊆ O), totally
+positive definite, rank r.  S(K,r) := max_M s_sq(M) over such M (= N_r(K) of docs/01_problem.md).
+
+-------------------------------------------------------------------------------------------------
+A. Per-edge bounds in rank r
+-------------------------------------------------------------------------------------------------
+A1 (IMPORTED from repo: Thm 15.1, Thm 16.1, Cor 16.2; PROVED there).  #values on a non-unit edge <= k_E <= r;
+on the unit edge (s odd only) <= 2r, and = 2r forces (M,T_E) = Z^{2r}, M unimodular.  Hence
+S(K,r) <= r s (s even), <= r(s+1) (s odd).
+
+A2 (PROVED; generalizes the "second proof" of Cor 16.2(a)).  If E carries r+1 pairwise T_E-orthonormal
+vectors then mu_E is a unit.  Proof: B(e_a,e_b) ∈ ker(Tr(delta_E .)) ∩ O... more precisely B(e_a,e_b) =
+delta_ab alpha_E + N_ab mu_E with N ∈ Sym_{r+1}(Z) (T_E(e_a,e_b) = delta_ab and O = Z alpha_E + Z mu_E, with
+Tr(delta_E alpha_E) = 1, Tr(delta_E mu_E) = 0).  r+1 vectors in a K-space of dim r: det(alpha I + mu N) = 0,
+so -alpha/mu is a root of the monic integer polynomial chi_N, hence integral, so -alpha/mu ∈ O; as
+{alpha, mu} is a Z-basis of O this forces mu^{-1} ∈ O.  ∎
+
+A3 (PROVED, sharpness).  On a non-unit edge E the bound min(r, u_E + 1) is attained (u_E + 1 = number of
+points of E): the diagonal lattice <alpha_E> ⊥ <alpha_E + mu_E> ⊥ ... ⊥ <alpha_E + (k-1) mu_E>, k = min(r,u_E+1),
+is classical, totally positive, and represents k points of E.  (Per-edge bounds alone cannot decide more.)
+For the unit edge the value 2r = 6 at r = 3 is OPEN (D = 82 attains 2r = 4 for r = 2).
+
+-------------------------------------------------------------------------------------------------
+B. Conjugate-edge duality in rank r  (generalizes Thm 18.1 and Thm 19.1(a) from r = 2)
+-------------------------------------------------------------------------------------------------
+Theorem B1 (PROVED).  Let E be a non-unit edge (Q = Q_E > 1) with k_E = r, U the Z-span of the r
+orthonormal vectors.  Then (M,T_E) = U ⊥ M' with T_E(M',M') ⊆ QZ, i.e. (M,T_E) ≅ I_r ⊥ Q G0, det G0 = n;
+mu_E M = QU ⊥ M'; and (M, T_{sigma E}) ≅ Q I_r ⊥ G0.
+Proof.  (M,T_E) = Z^r ⊥ M' with M' of rank r (Thm 15.1(a)).  The T_E-dual satisfies M^# ⊇ c^{-1}M,
+c = delta_E d (Thm 16.1, proof), and c^{-1}M/M ≅ (O/c)^r ≅ (Z/Q)^r (O/c ≅ Z/Q, Cor 16.2).  M^#/M = M'^#/M'
+is a sum of r cyclic groups Z/d_i; it contains (Z/Q)^r, so its Q-torsion ⊕ Z/gcd(Q,d_i) has order >= Q^r,
+forcing Q | d_i for all i, i.e. Q^{-1}M' ⊆ M'^#: T_E(M',M') ⊆ QZ.  det(M,T_E) = N(delta_E d)^r n = Q^r n
+(Thm 15.1(b), N(delta_E d) = Q), so det G0 = n.
+mu M ⊆ Q M^# (Tr(delta mu x) ∈ QZ for x ∈ O, as in Thm 18.1) = Q Z^r ⊕ Q M'^# and mu M ⊆ M = Z^r ⊕ M';
+since M' ⊆ Q M'^#, mu M ⊆ QZ^r ⊕ M', and both have index N(mu)^r = Q^r in M, so mu M = QU ⊥ M'.
+Finally T_{sigma E}(x,y) = T_E(mu x, mu y)/Q (Thm 19.1(a), IMPORTED from repo), so x -> mu x is an isometry
+(M,T_{sigma E}) -> (mu M, T_E/Q) = (QU, T_E/Q) ⊥ (M', T_E/Q) ≅ Q I_r ⊥ G0.  ∎
+
+Corollary B2 (PROVED; classification of unimodular Z-lattices of rank <= 7 IMPORTED: they are Z^r).
+In B1, k_{sigma E} = #(norm-1 pairs of G0) and: n = 1 <=> G0 ≅ I_r (r <= 7) <=> k_{sigma E} = r.
+If n > 1 then k_{sigma E} <= r - 1 (G0 ⊇ I_r would force G0 = I_r, det 1).
+(For the direction k_{sigma E} = r => n = 1 no import is needed.)
+
+Corollary B3 (PROVED).  If M is not unimodular (n > 1), then k_E + k_{sigma E} <= 2r - 1 for every pair of
+non-unit edges, k_E <= r - 1 for a non-unit edge with sigma E = E mod (O^x)^2 (then (M,T_E) ≅ (M,T_{sigma E})
+and k_E = r would give k_E = #norm-1 pairs of G0 = r, n = 1), and k_E <= 2r - 1 on the unit edge (Thm
+15.1(b)).  Hence
+     s_sq(M) <= (2r-1) s / 2   (s even),      <= (2r-1)(s+1)/2   (s odd).
+r = 2 recovers Thm 19.1(a) (3s/2); r = 3: a non-unimodular ternary lattice has s_sq <= 5s/2; s_sq > 5s/2
+forces unimodularity, and s_sq = 3s (s even) forces k_E = 3 on every edge and M unimodular.
+
+-------------------------------------------------------------------------------------------------
+C. Two odd-rank obstructions
+-------------------------------------------------------------------------------------------------
+Lemma C1 (PROVED).  If r is odd and phi ∈ GL(KM) satisfies Q(phi v) = lambda Q(v), then lambda ∈ K^{x2}.
+Proof: det(phi)^2 det G = lambda^r det G, so lambda^r ∈ K^{x2}, and lambda = lambda^r / (lambda^{(r-1)/2})^2. ∎
+So the eps-self-similarity behind S = 2s in rank 2 (Prop. 22.7, Cor. 22.9: adj(G)P with multiplier
+det G = eps) has no odd-rank analogue: in odd rank the values on the edges eps E_j are never images of
+those on E_j under a similitude (eps is not a square when s is even).
+
+Proposition C2 (PROVED; "rational frames are even-dimensional").  Let the sail of K contain the run
+(U, a^{2r'+1}, U) (Theorem 22.4 notation: run edges E_1..E_{r'+1}, (alpha_{j+1}, mu_{j+1}) =
+(alpha_j + a mu_j, a alpha_j + (a^2+1) mu_j)).  Let M have rank r and suppose that on two run edges E_j and
+E_{j+p} (p >= 1) there are r-frames f and f' = f C with C ∈ GL_r(Q) (the frames span the same Q-structure)
+and the same Gram shape: Gram(f) = alpha_j I + mu_j X, Gram(f') = alpha_{j+p} I + mu_{j+p} X, X ∈ Sym_r(Z).
+Then r is even and X has characteristic polynomial (x^2 - a x - 1)^{r/2}.
+Proof.  Write (alpha_{j+p}, mu_{j+p}) = (n11 alpha_j + n21 mu_j, n12 alpha_j + n22 mu_j), N' = [[n11,n12],[n21,n22]]
+= (matrix of one step)^p, det 1, eigenvalues lambda^{±1} with lambda = rho^{2p}, rho = (a + sqrt(a^2+4))/2,
+irrational.  Since alpha_j, mu_j are Q-independent and C, X are rational, comparing C^T Gram(f) C =
+Gram(f') gives C^T C = n11 I + n12 X and C^T X C = n21 I + n22 X; so on the pencil {sI + tX},
+C^T (sI + tX) C = (s,t)N' · (I, X).  Let F_± = s_± I + t_± X be the (real) eigen-forms, C^T F_± C = lambda^{±1} F_±;
+F_+, F_- are independent, so I ∈ span(F_+, F_-).  If F_+ were nondegenerate, det(C)^2 = lambda^r ∉ Q: so F_+ (and
+likewise F_-) is singular, i.e. theta_± := -s_±/t_± are eigenvalues of X; they are conjugate irrationals in
+Q(sqrt(a^2+4)).  Let V2 = ker m_theta(X) (m_theta the minimal polynomial of theta_+; V2 is defined over Q) and
+V1 = V2^⊥ (X-invariant, rational, X|V1 has neither eigenvalue).  C^{-1} ker F_± = ker F_±, so C V2 = V2; for
+x ∈ V1, y ∈ V2: F_±(Cx, Cy) = lambda^{±1} F_±(x,y) = 0, so Cx is F_+- and F_--orthogonal to V2 = C V2, hence
+I-orthogonal: C V1 = V1.  On V1 both F_± are nondegenerate, so det(C|V1)^2 = lambda^{dim V1} ∈ Q, forcing
+dim V1 = 0.  So chi_X = m_theta^{r/2}, r even.  N' = N^p has the eigenvectors of N = [[1,a],[a,a^2+1]], and for N
+the left eigenvector (s,t) with eigenvalue rho^2 has s/t = 1/rho, i.e. theta_+ = -1/rho = rho-bar (and theta_- = rho);
+so m_theta = x^2 - a x - 1. ∎
+Corollary C3 (PROVED).  X ∈ Sym_r(Z) with alpha_j I + mu_j X totally positive definite has its spectrum in the
+interval {q : alpha_j + q mu_j >> 0}, which is bounded; so only finitely many shapes X, say N(r, E_j) of them,
+occur.  If r is odd and the r-frames on run edges E_1, ..., E_L all lie in one Q-structure, then the shapes
+X_1..X_L are pairwise distinct (C2), so L <= max N(r, E_j): a ternary lattice cannot carry "rational" 3-frames
+on all edges of a long run.  The R14 frame lattices (Thm 22.4) and all O ⊗_Z L constructions are of this
+rational type.  OPEN: frames related by C ∈ GL_r(K) \ GL_r(Q) (no obstruction known; none found, §E).
+
+-------------------------------------------------------------------------------------------------
+D. Lower bounds: limsup S(K,r)/s >= floor(r/2)
+-------------------------------------------------------------------------------------------------
+Lemma D1 (PROVED).  If M = M1 ⊥ M2 (both classical), every indecomposable represented by M is represented by
+M1 or by M2: Q(v1 + v2) = Q(v1) + Q(v2) with Q(vi) ∈ O totally positive when vi ≠ 0.  So s_sq(M1 ⊥ M2) =
+#(classes(M1) ∪ classes(M2)).  (Conversely, a rank-r sublattice of M1 ⊥ M2 gains nothing: its values lie in
+those of N ∩ M1 and N ∩ M2, of ranks adding to <= r.)
+
+Lemma D2 (PROVED).  For odd a, let a^2 + 4 = ∏ p^e (all p ≡ 1 mod 4, since a^2 + 2^2 is a primitive sum
+of two squares).  The number of i ∈ [1, (a-1)/2] with 1 + i(a-i) a square equals ∏(e+1)/2 - 1.
+Proof: m^2 = 1 + i(a-i) <=> (a-2i)^2 + (2m)^2 = a^2+4.  r_2(a^2+4) = 4∏(e+1), no representation has a zero
+coordinate (a^2 + 4 is not a square for a >= 1), exactly half have the first coordinate odd, so there are
+∏(e+1)/2 representations x^2 + y^2 with x > 0 odd, y > 0 even; x <= a (x^2 <= a^2), x = a <=> y = 2 <=> i = 0;
+the rest give distinct i = (a - x)/2 ∈ [1, (a-1)/2].  ∎
+By CRT (a ≡ square root of -4 mod p_1..p_k, a odd) there are odd a with >= 2^{k-1} - 1 such i, any k.
+Examples: a = 9: i = 1; a = 29: i = 5, 8 (m = 11, 13); (a = 16, even: i = 1, 4).
+
+Theorem D3 (PROVED; no imported analytic input).  Let r >= 2, m = floor(r/2).  For every even s = 2r'+4 >= 6
+there are infinitely many squarefree D with s(Q(sqrt D)) = s and
+        S(Q(sqrt D), r) >= m s + [r odd].
+Hence limsup_K S(K,r)/s(K) >= floor(r/2) for every r (and S(K,2m)/s >= m along a positive-density progression
+in each of these families).  Together with A1: floor(r/2) <= limsup S(K,r)/s <= r.
+Proof.  Take odd a with p := ceil(m/2) admissible pairs i_1 < ... < i_p <= (a-1)/2 (D2), U ∈ {a+1, a+2} with
+h = K(U, a^{2r'+1}, U) odd (h ≡ U F_{2r'+2} + F_{2r'} mod 2 for odd a, docs/22a Thm 5), and the field family
+of Thm 22.5 (t odd in the progression t ≡ t0 mod h, D = L1(k)L2(k), O = Z[y]).  Let X_k = [[i_k, m_k],[m_k, a-i_k]].
+Take the first m blocks of the list M_{X_1}, eps M_{X_1}, M_{X_2}, eps M_{X_2}, ... (eps M: the same module with
+form eps Q; classical, totally positive), and add <1> if r is odd; call the orthogonal sum M (rank r).
+Values (Thm 22.4, Lemma D1): block M_{X_k} carries the s distinct sail points x of positions i_k, a - i_k on
+E_0..E_{r'+1} (mirror-closed: x̄ = eps sigma(x) is again a value); eps M_{X_k} carries eps x.  Points of different
+pairs are different sail points (positions i_k, a - i_k, U - a + i_k, U - i_k are pairwise different across k).
+CRT: one prime l_[x] for each mirror class [x] = {x, x̄} of all these points, l_[x] || N(x)(k), l_[x] not dividing
+D, 2h, the other norm forms, or their resultants (possible since the norm forms of non-mirror sail points are
+pairwise non-proportional and coprime to L1 L2, Lemma 22.3(iii)); the squarefree sieve of Thm 22.5 applies
+verbatim (finitely many CRT conditions).
+Separation of classes (q ∈ Q^x is a square in K iff q ∈ Q^{x2} ∪ D Q^{x2}):
+ - two values built from different mirror classes [x] ≠ [z] (each possibly times eps or conjugate-mirrored):
+   N(product) has l_[x]-valuation 1;
+ - x vs x̄ and eps x vs eps x̄: x x̄ = eps N(x) ≡ (ht + 2g + 2) N(x) (Lemma 22.2), l_[x] || N(x), l_[x] ∤ D, and
+   ht + 2g + 2 | h^2 D: not a square (as in Thm 22.5);
+ - x vs eps x (and x̄ vs eps x̄): ratio eps, which is not a square in K: s even gives N(eps_0) = +1, eps = beta_n =
+   eps_0 (docs/22a Lemma 1), and eps = z^2 would make z a unit with z^2 = eps_0;
+ - x vs eps x̄: x · eps x̄ = eps^2 N(x) ≡ N(x), not a square (l_[x] || N(x), l_[x] ∤ D);
+ - 1 vs x or eps x (r odd): would make N(x) a rational square.
+So M represents m s + [r odd] pairwise distinct classes.  ∎
+
+Proposition D4 (PROVED).  If M_X is unimodular (J = 1, Prop. 22.7) and a admits a second pair i' (e.g. a = 16:
+i = 1, 4), then M_X ⊥ M_{X'} is unimodular of rank 4 with 4 values on each of the s edges (Lemma D1 + Cor. 22.9 for
+each block, det M_X = det M_X' = eps independent of X); if the 4s values lie in distinct classes, S(K,4) = 4s,
+the per-edge maximum r on every edge and equality in A1.  CERTIFIED for s = 8, 10 (§E).  Likewise
+M_X ⊥ <1> gives S(K,3) >= 2s + 1 there (CERTIFIED).
+
+-------------------------------------------------------------------------------------------------
+E. Certificates (CERTIFIED: exact, complete per-edge enumeration, scripts in this directory)
+-------------------------------------------------------------------------------------------------
+tern.py: rank-r enumerator (trace-1 edge functionals, exact LLL, Fincke-Pohst for T_E = 1, repo square test).
+Cross-check: reproduces the R14 binary certificates (12 at D = 6336057, 16 at D = 197399876226; same class
+sets as the repo's exact_sq_classes):  python3 t_binary.py 6336057 9 1 3 ; python3 t_binary.py 197399876226 12 5 6
+ * S(K,4) = 4s (upper bound A1 attained, all edges carry 4 = r values), S(K,3) >= 2s + 1:
+     python3 t_rank4.py 1735874858046 16 1 4 4 7       s = 8 : X1⊥X2: 32 classes, per edge [4]*8; X1⊥<1>: 17
+     python3 t_rank4.py 31078339337332770 16 1 4 4 7   s = 10: 40 classes, per edge [4]*10;     X1⊥<1>: 21
+   D = 2·3·7·19·47·61·758731 and 2·3·5·7·29·37·43·167·19206749 (sympy factorint): squarefree; period
+   (U, 16^{2r'+1}, U, t) checked by cf_period; J = 1 fields found by findJ1.py 16 1 4 400.
+ * Theorem D3 instances (non-unimodular, generic members found by findgen.py):
+     python3 t_sum.py 6494764043 9 1,3 1,3,e                 s = 6, rank 4: 12 = 2s
+     python3 t_sum.py 64253773950077 9 1,3 1,3,e             s = 8, rank 4: 16 = 2s
+     python3 t_sum.py 520446249288965 29 5,11 8,13           s = 6, rank 4: 12 = 2s (4 values on E_0..E_2)
+     python3 t_sum.py 520446249288965 29 5,11 8,13 5,11,e 8,13,e   s = 6, rank 8: 24 = 4s, [4]*6  (~150 s)
+EMPIRICAL (exploration, does not bound S(K,3)):
+ * free 3-frame lattices O^3 with Gram alpha_E I + mu_E X, X ∈ Sym_3(Z) (a = 4 run, s = 8, D = 1587958022):
+   all 107 admissible X with diag in [0,4], |offdiag| <= 3: max 9 = s + 1, attained only by split
+   X = X2 ⊕ (e); the best non-split X gives 4 (search3frame.py).  Glued X with chi_X = (x^2-4x-1)(x-e),
+   |entries| <= 5: 52 X, non-split ones give 4 classes, one value on each run edge (search_glued.py).
+ * P-neighbour exploration of the unimodular ternary genus of M_X ⊥ <1> at D = 1735874858046 (s = 8, a = 16,
+   i = 1): 420 distinct P-neighbours (P over 5, 13, 17, 29; depth <= 2): classes distribution
+   {0: 300, 1: 71, 2: 20, 3: 8, 5: 1, 17: 20}; max 17 = 2s + 1, only with the starting per-edge pattern
+   [3,2,2,2,2,2,2,3].  (t_nb.py 1735874858046 16 1 4 1 2 5,13,17,29 ; log nb_s8.log; ~15 min)
+
+-------------------------------------------------------------------------------------------------
+F. Addendum (after TQ/proofs.txt, Thm R15.5): limsup S(K,R)/s = R for even R
+-------------------------------------------------------------------------------------------------
+Input (IMPORTED from TQ/proofs.txt, re-read, not refereed by me beyond reading): R15.1 det G_X = J eps for every
+interior X (independent of X); R15.2 J ≡ U^{-(2r+2)} mod c1 = U^2 - aU - 1; R15.3 if J = m^2 and no prime of O
+dividing m divides G11, G22 simultaneously, M_X has a free classical unimodular overlattice M (M/M_X ≅ O/mO)
+representing x and eps lambda^2 x (lambda ∈ O^x) for every value x of M_X.
+Remark F0 (PROVED).  The proof of R15.3, step (1), uses (H) only at primes p | m: it suffices that
+(H') no prime dividing m divides g_X := gcd(a - 2i, m_X).  Note g_X^2 | (a-2i)^2 + 4 m_X^2 = a^2 + 4.
+(a = 29: X = (5,11) has g = 1; X = (8,13) has g = 13, so (H) fails but (H') holds iff 13 ∤ m.)
+
+Theorem F1 (PROVED, given R15.1-R15.3).  Let R = 2p >= 2.  For every even s >= 4 there are infinitely many
+squarefree D with s(Q(sqrt D)) = s and S(Q(sqrt D), R) = R s.  Hence limsup_K S(K,R)/s(K) = R for every even R
+(upper bound A1 attained).  For odd R = 2p + 1: infinitely many K with S(K,R) >= (R-1)s + 1, so
+R - 1 <= limsup S(K,R)/s <= R  (R = 3: [2, 3]; > 5s/2 needs a unimodular ternary lattice, B3).
+Proof.  Choose odd a with p interior pairs X_1..X_p (Lemma D2).  Choose U > a with h odd (U's parity, as in
+[22a, Thm 5]) and gcd(c1, h) = 1: by TQ gcd(c1,h) = gcd(c1, U^2+1) = gcd(aU + 2, U^2 + 1), which divides
+a^2(U^2+1) - (aU+2)(aU-2) = a^2 + 4, so it suffices that U^2 + 1 ≢ 0 mod q for each prime q | a^2+4 (CRT).
+Run TQ's parametrisation m = m* + 2 c1 l (proof of R15.5(a)), adding, for each prime q | a^2 + 4 with q ∤ c1,
+the congruence m ≢ 0 (mod q) (if q | c1 then m ≡ m* is a unit mod q automatically); this gives (H') for all X_k
+simultaneously.  The same m serves all X_k because J does not depend on X (R15.1).  CRT primes: one prime l_F per
+F ∈ {N(x) : one per mirror class over all p frame lattices} ∪ {L1, L2}; as polynomials in m these are pairwise
+coprime: the N(x) are linear in t, pairwise non-proportional for non-mirror sail points and coprime to L1 L2
+(Lemma 22.3(iii)), and t = t(m) is a fixed quadratic, so distinct t-roots stay distinct (TQ R15.4 is the case
+p = 1).  The extra congruences mod q (q ≡ 1 mod 4, q >= 5) remove at most q of the q^2 classes of l mod q^2, and
+the local count rho(q^2) <= q + 2 of R15.5(c) leaves q^2 - 2q - 2 > 0 classes, so the sieve of R15.5(d) still
+gives a positive proportion.  Lattice: M = M^{(1)} ⊥ ... ⊥ M^{(p)}, M^{(k)} the R15.3 overlattice of M_{X_k};
+classical, totally positive definite, unimodular.  By Lemma D1 its indecomposables are those of the blocks; block
+k gives x, x̄, eps lambda_k^2 x, eps lambda_k^2 x̄ for its s/2 mirror classes... (2s values, two on each of the s
+edges); over all blocks R values on each edge.  Separation: within a mirror class exactly R15.5(f) (lambda^2 is a
+square); across mirror classes (same or different blocks) v_{l_F}(norm of product) = 1.  So R s classes;
+S(K,R) <= R s (A1).  Odd R: add <1> (class of 1 differs from all: N(x) is not a square).  ∎
+
+CERTIFIED (t_ovsum.py U a r nfields [one]; reads TQ/ov.py read-only; D squarefree by sympy, period checked):
+  python3 t_ovsum.py 30 29 0 2   s = 4, rank 4: D = 500161637029 (m = 28), 659118391445 (m = 30): 16 = 4s, [4]*4
+  python3 t_ovsum.py 31 29 0 2   D = 43474862891045 (m = 120): 16; D = 719075924135517 (m = 242): 14 (collision,
+                                 not CRT-generic — the CRT conditions are needed, as in TQ Remark 2)
+  python3 t_ovsum.py 30 29 1 2   s = 6: D = 468401664149483645 (m = 30): 24 = 4s, [4]*6; next member 21 (collision)
+  python3 t_ovsum.py 31 29 2 1   s = 8: D = 433691695768285383717 (m = 8): 32 = 4s, [4]*8
+  python3 t_ovsum.py 30 29 0 1 one   rank 5, s = 4: 17 = 4s + 1

@@ -128,3 +128,11 @@ Degree 3 (t_3 ≤ 3; enumerate T_δ vectors of norm ≤ 3), rank 3, Kitaoka conn
 ## R13 — DONE (docs/21_R13.md, ledger L19): **S(K,2) is unbounded (PROVED)**: run lattices, S ≥ (s − 2)/4; records S ≥ s up to s = 88; S = 2s infinitely often at s = 4. Next: docs/21_R13.md §7 (limsup S/s; growth against D; rank r and degree d).
 
 ## R14 — DONE (docs/22_R14.md, ledger L20): **limsup S/s ≥ 1 PROVED**; frame lattices; S = 2s CERTIFIED at 16 periods up to 58 (S = 116). Next: limsup = 2 (sparse squarefree problem), 3/2 via non-unimodular lattices, growth against D, rank r / degree d.
+
+## R15 — DONE (docs/23_R15.md, ledger L21)
+- **limsup S/s = 2 PROVED.**
+- limsup S(K,r)/s = r for even r.
+- Odd s: limsup ≥ 1/2.
+- S ≥ 0.2597 log D infinitely often; the longest-run invariant is refuted as an upper bound.
+
+Next: odd s (2s + 2?), odd rank (unimodular ternary?), upper bounds in D, degree d ≥ 3.

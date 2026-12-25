@@ -206,3 +206,25 @@ Both runs need cypari2 and the sails package (read-only; SAILS_PATH, default ../
 - **referee/**: `lem123.py`, `thm4.py`, `thm5.py` (CRT construction end to end), `cor7.py`, `prop10.py`, `senum.py`/`cert.py`/`batch.py` (own enumerator), `fac.py` (proven-prime factorisation of D).
 - **thomas/**: `pairs_lat.py A` (domino pairs plus overlattices for Thomas parameter a; about 1 s at a = 5, up to about 15 min at a = 46), `dom.py`, `val_cert.py`, `val_pairs.py`. Log: data/r14/thomas_pairs.log.
 - Data: data/r14/unimodular_s2.jsonl, unimodular_s3.jsonl (19 lattices), thm5_check.jsonl.
+
+## S. R15 (docs/23_R15.md), scripts in scripts/r15/ (each agent's data next to its scripts)
+- **limsup/**:
+  - `cert.py U a r i mX t`: R1-free certificate of the unimodular overlattice;
+  - `scan.py`, `big.py U a r N`: members of the family with both checks;
+  - `idchk.py`, `chk2.py`: identity checks;
+  - data in certs.jsonl.
+  - NOTE: ov.py uses w₁ only, which is valid when G₁₁ is prime to m (true for all certificates).
+- **odd_c/**:
+  - `ovl_cert.py`: the overlattice proof of limsup = 2;
+  - `e7.py` and `indep_c.py`: c > 1 certificates (c_gt1_uni*.jsonl, s34.jsonl);
+  - `odd_check.py`: odd periods (odd_records.jsonl);
+  - `oddpar.py`, `scan_uni.py`.
+- **growth/**: `thmA_check.py`, `thmD_check.py`, `block_test.py`, `block_search2.py`, `lemmaB_check.py`, `runs_r3.py`.
+- **rank/**:
+  - `tern.py`: rank-r exact enumerator;
+  - `t_ovsum.py U a r n [one]`: rank-4 and rank-5 overlattice sums;
+  - `t_rank4.py`, `t_sum.py`, `search3frame.py`, `t_nb.py`.
+- **referee/{limsup,odd_c,growth,rank}/**: independent re-derivations and re-certifications.
+- **coordinator/**:
+  - `ovchk.py D a i mX m`: overlattice via HNF, repo R1 evaluator;
+  - `cchk.py D b c i m`: c > 1 frame lattice.
