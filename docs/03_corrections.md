@@ -262,3 +262,21 @@ C73. **R17 odd-shape author claims.**
 - G2 counts values.
 - The Conjecture G corollary is (s+11)/2.
 - Do not quote "fixed shapes ≤ 3s/2" (24b Cor. 2.3) as sharp on generic t.
+
+C74. **R17 "orthogonally indecomposable ternaries above 2s + 1 exist only at s ≤ 2" (25_R17.md §2, 25c referee line,
+ledger L23.3 "(s ≤ 2 only)").** REFUTED by R18 Theorem E: S(K,3) = 12 = 2s + 4 at s = 4 for infinitely many K. L23.3's
+"OPEN: > 2s + 1 for s ≥ 4" and 25c Lemma D's OPEN item now read "for s ≥ 6". Theorem E needs 2vᵢ² ≠ q, and its r = 2 case
+is R15 Thm 23.3 (the separation lemma never applies at r = 2).
+
+C75. **R17 Conjecture G (EMPIRICAL, 25b) and C73's "(s+11)/2 under Conjecture G".** Now PROVED (R18 Thm G′) and
+unconditional (Thm C′); 25b Thm C's max(G2, c) simplifies to c + 1. The mechanism is integrality of det g_{iw} plus the right
+angle (Lemma 1.3), not cone size. The "mirror equality type (q = c − 1)" in the R18 draft cannot occur.
+
+C76. **R17 open items superseded by R18.**
+- "N₂ ≫ log d_K needs (M) at c₁ = 1 or uniform Hooley; c₁ ineffective" (25d, 25_R17.md §1/§6): closed by the line family
+  (Thm 4.1), effective and unconditional. R17 Theorem D stays correct. Lemma S's p-maximality hypotheses can be replaced
+  by "p² ∤ disc" (Lemma 2.1).
+- "No upper bound on cubic N₂ in terms of d_K": superseded by R18 Thm B. Do not state "N₂ ≪ log d per plane" as proved;
+  Thm C has no log d factor.
+- 25a §3 "(PN) would give max_G ≪ D^{1/4}": the bound holds unconditionally (R18 Cor B1). State (PN) with PP*
+  (class-sharing pairs), not the raw PP.

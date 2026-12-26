@@ -295,3 +295,17 @@ Both runs need cypari2 and the sails package (read-only; SAILS_PATH, default ../
   - `odd/g2ind.py`, `odd/thmA2.py`;
   - `planes/split.py`, `planes/split2.py`, `planes/splitframe.py`: split planes ≤ 2;
   - `planes/g2check.py`: G2 on all p < 10⁶.
+
+## V. R18 (docs/26_R18.md), scripts in scripts/r18/
+- **cubic/** (degree 3 line family, degree 4):
+  - `cert18.py m s`: cubic certificate, j = (v+1)/2 + v·s (certified (17,4), (23,4), (29,2), (35,4));
+  - `family.py`, `res.py`, `checks.py`: symbolic identities, resultants, local densities, Prop C′ monotonicity;
+  - `deg4.py m c`, `mirror.py m c`, `d4sym.py`: quartic certificate, mirror pairs, discriminant identities.
+- **cbound/**: `vtest.py` + `vtest_all.jsonl` (Euler, vertex norms, V/R over 832 fields; sails read-only), `r17reg.py`.
+- **ternary/**: `cert4.py q "(v)" k…` (Theorem E certificates), `sym4.py`, `crt4.py` (CRT member), `en3.py`/`run3.py`/`batch.py`
+  (complete rank-3 enumeration, e.g. `run3.py 1393`).
+- **odd/**: `gcert.py exh H B` / `gcert.py rnd SEED N` (Theorem G′ certificate), `lem1.py` (Lemma 1.3), `planes.py`.
+- **genus/**: `chk.py lo hi step` (Lemmas W/R/E/F), `c0.py N` (Lemma Y0), `pp.py`, `cls.py`, `prin.py` (+ *.jsonl data).
+- **referee/**: `cubic/indep.py`, `indep4.py` (independent PARI certificates), `disc_ind.py`, `roots.py`, `propc.py`, `sat.py`;
+  `cbound/aud.py SEED N` (independent Euler audit); `ternary/cnt.py`, `res.py`, `exshape.py`, `big.py`;
+  `odd/planes_full.py`, `l13b.py`; `genus/lem.py`, `thmb.py`.

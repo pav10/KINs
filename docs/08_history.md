@@ -106,3 +106,9 @@
    - Odd s: fixed shapes give ≤ max(G2, c) + 5 on generic t.
    - Split planes carry ≤ 2 classes; genus average ≪ D^ε.
    - Thomas: N₂ ≤ 10 for good a ≤ 48.
+27. R18: five agents, five referees (all headlines confirmed).
+   - Cubic: N₂ ≫ log d_K infinitely often (effective, unconditional) and N₂ ≪ √d_K log² d_K always.
+   - Quartic run lattice, N₂ ≥ 61.
+   - S(K,r) = rs for infinitely many s = 4 fields; S(K,3) = 2s + 4.
+   - Conjecture G proved: fixed odd shapes give ratio exactly 1/2.
+   - Genus of ⟨1, ε⟩: s□ ≤ D^{1/4+o(1)} unconditionally.

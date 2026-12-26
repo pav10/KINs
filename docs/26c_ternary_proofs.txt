@@ -1,0 +1,97 @@
+R18/T3 — rank r >= 3 at s = 4: S(K,r) = r s, attained by unimodular rank-one twists with an overlattice
+=====================================================================================================
+Notation as docs/25c §2.  D = 2,3 mod 4, O = Z[sqrt D], mu = a + sqrt D, mu' = a - sqrt D.
+
+STATUS
+  Thm E (PROVED; Dress-Scharlau sail/indecomposability IMPORTED as in the repo, A1 upper bound = Cor 16.2(c)):
+     for every r >= 2 there are infinitely many K with s = 4 and S(K,r) = 4r = r s.  r = 3: S(K,3) = 12 = 2s + 4.
+  CERTIFIED (cert4.py, exact complete class counts by tern.classes; D squarefree by sympy / PARI):
+     r = 3, q = 14, v = (1,2,3): D = 54318, 265282, 1555122, 4853378, and the CRT member k = 1227500233342025827321346
+            (D = 1.1e98 = P*R, both factors squarefree by PARI): 12 classes, per edge [3,3,3,3].
+     r = 3, q = 26, v = (1,3,4): D = 552102, 6325382, 12652458: 12.
+     r = 4, q = 30, v = (1,3,2,4): D = 954590, 4239602, 21004130: 16.   r = 5, q = 66, v = (1,3,2,4,6): D = 20457662: 20.
+  CERTIFIED (run3.py, complete: every (edge, shape Y, maximal classical overlattice)): S(K,3) = 9 = 2s+1 at
+     D = 1393, 1705, 6285 (the s = 4 fields with S(K,2) = 8); so 2s+2 is not attained at every S(K,2) = 2s field.
+  EMPIRICAL: the same mechanism at s = 6 (c = -1 mod q) gives 12 = 2s, per edge [3,0,3,3,0,3]; small s = 6, 8
+     fields (D < 1500, all window edges u_E <= 7, complete runs batch.py) have S(K,3) <= 9 < 2s.
+  OPEN: S(K,3) >= 2s + 2 for s >= 6.
+
+1. The family.  q = |v|^2, v ∈ Z^r primitive, v_i^2 pairwise distinct and > 0, q = 2 (mod 4) (e.g. v = (1,3,2,4,..,2(r-2))).
+   k >= 2 even.  c := kq + 1, a := k + q(k^2 + kq + 1)/2 (integer, q even), D := a^2 + c.
+   Then 2aq = c^2 + c q^2 - 1, D = P(k) R(k) with P = k^2 + qk + 1, R = (q/2)^2 k^2 + q((q/2)^2+1)k + (q/2)^2 + 1,
+   and D = 2 (mod 4) (sym4.py).
+Lemma 1 (CF).  sqrt D = [a; k+q, q, k+q, 2a], period exactly 4.
+ Proof. (sqrt D + a)/c: 2a = (k+q)c + k, so floor = k+q, remainder (sqrt D - (a-k))/c.  c/(sqrt D - (a-k)) =
+ (sqrt D + a - k)/c2 with c2 = (c + 2ak - k^2)/c = 1 + k(k+q); 2a - k = q c2 + k and k + 1 < c2, so floor = q,
+ remainder (sqrt D - (a-k))/c2; next c2/(sqrt D - (a-k)) = (sqrt D + a - k)/c, floor k+q (2a - k = (k+q)c),
+ remainder (sqrt D - a)/c; then sqrt D + a, floor 2a.  Period 1 or 2 would force k+q = q or q = 2a. ∎
+Sail (IMPORTED convention, asserted in cert4.py): E0 = {x_t = 1 + t mu : 0 <= t <= k+q}, beta := x_{k+q};
+ E1 = {beta + t mu1 : 0 <= t <= k+q}, mu1 = q beta + mu; eps = beta + (k+q) mu1 (fundamental unit, N = 1).
+ Edges mod (O^x)^2: E0, E1, sigma E0, sigma E1 (s = 4).
+Lemma 2 (identities, sym4.py exact).  (i) N(x_q) = c^2 and x_q = eps mu'^2;  (ii) mu^2 = beta + k mu1;
+ (iii) mu1 mu'^2 = mu - k(kq+2);  (iv) mu - k = -beta mu';  (v) q(mu - k)^2 = 2(a-k) x_q;
+ (vi) y_t := beta + (k+t) mu1 = (c^2 - t k(kq+2) + t mu)/mu'^2.
+ [(i) also conceptually: gcd(c,2a) = gcd(c,k) = 1 so (mu),(mu') coprime, x_q = 1 mod mu, (x_q) | (mu')^2, equal norms.]
+Lemma 3 (lattice).  G = I_r + mu v v^T, N := O^r + O v/mu'.  N is classical, totally positive definite, unimodular
+ (det N = eps).  Proof: det G = x_q = eps mu'^2 >> 0 (x_q ∈ E0, q < k+q); eigenvalues 1 and x_q in each
+ embedding.  Q(v/mu') = q x_q/mu'^2 = q eps, B(e_i, v/mu') = x_q v_i/mu' = eps mu' v_i ∈ O.  v primitive gives
+ N/O^r ≅ O/(mu'), so det N = det G / mu'^2 = eps. ∎
+Lemma 4 (4r values).  For t = v_i^2 the vectors
+   e_i -> x_t (E0);   f_i := e_i + v_i (beta/eps) v/mu' -> sigma(x_t) (sigma E0);
+   g_i := mu e_i + k v_i v/mu' -> y_t (E1);   h_i := mu' e_i - v_i (mu/eps) v/mu' -> sigma(y_t) (sigma E1)
+ lie in N and have the stated values; these are interior points (0 < t < k+q, 0 < k+t < k+q) of the four edges,
+ hence indecomposable.
+ Proof.  Membership: beta/eps, mu/eps ∈ O.  Write |z|^2 = sum z_j^2, v.z (K-bilinear), Q(z) = |z|^2 + mu (v.z)^2.
+ phi(z) := z - gamma (v.z) v, gamma = (mu-k)/x_q.  Then Q(phi z) = |z|^2 + mu'(v.z)^2 for all z ∈ K^r:
+ the coefficient is -2gamma + q gamma^2 + mu(1 - q gamma)^2; times x_q^2, with x_q - q(mu-k) = c and (v),
+ it equals x_q(mu' - mu) + mu c^2 - mu' x_q^2 = x_q[mu' - mu + mu sigma(x_q) - mu' x_q] = 0 (c^2 = x_q sigma(x_q)).
+ By (iv) gamma = -beta/(eps mu'), so f_i = phi(e_i): Q = 1 + t mu' = sigma(x_t).
+ w_i := k v_i v - c e_i ∈ Z^r: v.w_i = -v_i, |w_i|^2 = c^2 - t k(kq+2); g_i = w_i/mu' (since -c/mu' = mu), so by
+ (vi) Q(g_i) = y_t.  h_i = phi(w_i)/mu (k + gamma = c mu/x_q, c/x_q = -mu/(eps mu')), and
+ Q(phi(w_i)/mu) = (|w_i|^2 + mu' t)/mu^2 = sigma(Q(w_i/mu')) = sigma(y_t). ∎
+Lemma 5 (classes).  X_t := N(x_t) = 1 + 2at - ct^2, Y_t := N(y_t) (explicit quadratics in k, sym4.py).  If for
+ every t ∈ T = {v_i^2}: X_t, Y_t ∉ Q^{x2} ∪ D Q^{x2}, and the 2r numbers X_t, Y_t have pairwise non-square
+ products, the 4r values are in 4r distinct classes of K^x/K^{x2}.  (Same proof as 25c Lemma 2.3: z ~ z' ⇒
+ N(z)N(z') ∈ Q^{x2}; z sigma(z) = N(z) ∈ Q is a square in K iff in Q^{x2} ∪ D Q^{x2}.)
+Theorem E.  (a) Under Lemma 5's conditions s_sq(N) = 4r = r s, so S(K,r) = r s (A1 upper bound); r = 3: 12 = 2s+4,
+ and N is orthogonally indecomposable (24a Cor 1.3: decomposable ternaries have <= 2s+1).
+ (b) For every admissible (q, v) for which the 2r + 2 polynomials X_t, Y_t, P, R ∈ Z[k] are pairwise coprime with
+ nonzero discriminants (finite check; crt4.py verifies it for (14,(1,2,3)), and it is checked the same way for any
+ (q,v) quoted), there are infinitely many even k with D(k) squarefree satisfying (a).
+ Proof of (b): for each F ∈ {X_t, Y_t} pick a prime l_F (distinct, not dividing 2q, the resultants, discriminants,
+ leading coefficients) at which F has a simple root, and k_F with F(k_F) = l_F (mod l_F^2) (Hensel).  On
+ k = k_F (mod l_F^2) for all F, k even: v_{l_F}(F) = 1, l_F ∤ D, l_F ∤ F' (F' ≠ F), whence Lemma 5.  Squarefree
+ sieve as in 25c Thm B(b) / Thm 22.5, with D = P R a product of two coprime quadratics: p^2 | P(k) or R(k) needs
+ p << k; #{k <= X : p^2 | D(k)} <= 4(X/p^2 + 1) for p ∤ Res(P,R); D = 2 mod 4; l_F ∤ D; positive density.
+ Distinct k give distinct D (D increasing in k). ∎
+ Explicit: (q,v) = (14,(1,2,3)): l = 71,79,89,97,127,131, progression k = 1227500233342025827321346
+ mod 1297999098186459021885842 (crt4.py); first member certified (12 classes).  The small members k = 2,4,8,12
+ satisfy Lemma 5 directly (cert4.py asserts pairwise inequivalence of the 12 explicit values).
+Structure.  E0, E1 frames lie in the Q-structures V = Q^r and mu'^{-1}V (Phi = x^{r-1}·l, case 2.2(c)
+ degenerate, 2 edges each), sigma E0, sigma E1 in phi(V), phi(V)/mu; the B2 pairs are (E0, sigma E0), (E1, sigma E1).
+ Values of V lie in cone(1, x_q), of mu'^{-1}V in mu'^{-2}cone(1,x_q) = cone(mu^2, eps) = the mirror image under
+ x -> eps sigma(x); mu^2 ∈ E1 (Lemma 2(ii)) is why E1 is reached.  For s >= 6 these two cones meet only the first
+ and the last edge of the window (HEURISTIC that no other vector of N reaches the middle edges; EMPIRICAL at s = 6:
+ [3,0,3,3,0,3] = 12 = 2s at D = 9422, 426478, 1030322; famrun.py).  So the rank-one twist alone cannot give
+ 2s + 2 for s >= 6; one needs further sail points in {1, eps} K^{x2} (Q-structures rho^{-1}V with rho^2 ~ middle point).
+
+2. Complete searches (run3.py / batch.py; en3.py enumerates ALL maximal isotropic O-submodules of F^#/F prime by prime;
+ a lattice with s_sq > 2s has a 3-value edge E, contains its frame lattice F = (O^3, alpha I + mu Y), Y with distinct
+ diagonal in [0,u_E], spectrum in (t1,t2), up to signed permutations, and lies in a maximal classical overlattice;
+ sigma and eps-scaling reduce E to window edges mod sigma; no shape skipped).
+ S(K,3) = 9 at D = 1393 (edges 0 and 1), 1705, 6285 (edge 0; edge 1 is sigma-equivalent).
+
+==== Referee corrections (R18 referee, independent; scripts/r18/referee/ternary/) ====
+- Verdict: Theorem E CONFIRMED for every r >= 3. For r = 2 the statement is true but IMPORTED from R15 Thm 23.3
+  (S(K,2) = 2s at s = 4): Lemma 5 never applies at r = 2 because X_{v1^2} = Y_{v2^2} identically.
+- Admissibility must also exclude 2 v_i^2 = q (condition (C2) of 25c); counterexample v = (3,4,5), q = 50.
+- General resultants replace the per-(q,v) finite check (t != u in (0,q)):
+  Res_k(X_t, X_u) = -q^2 (t-u)^2 (t(q-t)u(q-u) - 1); Res(X_t, P) = (t(q-t) - 1)^2; Res(X_t, R) = q^4 (t(q-t)+1)^2/16;
+  disc X_t = t(q-t)(q^2 t(q-t) - 4); Res(P, R) = 1. Also y_{q-t} = eps sigma(x_t), so Y_t = X_{q-t}.
+- Sieve local densities in general: p = 2 by D = 2 mod 4; p = 3 by k = 0 mod 3; p >= 5 since D mod p is a nonzero
+  polynomial of degree <= 4.
+- Recounts with tern.classes on an independent basis: 12 classes at D = 54318, 265282, 1555122, 4853378, 7645422,
+  11444914, 16459502 and the CRT member (~1.1e98); 16 at D = 954590; 20 at D = 20457662; 12 at D = 552102, 6325382.
+- Complete enumeration S(K,3) = 9 at D = 1393, 1705, 6285: CERTIFIED; the float shape filter was re-run exactly
+  (exshape.py) with identical shape sets. Rests on tern.classes and en3's isotropic enumeration (audited, not re-implemented).
+- Refutes "ternaries above 2s+1 exist only at s <= 2" (25_R17.md, 25c referee line, ledger L23.3): see C74.

@@ -158,3 +158,13 @@ for upper bounds in D; Thomas (S1).
 Next: N₂ ≫ log d_K in degree 3 ((M) at c₁ = 1) and an upper bound in d_K; S(K,3) > 2s + 1 for s ≥ 4; odd s via sparse
 t or varying shapes; (PN); Thomas (S1) by an arithmetic exclusion.
 
+## R18 — DONE (docs/26_R18.md, ledger L24)
+- Degree 3: N₂ ≫ log d_K infinitely often (effective, unconditional); N₂ ≪ √d_K log² d_K always (given I1).
+- Degree 4: quartic run lattice, N₂ ≥ 61 certified; unboundedness needs one layer lemma.
+- Rank r: S(K,r) = rs for infinitely many s = 4 fields (S(K,3) = 2s + 4).
+- Odd s: Conjecture G proved; fixed shapes give exactly ratio 1/2.
+- Genus of ⟨1, ε⟩: s□ ≤ D^{1/4+o(1)} unconditionally.
+
+Next: the quartic layer lemma; cubic θ < 1/2 or a per-plane log bound; S(K,3) ≥ 2s + 2 at s ≥ 6; odd s beyond 1/2
+(exceptional t or varying shapes); non-maximal Clifford orders / irrational det classes; Thomas (S1).
+

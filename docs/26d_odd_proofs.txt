@@ -1,0 +1,176 @@
+R18/OD — odd periods: Conjecture G is true.  Every positive rational plane carries at most c + 1 left points.
+=====================================================================================================================
+Work dir: scripts/r18/odd.  Notation of docs/25b (Part 0-3):
+P an even palindrome of length n = 2c (s = n + 1), M_P = [[h,g],[g,h2]], h h2 - g^2 = 1, x0 = g/h; elements of
+Z[y] written (p,q) = p + q y; beta_{-1} = (1,0), beta_0 = (0,1), beta_k = beta_{k-2} + P_k beta_{k-1} (1 <= k <= n);
+beta_n = (g,h) = eps0, beta_{n-1} = (h2, g) (continuants: M_P = [[q_n, q_{n-1}],[p_n, p_{n-1}]]).
+A-vertices v_k := alpha_k = beta_{2k-1} (0 <= k <= c; v_0 = 1, v_c = alpha_c = beta_{n-1}); mu_i = beta_{2i};
+left edges E_i = [v_i, v_{i+1}] = {v_i + j mu_i : 0 <= j <= u_i}, 0 <= i <= c-1; Pts_L = lattice points of E_0..E_{c-1}.
+C := {q >= 0, phi >= 0} = cone(1, eps0), phi(p,q) = p - x0 q (the generic-limit cone of 25b Lemma 0).
+det(a,b) := a_p b_q - a_q b_p.  det(beta_{k-1}, beta_k) = (-1)^{k+1}; in particular det(alpha_i, mu_i) = 1.
+
+Plane.  A (generic-limit, classical) plane is Z^2 with the quadratic map Phi(u) = (u^T G_p u, u^T G_q u), G_p, G_q in
+Sym_2(Z), which is limit-positive: G_q psd and G_p - x0 G_q pd (equivalently Phi(R^2 - 0) ⊂ C - R_{>=0} eps0).
+A left frame (j, X) of 25b §3 is the plane with Phi(u) = |u|^2 alpha_j + (u^T X u) mu_j; G2(P; j, X) = #(Phi(Z^2) ∩ Pts_L).
+For a plane and w in Z^2 put g_w(u) := <w, Phi(u)> (the inner product < , > of Lemma 1.1) and N(w) := det g_w.
+Split: N is isotropic over Q (equivalently its discriminant is a square).  For a frame, N(a alpha_j... ) is the norm form
+N_X of 25b §4.3 up to a unimodular change of variables, so "split" = "disc X is a square" (the split planes of R17).
+
+---------------------------------------------------------------------------------------------------------------------
+PART 1.  The theorem
+---------------------------------------------------------------------------------------------------------------------
+Lemma 1.1 (the left sail is the Klein sail of a right angle of Z^2; PROVED).
+ tau := [[g, -h2],[h, -g]] in SL_2(Z), tau^2 = -I.  <a,b> := -det(tau a, b) is a symmetric, positive definite, unimodular
+ integral form on Z^2 (hence ≅ x^2 + y^2 over Z: Z^2 with < , > is the square lattice Z[i]).  Moreover
+ (a) tau(beta_k) = (-1)^{k+1} beta_{n-1-k} (-1 <= k <= n); hence tau(v_k) = mu_{c-k};
+ (b) the supporting functional delta_i of E_i (delta_i(alpha_i) = 1, delta_i(mu_i) = 0) is delta_i = <v_{c-i}, .>;
+     in particular <v_k, v_{c-k}> = <v_k, v_{c+1-k}> = 1;
+ (c) <1, eps0> = 0: C is a right angle for < , >, so C is self-dual: <w, x> > 0 for w in C°, x in C - 0.
+Proof.  det tau = -g^2 + h h2 = 1, tr tau = 0.  Symmetry: det(tau b, a) = det(tau^2 b, tau a) = -det(b, tau a) = det(tau a, b).
+Gram in the basis (1, y): <1,1> = h, <y,y> = h2, <1,y> = -g; determinant h h2 - g^2 = 1, h > 0.  A positive definite
+unimodular integral binary form is equivalent to x^2 + y^2 (reduction).
+(a) k = -1: tau(1,0) = (g,h) = beta_n.  k = 0: tau(0,1) = (-h2, -g) = -beta_{n-1}.  Induction: tau beta_{k+1} = tau beta_{k-1}
++ P_{k+1} tau beta_k = (-1)^k (beta_{n-k} - P_{k+1} beta_{n-1-k}) = (-1)^k beta_{n-2-k}, using beta_{n-k} = beta_{n-2-k} +
+P_{n-k} beta_{n-1-k} and P_{n-k} = P_{k+1} (palindrome).  For k = 2(c-i)-1: tau(v_{c-i}) = beta_{2i} = mu_i.
+(b) <v_{c-i}, x> = -det(mu_i, x) = det(x, mu_i) =: d(x); d(mu_i) = 0, d(alpha_i) = det(alpha_i, mu_i) = 1.
+(c) <1, eps0> = -det(tau 1, eps0) = -det(eps0, eps0) = 0.  ∎
+(So 25b's "left sail" is the classical sail of the right-angled cone between z and iz in Z[i], |z|^2 = h — Smith's picture
+of even palindromes as sums of two squares; the A-vertex v_{c-i} is the outer normal of the edge E_i.)
+
+Lemma 1.2 (per-edge count; PROVED).  For any plane and 0 <= i <= c-1, the number of left points on E_i represented by the
+plane is at most the number of pairs ±u with g_w(u) = 1, w := v_{c-i}; this number is 0, 1 or 2, and 2 only if N(w) = 1.
+Proof.  Phi(u) in E_i gives g_w(u) = delta_i(Phi(u)) = 1 (Lemma 1.1(b)).  g_w is classical integral (G_p, G_q integral) and
+positive definite (w = v_{c-i} in C° as c - i >= 1, Phi(u) in C - 0, Lemma 1.1(c)).  If g_w(e) = g_w(e') = 1 with
+e ≠ ±e', then |B(e,e')| < 1 forces B(e,e') = 0, the sublattice Ze + Ze' has determinant 1, so det g_w = 1/index^2 = 1;
+a third pair would give three pairwise orthogonal vectors in rank 2.  ∎
+Call k in [1, c] a unit (of the plane) if N(v_k) = 1, i.e. g_{v_k} ≅ I; then E_{c-k} carries <= 2 represented points.
+
+Lemma 1.3 (one-sidedness; PROVED — the key step).  Let the plane be non-split and w in C° ∩ Z^2 with N(w) = 1.  Then the
+real cone Phi(R^2) lies strictly on one side of the line R w.  In particular the represented left points all lie strictly
+before w, or all strictly after w, in sail order (= angular order from the ray of 1 to the ray of eps0), and w is not one.
+Proof.  Fix an oriented orthonormal Z-basis of (Z^2, < , >) (Lemma 1.1) and let [a,b] be the determinant in it
+(= ±det(a,b)); for <w,x> > 0 the oriented angle satisfies tan ∠(w,x) = [w,x]/<w,x>.  Let e1, e2 be a Z-basis with
+g_w = I (N(w) = 1, g_w positive definite classical, so g_w ≅ I) and T(u) := [w, Phi(u)], a classical integral form; in the
+basis e1, e2 its matrix is integral with eigenvalues lambda_1 <= lambda_2, det T = lambda_1 lambda_2 ∈ Z.  For real u ≠ 0,
+∠(w, Phi(u)) = arctan(T(u)/g_w(u)) and T/g_w ranges exactly over [lambda_1, lambda_2] (attained at the eigenvectors u_1, u_2).
+Orient so that ∠(1, eps0) = +pi/2 and put a := ∠(w, 1) ∈ (-pi/2, 0) (w in C°).  Phi(u) ∈ C means
+∠(w, Phi(u)) ∈ [a, a + pi/2], hence lambda_1 >= tan a and lambda_2 <= tan(a + pi/2) = -1/tan a.
+ (i) lambda_1 < 0 < lambda_2 is impossible: then 0 < -det T = |lambda_1| lambda_2 <= |tan a| / |tan a| = 1, so det T = -1 and
+     both inequalities are equalities: Phi(u_1) ∥ 1, i.e. g_{eps0}(u_1) = <eps0, Phi(u_1)> = 0 with g_{eps0} psd
+     (eps0 ∈ C, Phi ∈ C), so N(eps0) = 0 with eps0 rational: N is isotropic over Q, contradicting non-split.
+ (ii) lambda_i = 0 is impossible: with w' := iw (w rotated by +pi/2 in the orthonormal basis; a lattice vector),
+     <w', x> = [w, x], so g_{w'} = T and N(w') = det T = lambda_1 lambda_2 = 0 with w' rational: N isotropic, split.
+ Hence lambda_1, lambda_2 are nonzero of the same sign: T is definite (det T >= 1), and T(u) has a constant strict sign. ∎
+Remark.  Since g_{iw} = T, Lemma 1.3 says: N(w) = 1, w ∈ C°, non-split  =>  N(iw) >= 1 (N(iw) > -1 by the right angle,
+N(iw) ≠ 0 by non-splitness, N(iw) ∈ Z).  Lemma 1.3 is thus the
+statement "N(w) = 1 and w ∈ C° imply N(w') >= 1 for w' = iw" — an arithmetic consequence of the right angle (Lemma 1.1(c)).
+
+Lemma 1.4 (split planes have at most one unit; PROVED).  If the represented values span R^2 and k ≠ k' are units, the plane
+is non-split.
+Proof.  w = v_k, w' = v_{k'} are independent (N(2w) = 4).  In a basis with g_w = I let H := g_{w'}: classical, positive
+definite, det H = 1, H ≠ I (w -> g_w is injective when the values span R^2).  On the finite-index sublattice Zw + Zw',
+N(a w + b w') = det(aI + bH) = a^2 + (tr H) ab + b^2, discriminant (tr H)^2 - 4, a square only if tr H = ±2, i.e. H = I
+(H has eigenvalues of product 1 and sum 2; H symmetric).  So N is anisotropic over Q.  ∎
+(For frames this is 24c Thm 3(e) / the R17 split-plane statement in the generic limit.)
+
+Theorem G' (PROVED).  Every plane represents at most c + 1 points of Pts_L.  In particular G2(P; j, X) <= c + 1 for every
+left frame, and Conjecture G holds: G2(P) <= c + 1 for every even palindrome P.
+Proof.  Let V := Phi(Z^2) ∩ Pts_L ≠ ∅ (if the values lie on one ray, #V <= 1: a ray contains one primitive point, and sail
+points are primitive).  H := {i : E_i ∩ V ≠ ∅}, p := min H, q := max H, U := set of units in [1, c].  By Lemma 1.2,
+     #V <= Σ_{i in H} (1 + [c - i ∈ U]) <= (q - p + 1) + #U.
+Split: #U <= 1 (Lemma 1.4), so #V <= #H + 1 <= c + 1.
+Non-split: let k ∈ U.  By Lemma 1.3, V lies strictly after v_k or strictly before v_k.  The first point of V lies on
+E_p ⊂ [v_p, v_{p+1}], the last on E_q ⊂ [v_q, v_{q+1}] (sail order).  If V is after v_k, then v_k < first point <= v_{p+1},
+so k <= p; if V is before v_k, then v_k > last point >= v_q, so k >= q + 1.  Hence U ⊆ [1, p] ∪ [q+1, c], #U <= p + c - q,
+and #V <= (q - p + 1) + p + (c - q) = c + 1.  ∎
+Equality structure (PROVED from the proof).  #V = c + 1 forces every edge of [p, q] to be hit, every k in [1,p] ∪ [q+1,c]
+to be a unit, and the dual edges c - k of units to lie in [p, q]; since k = 1 resp. k = c then give q = c - 1 resp. p = 0,
+there are two mirror types: (p = 0, U = [q+1, c]) or (q = c-1, U = [1, p]).  The record shapes are of the first type:
+P = (8,4^5,8,8,4^5,8): V on E_0..E_3 (2 each), U = {4,5,6,7}, c = 7, G2 = 8.
+
+---------------------------------------------------------------------------------------------------------------------
+PART 2.  Consequences for S(K_t, 2), fixed P (setting of 25b Thms A-D: t >= t_P admissible, Z[y] = O_K)
+---------------------------------------------------------------------------------------------------------------------
+Lemma 2.1 (the plane of Thm B is a plane in the above sense; PROVED).  Let v1, v2 ∈ M have distinct left values,
+Lambda_M := M ∩ (Q v1 + Q v2).  Its Gram matrix is G_p + y G_q with G_p, G_q ∈ Sym_2(Z), classical, limit-positive; the left
+points it represents are exactly the left points represented by the plane (G_p, G_q) (Pts_L is the same set for all t >= t_P).
+Proof.  Lambda_0 := Z v1 + Z v2 has finite index in Lambda_M; its Gram lies in Lst_P and is limit-positive (25b Lemma 2(i),
+t >= t_P).  The Gram of Lambda_M is obtained by a rational change of basis, so its entries are Q-combinations of
+alpha_1, alpha_2, beta ∈ Z + Z y with t-independent coefficients, integral since M is classical, and limit-positivity is a
+property of the real quadratic map, preserved by real changes of variables.  An identity u^T G(y) u = p + q y in Z[y]
+is the pair of integer identities (u^T G_p u, u^T G_q u) = (p, q).  ∎
+
+Theorem C' (PROVED; replaces 25b Thm C).  For t ∉ E_P (#E_P ∩ [1,T] << T/log T):  S(K_t, 2) <= c + 6 = (s + 11)/2.
+Proof.  l, r := numbers of square classes of left resp. right values, u <= 4 those on E_c (Cor 16.2).  If l >= 2: Thm A gives
+r <= 1, Thm B puts all left values into Lambda_M, Theorem G' + Lemma 2.1 give l <= c + 1: s□ <= c + 1 + 1 + 4.  If l <= 1,
+r >= 2: the same for M^sigma.  Otherwise s□ <= 6.  ∎
+(The frame-free alternative "l <= c" of 25b Thm C is no longer needed: Theorem G' covers every plane.)
+
+Theorem C'' (PROVED; new).  For t ∉ E_P' (the Pell sets and quadratic progressions of 25b Thm B; #E_P' ∩ [1,T] << sqrt T):
+S(K_t, 2) <= 2c + 6 = s + 5, for every classical binary M (unimodular or not).
+Proof.  Thm B for M (any two distinct left values) and Lemma 2.1, Theorem G': l <= c + 1.  Thm B for M^sigma (a classical
+binary O-lattice; its left values are eta^{-1} sigma of the right values of M, the same finite list Lst_P and the same E_P'):
+r <= c + 1.  u <= 4.  ∎
+Compare 24b Cor 2.3(ii): max(floor(3(s+1)/2), s + 5) off Pell sets (unimodular lattices via Pell, others via Thm 19.1(a)).
+C'' removes the 3(s+1)/2 term for non-unimodular lattices at the price of the O(sqrt T) set E_P'.
+
+Corollary 2.2 (the fixed-shape limit is exactly 1/2; PROVED).
+ (a) For every even palindrome P and density-one t: S(K_t, 2) <= (s + 11)/2.  (The constants E_P, t_P depend on P; the
+     bound c + 6 does not.)
+ (b) This is sharp up to O(1): 23b Thm C4 gives S >= (s + 3)/2 = c + 2 on positive-density sets of t for the shapes
+     (9^{2r+1}, V, V, 9^{2r+1}); Thm D gives S >= G2(P) on positive density (h odd).
+ (c) So for density-one fixed-shape t the ratio S/s -> 1/2, and any family with S/s >= 1/2 + delta must use either
+     t ∈ E_P (density zero) or shapes P_t with t < t_{P_t}; any family with S/s >= 1 + delta must use t ∈ E_P' (<< sqrt T)
+     or varying shapes.
+ (d) On t ∈ E_P - E_P' (where Thm A may fail): l, r <= c + 1, so S <= s + 5 there as well; ratio > 1/2 needs l + r > c + O(1).
+
+---------------------------------------------------------------------------------------------------------------------
+PART 3.  Goal (2) (beating 1/2 on exceptional t): what the proof of G' says, and what remains
+---------------------------------------------------------------------------------------------------------------------
+3.1 (PROVED) Where values on both halves must come from.  For t ∈ E_P - E_P' and M non-unimodular with l, r >= 2:
+ the left values lie in one plane L1 ⊂ M, the right values in sigma(L2), L2 a plane of M^sigma (Thm B twice).  If both are
+ frame planes with unit sets U1, U2 ⊂ [1, c], then U1 ∩ U2 = ∅ (a common unit k gives k_E = k_{sigma E} = 2 on E = E_{c-k},
+ excluded for non-unimodular M by Thm 19.1(a)).  By Theorem G' each Li has its units outside its hit stretch [p_i, q_i].
+3.2 (HEURISTIC; gap named) Doubled blocks do not help.  For P = (B, B) or (A, w, B, B, w, A) with flanked palindromic blocks,
+ a block supports a left frame only in "copy 1" parity (gen.py: for P = (8,4^5,8,8,4^5,8) the only frame plane with >= 3
+ left points is the block-1 plane, pattern E_0..E_3); each block of length L costs 2L positions of P and yields <= L + O(1)
+ values, so l + r <= c + O(1) for such shapes.  Gap: a general bound on single-hit edges (edges with g_w ≅ diag(1,d),
+ d >= 2) — Lemma 1.3 needs d = 1.  So l + r <= c + O(1) on E_P - E_P' is OPEN in general.
+3.3 (EMPIRICAL) Frame-free planes.  For 11 palindromes with c <= 4 (planes.py: all planes spanned by two left points with
+ |beta| bounded) every plane without a two-valued edge represented <= 2 left points.  If "frame-free planes carry <= 2 left
+ points" holds in general, then on t ∈ E_P - E_P' any lattice with l, r >= 3 needs frames on both halves (3.1).
+3.4 What a ratio > 1/2 construction needs (from 3.1 + G'): on t ∈ E_P - E_P', a non-unimodular M with two frame planes
+ L1 ⊂ M, L2 ⊂ M^sigma whose 2-valued edges are disjoint and together cover > (1 + delta) c of the c left edges, i.e. two
+ disjoint "unit stretches" on the left half of P, plus an overlattice of index N(f) >> sqrt t joining them (Thm A).
+ Not attempted beyond 3.2: the first requirement already fails for every doubled-block shape examined.
+
+---------------------------------------------------------------------------------------------------------------------
+PART 4.  Cross-checks (CERTIFIED: exact integer arithmetic; gcert.py imports the repo's gen.py read-only)
+---------------------------------------------------------------------------------------------------------------------
+gcert.py checks, for every even palindrome of the family: (S1) < , > symmetric pd unimodular; (S2) <v_k,v_{c-k}> =
+<v_k,v_{c+1-k}> = 1 and delta_i = <v_{c-i}, .>; and for every left frame (j, X) of gen.py: (S4) Lemma 1.3 (T definite for
+every unit, non-split), split frames have <= 1 unit; (S5) units outside the hit stretch (non-split); #H + #U <= c + 1;
+(S6) G2(P; j, X) <= c + 1.
+   python3 gcert.py exh 2 8      64 palindromes,  4538 frames: all assertions pass (max G2 - c = 0)
+   python3 gcert.py exh 3 5     125 palindromes,  4964 frames: all pass (max G2 - c = 1)
+   python3 gcert.py exh 4 4     256 palindromes,  8966 frames: all pass (max G2 - c = 0)
+   python3 gcert.py exh 2 14    196 palindromes, 54341 frames: all pass (max G2 - c = 1)
+   python3 gcert.py rnd 17 400  400 random palindromes (half-length <= 7, entries <= 25), 300854 frames: all pass
+lem1.py (600 random palindromes): 160109 (unit, non-split frame) pairs, T definite in all; split frames: T indefinite in
+5683 of 105368 unit pairs (so non-split is necessary in Lemma 1.3).  kx.py / eu3.py: X := #{units k with E_{k-1} hit} <= 1
+on 3004 + 1500 palindromes (a stronger empirical form; not needed).
+Earlier exhaustive evidence for G (25b: exh*.log, hill*.log, ~77k shapes, max G2 - c = 1) is now explained by Theorem G'.
+
+==== Referee corrections (R18 referee, independent; scripts/r18/referee/odd/) ====
+- Verdict: Theorem G' (Conjecture G), Theorem C' and Theorem C'' CONFIRMED; Lemmas 1.1-1.4, counting, Lemma 2.1 CORRECT.
+- Lemma 1.1 typo: det(beta_{k-1}, beta_k) = (-1)^k (not (-1)^{k+1}); the consequence det(alpha_i, mu_i) = +1 is right.
+- Lemma 1.4: the reason is that distinct sail points are primitive and non-parallel in C (not "N(2w) = 4").
+- "Equality structure": the mirror type (q = c-1, U = [1,p]) cannot occur (c is always in U); the only non-split
+  equality type is p = 0, U = [q+1, c], q >= (c-1)/2. The split equality case is not analysed.
+- Theorem C'': state the hypotheses t >= t_P and Z[y] = O_K. s = 3 gives 8 = 2s + 2, matching R12.
+- Cor 2.2: upper bound holds on density one among admissible t with Z[y] = O_K; the lower bound c + 2 (23b C4) holds on a
+  set of positive density. "Ratio exactly 1/2" means: the generic fixed-shape bound divided by s tends to 1/2.
+- Part 3.1 needs "two distinct values" in the step "a common unit k gives k_E = k_sigmaE = 2".
+- Independent checks: planes_full.py enumerates every limit-positive plane with a two-left-point Z-basis plus integral
+  overlattices of index 2-5 (8717 planes, 131 shapes): 0 violations, max #V - c = 1; l13b.py tests Lemma 1.3 for
+  arbitrary w (non-split hypothesis necessary). gcert.py reruns reproduce.

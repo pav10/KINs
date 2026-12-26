@@ -708,3 +708,23 @@ Setting: D ≡ 2, 3 (mod 4) squarefree, O = Z[√D].
   - CERTIFIED: (S1) for every a with pair data up to 48; N₂(K_a) ≤ 10 for good a ≤ 48 (via Lemma B).
   - Lemmas W, Z0: PROVED, not refereed.
   - (S1), (S2) in general: OPEN. Size inequalities alone cannot give an a₀ (HEURISTIC).
+
+## L24 R18 (docs/26_R18.md; proofs docs/26a–26e; every headline independently refereed)
+- **L24.1 PROVED (effective, unconditional). N₂(K) ≥ c·log d_K for infinitely many totally real cubic K** (line family,
+  Thm 4.1; no Hooley, GRH, (M)). Closes the L23.1 OPEN item. CERTIFIED: N₂ ≥ 16, 22, 28, 34 (m = 17, 23, 29, 35).
+  EMPIRICAL: N₂/log d_K ≈ 0.1 on this family.
+- **L24.2 PROVED given IMPORTED I1 (sail structure; Euler consequence CERTIFIED on 832 fields): N₂(K) ≤ 504·√d_K·(1 + ½ log d_K)²
+  for every totally real cubic K**; N_r ≤ 8(2^{3r} − 1)·√d_K(1 + ½ log d_K)²; N₂ < 4.7·10⁵·R_K; F ≤ 2V on the sail torus.
+  - PROVED: sail vertices have N(v) ≤ √d_K; pencil planes carry ≤ 2 values per planar edge.
+  - HEURISTIC: generic-plane bound; Thomas small-regulator remark. EMPIRICAL: V_{U⁺} ≤ 1.91 R (d ≤ 20000).
+  - OPEN: θ < 1/2; (log d)^k; facets ≪ vertices in degree ≥ 4.
+- **L24.3 Degree 4.** PROVED: quartic twisted run lattice (integrality, positivity, disc = v²tA²B²C). CERTIFIED: N₂ ≥ 61 for a
+  totally real quartic field. OPEN: sup N₂ = ∞ in degree 4 (layer lemma).
+- **L24.4 PROVED (r = 2: R15). S(K,r) = rs for infinitely many K with s = 4, every r ≥ 2**; S(K,3) = 12 = 2s + 4.
+  CERTIFIED: S(K,3) = 9 = 2s + 1 at D = 1393, 1705, 6285 (complete). OPEN: S(K,3) ≥ 2s + 2 for some s ≥ 6.
+- **L24.5 PROVED. Conjecture G (Thm G′).** Fixed shape P: S ≤ (s+11)/2 for t ∉ E_P (density one among admissible t),
+  S ≤ s + 5 for t ∉ E_P′ (≪ √T), every classical M. Fixed-shape ratio exactly 1/2. OPEN: beating 1/2 for odd s.
+- **L24.6 PROVED (unconditional). Genus maximum: s□ ≤ D^{1/4+O(1/log log D)}** for every lattice in the genus of ⟨1, ε⟩ and
+  every lattice with Clifford order O_{K(√−2)}; ≪ D^{3/8+o(1)} for rational det classes with maximal Clifford order.
+  - PROVED: PP* ≪ D^{5/6+o(1)}, ≪ h(K)D^{3/4+o(1)}; s□(⟨1, ε⟩) ≤ 2|Cl(K)[2]|.
+  - OPEN: (PN); infinitely many K with s ≥ D^{1/4+δ}; irrational det classes; non-maximal Clifford orders.
