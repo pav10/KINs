@@ -129,4 +129,4 @@ Coordinator note (R17; no independent referee for Lemmas W, Z0)
 - Certificates re-run by the coordinator: tri2.py gives 0 triangles at a = 47, 48. scripts/r16/thomas/restlat.py on
   the new pair data gives max tau0+tau1 = 9, 9, 6 at a = 44, 47, 48 (skipped 0). With Lemma B (R16, refereed) this
   gives N_2(K_a) <= 10 for good a <= 48. The pair data (px/pairsx_A.json) were produced by the unchanged repo
-  domx.py; an independent rerun for a = 48 is recorded in docs/25_R17.md §5 once finished.
+  domx.py; the coordinator's independent rerun of domx for a = 48 (23 min) reproduces px/pairsx_48.json exactly.
