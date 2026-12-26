@@ -1,0 +1,159 @@
+R14/LIM — limsup S(K,2)/s : proofs
+=====================================
+
+Notation as in docs/21_R13.md §1–2.  y = [t; P, y], P = (P_1..P_n) a palindrome of odd length n,
+[[h, g],[g, h2]] the matrix of P (h h2 - g^2 = -1), x0 = g/h, y^2 = t y + n0, n0 = (t g + h2)/h,
+beta_{-1} = 1, beta_0 = y, beta_i = P_i beta_{i-1} + beta_{i-2}; beta_i = p_i - q_i y'.
+Vertices alpha_j = beta_{2j-1}, edge directions mu_j = beta_{2j}, u_j = P_{2j+1}, b_j = P_{2j}.
+One eta-period of the totally positive sail: alpha_0 = 1, ..., alpha_{(n+1)/2} = eps := beta_n,
+edges E_0..E_{(n-1)/2}.  Q_k = K(P_1..P_k) (continuant; Q_{-1} = 0, Q_0 = 1), N_k/Q_k = [0;P_1..P_k]
+(N_{-1} = 1, N_0 = 0).  p_k = t Q_k + N_k, q_k = Q_k.  A "sail point" is x = alpha_j + q mu_j,
+0 <= j <= (n-1)/2, 0 <= q <= u_j, excluding x = 1 and x = eps.
+
+Lemma 1 (mirror; PROVED).  beta_{n-1-i} = (-1)^{i+1} eps sigma(beta_i) for -1 <= i <= n.
+Hence sigma-bar(x) := eps sigma(x) maps the sail point (j, q) to ((n-1)/2 - j, u_j - q), i.e.
+eps sigma(alpha_j) = alpha_{(n+1)/2 - j}, eps sigma(mu_j) = -mu_{(n-1)/2 - j}, and u_{(n-1)/2-j} = u_j.
+Proof.  With Pi_i = T A_{P_1}..A_{P_i} (T = [[t,1],[1,0]], A_x = [[x,1],[1,0]]) one has
+(beta_i, beta_{i-1}) = (1, -y') Pi_i.  N := Pi_n = T M_P has det 1 and (y,1)^T is an eigenvector with
+eigenvalue lambda = h y + g; (1,-y') = -(y',1)^T J is a left eigenvector with eigenvalue lambda'^{-1} = lambda,
+so (beta_n, beta_{n-1}) = lambda (1, -y'), i.e. eps := beta_n = lambda.  Write Pi_n = Pi_i R_i; palindromy
+gives R_i^T = A_{P_1}..A_{P_{n-i}}.  Then (beta_{n-i}, beta_{n-1-i}) = eps (1,-y') R_{n-i}^{-1}, and
+R^{-1} = (-1)^i J^T R^T J together with R_{n-i}(y',1)^T = (beta_i', beta_{i-1}')^T [conjugate of the first
+identity, using (1,-y)T = (y',1)] gives (beta_{n-i}, beta_{n-1-i}) = (-1)^{i+1} eps (-beta'_{i-1}, beta'_i). ∎
+CERTIFIED (exact, 537 sail points, 6 run types, t odd and even): t11.py.
+
+Lemma 2 (class of eps; PROVED).  eps ≡ 2 + Tr eps = h t + 2g + 2 (mod K^{×2}).
+Proof.  eps eps' = 1 gives eps = (1+eps)/(1+eps') = (1+eps)^2/N(1+eps); Tr eps = tr(T M_P) = th + 2g. ∎
+Note h^2 D = (ht + 2g - 2)(ht + 2g + 2) for D = t^2 + 4 n0 (t odd), so ht + 2g + 2 = h2'^2 L_2.
+
+Lemma 3 (norm forms of sail points; PROVED).  Write a sail point x = p - A y' (A = q-coefficient,
+A(j,q) = Q_{2j-1} + q Q_{2j} >= 1), p = tA + N, c(x) = N/A.  Then
+ (i)  N(x) = A^2 (c - x0)(t - tau(c)),  tau(c) = -(c + x0) - h^{-2}/(c - x0);
+ (ii) c(x) - x0 = A(xbar)/(h A(x)) > 0, xbar = eps sigma(x) the mirror point;
+ (iii) as polynomials in t (equivalently in k, t = t0 + k h) the forms N(x), N(z) of two sail points are
+      proportional iff z ∈ {x, xbar}; N(x) is proportional to a factor of D iff x = xbar.
+ The slope of N(x) in k is A(x)A(xbar) ≠ 0.
+Proof. (i) N(x) = p^2 - tpA - n0 A^2 = A^2(tc + c^2 - n0) and n0 = t x0 + x0^2 - h^{-2} (h h2 = g^2 - 1).
+(ii) Put k = 2j.  x0 = (N_{k-1} + z N_k)/(Q_{k-1} + z Q_k) with z = [P_{k+1}; .., P_n], and
+c = (N_{k-1} + q N_k)/(Q_{k-1} + q Q_k).  Since N_{k-1}Q_k - N_k Q_{k-1} = (-1)^k = 1,
+c - x0 = (z - q)/((Q_{k-1}+qQ_k)(Q_{k-1}+zQ_k)); z > q (z > P_{k+1} >= q unless k = n-1, where q < P_n
+because x ≠ eps).  Q_{k-1} + z Q_k = h/K(P_{k+2}..P_n) and z - q = [K(P_{k+1}..P_n) - qK(P_{k+2}..P_n)]/
+K(P_{k+2}..P_n).  By reversal and palindromy K(P_{k+2}..P_n) = Q_{n-k-1}, K(P_{k+3}..P_n) = Q_{n-k-2}, so the
+numerator is Q_{n-k-2} + (P_{k+1} - q) Q_{n-k-1} = A of the point ((n-1)/2 - j, u_j - q) = A(xbar) (Lemma 1).
+(iii) tau(c) = tau(c') with c ≠ c' iff (c - x0)(c' - x0) = h^{-2}.  Order the sail points of the period
+pi_0 < ... < pi_N along the sail.  A is strictly increasing (A(j,q+1) - A(j,q) = Q_{2j} >= 1, A(j,u_j) =
+A(j+1,0)), and the mirror reverses the order (Lemma 1), pi_k ↔ pi_{N-k}.  For x = pi_k, z = pi_l:
+A(xbar)A(zbar) = A(pi_{N-k})A(pi_{N-l}) is >, =, < A(x)A(z) according as k + l <, =, > N.  So by (ii) the
+roots coincide iff l = N - k, i.e. z = xbar; c is injective for the same reason.  D = (t + 2x0)^2 - 4h^{-2}
+has roots -2x0 ± 2/h, and tau(c) = -2x0 ± 2/h iff c - x0 = ±1/h, i.e. (c - x0 > 0) A(xbar) = A(x), x = xbar.
+Slope: A^2(c - x0) h = A(x)A(xbar). ∎
+(This contains Lemma 21.2 of R13 — the case of vertices — with a shorter proof.)
+
+-------------------------------------------------------------------------------------------------
+Theorem 4 (frame lattices of a run; PROVED).  Let a >= 1, U > a, r >= 1, P = (U, a^{2r+1}, U)
+(so u_0 = u_{r+1} = U, u_1 = .. = u_r = a, b_1 = .. = b_{r+1} = a).  Let X ∈ M_2(Z) be symmetric with
+tr X = a, det X = -1, i.e. X = [[i, m],[m, a-i]] with m^2 = 1 + i(a-i).  Let M_X be the free O-lattice with
+Gram G_X = alpha_1 I + mu_1 X.  Then:
+ (i)  M_X is classical and totally positive definite; det G_X = alpha_1 alpha_2 - mu_1^2 (independent of X).
+ (ii) For j = 0..r+1 the basis X^{j-1}(e_1, e_2) has Gram A_j I + mu_j X with A_j = alpha_j (j >= 1),
+      A_0 = alpha_0 + (U - a) mu_0.
+ (iii) Hence M_X represents A_j + i mu_j and A_j + (a-i) mu_j for j = 0..r+1.  If 1 <= i <= a-1 these are
+      2(r+2) = s distinct interior points of E_0, .., E_{r+1} (two on each edge), all indecomposable.
+X_0 = [[0,1],[1,a]] (i = 0) is the run lattice of Thm 21.1 with c = 1.
+Proof. Classical: entries in O.  det(alpha I + mu X) = alpha^2 + a alpha mu - mu^2 = alpha_1(alpha_1 + a mu_1) - mu_1^2
+and alpha_2 = alpha_1 + a mu_1.  Step: X^2 = aX + I, X^3 = (a^2+1)X + aI, so
+X^T(alpha I + mu X)X = (alpha + a mu) I + (a alpha + (a^2+1) mu) X.  For 1 <= j <= r:
+alpha_{j+1} = alpha_j + a mu_j (u_j = a) and mu_{j+1} = mu_j + a alpha_{j+1} = a alpha_j + (a^2+1) mu_j (b_{j+1} = a);
+for j = 0 the same holds with A_0: A_0 + a mu_0 = alpha_1, a alpha_1 + mu_0 = mu_1 (b_1 = a).  X ∈ GL_2(Z).
+Positivity: X and X_0 are real symmetric with the same eigenvalues rho, rhobar = (a ± sqrt(a^2+4))/2, so at
+each real place alpha I + mu X is positive definite iff alpha + rho mu > 0 and alpha + rhobar mu > 0, iff
+alpha I + mu X_0 is.  The latter is Theorem 21.1(i) (c = 1, flanks U > a).  Interior: positions
+U - a + i, U - i on E_0 (in [1, U-1]), i, a - i on E_j (1 <= j <= r, u_j = a) and on E_{r+1} (u = U > a);
+i ≠ a - i since 1 + a^2/4 is not a square.  Indecomposable: Lemma 21.0. ∎
+Remark.  The same lattice is M~ = M_{X_0} + (1/m)(R - i)M_{X_0} with the form B(x, (1 + iR)y), R the
+self-adjoint map v_j -> v_{j+1} (R^2 = aR + 1): an ideal lattice O_K ⊗ a, a = Z[rho] + Z (rho - i)/m.
+CERTIFIED equal (same value sets): t9.py.
+
+Theorem 5 (S >= s; PROVED, no import).  Let a, i, m be as in Thm 4 with 1 <= i <= a-1, r >= 1, U > a,
+and assume h = K(P) odd.  Then there are infinitely many squarefree D ≡ 1 (mod 4) such that omega has
+primitive period (P, t), s = 2r + 4, and the 2(r+2) = s values of Theorem 4(iii) lie in pairwise distinct
+classes mod K^{×2}.  Hence S(Q(sqrt D), 2) >= s.
+Admissible data exist for every r: a = 9, i = 1, m = 3, X = [[1,3],[3,8]], U ∈ {10, 11}: for a odd,
+h ≡ U F_{2r+2} + F_{2r} (mod 2) (continuants mod 2 of (U,1^{2r+1},U)), and F_{2r+2}, F_{2r} are not both even.
+Corollary 6.  For every even s >= 6 there are infinitely many K with s(K) = s and S(K,2) >= s.
+In particular limsup_K S(K,2)/s >= 1 (was 1/4, Theorem 21.3).
+Proof of Thm 5.  Field family exactly as in Theorem 21.3: t ≡ t0 (mod h), k chosen with t odd, D = t^2 + 4n0
+= L_1(k)L_2(k) (coprime odd linear forms), omega = y - (t-1)/2 = [(t+1)/2; P, t, ...], O_K = Z[y] when D is
+squarefree; for t > U the period is primitive.  Theorem 4 applies.
+Values: x_j := A_j + i mu_j (j = 0..r+1).  The other values A_j + (a-i) mu_j are exactly the mirror points
+xbar_{r+1-j} = eps sigma(x_{r+1-j}) (Lemma 1: (j, q) -> (r+1-j, u_j - q); positions i <-> a - i on E_1..E_r,
+U - a + i <-> a - i between E_0 and E_{r+1}).  No value is self-mirror and no x_l equals a mirror point
+xbar_j (positions differ).  By Lemma 3(iii) the r + 2 integer linear forms N_j(k) := N(x_j) are pairwise
+non-proportional, none proportional to L_1 or L_2, with slopes A(x_j)A(xbar_j) ≠ 0.
+CRT: choose distinct primes l_j (j = 0..r+1), not dividing 2h, the slopes, the pairwise resultants of
+{N_0, .., N_{r+1}, L_1, L_2}, and a class of k mod l_j^2 with l_j || N_j(k); then l_j ∤ N_l(k) (l ≠ j) and
+l_j ∤ D(k).  The squarefree sieve of Theorem 21.3 (finitely many CRT conditions, then the elementary tail
+estimate O(X/z + sqrt X)) gives a positive proportion of k with D squarefree.
+Distinct classes (a rational q is a square in K iff q ∈ Q^{×2} ∪ D Q^{×2}):
+ - x_j vs x_l or vs xbar_l with l ≠ j: N of the product has v_{l_j} = 1, not a rational square.
+ - x_j vs xbar_j = eps sigma(x_j): product eps N(x_j) ≡ (ht + 2g + 2) N(x_j) (Lemma 2); ht + 2g + 2 divides
+   h^2 D, so v_{l_j}((ht+2g+2)N_j) = 1 and v_{l_j}(D) = 0: neither q nor q/D is a rational square. ∎
+CERTIFIED consistency: a = 9, U ∈ {10,11}, r = 1..8, three generic members each: exactly s classes,
+two values on E_0..E_{r+1}, none on eps E_j (thmA_check.jsonl, t12.py).
+
+Corollary 7 (all r+3 run values distinct; PROVED).  For the run lattice of Theorem 21.3 (P = (2,1^{2r+1},2),
+3 ∤ r) and for a positive proportion of the parameters k, the r + 3 values Q(v_j), j = 0..r+2, lie in
+pairwise distinct classes mod K^{×2}.  (Hence S >= r + 3 = s/2 + 1; superseded by Cor. 6, but it answers
+the obstruction of Lemma 21.2.)  Proof: the values are the sail points (0,1), alpha_1..alpha_{r+1}, (r+1,1),
+mirror pairs Q(v_j) <-> Q(v_{r+2-j}); add one CRT prime per mirror pair as in Thm 5 (separating the pair by
+Lemma 2); for r even the middle vertex is self-mirror and is handled as in Theorem 21.3 (l || L, l || D). ∎
+
+-------------------------------------------------------------------------------------------------
+Proposition 8 (determinant and the unimodular criterion; PROVED).  In Theorem 4 (any X):
+  det G_X = (U^2 - aU - 1) y^2 + (2U - a) y + 1 = J h y + (U^2 - aU - 1) n0 + 1,
+  N_{K/Q}(det G_X) = J^2,   J := ((U^2 - aU - 1) t + 2U - a)/h ∈ Z_{>0},
+and M_X is unimodular iff J = 1, i.e. t = t_U := (h - 2U + a)/(U^2 - aU - 1); then det G_X = eps.
+Proof.  Basis X^{-1}(e_1,e_2): det = A_0 alpha_1 - mu_0^2 = (1 + (U-a)y)(Uy + 1) - y^2.  Let rho, rhobar be the
+roots of x^2 - ax - 1, kappa = U - rhobar, kappabar = U - rho; then det = (kappa y + 1)(kappabar y + 1).
+With f(x) = h(x^2 - t x - n0) = v^T J (T M_P) v (v = (x,1)^T, J = [[0,1],[-1,0]]):
+(kappa y + 1)(kappa y' + 1) = kappa^2 f(-1/kappa)/h.  Put x* = -1/kappa: A_U v = -(1/kappa)(rhobar, 1), an
+eigenvector of A_a with eigenvalue rhobar (a rhobar + 1 = rhobar^2), so M_P v = -(rhobar^{2r+1}/kappa) A_U(rhobar,1)^T
+and v^T J T A_U (rhobar,1)^T = x*(U rhobar + 1) - t(U rhobar + 1) - rhobar.  Using (U rhobar + 1) kappa =
+rhobar(U^2 - aU - 1) and (U rhobar + 1) + rhobar kappa = (2U - a) rhobar:
+kappa^2 f(x*) = rhobar^{2r+2} J h.  So (kappa y+1)(kappa y'+1) = rhobar^{2r+2} J, conjugately
+(kappabar y+1)(kappabar y'+1) = rho^{2r+2} J, product J^2.  J ∈ Q with J^2 ∈ Z, so J ∈ Z.
+If J = 1, det is a totally positive unit with y-coefficient h; eps = hy + g; the y-coefficient of
+eps_0^e is strictly increasing in e >= 0 and odd in e (eps_0 fundamental), so det = eps. ∎
+CERTIFIED: formula and N(det) on 5 run types x 4 flanks x r <= 5 x 3 members (t5.py, 0 failures);
+det = eps^1 in all 46 unimodular cases met.
+
+Corollary 9 (two values on every edge; PROVED).  If J = 1 and D is squarefree (O_K = Z[y]), M_X is
+unimodular with det = eps, hence eps-self-similar (P^T adj(G) P = G, adj G = eps G^{-1}; explicitly
+S = adj(G) P maps M_X to itself with Q(Sv) = eps Q(v)).  For interior X it represents the 4(r+2) = 2s
+indecomposables x, eps x (x the values of Thm 4(iii)), two on each of the s edges mod (O^×)^2.
+Its classes are ∪_j {x_j, eps x_j, x_j', eps x_j'} (j = 0..r+1), so S(K,2) = 2s iff for every j
+N(x_j), (ht+2g+2) N(x_j) ∉ Q^{×2} ∪ D Q^{×2} and the pairs j ≠ l do not collide; a sufficient condition
+for the latter is N(x_j)N(x_l) ∉ Q^{×2}.  (S ≤ 2s is Cor. 16.2.)
+
+Proposition 10 (the R13 unimodular records explained; PROVED).  P = (2,1^{2r+1},2), X = X_0 (U = 2, a = 1):
+ (a) J = (t + 3)/h; t0 = h - 3, so the first member of the progression is the unimodular one, and then
+     n0 = F_{2r+4} - 1, D_r = (F_{2r+6} - 3)^2 + 4F_{2r+4} - 4 (using F_N = 3F_{N-2} - F_{N-4}).
+ (b) t0 odd iff 3 | r.  If 3 ∤ r then 32 | D_r, i.e. D' = D_r/4 ≡ 0 (mod 8): not squarefree.  If r ≡ 3 (mod 12)
+     then 9 | D_r.  For r ≡ 0, 6, 9 (mod 12): D_r odd and 9 ∤ D_r.  (Finite check of Fibonacci residues mod 576,
+     period 96: t13.py.)  This is exactly the EMPIRICAL pattern "N(det) = 1 for the first member when 3 | r,
+     except r = 3, 15, 27, 39".
+ (c) At J = 1: N(alpha_j) = F_{2j+1}F_{2r+5-2j} - 1 = F_{r+3}^2 + F_d^2 - 1, d = |r + 2 - 2j|;
+     N(1+y) = F_{2r+5} - 1.  So exactly one mirror pair of vertices (d = 1 for r odd, d = 2 for r even) has
+     norm F_{r+3}^2, a square: alpha ≡ alpha' and the 4 values alpha, eps alpha, (mirror) collapse to 2 classes.
+     Hence the unimodular run lattice has at most s classes; = s is CERTIFIED at the ten R13 records.
+ Proof of (c): N(beta_i) = Q_i^2[c_i(t + c_i) - n0] with Q_i = F_{i+2}, N_i = F_i (i <= 2r+2), t = F_N - 3,
+ n0 = F_{N-2} - 1, N = 2r+6; Cassini F_{i+1}^2 - F_iF_{i+2} = (-1)^i and Vajda
+ F_{i+2}F_{N-2} - F_iF_N = (-1)^i F_{N-2-i} give N(beta_i) = (-1)^i(1 - F_{i+2}F_{N-2-i}); Catalan for the
+ second form.  CERTIFIED r = 3..18 (t8.py).
+
+-------------------------------------------------------------------------------------------------
+Why > 3s/2 (and so 2s) cannot come from a CRT family (PROVED, from Thm 19.1(a)):  s□(M) > 3s/2 forces M
+unimodular.  In the frame-lattice framework det G_X = det(run lattice) for every X, and more generally any
+ideal lattice O_K ⊗ b (b ⊂ Q(rho) a Z[rho]-module, form Tr(gamma x^2)) has det = det(run)·N(delta b^2) with
+N(delta b^2) ∈ Z_{>=1}; so unimodularity forces J = 1, a single t per (U, a, r).  Infinitely many S = 2s
+therefore needs squarefree values of the sparse family D(U, a, r) (degree ~ 4r+4 in a): OPEN/HEURISTIC.

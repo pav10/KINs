@@ -186,3 +186,97 @@ C53. **"√d(v, w) lies below the sail for vectors on different edges."** False 
 C54. **Sporadic scheme "S = κ□ = 4 iff B square or (A = 1, n ≥ 4)" was EMPIRICAL in R11 §3.** Now PROVED (Theorem 20.18). The frame-level route via determinant classes is unnecessary: three classes force m² = B.
 
 C55. **Theorem 21.5's certificates.** D = 160881, 811921 are instances of the conclusion (class conditions hold) but not of the squarefree hypothesis; and the import is Hooley-type density for cubic factors, not Erdős 1953.
+
+C56. **"S = 2s not found for any s ≥ 5" and the "best S per period" table (docs/21_R13.md §5).** Superseded: S(K,2) = 2s at sixteen periods from 6 to 58 (docs/22_R14.md §5). The R13 table recorded lower bounds from incomplete scans.
+
+C57. **"Mirror vertices have equal norms, so norm arguments give only ⌈(r+1)/2⌉ classes" (Theorem 21.3 remark).** The limitation is removed by ε ≡ ht + 2g + 2 mod squares (Lemma 22.2): all r + 3 run values are in distinct classes generically (Cor. 22.6), and limsup S/s ≥ 1 (Theorem 22.5).
+
+C58. **R13 EMPIRICAL items "N(det M) is a square", "unimodular first member iff 3 | r except r ≡ 3 mod 12", "frames on all edges".** Now PROVED (Prop. 22.7).
+
+C59. **"Infinitely many S = 2s needs squarefree values on the sparse J = 1 family" (docs/22_R14.md §7, end of docs/22a_limsup_proofs.txt; L20).** REFUTED: limsup S/s = 2 via unimodular overlattices of M_X whenever J = m² (Theorem 23.3). The 22a sentence "a unimodular ideal-type lattice forces J = 1" (tagged PROVED) is retracted: the overlattice M is Z[X]-stable with det ≡ ε. What remains true: M_X itself is unimodular iff J = 1 (Prop. 22.7).
+
+C60. **"The governing invariant is the longest flanked constant run" (docs/21_R13.md §6, CLAUDE.md).** REFUTED as an upper-bound statement: Theorem 23.9 gives S ≥ s/3 with no flanked constant run. Runs, and more generally square-transfer stretches, remain the lower-bound mechanism. The R3 records show a single lattice collecting values from many unrelated short pieces (S/ln Δ = 4.4).
+
+C61. **Author claims corrected by the R15 referees.**
+- Growth: the ceiling "0.71 ln Δ for run constructions" is wrong; the correct ceiling is ≈ 1.04 ln Δ + O(1), and the R13 records reach 1.035. The constant is "every c < 0.2597", not "c = 0.2598".
+- c > 1 certificates: 87 lattices with S = 2s, not 93; six give 2s − 2.
+- Rank r: two "collision" examples were script artefacts (non-unimodular sublattices); on the true overlattices they give 4s.
+
+C62. **R14 §6 certificate "N₂(K_a) ≤ 10 for a ≤ 46" (L20.6).** GAP: `scripts/r14/thomas/dom.py` never paired a domino with itself, so it omitted the "self-pairs" (w = −s_d(v)). It also used a floating-point prefilter. Both are fixed by the exact rerun `scripts/r15/thomas/domx.py`, which gives the same conclusion and maxima (docs/23_R15.md §6). In docs/22b, Cor. Q′ needs the witness ρd₀ for d₀.
+
+C63. **R16 rank-3 author claims (docs/24a).**
+- "Theorem 4.1 / Cor. 4.2 hold for s odd as well": GAP, odd s OPEN.
+- The lower bound 2s + 1 cites F1/D4 only (not D3 or Thm 22.5).
+- "s□ ≥ 2s + 2 forces orthogonally indecomposable" holds for s even; for s odd the threshold is 2s + 4.
+- The hypothesis u_max = Δ^{o(1)} in Cor. 4.2(c) is unnecessary (referee).
+
+C64. **R16 odd-period author claims (docs/24b).**
+- Cor. 2.3 needs Z[y] = O_K (not "D squarefree") and covers classical lattices only. Its constant depends on P, so
+  it does NOT give limsup_{s odd} S/s ≤ 3/2.
+- Prop. 4.1: an extra hypothesis is needed, and the count is a lower bound "≥ #distinct classes", not "≤ 4r + 8".
+- Lemma 3.1: "exactly 1/2" is proved only for O(1) blocks.
+- Lemma 4.2 is EMPIRICAL/HEURISTIC beyond Thm 2.2.
+
+C65. **R16 planes author claims (docs/24c).**
+- Thm 3: "TᵀT = ζ(X)" is wrong; it is TᵀT = ζ(X)⁻¹.
+- The R3 "pairwise generic" certificate (r3planes.py) tested one representative per class and only 5 of the 8 fields.
+  It is replaced by the referee's complete enumeration, which gives the same conclusion.
+- Cor. 8(b) overstates the Δ coefficient by a factor 2.
+- "Every 3-value plane is constant-shape propagation" overstates: the chain is periodic and the values need not be
+  consecutive.
+- The k-plane bound holds for non-split planes only.
+
+C66. **R15 Thomas wording "(2,2,2) configurations: 0" (docs/23_R15.md §6).** Read "no (2,2,2) configuration with
+three distinct domino data": `domx.triples()` never links a domino to itself. Such configurations have a repeated
+value, so N₂ is unaffected.
+
+C67. **R16 cubic author claims (docs/24e).**
+- The certificates for n ≥ 10⁶ were stated as certified, but rested on unexpanded PARI output, and "h = 1" is
+  GRH-conditional. Now unconditional (referee mn.py); h = 1 is not used.
+- Lemma 9 holds only for det X = −1.
+- Lemma 10's consequence is HEURISTIC.
+- The row "n = 202..210" is not certified.
+
+C68. **"(M) is a quartic squarefree sieve, not provable" (docs/24e Cor. 8 status, docs/24_R16.md §5).**
+Misdiagnosis: disc F_n = n·C(n), linear × cubic. Hooley (1967) handles it at odd p, and Dedekind at p = 2. (H) of
+R16 stays conditional because of (N). Unboundedness of cubic N₂ no longer needs (H) (Theorem D of R17, L23.1).
+"(M) ⟺ D squarefree" is false: (M) can hold with 4 | D.
+
+C69. **C63 (R16: "Thm 4.1 / Cor. 4.2 for s odd" GAP).** Resolved by R17 Theorem A (half-windows cut at the unit
+edge), with constant 2s + 24, not 2s + 20.
+
+C70. **R17 author claim "S(K,3) = S(K,2) + 2" (s = 2 family).** WRONG in general. At s = 2, S(K,2) ∈ {2, 3, 4}, and
+S(K,2) = 2 at D = 1835296275894, 137694, 164894, 188418. The correct statement is S(K,3) = 2s + 2 = 6 (≥ S(K,2) + 3
+for almost all members). Also "2s + 1 is the maximum" (24a Cor. 1.3) refers to decomposable lattices only.
+
+C71. **C65 "the k-plane bound holds for non-split planes only".** Lifted: split planes carry ≤ 2 classes (R17,
+L23.5). Also, in R17 Prop. G2 the average constant is 4/h, not 8/h; in Prop. G4 the divisor bound is over n ≤ D;
+the G3 empirical range is [0.109, 2.152].
+
+C72. **R16 "2-paths of rest pairs force p(v_y, v_z) = ±1" (docs/24d).** This holds only when γ_yz is integral. At
+a = 19 there are 8 non-integral 2-paths with c = ±4/7 (δ = (0,25,1)). C66 is closed for every a with pair data:
+tri2.py handles repeated domino data.
+
+C73. **R17 odd-shape author claims.**
+- The exceptional set is ≪ T/log T (proved); "~T^{1/2}" is HEURISTIC.
+- G2 counts values.
+- The Conjecture G corollary is (s+11)/2.
+- Do not quote "fixed shapes ≤ 3s/2" (24b Cor. 2.3) as sharp on generic t.
+
+C74. **R17 "orthogonally indecomposable ternaries above 2s + 1 exist only at s ≤ 2" (25_R17.md §2, 25c referee line,
+ledger L23.3 "(s ≤ 2 only)").** REFUTED by R18 Theorem E: S(K,3) = 12 = 2s + 4 at s = 4 for infinitely many K. L23.3's
+"OPEN: > 2s + 1 for s ≥ 4" and 25c Lemma D's OPEN item now read "for s ≥ 6". Theorem E needs 2vᵢ² ≠ q, and its r = 2 case
+is R15 Thm 23.3 (the separation lemma never applies at r = 2).
+
+C75. **R17 Conjecture G (EMPIRICAL, 25b) and C73's "(s+11)/2 under Conjecture G".** Now PROVED (R18 Thm G′) and
+unconditional (Thm C′); 25b Thm C's max(G2, c) simplifies to c + 1. The mechanism is integrality of det g_{iw} plus the right
+angle (Lemma 1.3), not cone size. The "mirror equality type (q = c − 1)" in the R18 draft cannot occur.
+
+C76. **R17 open items superseded by R18.**
+- "N₂ ≫ log d_K needs (M) at c₁ = 1 or uniform Hooley; c₁ ineffective" (25d, 25_R17.md §1/§6): closed by the line family
+  (Thm 4.1), effective and unconditional. R17 Theorem D stays correct. Lemma S's p-maximality hypotheses can be replaced
+  by "p² ∤ disc" (Lemma 2.1).
+- "No upper bound on cubic N₂ in terms of d_K": superseded by R18 Thm B. Do not state "N₂ ≪ log d per plane" as proved;
+  Thm C has no log d factor.
+- 25a §3 "(PN) would give max_G ≪ D^{1/4}": the bound holds unconditionally (R18 Cor B1). State (PN) with PP*
+  (class-sharing pairs), not the raw PP.

@@ -1,0 +1,7 @@
+28 {'deltas': 116, 'candidates': 21848620, 'border': 2, 'dominoes': 923260, 'zeroDelta': 2, 'pairs': 688, 'distinctDelta': 464667, 'valuepairs': 85, 'sqrtpairs': 85, 'configs': 0} 149.4174039363861
+30 {'deltas': 124, 'candidates': 30382316, 'border': 2, 'dominoes': 1245955, 'zeroDelta': 2, 'pairs': 782, 'distinctDelta': 626689, 'valuepairs': 71, 'sqrtpairs': 71, 'configs': 0} 488.4445776939392
+31 {'deltas': 128, 'candidates': 35548734, 'border': 2, 'dominoes': 1437300, 'zeroDelta': 2, 'pairs': 742, 'distinctDelta': 722729, 'valuepairs': 50, 'sqrtpairs': 50, 'configs': 0} 258.44439792633057
+32 {'deltas': 132, 'candidates': 41394300, 'border': 2, 'dominoes': 1650582, 'zeroDelta': 2, 'pairs': 890, 'distinctDelta': 829770, 'valuepairs': 122, 'sqrtpairs': 122, 'configs': 0} 216.74844908714294
+33 {'deltas': 136, 'candidates': 47985048, 'border': 2, 'dominoes': 1887958, 'zeroDelta': 2, 'pairs': 826, 'distinctDelta': 948874, 'valuepairs': 88, 'sqrtpairs': 88, 'configs': 0} 312.08362674713135
+35 {'deltas': 144, 'candidates': 63679678, 'border': 2, 'dominoes': 2444164, 'zeroDelta': 2, 'pairs': 1008, 'distinctDelta': 1227895, 'valuepairs': 266, 'sqrtpairs': 266, 'configs': 0} 496.6186993122101
+36 {'deltas': 148, 'candidates': 72933836, 'border': 2, 'dominoes': 2766194, 'zeroDelta': 2, 'pairs': 1036, 'distinctDelta': 1389414, 'valuepairs': 124, 'sqrtpairs': 124, 'configs': 0} 336.68607902526855

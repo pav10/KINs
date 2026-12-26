@@ -1,0 +1,1 @@
+PARI stack size set to 1000000000 bytes, maximum size set to 1000001536

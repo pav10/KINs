@@ -1,0 +1,221 @@
+R17/OD — odd periods: fixed shapes are "one-sided" and "planar" for density-one t
+==================================================================================
+Work dir: scripts/r17/odd (repo read-only).  Notation of docs/23b Part C and docs/24b:
+P an even palindrome of length n = s - 1 (s odd), c := n/2, M_P = [[h,g],[g,h2]], h h2 - g^2 = +1, x0 := g/h,
+y = [t; P, y], admissible t = t0 + k h, n0 = (t g + h2)/h, y' = t - y = -n0/y in (-1, 0), y' -> -x0 as t -> oo.
+O = Z[y] (we only consider t with Z[y] = O_K).  eps0 = beta_n = g + h y (N = -1), eta = eps0^2.
+Sail: beta_{-1} = 1, beta_0 = y, beta_i = beta_{i-2} + P_i beta_{i-1}; E_j = [alpha_j, alpha_j + u_j mu_j], alpha_j = beta_{2j-1},
+mu_j = beta_{2j}, u_j = P_{2j+1} (j < c); E_c = unit edge (u_c = t, mu_c = eps0); E_{n-j} = eta sigma(E_j) (23b Part C).
+  "left" edges: E_0..E_{c-1};  "right" edges: E_{c+1}..E_n;  unit edge E_c.
+Every value of M is eta^k times a point of E_0..E_n, and eta = eps0^2 is a square, so (replacing w by eps0^{-k} w) every
+square class of values of M is represented by a vector whose value lies on E_0..E_n.  "Left value" := value on a left edge, etc.
+Imported (all PROVED in the repo): Lemma 2.1(a) of docs/24b (left points p + q y have p, q independent of t), Thm 2.2 of 24b,
+Cor 16.2 / Thm 20.1 (<= 2 values per non-unit edge, <= 4 on E_c), Thm 15.1/17.2 (two values on E <-> frame alpha_E I + mu_E X),
+23b Lemma C3 (norms of left points are linear in t, pairwise non-proportional), 23b Thm C4 (CRT + squarefree sieve).
+Constants C, c', t_P below depend only on P (and on the finite lists built from P); "for t >= t_P" is implicit.
+
+---------------------------------------------------------------------------------------------------------------
+0. Sizes
+---------------------------------------------------------------------------------------------------------------
+Lemma 0 (PROVED).  (a) The left points form a finite set Pts_L of elements p + q y (p, q in Z fixed, q >= 0); each satisfies
+phi(p,q) := p - q x0 > 0.  Hence for t >= t_P every left point alpha has  alpha^(1) <= C t  and  c' <= alpha^(2) <= C
+(alpha^(i) = i-th real embedding, y^(1) = y, y^(2) = y').
+(b) Every right point gamma = eta sigma(alpha) satisfies  gamma^(1) >= c' t^2,  gamma^(1) <= C t^2,  gamma^(2) <= C / t.
+Proof.  (a) Finiteness and t-independence: 24b Lemma 2.1(a).  alpha^(2) = p + q y' -> p - q x0 >= 0 (alpha >> 0 for all t);
+if p - q x0 = 0 then (p,q) is a rational multiple of (g,h) and alpha = lambda eps0, N(alpha) = -lambda^2 < 0: impossible.
+alpha^(1) = p + q y <= |p| + q (t + 1).  (b) eps0^(1) = g + h y in [h t, 2 h t] (t >= t_P), eps0^(2) = -1/eps0^(1);
+gamma^(1) = (eps0^(1))^2 alpha^(2), gamma^(2) = alpha^(1)/(eps0^(1))^2.  []
+
+---------------------------------------------------------------------------------------------------------------
+1. Binary sublattices spanned by two left values
+---------------------------------------------------------------------------------------------------------------
+Let M be a classical binary O-lattice, v1, v2 in M K-independent with left values alpha_1 != alpha_2, and
+L := O v1 + O v2 (free of rank 2), Gram G = [[alpha_1, beta],[beta, alpha_2]], beta = B(v1, v2) in O.
+
+Lemma 1 (finite list; PROVED).  beta = b0 + b1 y with |b0|, |b1| <= C.  Hence L runs through a finite list Lst_P of
+"uniform" Gram matrices G(y) = G_p + y G_q (G_p, G_q in Sym_2(Z), independent of t).
+Proof.  |beta^(i)|^2 < alpha_1^(i) alpha_2^(i): |beta^(1)| <= C t, |beta^(2)| <= C.  b1 = (beta^(1) - beta^(2))/(y - y'),
+y - y' >= t, so |b1| <= 2C; b0 = beta^(2) - b1 y', |b0| <= 3C.  []
+
+Lemma 2 (shape of L; PROVED).  Suppose G(y) is positive definite for arbitrarily large admissible t.  Then
+ (i) G_q is positive semidefinite and G(-x0) := G_p - x0 G_q is positive definite;
+ (ii) Gd(y) := det G(y) = A y^2 + B y + C0 with A = det G_q >= 0;
+ (iii) [non-degenerate case A > 0] F_L(t) := N_{K/Q}(det G) is a quadratic polynomial in t with positive leading coefficient
+      and NONZERO discriminant; for t >= t_P: lambda_min(G^(1)) >= c' t and lambda_min(G^(2)) >= c';
+ (iv) [degenerate case A = 0] there is a primitive u0 in Z v1 + Z v2 with Q(u0) = m in Z_{>0}; completing to a Z-basis (u0,u1)
+      of Z v1 + Z v2, Gram = [[m, b],[b, a' + c'' y]] with m, b in Z, c'' > 0; F_L is linear in t, non-constant, positive.
+Proof.  (i) G^(1)/t = G_q + O(1/t) and G^(2) -> G(-x0) are limits of positive definite matrices.  If G(-x0) were singular,
+a rational kernel vector u (G(-x0) has rational entries) gives Q(u) = p + q y with p - q x0 = 0, i.e. Q(u) in Q eps0, not
+totally positive (Lemma 0 argument): contradiction.  (ii) expand.
+(iii) det(G(-x0) + s G_q) = det G(-x0) (1 + s m1)(1 + s m2) with m1, m2 >= 0 the eigenvalues of G(-x0)^{-1/2} G_q G(-x0)^{-1/2};
+A > 0 gives m1, m2 > 0, so Gd has two real roots r_i = -x0 - 1/m_i < -x0.
+ Double root: m1 = m2 forces G_q = m1 G(-x0), so G(y) = (1 + m1 (y + x0)) G(-x0): alpha_1/alpha_2 = G(-x0)_11/G(-x0)_22 in Q.
+ Sail points are primitive in O (coordinates (1, q) in the Z-basis (alpha_E, mu_E)), so alpha_1 = alpha_2: excluded.  So r1 != r2.  F_L(t) = Res_y(y^2 - t y - n0, Gd) = A^2 f_t(r1) f_t(r2), f_t(z) = (z^2 - h2/h) - t (z + x0), and
+ r_i != -x0, so F_L has degree exactly 2 with leading coefficient A^2 (r1 + x0)(r2 + x0) > 0 (both factors < 0).  Its
+ t-discriminant vanishes iff tau(r1) = tau(r2), tau(z) := (z^2 - h2/h)/(z + x0); then r1, r2 are the two roots of
+ z^2 - T z - (h2 + T g)/h (T = tau(r1)) and identity (*) of 24b Thm 2.2 gives (h r1 + g)(h r2 + g) = -1, i.e. leading coefficient
+ = -A^2/h^2 < 0: contradiction.  Eigenvalues: G^(1) = t G_q + O(1) with G_q positive definite; G^(2) -> G(-x0).
+(iv) A = 0: G_q psd singular, nonzero (else alpha_1, alpha_2 in Z, impossible for two distinct left points: the only rational
+ integer on the sail is 1), so ker G_q = Q u0 (u0 integral primitive).  Q(u0) has y-coefficient u0^T G_q u0 = 0, so Q(u0) = m in Z,
+ m > 0.  In the basis (u0, u1) G_q = [[0, x],[x, c'']] is psd, so x = 0 and c'' > 0.  Gd = B y + C0 with B = c'' u0^T adj(G_p) u0 ...
+ directly: Gd(y) = m (a' + c'' y) - b^2, so B = m c'' > 0 and F_L = N(B y + C0) = C0^2 + B C0 t - B^2 n0 is linear in t with
+ slope B (C0 - B x0) / 1; it is non-constant because C0 - B x0 = 0 would make B y + C0 a rational multiple of eps0.  []
+
+Lemma 3 (square divisors of polynomial values; PROVED).  Let F in Z[k], k = (t - t0)/h.
+ (a) F quadratic, nonzero discriminant, positive leading coefficient, c1 > 0 fixed:
+     #{k <= T : exists m >= c1 sqrt(k) with m^2 | F(k)} << T / log T.
+ (b) same F, n0 >= 1 fixed: #{k <= T : F(k) = n m^2 for some n <= n0, m in Z} << log T.
+ (c) F linear non-constant, n0 fixed: #{k <= T : F(k) = n m^2, n <= n0} << sqrt(T).
+Proof.  (a) Take k in (T/2, T] (dyadic decomposition), so m >= c1 sqrt(T/2) > T^{1/4} for T large.  Let rho(d) = #{k mod d: d | F(k)};
+rho is multiplicative, rho(p^j) <= 2 for p not dividing 2 lc(F) disc(F), and rho(p^j) <= B_F (independent of j) for the finitely
+many other p (F has two distinct p-adic roots; solutions mod p^j lie within p^{j - e_p} of them, e_p depending only on F).
+ Case 1: some prime p > T^{1/4} divides m.  Then p^2 | F(k) <= C T^2, p <= C T, and the number of such k is
+   <= sum_{T^{1/4} < p <= CT} rho(p^2)(T/p^2 + 1) << T^{3/4} + pi(CT) << T/log T.
+ Case 2: all primes of m are <= T^{1/4}.  Multiply prime factors of m (with multiplicity) one at a time until the product first
+   exceeds T^{1/4}: this gives m' | m with T^{1/4} < m' <= T^{1/2}, m'^2 | F(k).  Number of k:
+   <= sum_{T^{1/4} < m' <= T^{1/2}} rho(m'^2)(T/m'^2 + 1) << sum m'^eps (T/m'^2 + 1) << T^{3/4 + eps}.
+ (b) 4 lc F(k) = (2 lc k + B)^2 - disc; F(k) = n m^2 gives X^2 - 4 lc n m^2 = disc != 0: finitely many solutions if 4 lc n is a
+   square, otherwise finitely many orbits under the norm-1 units of Z[sqrt(4 lc n)], each with O(log T) points |X| <= C T.
+ (c) k = (n m^2 - F(0))/F'(0): at most n0 (C sqrt(T) + 1) values.  []
+
+Definition.  E_P := (the exceptional sets of Thm B below) ∪ union over L in Lst_P of: in case A > 0, {t : exists m >= c_L sqrt(t), m^2 | F_L(t)} (c_L from Thm A below);
+in case A = 0, {t : F_L(t) = n m^2, n <= n_L}.  By Lemma 3, #{t <= T admissible, t in E_P} << T/log T (density zero).
+E_P' := the sub-union of Pell sets (Lemma 3(b)) and quadratic progressions (Lemma 3(c)) used in Thm B: #E_P' <= T^{1/2 + o(1)}.
+
+---------------------------------------------------------------------------------------------------------------
+2. The two main theorems
+---------------------------------------------------------------------------------------------------------------
+Setting of both: t >= t_P admissible, Z[y] = O_K, M classical binary, v1, v2 in M K-independent with left values alpha_1 != alpha_2
+(e.g. in distinct classes, or a frame on a left edge),
+L = O v1 + O v2 (in Lst_P by Lemma 1), f := [M : L] index ideal (so (det L) = v(M) f^2 with v(M) integral, hence
+N(f)^2 | F_L(t)), and for w in M write w = x v1 + z v2 (x, z in K).  Since f M ⊆ L, x, z in f^{-1} ⊆ (1/f) O, where f is
+the least positive integer in f; f <= N(f).
+
+Key estimate (PROVED).  If x in (1/f) O satisfies |x^(1)| <= X1, |x^(2)| <= X2, then either x in Q, or f >= (y - y')/(X1 + X2)
+>= t/(X1 + X2).  If x in Q \ {0} then f >= 1/min(X1, X2) (x = a/f, |a| >= 1).
+Proof.  x = (a + b y)/f with a, b in Z; x^(1) - x^(2) = b (y - y')/f.  []
+
+Theorem A (two halves; PROVED).  For t not in E_P: every right value of M lies in a single square class; if L is
+non-degenerate (A > 0) M has no right value at all.  (Symmetrically, with M^sigma: if M has right values in two distinct classes,
+all its left values lie in one class.)
+Proof.  Let w = x v1 + z v2 in M have a right value: Q(w)^(1) <= C t^2, Q(w)^(2) <= C/t (Lemma 0(b)).
+ Non-degenerate: by Lemma 2(iii), |x^(1)|, |z^(1)| <= (C t^2 / (c' t))^{1/2} = C1 sqrt(t), |x^(2)|, |z^(2)| <= C1/sqrt(t).
+ x, z not both 0.  By the key estimate (both branches), f >= c_L sqrt(t), c_L := 1/(2 C1).  So N(f) >= c_L sqrt(t) and
+ N(f)^2 | F_L(t): t in E_P.
+ Degenerate: basis (u0, u1) of Lemma 2(iv), w = x u0 + z u1.  Q(w)^(1) >= (a' + c'' y - b^2/m) z^(1)2 >= (c''t/2) z^(1)2, so
+ |z^(1)| <= C1 sqrt(t); |x^(2)|, |z^(2)| <= C1/sqrt(t) (G^(2) -> G(-x0) positive definite).  If z != 0 then N(f) >= c_L sqrt(t);
+ N(f)^2 | F_L(t) <= C t, so F_L(t) = n m^2 with n <= n_L := C/c_L^2: t in E_P.  If z = 0 then Q(w) = m x^2 in m K^{x2}.
+ The symmetric statement: M^sigma := sigma(M) (Gram sigma(G)) is a classical binary O-lattice whose values are the conjugates of
+ those of M, and sigma(eta sigma(alpha)) = eta^{-1} alpha: the right values of M become left values of M^sigma (up to the square
+ eta^{-1}), and conversely.  Apply the first part to M^sigma (same finite list, same E_P).  []
+
+Theorem B (rational plane; PROVED).  For t not in E_P' (and t >= t_P): every left value of M is the value of a vector of
+M ∩ (Q v1 + Q v2).  In particular, if v1, v2 is a frame on a left edge E_j (two values, Gram alpha_j I + mu_j X), then every left
+value of M is a value of the Z-lattice Lambda := Z v1 + Z v2.
+Proof.  Let w = x v1 + z v2 have a left value: Q(w)^(1) <= C t, Q(w)^(2) <= C.
+ Non-degenerate: |x^(i)|, |z^(i)| <= C1 (i = 1, 2).  Key estimate: x in Q unless f >= t/(2 C1); same for z.  If f >= t/(2C1),
+ then N(f)^2 >= t^2/(4 C1^2) and N(f)^2 | F_L(t) <= C t^2, so F_L(t) = n m^2 with n <= 4 C C1^2: a Pell set (Lemma 3(b)).
+ Degenerate: |z^(1)| <= C1, |x^(1)| <= C1 sqrt(t) (eigenvalue ~ m in direction u0), |x^(2)|, |z^(2)| <= C1.  So x, z in Q unless
+ f >= sqrt(t)/(2 C1), and then F_L(t) = n m^2 with n bounded: Lemma 3(c).
+ Frame case: Lambda_M := M ∩ (Q v1 + Q v2) is a Z-lattice containing Lambda.  T_{E_j}(w) = Tr(delta_{E_j} Q(w)) is integral on M,
+ hence on Lambda_M, and equals x^2 + z^2 on Lambda (orthonormal frame).  The dual of Z^2 for x^2 + z^2 is Z^2, so Lambda_M = Lambda.  []
+
+Remark.  Frames on left edges are non-degenerate except j = 0, det X = 0 (24b Thm 2.2(a), whose A is our A); so for M containing
+a frame on E_1..E_{c-1} the exceptional set of Thm B is a finite union of Pell sets (O(log T)).
+
+---------------------------------------------------------------------------------------------------------------
+3. Consequences: the fixed-shape generic value is a finite combinatorial invariant G2(P)
+---------------------------------------------------------------------------------------------------------------
+Definition (generic frame count).  For a left edge E_j and X in Sym_2(Z) non-scalar such that alpha_j I + mu_j X is positive
+definite for all large t (equivalently, with Q0 := p-part, Q1 := q-part: Q1 psd and Q0 - x0 Q1 pd), let
+ G2(P; j, X) := #{ u in Z^2 / ± : u^T (alpha_j I + mu_j X) u in Pts_L },
+a t-independent number (the condition is two integer identities, the p- and q-coordinates).  G2(P) := max over (j, X)
+(a finite maximum: the eigenvalues of X lie in a bounded interval, 24b Lemma 2.1(b)).  Computed by gen.py (pure integer arithmetic).
+
+Theorem C (PROVED).  Fix P.  For admissible t >= t_P with Z[y] = O_K and t not in E_P (a set of density zero):
+      S(K_t, 2) <= max(G2(P), c) + 5      (= max(G2(P), (s-1)/2) + 5).
+Proof.  Let M be classical binary, l, r the numbers of square classes of left / right values, u <= 4 those on E_c
+(Cor 16.2).  If l >= 2: Thm A gives r <= 1.  If moreover M has a frame on a left edge, Thm B (Pell exceptional set inside E_P after
+enlarging constants) puts all left values in the frame's Z-lattice: l <= G2(P).  If M has no two-valued left edge, l <= c (one value
+per left edge).  So s_sq(M) <= max(G2(P), c) + 1 + 4.  If l <= 1 and r >= 2, apply this to M^sigma.  If l, r <= 1: s_sq <= 6.  []
+(The frames positive at a given large t are exactly those positive in the limit: the only boundary eigenvalues are 0 on E_0,
+where alpha_0 = 1 is included, and eigenvalues giving rational multiples of eps0, never positive.)
+
+Theorem D (PROVED, by 23b Thm C4's argument).  Fix P with h odd and a frame (j, X) attaining G2(P).  Then for a set of
+admissible t of positive lower density (t odd, D(t) squarefree, CRT conditions) S(K_t, 2) >= G2(P).
+Proof.  The G2(P) represented left points gamma_1, ..., gamma_G have norms N(gamma_i)(k) linear in k, pairwise non-proportional,
+with no common root with D(k) (23b Lemma C3).  Choose CRT primes l_i || N(gamma_i)(k), l_i not dividing the others or D(k);
+D(k) squarefree for a positive proportion (disc -16 sieve, 23b C4).  gamma_i gamma_j q in K^{x2} with q in Q would force
+N(gamma_i) N(gamma_j) in Q^{x2}, contradicting v_{l_i} = 1.  []
+
+So, for each fixed odd shape, the density-one value of S(K_t, 2) lies in [G2(P), max(G2(P), c) + 5] (lower bound on a
+positive-density subset).  The constant 5 is absolute; E_P, t_P depend on P.
+
+Conjecture G (EMPIRICAL).  G2(P) <= c + 1 for every even palindrome P.
+Evidence (CERTIFIED by gen.py-based scans, exact integer arithmetic): exhaustive over all palindromes with half-length h0 and
+entries <= E for (h0, E) = (2,14), (3,8), (4,10), (5,7), (6,5) [see exh*.log], 4·10^3 random palindromes (scan2), 1.5·10^3
+block-structured ones (scan3), all W^k-periodic palindromes with |W| <= 4, entries <= 5, k <= 5 (per.py), and hill-climbing
+(hill*.log): max(G2 - c) = 1, attained exactly by a single flanked constant block (e.g. (10,4,4,10), (5,4,5,5,4,5),
+(8,4^5,8,8,4^5,8)).  The square-transfer stretch (2,1,(1,3,1)^3,...) gives G2 = 7 < c = 13.
+Under Conjecture G (Theorems C, D):  for every fixed odd shape, S(K_t, 2) <= (s + 13)/2 for density-one t, and the
+lower bound (s+3)/2 of Thm 23.4 is optimal up to O(1) among density-one fixed-shape constructions.
+Why G is arithmetic, not geometric (PROVED remark): in the eigenbasis of X, u^T(alpha_j I + mu_j X)u = s1^2 P1 + s2^2 P2 with
+P_i = alpha_j + l_i mu_j (l_i the eigenvalues of X) and s_i = u.e_i; the sub-cone cone(P1, P2) can contain almost all of the left
+sail (Liouville only gives |l_1 - lambda_-| >> 1/q(mu_j)^2), so the empty edges observed in the data come from the arithmetic of
+the squares s_i^2, not from a cone-size restriction.  24b Lemma 3.1 proves G-type bounds for constant-run chains only.
+
+---------------------------------------------------------------------------------------------------------------
+4. Remarks, structure, and what this says about the open directions
+---------------------------------------------------------------------------------------------------------------
+4.1 (PROVED) Why odd s is special.  For even s (N(eps) = +1, eta = eps) the mirror points eps sigma(alpha) have the SAME size
+profile (≍ t, ≍ 1) as left points, so no two-halves phenomenon; for odd s, eta = eps0^2 and mirrors have profile (t^2, 1/t).
+Theorem A is exactly the statement that reaching from one profile to the other needs an overlattice index N(f) >= c sqrt(t).
+4.2 (PROVED) Mirror values.  Let t not in E_P and let M carry two values on a left edge E_j, j >= 1 (a non-degenerate frame).
+By Thm A, M has no right value; in particular sigma E_j = E_{n-j} carries none (k_{sigma E} = 0).  For unimodular M this is
+impossible (k_{sigma E} = k_E = 2, Thm 19.1(a)), which re-proves 24b Cor 2.3(i) on density-one t for ALL classical M; for
+non-unimodular M it proves, for every fixed shape and density-one t, the R16 EMPIRICAL remark that overlattices of frame lattices
+never add mirror values (24b Part 3 Remark).  For j = 0 (det X = 0, degenerate) mirror values lie in one class [m].
+4.3 (PROVED; a remark) Frames of one plane.  If frames on left edges E_j, E_j' lie in the same Z-lattice Lambda (Thm B), then
+T^T (alpha_j I + mu_j X) T = alpha_j' I + mu_j' X' with T in GL_2(Z) (R16 Lemma 2).  Writing (alpha_j', mu_j') = (alpha_j, mu_j) C
+(C the CF transfer matrix) and comparing alpha_j- and mu_j-coefficients: T^T Phi_X(w) T = Phi_X'(C^T w) for every functional w,
+where Phi_X(w) := w(alpha_j) I + w(mu_j) X.  Taking determinants, C^T carries N_X to N_X' (N_X(a,b) = a^2 + tr(X) ab + det(X) b^2),
+so the discriminant 𝔇 = tr(X)^2 - 4 det X is an invariant of the plane (as in R16 Thm 3); for X' = X (constant shape) C^T is an
+automorph of N_X.  Two-valued left edges of the plane are dual-sail vertices w with N_X(w) = 1 (det Phi = 1).
+4.4 Consequences for the R17 goal.
+ (a) Lower side via fixed shapes and density-one t: capped at max(G2, c) + 5; with Conjecture G at s/2 + O(1).  In particular
+     "two frame chains in different planes along different runs in one lattice" is impossible for density-one t (Thm B: all left
+     values lie in ONE rational plane; Thm A: right values in <= 1 class).  Non-unimodular lattices with values on both halves
+     (the k_E + k_{sigma E} = 3 pattern of Thm 19.1(a)) also need t in E_P.
+ (b) What remains for ratio > 1/2: t in the density-zero set where some F_L(t) has a square divisor >= c sqrt(t)
+     (polynomially many, ~ T^{1/2}: the odd analogue of R15's J = m^2, which is a polynomial set), or shapes P depending on t.
+     For unimodular lattices the first option collapses to Pell sets (n = 1; 24b Thm 2.2).
+ (c) Upper side: no change to limsup_{s odd} S/s <= 2 (the constants of Thm C depend on P).  Theorems A-C show that any
+     sequence of fields with S/s >= 1/2 + delta must leave every fixed shape's density-one set.
+
+---------------------------------------------------------------------------------------------------------------
+5. Exact cross-checks on real fields (CERTIFIED, repo edge model scripts/r11/edges/edgemodel.py via valid.py)
+---------------------------------------------------------------------------------------------------------------
+Over all lattices of the edge model (orbit representatives), the maximum over lattices of min(#left classes, #right classes):
+ P=[3,3],     t=63, D=4045 (sqfree): S2 = 6, min(l,r)_max = 1, G2 = 2, c = 1
+ P=[1,2,2,1], t=45, D=2153 (sqfree): S2 = 5, min(l,r)_max = 1, G2 = 2, c = 2
+ P=[4,1,1,4], t=59, D=3533 (sqfree): S2 = 4, min(l,r)_max = 1, G2 = 2, c = 2
+Consistent with Thm A/C (small t: a consistency check only, not evidence about E_P).  Larger shapes ran out of time.
+Sample odd-s fields (CF read off with scripts/r13/runs/flist.cf_period): e.g. D = 1865, P = (10,1,3,2,2,3,1,10), t = 43,
+G2 = c = 4, t/h(P) = 0.004: small fields sit at t < h(P), far outside the t >= t_P regime of Thm C.
+
+-------------------------------------------------------------------------------------------------
+Referee corrections (independent referee, R17; scripts/r17/referee/odd; these take precedence)
+-------------------------------------------------------------------------------------------------
+- Thm A, Lemma 2, Lemma 3(a), Thm B, Thm C: CORRECT. The exceptional set E_P is a finite union over Gram data
+  Lst_P that depends only on P, so it covers all classical M at once. Lemma 3(a) proves exactly << T/log T (the
+  term pi(CT) dominates).
+- Headline: all admissible t with Z[y] = O_K, outside a set << T/log T (t_P ineffective).
+- Thm D: CORRECT WITH FIX. G2 counts distinct left values, not vectors (gen.py already counts values).
+- Conjecture G corollary: max(c+1, c) + 5 = (s+11)/2, not (s+13)/2.
+- To be tagged HEURISTIC: §4.4(b) "~T^{1/2}"; the "Why G is arithmetic" remark; the last sentence of §4.3.
+- §4.2: it extends to j = 0 with det X ≠ 0. On unimodular M it is weaker than 24b Cor 2.3(i), whose exceptional
+  set is Pell, O(log T). The "all classical M" clause refers to the mirror-value statement.
+- Lemma 2's setting: allow non-scalar frames with X11 = X22.
+- Data (referee): G2 = 2, 3, 4 for (3,3), (10,4,4,10), (5,4,5,5,4,5), independently computed. Edge model on
+  345 fields: Thm B 0 violations. The violations of Thm A occur only at t with a square divisor m ≍ sqrt t of
+  F_L(t), i.e. inside E_P.

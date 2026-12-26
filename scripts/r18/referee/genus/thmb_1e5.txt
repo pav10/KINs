@@ -1,0 +1,1 @@
+primes 25 classes tested 2789 {'edge': 0, 'A': 0, 'B1': 0, 'B2': 0, 'total': 0, 'totalformula': 0} max nu/min_Y bound 0.125

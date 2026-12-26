@@ -200,3 +200,112 @@ Both runs need cypari2 and the sails package (read-only; SAILS_PATH, default ../
   - Data: data/r13/run_211.jsonl (56 fields), run_big.jsonl (records), runvar.jsonl, uni_u3.jsonl.
 - **referee/**: independent re-derivation: `thmR.py` (4374 cases), `thmU.py`, `thmU2.py` (CRT construction end to end), `thmA*.py`, `cross.py`, `brute.py`.
 - **frames/**: `ident.py 2 200` (Thm 21.7), `lemma.py`, `famF2.py m…` (m₂ = s family), `uni.py out 1 D`, `xi.py`, `one.py`. Data: data/r13/frames_unimodular.jsonl, frames_fam2.jsonl.
+
+## R. R14 (docs/22_R14.md), scripts in scripts/r14/
+- **frames/**: `search2.py`, `search3.py` (unimodular frame lattices), `indep.py data/r14/unimodular_s2.jsonl data/r14/unimodular_s3.jsonl` (R1-free certificate, ≈ 1 min), `coordinator_check.py D a i m` (R1 evaluator on a field built from D), `t5.py`, `t8.py`, `t11.py`, `t12.py`, `t13.py` (checks of Prop. 22.7, Lemmas 22.1/22.3, family formulas).
+- **referee/**: `lem123.py`, `thm4.py`, `thm5.py` (CRT construction end to end), `cor7.py`, `prop10.py`, `senum.py`/`cert.py`/`batch.py` (own enumerator), `fac.py` (proven-prime factorisation of D).
+- **thomas/**: `pairs_lat.py A` (domino pairs plus overlattices for Thomas parameter a; about 1 s at a = 5, up to about 15 min at a = 46), `dom.py`, `val_cert.py`, `val_pairs.py`. Log: data/r14/thomas_pairs.log.
+- Data: data/r14/unimodular_s2.jsonl, unimodular_s3.jsonl (19 lattices), thm5_check.jsonl.
+
+## S. R15 (docs/23_R15.md), scripts in scripts/r15/ (each agent's data next to its scripts)
+- **limsup/**:
+  - `cert.py U a r i mX t`: R1-free certificate of the unimodular overlattice;
+  - `scan.py`, `big.py U a r N`: members of the family with both checks;
+  - `idchk.py`, `chk2.py`: identity checks;
+  - data in certs.jsonl.
+  - NOTE: ov.py uses w₁ only, which is valid when G₁₁ is prime to m (true for all certificates).
+- **odd_c/**:
+  - `ovl_cert.py`: the overlattice proof of limsup = 2;
+  - `e7.py` and `indep_c.py`: c > 1 certificates (c_gt1_uni*.jsonl, s34.jsonl);
+  - `odd_check.py`: odd periods (odd_records.jsonl);
+  - `oddpar.py`, `scan_uni.py`.
+- **growth/**: `thmA_check.py`, `thmD_check.py`, `block_test.py`, `block_search2.py`, `lemmaB_check.py`, `runs_r3.py`.
+- **rank/**:
+  - `tern.py`: rank-r exact enumerator;
+  - `t_ovsum.py U a r n [one]`: rank-4 and rank-5 overlattice sums;
+  - `t_rank4.py`, `t_sum.py`, `search3frame.py`, `t_nb.py`.
+- **thomas/**: `pairs_latx.py A` (exact domino pairs, self-pairs included, plus overlattices; about 1 s at a = 5, up to about 15 CPU-min at a = 46), `cmp.py` (exact vs float pair sets), `lemP_check.py`, `lemU_check.py`; logs/plx_A.log.
+- **referee/{limsup,odd_c,growth,rank}/**: independent re-derivations and re-certifications.
+- **coordinator/**:
+  - `ovchk.py D a i mX m`: overlattice via HNF, repo R1 evaluator;
+  - `cchk.py D b c i m`: c > 1 frame lattice.
+
+## T. R16 (docs/24_R16.md), scripts in scripts/r16/ (each agent's data next to its scripts)
+- **ternary/**: `t2check.py X1 | X1+1 | X1+X2` (Theorem 2.1 Thue identities, D4 field D = 1735874858046);
+  `blocks.py D …` (block count of Thm 4.1); `cubtr.py` (Z[g]-stable unimodular ternaries, a dead end, s□ ≤ 1).
+- **odd/**:
+  - `cmchk.py`, `genchk.py`: CM structure and Cor 1.1;
+  - `pellchk.py`: Pell structure of F, 8863 frames;
+  - `ovodd.py`, `maxov2.py`: overlattices;
+  - `pell*.py`, `pscan*.py`, `k0.py`: Pell points;
+  - `scan.py`, `s5scan.py`, `qsamp.py`: odd-period S_uni data (`sc_*.jsonl`, `s5_*.jsonl`, `qs_*.jsonl`).
+- **planes/**:
+  - `planes.py Dmin Dmax`: Thm 3 frame pairs;
+  - `planecheck.py`: Thm 7 bound;
+  - `algebras.py`, `twoalg.py`, `classdetail.py`: frame algebras, D = 571;
+  - `r3planes.py`: superseded by the referee's complete enumeration.
+- **thomas/**:
+  - `runall.sh A…`: exact domx enumeration → `pairsx_A.json`;
+  - `cls.py A…`: self / family A / repeated value / rest;
+  - `restlat.py A`: overlattices of rest pairs, ≤ 2 s;
+  - `path2.py`, `pencil_check.py` (Lemma K).
+- **cubic/**:
+  - `cert2.py a t c1 c0 N0 COUNT`: fast certificate;
+  - `cert.py`: explicit G;
+  - `verify_beta.py`;
+  - `sailschk.py`: read-only sails cross-check, needs SAILS_PATH;
+  - frequency of (N): `narrow2.py`, `punit*.py`.
+- **referee/**:
+  - `ternary/`: duality and sail geometry;
+  - `odd/thm22.py SEED N`, `odd/cm*.py`, `odd/chain.py`;
+  - `planes/`: `r3full.py`, `r3fast.py`, `t_r3j.py` (complete R3 plane test), `t_frames.py`, `t_runs.py D`, `t_ov.py`;
+  - `cubic/aud.py n [Kmax]`: exact interval enumeration;
+  - `cubic/mn.py n…`: unconditional (M) and (N);
+  - `cubic/big.py`: n = 10⁹ + 6 (`big_1e9.txt`).
+
+## U. R17 (docs/25_R17.md), scripts in scripts/r17/
+- **cubic/**:
+  - `records.py m`: certifier, proved run m − 4;
+  - `cert.py`: certify(n, c1, u, v, K, maximal);
+  - `loc23.py`: 2- and 3-maximality;
+  - `brute.py`: float cross-check;
+  - `content.py`: sympy factorisations.
+- **ternary/**:
+  - `fam_gen.py a c v1 v2 v3`, `fam_r.py a c v…`: N_v certificates, s = 2;
+  - `cert_s2.py 38 1 0 1 3 1 4`: D = 38;
+  - `symcheck.py`, `odd1.py`;
+  - searches `s2search.py`, `esearch.py` (logs `s2_*`, `s4_*`).
+- **odd/**:
+  - `gen.py "[P]"`: G2(P);
+  - `exh.py`, `hill.py`, `scan*.py`, `per.py`: Conjecture G evidence;
+  - `valid.py`: edge-model consistency.
+- **planes/**:
+  - `tinj.py N`: Lemma G1;
+  - `poisson.py`: extreme-value fit on data/r3_scan_1e6.jsonl.gz;
+  - `tsplit.py`, `tglue*.py`.
+- **thomas/**:
+  - `tri2.py A`: (2,2,2) triangle search, PXDIR = data directory;
+  - `px/pairsx_A.json`, `px/restlat_A.json`: new exact pair data, a = 37–41, 44, 46–48;
+  - `verify_sym.py`, `test_zeta.py`: Lemmas W and Z0;
+  - `hist*.py`: 2-path counts.
+- **referee/**:
+  - `cubic/aud17.py m`: complete enumeration, N₂ ≥ m − 2;
+  - `cubic/sym.py`: disc_{c1} C, resultant;
+  - `ternary/famcheck.py`, `ternary/d38.py`;
+  - `odd/g2ind.py`, `odd/thmA2.py`;
+  - `planes/split.py`, `planes/split2.py`, `planes/splitframe.py`: split planes ≤ 2;
+  - `planes/g2check.py`: G2 on all p < 10⁶.
+
+## V. R18 (docs/26_R18.md), scripts in scripts/r18/
+- **cubic/** (degree 3 line family, degree 4):
+  - `cert18.py m s`: cubic certificate, j = (v+1)/2 + v·s (certified (17,4), (23,4), (29,2), (35,4));
+  - `family.py`, `res.py`, `checks.py`: symbolic identities, resultants, local densities, Prop C′ monotonicity;
+  - `deg4.py m c`, `mirror.py m c`, `d4sym.py`: quartic certificate, mirror pairs, discriminant identities.
+- **cbound/**: `vtest.py` + `vtest_all.jsonl` (Euler, vertex norms, V/R over 832 fields; sails read-only), `r17reg.py`.
+- **ternary/**: `cert4.py q "(v)" k…` (Theorem E certificates), `sym4.py`, `crt4.py` (CRT member), `en3.py`/`run3.py`/`batch.py`
+  (complete rank-3 enumeration, e.g. `run3.py 1393`).
+- **odd/**: `gcert.py exh H B` / `gcert.py rnd SEED N` (Theorem G′ certificate), `lem1.py` (Lemma 1.3), `planes.py`.
+- **genus/**: `chk.py lo hi step` (Lemmas W/R/E/F), `c0.py N` (Lemma Y0), `pp.py`, `cls.py`, `prin.py` (+ *.jsonl data).
+- **referee/**: `cubic/indep.py`, `indep4.py` (independent PARI certificates), `disc_ind.py`, `roots.py`, `propc.py`, `sat.py`;
+  `cbound/aud.py SEED N` (independent Euler audit); `ternary/cnt.py`, `res.py`, `exshape.py`, `big.py`;
+  `odd/planes_full.py`, `l13b.py`; `genus/lem.py`, `thmb.py`.

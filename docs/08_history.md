@@ -84,3 +84,31 @@
 22. R13: follow-up agents and two referee agents.
    - **S(K,2) is unbounded** (run lattices; S ≥ (s − 2)/4); record S ≥ 88; S = 2s infinitely often at s = 4.
    - Two-value edges unbounded; "few frame points" refuted.
+23. R14: one agent + referee + coordinator check.
+   - limsup S/s ≥ 1 proved (frame lattices of a run, mirror lemma).
+   - S(K,2) = 2s certified at 16 periods up to s = 58; record S = 116.
+   - Thomas fields: domino-pair reduction gives N₂ ≤ 10 for a ≤ 46.
+24. R15: five agents, four referees, coordinator checks.
+   - limsup S/s = 2 proved (unimodular overlattices; found twice independently).
+   - Rank r: limsup S(K,r)/s = r for even r.
+   - Odd s: limsup ≥ 1/2.
+   - S ≥ 0.2597 log D infinitely often.
+   - The longest-run invariant is refuted as an upper bound.
+25. R16: five agents, four referees.
+   - Rank 3: S(K,3) ≤ 2s + 20 when q < L (s even).
+   - Odd s: fixed shapes are capped at 3(s+1)/2 off a Pell-sparse set; CM structure of unimodular lattices.
+   - Planes: ≤ 1.04 ln Δ + O(log 𝔇) values per non-split plane; the R3 records are pairwise generic.
+   - Thomas: Lemma B.
+   - Degree 3: N₂ ≥ 23 for one totally real cubic field, unconditional (beyond the Thomas bound 12); unbounded under (H).
+26. R17: five agents, four referees.
+   - Cubic N₂ is unbounded (twisted run lattice, modulo Hooley); N₂ ≥ 81 certified.
+   - Rank 3: odd s, 2s + 24; S(K,r) = rs for infinitely many s = 2 fields.
+   - Odd s: fixed shapes give ≤ max(G2, c) + 5 on generic t.
+   - Split planes carry ≤ 2 classes; genus average ≪ D^ε.
+   - Thomas: N₂ ≤ 10 for good a ≤ 48.
+27. R18: five agents, five referees (all headlines confirmed).
+   - Cubic: N₂ ≫ log d_K infinitely often (effective, unconditional) and N₂ ≪ √d_K log² d_K always.
+   - Quartic run lattice, N₂ ≥ 61.
+   - S(K,r) = rs for infinitely many s = 4 fields; S(K,3) = 2s + 4.
+   - Conjecture G proved: fixed odd shapes give ratio exactly 1/2.
+   - Genus of ⟨1, ε⟩: s□ ≤ D^{1/4+o(1)} unconditionally.

@@ -1,0 +1,242 @@
+R18 / CD — Upper bounds for N_2(K), K totally real cubic, in terms of d_K and R_K
+==================================================================================
+
+Notation. K totally real cubic, O = O_K, d = d_K, R = R_K (regulator of O^x), U+ = totally positive
+units, Gamma = O^{x2} (squares of units; Gamma ⊆ U+, [U+ : Gamma] ∈ {1,2,4}, since O^x/±1 ≅ Z^2).
+Minkowski embedding O → R^3, covolume sqrt(d). Klein polyhedron K_K = Conv(O+), sail S_K = ∂K_K.
+For a group G ∈ {U+, Gamma}: V_G, E_G, F_G = numbers of vertices, edges, facets (2-faces) of S_K mod G.
+N_r(K) = sup over classical (B(M,M) ⊆ O) totally positive definite rank-r O-lattices M of
+s□(M) = #{α(K^x)^2 : α ∈ Q(M) ∩ I(K)}.  Counts below are mod (K^x)^2 unless said otherwise.
+
+Inputs.
+ (I1) IMPORTED (Karpenkov, Geometry of Continued Fractions, 2nd ed. 2022, Ch. 22; Kala–Man
+      arXiv:2403.18390 §2, eq. (2.1)): S_K is a locally finite polyhedral surface with compact
+      faces whose vertices lie in O+; U+ acts on it with finitely many face orbits.  Radial
+      projection x ↦ x/N(x)^{1/3} maps S_K homeomorphically onto the norm-one surface ≅ R^2
+      (each open ray of the positive orthant meets S_K exactly once), equivariantly for U+, and
+      U+ acts on the norm-one surface by translations of a lattice in log coordinates.
+      Not re-verified here beyond the Euler check of §7.
+ (I2) PROVED in repo (docs/17_R9.md Thm 17.7, with Kala–Man Thm 2.7 IMPORTED): a classical
+      binary M represents at most 2^6 − 1 = 63 square classes of indecomposables "over" a facet F
+      (on F or in the parallelepipeds over its fine triangles), and N_r(K) ≤ (2^{3r} − 1)·F_Gamma.
+      (Re-derived for this round: T_F := Tr(δ_F Q) is integral on M with minimum ≥ r_F; every
+      indecomposable over F has r_F ≤ T_F < 2r_F (Kala–Man Thm 2.7 proof); two vectors v ≠ ±w with
+      T_F < 2r_F are incongruent mod 2M, because one of (v ± w)/2 would have T_F < r_F.  Every
+      α ∈ O+ lies in the cone over some facet; translating by u^2 ∈ Gamma keeps the square class
+      and maps Q(v) to Q(uv), so facets mod Gamma suffice.)
+ (I3) Kala–Yatsyna 2023 (Theorem 5 of "Lifting problem for universal quadratic forms"; statement
+      and proof as quoted in Man–Pezlar–Yatsyna arXiv:2610.18737 Thm 1.1 and Kala's survey
+      arXiv:2301.13222 Thm 6.1, both read): α ∈ O+ indecomposable ⇒ N(α) ≤ d.  Re-proved in
+      Lemma 0 below, so PROVED here.
+
+-------------------------------------------------------------------------------------------
+Lemma 0 (Kala–Yatsyna; PROVED). α ∈ O+ and N(α) > sqrt(d)^2 = d ⇒ α ≻ β^2 for some β ∈ O∖0,
+so α is decomposable.  Hence N(α) ≤ d for α ∈ I(K).
+Proof. The open box {|x_i| < sqrt(σ_i α)} has volume 2^3 N(α)^{1/2} > 2^3 sqrt(d); Minkowski gives
+β ≠ 0 in it; then α − β^2 ≫ 0 and β^2 ≫ 0. ∎
+
+Corollary 0 (the "trivial" bound; PROVED). N_2(K) ≤ κ□(K) ≤ 4ι(K) ≤ 4 d (1 + log d)^2.
+Proof. κ□ ≤ #(I(K)/Gamma) = [U+:Gamma]·ι ≤ 4ι.  α ↦ (α) is injective on I(K)/U+ (two totally
+positive generators differ by a totally positive unit), and lands in ideals of norm ≤ d (Lemma 0).
+#{𝔞 : N𝔞 ≤ X} ≤ Σ_{n≤X} τ_3(n) ≤ X(1 + log X)^2: the number of ideals of norm p^k is the number
+of (e_j) ≥ 0 with Σ f_j e_j = k over the ≤ 3 primes above p, which is ≤ C(k+2, 2) = τ_3(p^k);
+and Σ_{n≤X} τ_3(n) = #{abc ≤ X} ≤ Σ_{a,b ≤ X} X/(ab). ∎
+(Kala's survey Cor. 6.2 uses the same count for universal forms.)
+
+-------------------------------------------------------------------------------------------
+§1. Facets versus vertices
+
+Lemma 1 (PROVED, given I1). For G ∈ {U+, Gamma}: V_G − E_G + F_G = 0 and F_G ≤ 2V_G, E_G ≤ 3V_G.
+Proof. G ≅ Z^2 is torsion free and acts freely on S_K (u x = x with x in the open orthant forces
+σ_i(u) = 1).  By I1, S_K/G is a torus.  The face decomposition descends to a CW structure on
+S_K/G: if u maps an open face to a face meeting it, then uA = A (faces of a polyhedral complex),
+so u permutes the finitely many vertices of A, u^k fixes a vertex for some k ≥ 1, u^k = 1, u = 1.
+So open cells embed and χ(T^2) = 0 = V − E + F.  Each facet is a convex lattice polygon with
+k_F ≥ 3 sides, every side is an edge of S_K (lattice points interior to a side are not
+vertices), and every edge lies on exactly two facet sides: Σ k_F = 2E ≥ 3F.  Hence
+V = E − F ≥ F/2, and E = V + F ≤ 3V. ∎
+
+Theorem A (PROVED, given I1, I2). For every totally real cubic K and r ≥ 1:
+   N_r(K) ≤ (2^{3r} − 1)·F_Gamma ≤ 2(2^{3r} − 1)·V_Gamma = 2(2^{3r} − 1)[U+:Gamma]·V_{U+}.
+   In particular N_2(K) ≤ 63 F_Gamma ≤ 126 V_Gamma ≤ 504 V_{U+}.
+Proof. I2 and Lemma 1; U+ acts freely on vertices, so V_Gamma = [U+:Gamma] V_{U+}. ∎
+
+This answers question (a) of the brief: the per-face lemma does give N_2 ≤ const·#facets
+(R9 already had 252·F_{U+}); facets are ≤ 2·vertices; the real question is the number of sail
+vertices mod units, which §2–§3 bound by d and by R.
+
+-------------------------------------------------------------------------------------------
+§2. Vertices are box minima; bound in d
+
+Lemma 2 (PROVED). If v is a vertex of K_K then there is no x ∈ O∖{0} with |σ_i x| < σ_i v (i=1,2,3).
+Proof. Otherwise v ± x ∈ O+ are distinct and v = ((v + x) + (v − x))/2, so v is not an extreme
+point of Conv(O+). ∎
+
+Lemma 3 (PROVED). A vertex v satisfies 1 ≤ N(v) ≤ sqrt(d).
+Proof. The open box B(v) = {|x_i| < σ_i v} has volume 8N(v) and no nonzero lattice point
+(Lemma 2); Minkowski: 8N(v) ≤ 8 sqrt(d). ∎
+
+Theorem B (PROVED, given I1, I2).
+   V_{U+} ≤ #{𝔞 ⊆ O : N𝔞 ≤ sqrt(d)} ≤ sqrt(d)(1 + ½ log d)^2,
+   N_2(K) ≤ 504 sqrt(d_K) (1 + ½ log d_K)^2,   N_r(K) ≤ 8(2^{3r} − 1) sqrt(d_K)(1 + ½ log d_K)^2.
+Proof. v ↦ (v) is injective on vertices mod U+ (generators of one ideal that are both totally
+positive differ by an element of U+), with N(v) ≤ sqrt(d) by Lemma 3; count ideals as in Cor. 0.
+Then Theorem A. ∎
+So N_2(K) ≪ d_K^{1/2} (log d_K)^2 — a factor ≈ d^{1/2} better than Corollary 0, and the cubic
+analogue of S(K,2) ≤ 2s + 2 ≪ sqrt(D) log D in degree 2.
+
+-------------------------------------------------------------------------------------------
+§3. Vertices versus the regulator (no log d loss)
+
+Let L: x ↦ (log σ_1 x, log σ_2 x, log σ_3 x) on O+, H = {y : y_1 + y_2 + y_3 = 0}, π: R^3 → H the
+orthogonal projection, 1 = (1,1,1).  For w ∈ H put osc(w) = max_i w_i − min_i w_i (a norm on H).
+Let 𝓜 = {L(v) : v vertex of K_K}; it is invariant under Λ := L(Gamma) = 2 L(O^x) ⊆ H, and Gamma acts
+freely.  covol_H(L(O^x)) = sqrt(3)·R (projection to two coordinates scales area by 1/sqrt 3), so
+covol_H(Λ) = 4 sqrt(3) R.
+
+Lemma 4 (antichain; PROVED). For distinct y, y' ∈ 𝓜: |y_i − y'_i| ≤ osc(π(y') − π(y)) for all i.
+Proof. Write y' − y = w + t·1 with w = π(y') − π(y).  If t > −min w then every coordinate of y' − y
+is > 0, i.e. σ_i v < σ_i v' for all i, so v ∈ B(v')∖{0}, contradicting Lemma 2 for v'.  Likewise
+t < −max w is impossible.  So w_i + t ∈ [w_i − max w, w_i − min w] ⊆ [−osc w, osc w]. ∎
+
+Lemma 5 (clusters; PROVED). Let C ⊂ R^3 be an open box {|x_i| < c_i} with C ∩ O = {0}, and t < 2.
+Then the closed box t·C̄ contains at most 28 totally positive elements of O.
+Proof. Two distinct points of tC̄ ∩ O congruent mod 4O would give 0 ≠ (x − x')/4 ∈ (t/2)C̄ ⊂ C.
+So each of the 64 classes of O/4O holds ≤ 1 point.  The class 0 holds only 0.  A point in one of
+the 7 nonzero classes of 2O/4O would share its class with its negative.  The remaining 56 classes
+come in pairs ±c, and the point set is symmetric, so there are ≤ 28 pairs ±x, each with at most
+one totally positive member. ∎
+
+Theorem C (PROVED, given I1, I2).
+   V_Gamma ≤ (1792/(ln 2)^2)·R_K < 3730 R_K,   hence   N_2(K) ≤ 126 V_Gamma < 4.70·10^5 · R_K,
+   and N_r(K) ≤ 2(2^{3r} − 1)·3730·R_K.
+Proof. Let A ⊂ H be the closed osc-ball of radius ρ < (ln 2)/4: osc-diameter 2ρ, Euclidean area
+sqrt(3) ρ^2 (the osc unit ball of H is the regular hexagon with vertices the permutations of
+±(2/3, −1/3, −1/3), area sqrt 3).  For z ∈ H let 𝓜_z = {y ∈ 𝓜 : π(y) ∈ z + A}.  By Lemma 4 all
+y ∈ 𝓜_z lie in y_0 + [−2ρ, 2ρ]^3 for any fixed y_0 ∈ 𝓜_z.  With v_0 = e^{y_0} and
+C = B(e^{−2ρ} v_0) ⊆ B(v_0) (lattice-free by Lemma 2), every vertex v with L(v) ∈ 𝓜_z lies in
+e^{4ρ}·C̄ and e^{4ρ} < 2; Lemma 5 gives #𝓜_z ≤ 28.  Unfold (Gamma acts freely, π is Λ-equivariant):
+   #(𝓜/Λ)·area(A) = ∫_{H/Λ} #𝓜_z dz ≤ 28·covol_H(Λ) = 112 sqrt(3) R.
+So V_Gamma ≤ 112 R/ρ^2 for every ρ < (ln 2)/4, i.e. V_Gamma ≤ 1792 R/(ln 2)^2 = 3729.6.. R.
+Then Theorem A. ∎
+
+Remarks.
+ - The slab 0 ≤ Σ y_i ≤ ½ log d (Lemma 3) is not used: Lemma 4 shows the vertex logs form a graph
+   over H up to bounded thickness, so V_Gamma ≪ R with an absolute constant, without a log d factor.
+ - Families with small regulator (PROVED, elementary): R_K ≤ Reg(G) for any finite-index subgroup
+   G ⊆ O^x.  For simplest cubic fields (G = <ρ, ρ+1>) and Thomas fields
+   (G = <ρ, ρ − a>, b ≍ a), all conjugates of the generators lie in [c/a^2, c a^2] by the root
+   locations, so Reg(G) ≪ (log a)^2 and Theorem C gives N_2(K) ≪ (log a)^2 there; this is
+   ≍ (log d_K)^2 when Z[ρ] = O_K (then d_K = disc f, a polynomial of degree ≥ 4 in a).
+ - Corollary (PROVED modulo IMPORTED Louboutin, not re-verified): with the class number formula
+   Res_{s=1} ζ_K = 4hR/sqrt(d) and Louboutin's bound Res ≤ (e log d/4)^2 for totally real cubic K,
+   R ≤ hR ≤ (sqrt(d)/4)(e log d/4)^2; this reproves N_2 ≪ sqrt(d)(log d)^2 with a worse constant
+   than Theorem B.  Theorem C is stronger whenever R is small (previous item).
+ - Both bounds hold in every order O ⊆ O_K with d replaced by disc(O) (Theorem B) and R by the
+   regulator of O^x (Theorem C), provided I2 holds for O (Kala–Man's Thm 2.7 is for orders as well
+   — not checked here; so this extension is HEURISTIC).
+
+-------------------------------------------------------------------------------------------
+§4. Planes (question (b))
+
+Let M be classical binary, Λ ⊆ M a saturated rank-2 Z-sublattice (a "rational plane"), with Z-basis
+e_1, e_2, Q(x e_1 + y e_2) = a x^2 + 2b xy + c y^2 (a, b, c ∈ O).  W := Q-span{a, b, c} ⊆ K
+(b ∈ W because Q(e_1 + e_2) = a + 2b + c).
+
+Lemma P0 (Pareto; PROVED; any degree). If α = Q(v) ∈ I(K), there is no w ∈ M with
+0 ≺ Q(w) ≺ α strictly in every embedding (else α = Q(w) + (α − Q(w)) with both summands in O+).
+So the vectors of Λ with indecomposable values are Pareto minima of the three positive definite
+real binary forms q_i = σ_i ∘ Q on Λ ≅ Z^2.
+
+Lemma P1 (PROVED). dim W = 1 ⇒ Λ carries ≤ 1 square class of indecomposables.
+Proof. L_W = W ∩ O = Z γ_0 is a rank-1 Z-module; the values Q(v) ∈ L_W are totally positive, so
+we may take γ_0 ≫ 0 and every value is m γ_0 with m ∈ Z_{≥1}.  For m ≥ 2, m γ_0 = γ_0 + (m − 1)γ_0 is
+decomposable.  So γ_0 is the only possible indecomposable value. ∎
+
+Proposition P2 (pencil planes, dim W = 2; PROVED). Let L_W = W ∩ O (rank 2, saturated) and
+C_W = W ⊗ R ∩ (open positive orthant), a planar open convex cone.
+ (i) Every indecomposable value of Λ lies on the (two-dimensional) Klein sail ∂Conv(L_W ∩ C_W).
+ (ii) Each edge E of that planar sail carries at most 2 values of Λ (as elements, hence as classes).
+ So #(classes from Λ) ≤ 2·#{planar sail edges containing an element of I(K)}.
+Proof. (i) Consecutive lattice points w, w' along the planar sail form a Z-basis of L_W (the
+triangle 0ww' contains no other lattice point), and the open sector between them contains the
+lattice points a w + b w' (a, b ≥ 0, a + b ≥ 1); if a + b ≥ 2 such a point equals w + (rest) or
+w' + (rest) with rest ∈ L_W ∩ C_W, so it is decomposable in L_W, hence in O.  Points on the rays
+through w, w' are m w, m w' (m ≥ 2 decomposable).  (ii) Let φ_E be the linear form on W ⊗ R equal to
+1 on E; it is integral on L_W (E contains a basis) and ≥ 0 on the closed cone, > 0 on C_W (if φ_E
+were ≤ 0 somewhere in C_W, lattice points of C_W near that direction would have φ_E < 1).  As
+Q(Λ), B(Λ, Λ) ⊆ L_W, T_E := φ_E ∘ B is an integral positive definite form on Λ ≅ Z^2, and values on
+E are vectors with T_E = 1: at most 2 pairs ±v (Thm 15.1(a) with rank 2). ∎
+
+The R17 twisted run lattices (docs/25d, G = γ(I + ψX)) are pencil planes: W = γ(Q + Qψ), and their
+≈ log n/log λ values are 1–2 per planar edge along a planar sail.  Prop. P2 thus reduces the plane
+question to counting planar-sail edges of W ∩ O (a 2-dim sublattice of a cubic field) that carry
+elements of norm ≤ d (Lemma 0).
+
+What blocks a "≪ log d per plane" bound (HEURISTIC, gap named).
+ - In coordinates where C_W = {x_j > 0, x_k > 0}, the planar sail vertices are the relative minima of
+   a 2-dim lattice; their x_j grow at least like Fibonacci, so the count is ≪ log of the range of x_j.
+   The range is controlled by planar sail points close to the boundary rays with N ≤ d.  Along a ray
+   with cubic irrational slope θ such points are convergents p/q with |N_W(p, q)| ≤ d, i.e.
+   |θ − p/q| ≪ d/(c_W q^3): Thue-type approximations.  A gap principle gives q_{j+1} ≥ q_j^2 c_W/(2d),
+   hence ≪ log(d/c_W) + log log(q_max) such convergents, but q_max is bounded only by Baker-type
+   estimates in terms of W, and c_W depends on the plane.  So one gets, at best, a bound
+   ≪ log d + log H(W) + log log(...) per plane, with H(W) a height of the plane: the cubic analogue of
+   R16's 1.04 ln Δ + 1.04 ln 𝔇_L, but NOT written out here.  OPEN.
+ - Generic planes (dim W = 3): Lemma P0 + Lemmas 4–5 adapted to Z^2 (the logs (log q_i(v)) of Pareto
+   minima form an antichain; a cluster of osc-diameter < ln 1.5 holds ≤ 4 minima up to sign by the
+   mod-3 version of Lemma 5) give #(Pareto minima) ≤ 4(1 + ℓ/0.405), where ℓ is the osc-length of the
+   closed curve {π(log q_i(v))_i : v ∈ P^1(R)} ⊆ H, ℓ ≤ 8 max_{i,j} d_hyp(τ_i, τ_j) (τ_i the roots of
+   q_i).  This is PROVED but not arithmetic: ℓ can be huge with 1 class (εx^2 + ε^{-1}y^2), so it does
+   not give log d.  OPEN.
+ - Even with a log d plane bound, N_2 ≤ (#planes)·O(log d) needs the number of planes meeting ≥ 3
+   classes; in degree 2 this is the unresolved (F)/(F′) of R16.  The R3-type "pairwise generic"
+   records show values need not share planes at all.  So the plane route does not currently compete
+   with Theorems B and C.
+
+-------------------------------------------------------------------------------------------
+§5. Degree d (remarks)
+ - Lemmas 2, 3, 4, 5 hold verbatim in degree d (box minima; N(v) ≤ sqrt(d_K); the mod-4 count becomes
+   (4^d − 2^d)/2): V_{U+} ≤ #{𝔞 : N𝔞 ≤ sqrt(d_K)} ≤ sqrt(d_K)(1 + log sqrt(d_K))^{d−1} and
+   V_{U+} ≪_d R_K.  PROVED.
+ - Missing for d ≥ 4: F ≪_d V.  The sail mod units is a (d−1)-torus; Euler's relation no longer bounds
+   facets by vertices.  Each vertex lies on boundedly many facets?  Not known to us (vertex figures of
+   Klein polyhedra are not obviously bounded).  OPEN.  If true, N_r(K) ≪_{r,d} min(sqrt(d_K) log^{d−1},
+   R_K) in all degrees via R9's degree-d per-facet count ν_F ≤ ½((2 sqrt(d−1) + 1)^{rd} − 1).
+
+-------------------------------------------------------------------------------------------
+§6. What remains OPEN
+ - Any bound N_2 ≪ (log d_K)^k, or N_2 ≪ d_K^{θ} with θ < 1/2.  The lower bounds are ≍ log d_K
+   (conditional) / unbounded (modulo Hooley).
+ - The constant: Theorem C gives V_Gamma < 3730 R; the data (§7) give V_{U+} ≤ 1.91 R.
+ - A per-plane log d bound (needs a Thue/gap-principle argument with uniformity in the plane).
+
+-------------------------------------------------------------------------------------------
+§7. Checks (computations testing the lemmas; scripts in this directory)
+ - vtest.py (sails, read-only): all 832 totally real cubic fields with d ≤ 20000 (field list of
+   data/r7_cubic_fields.jsonl).  Output vtest_all.jsonl.  CERTIFIED (exact sails output; R from
+   PARI bnfinit, so the V/R figures are EMPIRICAL as far as R is concerned):
+     V − E + F = 0 mod U+ in 832/832 fields (Lemma 1); max F/V = 2 (attained, e.g. disc 49: V=1,E=3,F=2);
+     max N(v)/sqrt(d) over all vertices = 0.744 (Lemma 3);
+     max V_{U+}/R = 1.903 (disc 49), mean 0.72 (Theorem C: proved ≤ 3730/[U+:Gamma]);
+     max V_{U+}/sqrt(d) = 0.956; max V_{U+}/(sqrt(d)(1 + ½ log d)^2) = 0.028.
+   Any Euler failure or N(v) > sqrt(d) would have refuted I1/Lemma 3; none occurred.
+ - r17reg.py (EMPIRICAL, GRH-conditional regulators): the R17 certified family f = n x^3 − 2n x^2 +
+   x + n, n = F_m F_{m−2}, has R ≈ 2.9·10^6, 3.8·10^7, 5.6·10^11, 9.6·10^14 for m = 11, 13, 17, 21
+   (d ≈ 4·10^14 … 2·10^31): R ≍ d^{1/2-o(1)}, so the known record lattices (m − 2 classes) are far
+   below Theorem C; the gap between the lower bound (≍ log d) and Theorems B/C (≍ sqrt(d) log^2 d)
+   is wide open, exactly as for S(K,2) versus sqrt(D) log D in degree 2.
+   Addendum: m = 29 finished: d_K ≈ 5.2·10^44, h = 24, R ≈ 5.9·10^20 (EMPIRICAL, GRH-conditional
+   regulator); N_2 ≥ 27 there.
+
+==== Referee corrections (R18 referee, independent; scripts/r18/referee/cbound/) ====
+- Verdict: Thm A, Lemma 1, Thm B, Thm C PROVED given I1 (sail structure, IMPORTED: Kala-Man (2.1) + Karpenkov Ch. 22;
+  its Euler consequence CERTIFIED on all 832 cubic fields d <= 20000, and independently on 75 fields by aud.py with a
+  different edge canonicalisation). Lemma 0, Cor 0, Lemmas 2-5, P0-P2 PROVED. All constants re-derived.
+- I2 (<= 63 classes over a facet) needs only I1: every indecomposable alpha over a facet F satisfies r_F <= T_F < 2 r_F
+  via a fine triangulation (alpha' = sum v_j - alpha); KM Thm 2.7 is only needed for lower bounds.
+- Retag: "generic planes" bullet (dim W = 3) PROVED -> HEURISTIC (covering lemma and ell estimate not written; unused).
+- Retag: Thomas half of the small-regulator remark -> HEURISTIC (root estimates not written).
+- r17reg: regulators from uncertified bnfinit (GRH-conditional); "R ~ d^{1/2-o(1)}" is EMPIRICAL; "classes(m-2)" is
+  certified (aud17) only for m in {29, 35, 41, 47, 61, 71, 83}.
+- The downloaded literature (arXiv texts) used for the imports is not committed.

@@ -1,0 +1,187 @@
+R16/TH -- Thomas fields K_a: towards sup_a N_2(K_a) = 10 (uniform in a)
+=========================================================================
+Notation, imported facts and lemma names as in docs/20a_thomas_proofs.txt (F1-F5, R1, R2, R2', Theorem R, X1-X9,
+Theorems S, T, T'), docs/22b_thomas_pairs_proofs.txt (Lemma P, Q, Q', U) and docs/23e_thomas_exact_proofs.txt
+(Lemma E, S, A, A', Cor A'').  a >= 5 good, O = Z[rho], phi = a - rho (a unit, N(phi) = -1), theta = rho(rho - a),
+(c,m,n) = c + m phi + n theta, Q = p + q phi + r theta, T = a p + q, S_1 = {v : p(v) = 1, T(v) <= 2a-1}.
+"Lemma-P pair": the cone-0 domino pair {v, v+d}, {w, w+d} produced by the proof of Lemma P from a lattice with
+tau_0 + tau_1 >= 11 (after the swap Q -> uQ, so tau_0 >= tau_1, tau_0 >= 6); its four targets are among the
+tau_0 counted targets (one per square class), so their values lie in FOUR DISTINCT SQUARE CLASSES.
+Work dir: this directory.  Scripts: cap.py, restlat.py, shapes.py, pencil_check.py, path2.py, f8.py
+(+ /home/user/KINs/scripts/r15/thomas/domx.py for the exact pair enumeration, run as in runall.sh).
+
+STATUS
+ * Task (a) (uniform bound for the family-A lattices [[alpha, eps + t phi],[eps + t phi, 2]]): NOT NEEDED.
+   Lemma B (PROVED): a Lemma-P pair is never a self-pair, never has two values in one square class, and never has
+   delta = 2 phi^2.  So family A (and all self-pairs) drop out of the reduction entirely.
+ * Certificate pipeline reduced accordingly (CERTIFIED where run): only "rest pairs" (four distinct values,
+   delta != 2 phi^2) need overlattices; there are 0-34 such configurations per a (vs. 16-1916 pairs before).
+ * Lemma K (PROVED): structure of a cone with r_0 = 2 ("pencil"): N_0 spans K^2, every vector of S_1 is
+   parametrised by integer data and satisfies an explicit polynomial identity in Z[x]; per-class invariants,
+   sharp sandwich inequalities, and an exact relation between the two classes (Cor K1, K2).  CERTIFIED on 871
+   targets / 129 two-class lattices (pencil_check.py).
+ * Lemma Z (PROVED): vectors with q = 0, p = 2 in a lattice with a (2,2,2) cone are (+-v_i +- v_j) mod Z d_0 or
+   have p = +-1 against all three classes.  Partial structure for the total-12 patterns.
+ * OPEN: sup N_2 = 10 and N_2 <= 11 uniformly in a.  The rest pairs are few but sporadic (no visible
+   polynomial family); see Part 5 for what remains.
+
+----------------------------------------------------------------------------------------------------------------
+PART 1.  LEMMA B: FAMILY A AND SELF-PAIRS NEVER OCCUR IN LEMMA P
+----------------------------------------------------------------------------------------------------------------
+Lemma B (PROVED, a >= 5).  Let {v, v+d}, {w, w+d} be a Lemma-P pair.  Then
+ (i)  the four values Q(v), Q(v+d), Q(w), Q(w+d) are pairwise in distinct square classes; in particular the pair
+      is not a self-pair (Lemma S: a self-pair has Q(w) = Q(v));
+ (ii) Q(d) != 2 phi^2.
+Proof.  (i) is the construction of Lemma P (one target per square class).
+(ii) Suppose Q(d) = 2 phi^2.  By Lemma A' (docs/23e; proof re-checked below) each domino {t, t+d} of cone-0 targets
+ (p(t,d) = 0 by R2, T(d) = 2a) has P := p(t, phi^{-1} d) in {0, +-1}, Q(t+d) = Q(t) + 2P phi, and if P = eps != 0 the vector u := phi^{-1}d - eps t
+ is a cone-0 target with Q(u) = Q(t+d), p(u,t) = p(u,t+d) = 0.  Here P = 0 is impossible (Q(t+d) != Q(t) by (i)).
+ Applying Lemma A' also to the reversed domino {t+d, (t+d) + (-d)} (Q(-d) = 2 phi^2, phi^{-1}(-d) = -phi^{-1}d,
+ P' = p(t+d, -phi^{-1}d) = -P - c(2 phi) = -P) gives a cone-0 target u' with Q(u') = Q(t), p(u',t) = p(u',t+d) = 0.
+ u, u' lie in S_1 (cone-0 targets), u != +-u' (different values), and neither is +-(a counted target): their values
+ are in the square classes of Q(t+d), Q(t), whose counted representatives are t+d, t themselves, while
+ p(u, t+d) = 0 != 1 = p(t+d, t+d) and p(u', t) = 0 != 1.
+ Case r_0 = 1 (shape (2,2,2)): S_1/+- consists of the six counted targets (Theorem R) -- contradiction (this is
+   Cor. A'' of docs/23e).
+ Case r_0 = 2: there are exactly two classes C, C' (k <= 4 - r_0), each of size <= 2^{r_0} = 4 (Theorem R; the
+   bound counts ALL of S_1, not only targets), and the dominoes lie in different classes, {v,v+d} in C,
+   {w,w+d} in C', with #targets(C) >= 3 (Lemma P: some class has >= 3 targets; name it C).  Apply the above to
+   t = w: u, u' satisfy p(u,w) = p(u',w) = 0, so they are not in the class of w: u, u' in C.  Hence
+   #(C/+-) >= #targets(C) + 2 >= 5 > 4.  Contradiction.                                                     qed
+Re-check of Lemma A' (used above; docs/23e).  |P| >= 2 would give y = t - sgn(P) e (e = phi^{-1}d, Q(e) = 2,
+ p(e) = 2, T(e) = 2a) with p(y) = 3 - 2|P| <= -1, hence T(y) >= 2a^2 + 2a (F4b), against T(y) <= 2T(t) + 2T(e) <=
+ 8a - 2.  beta = B(t,d) = (0, b_1, b_2), b_1 = (m' - m - 2a)/2 in [-(3a-1)/2, -(a+1)/2], a b_2 = b_1 - P forces
+ b_2 = -1, b_1 = P - a, Q(t+d) = Q(t) + 2P phi;  B(t,e) = beta/phi = b_1 - b_2 rho = P - phi;  for P = eps:
+ Q(u) = 2 - 2 eps (eps - phi) + Q(t) = Q(t) + 2 eps phi, p(u,t) = c(P - phi) - eps = 0, p(u,d) = c(2 phi) = 0.  OK.
+
+Corollary B' (reduction of the certificate; PROVED).  N_2(K_a) >= 11 implies: (M,Q) or (M,uQ) contains a cone-0
+domino pair whose four values are pairwise distinct (indeed in distinct square classes) and whose delta != 2 phi^2,
+inside a maximal classical overlattice M* of L = Ov + Ow + Od with tau_0(M*) >= 6.  So docs/22b's computation may
+be restricted to these "rest pairs".  (Self-pairs have Q(w) = Q(v), so they are among the excluded ones.)
+
+Remark (the "(2,2,2) configurations: 0" statement of docs/23_R15.md).  domx.triples() never joins a domino to itself
+(adjacency only for i != j), so a (2,2,2) configuration in which two of the three dominoes carry identical data
+(alpha, alpha', beta) would not be listed.  Such a configuration has a repeated value, so it is irrelevant for
+N_2 (Lemma P needs distinct square classes), but the literal claim should read "no (2,2,2) configuration with
+three distinct domino data".
+
+----------------------------------------------------------------------------------------------------------------
+PART 2.  COMPUTATION WITH THE REDUCED PIPELINE
+----------------------------------------------------------------------------------------------------------------
+Commands (in this directory):
+  bash runall.sh A ...        exact pair enumeration (domx.enumerate_pairs, unchanged), writes pairsx_A.json
+  python3 cls.py A            classification: self / famA (delta = (0,2a,2)) / repeated value / rest
+  python3 restlat.py A ...    rest pairs only: L, all maximal classical overlattices, tau-total (log restlat_a.log)
+  python3 shapes.py A ...     class shapes of the overlattices with tau >= 5
+CERTIFIED results (good a in {5..16, 18, 19, 22..26, 28, 30..36, 42, 43}; 37-41, 44, 46 not rerun here):
+  a     : 5 6 7 8 9 10 11 12 13 14 15 16 18 19 22 23 24 25 26 28 30 31 32 33 34 35 36 42 43
+  rest  : 0 0 1 0 1  3  4  0  4 11  4  6  2 18 11  3  1  6 14  4  6  4  7  1 34  4  2 10 30  (configurations = rest/4)
+  max   : - - 8 - 5  8  6  -  8  9  8  7  8  9  8  6  5  8  9  8  8  8  8  5 10  8  8  8 10  (tau_0 + tau_1)
+ Comparison with the full R15 run (scripts/r15/thomas/logs/plx_A.log): whenever the rest set is nonempty its
+ maximum EQUALS the R15 maximum over all pairs (every a above); at a = 5, 6, 8, 12 the rest set is empty and the
+ R15 maximum (4) comes from family-A/self-pair lattices only.  [Consistency check of Lemma B; same certificate.]
+ No overlattice search truncated; every pair lattice has 1-4 maximal overlattices; runtime <= 2 s per a
+ (the exact pair enumeration dominates: 13 min at a = 42, 18 min at a = 43 on the shared machine).
+EMPIRICAL (same range): overlattices of rest pairs with tau_0 >= 6 occur only at a = 14, 19, 26, 31, 34, 43; their cone-0
+ shapes are (4,3), (4,4), (3,3), (4,2), always with cone 1 = two targets in two classes; every r_0 = 2 cone with
+ >= 5 targets found has H = nu|N_0 unimodular (type I).  Among these overlattices no (2,2,2), type II, hex or F5 cone with >= 5 targets occurs.
+ 2-paths x-y, x-z of rest pairs with a common delta and six distinct values (needed for a (2,2,2) cone) occur only
+ at a = 19 (16), 34 (24), 43 (16); in all of them the rank-2 condition forces gamma_yz in O with p(v_y, v_z) = +-1
+ (path2.py), so there is no triangle.
+Mod-2 obstruction to (2,2,2) cones: NONE (REFUTED as a strategy).  2 is inert (f mod 2 irreducible), M/2M = F_8^2;
+ three B-Gram-orthonormal vectors with a common isotropic d (trace-form conditions, pairwise distinct mod 2) exist
+ for nondegenerate forms (f8.py: 846720 configurations).
+
+----------------------------------------------------------------------------------------------------------------
+PART 3.  LEMMA K: THE PENCIL STRUCTURE OF A CONE WITH r_0 = 2
+----------------------------------------------------------------------------------------------------------------
+Setting: cone 0 with r_0 = 2, N_0 = Z n_1 + Z n_2 (totally p-isotropic, p(N_0, S_1) = 0), A := q|N_0 = T|N_0,
+H := r|N_0 = nu|N_0 (positive definite, X5: H in {I, D12, hex, F5} when a class has >= 3 elements), h = det H.
+Lemma K (PROVED, a >= 5).
+ (a) n_1, n_2 are K-linearly independent, B(n_i,n_j) = phi (A_ij - rho H_ij), i.e. the K-Gram of (n_1, n_2) is
+     D = phi (A - rho H).
+ (b) Every z in M with p(z, N_0) = 0 is z = (A - rho H)^{-1} (k - rho l) in the coordinates (n_1, n_2), with
+     k = (q(z,n_i))_i, l = (r(z,n_i))_i in Z^2, and Q(z) = phi kappa^T (A - rho H)^{-1} kappa, kappa = k - rho l.
+ (c) For x in K write x = x_0 + x_1 rho + x_2 rho^2; then phi x = (-x_2, x_0, -x_1 - b x_2).  In particular
+     Q(z) = (1, m, n) iff kappa^T (A - rho H)^{-1} kappa = m + (b - n) rho - rho^2.
+ (d) (Polynomial identity.)  If Q(z) = (1, m, n) then in Z[x]
+       (k - x l)^T adj(A - xH) (k - x l) = det(A - xH) (m + (b - n) x - x^2) + f(x) (h x + l_0)          [*]
+     for an integer l_0, f(x) = x(x-a)(x-b) - 1.  Equivalently (coefficients of x^3, x^0):
+       l_0 = h(n + a) - tr(A adj H) - l^T adj(H) l = det(A) m - k^T adj(A) k.
+     l_0 depends only on the class of z (z -> z + n, n in N_0, changes (k,l,m,n) by (Au, Hu, 2u.k + u^TAu,
+     2u.l + u^THu) and leaves l_0 fixed).
+Proof.  (a) If n_2 = kappa n_1 with kappa in K \ Q then c(B(n_1,n_1) x) = 0 for x in {1, kappa, kappa^2}, a Q-basis
+ of K, so B(n_1,n_1) = 0 (c(.y) = Tr(xi y .) is nondegenerate), impossible; kappa in Q contradicts Z-independence.
+ c(B(n_i,n_j)) = p(n_i,n_j) = 0, so B(n_i,n_j) = A_ij phi + H_ij theta = phi (A_ij - rho H_ij) (theta = -rho phi).
+ (b) M is classical, so w := (B(z,n_i))_i lies in O^2 and z = D^{-1} w; c(w_i) = p(z,n_i) = 0 gives
+ w_i = k_i phi + l_i theta = phi (k_i - rho l_i).  Q(z) = w^T D^{-1} w.
+ (c) phi rho = -theta and phi rho^2 = -(b theta + 1) (from rho theta = b theta + 1, a consequence of f(rho) = 0).
+ (d) Multiply (c) by det(A - rho H): the polynomial N(x) - det(A - xH)(m + (b-n)x - x^2) in Z[x] (degree <= 4,
+ x^4-coefficient h) vanishes at rho, hence is divisible by the monic irreducible f: the quotient is h x + l_0,
+ l_0 in Z.  The two displayed formulas are the x^3 and x^0 coefficients.  Class invariance: substitute.     qed
+Corollary K1 (sandwich; PROVED).  Let x_1 <= x_2 be the roots of det(A - xH) (generalised eigenvalues of A w.r.t. H)
+ and y_i = x_i - a.  Then rho_2 < x_1 <= x_2 < rho_3, and for every z with Q(z) = (1,m,n), p(z, N_0) = 0:
+     -h x_2 <= l_0 <= -h x_1,     n - y_2 <= l^T H^{-1} l <= n - y_1,     1/x_2 <= k^T A^{-1} k - m <= 1/x_1.
+ Proof.  D has positive definite images at every place, so A - rho_2 H > 0 (phi_2 > 0) and A - rho_3 H < 0
+ (phi_3 < 0); hence the roots of det(A - xH) lie in (rho_2, rho_3), where f < 0.  At x_1, A - x_1 H is positive
+ semidefinite of rank <= 1, so adj(A - x_1 H) >= 0 and [*] gives 0 <= f(x_1)(h x_1 + l_0); at x_2 adj <= 0 gives
+ 0 >= f(x_2)(h x_2 + l_0).  The other two follow from the two formulas for l_0, tr(A adj H) = h(x_1 + x_2),
+ det A = h x_1 x_2.                                                                                          qed
+Corollary K2 (two classes; PROVED).  Write adj(A - x_1 H) = v v^T, adj(A - x_2 H) = -w w^T (x_1 < x_2) and
+ alpha_1(z) = v.kappa(x_1), alpha_2(z) = w.kappa(x_2) (class invariants).  The same argument applied to B(z,z')
+ (whose phi-quotient has rho^2-coefficient -p(z,z')) gives an integer c(z,z') with
+     alpha_1 alpha_1' = f(x_1)(p(z,z') h x_1 + c),   -alpha_2 alpha_2' = f(x_2)(p(z,z') h x_2 + c),
+ hence  p(z,z') h (x_2 - x_1) = alpha_1 alpha_1'/|f(x_1)| + alpha_2 alpha_2'/|f(x_2)|  (an explicit isometry of
+ N_0^perp/N_0 into Euclidean R^2), and for two classes C, C' (p(C,C') = 0):
+     l_0(C) + l_0(C') = -tr(A adj H),     (2 l_0(C) + tr(A adj H))^2 + (2c)^2 = disc det(A - xH) = tr(A adj H)^2 - 4h det A.
+CERTIFIED: python3 pencil_check.py 14 19 26 31 34 43  (identity [*] on 871 targets, l_0 constant on classes, K1
+ window, K2 on 129 two-class lattices; all these H are unimodular, i.e. type I).
+What K does and does not give.  It converts "a cone with r_0 = 2 and its targets" into integer data (A, H, k, l)
+satisfying [*] (five integer equations per target) plus the window/sandwich inequalities, in which a enters only
+through f and b = 2a + 3.  It does NOT (yet) exclude H in {D12, hex, F5}: e.g. for hex a 3-class needs a coset
+A^{-1}k + Z^2 with three points in {zeta^T A zeta < a} (A ~ aH), which is consistent with K1 and K2.
+
+----------------------------------------------------------------------------------------------------------------
+PART 4.  LEMMA Z (a (2,2,2) cone and vectors with q = 0, p = 2)
+----------------------------------------------------------------------------------------------------------------
+Lemma Z (PROVED, a >= 5).  Let cone 0 have shape (2,2,2) (S_1/+- = {v_i, v_i + d_0}, p(v_i,v_j) = delta_ij,
+N_0 = Z d_0) and let n in M with q(n) = 0, p(n) = 2.  Then p(n, d_0) = 0, p(n, t), q(n, t) in {0, +-1} for every
+t in S_1, and either
+ (i)  n = eps_i v_i + eps_j v_j + kappa d_0 with i != j, eps = +-1, kappa in Z, or
+ (ii) p(n, v_i) = +-1 for i = 1, 2, 3.
+Moreover in case (i), if some target t of class i has q(t) - 2 p(n,t) q(n,t) <= a - 1, then n = +-(t +- t') with
+t' a target of class j.
+Proof.  F_lambda = p + lambda q is positive definite for rho_1 < lambda < rho_2 (F3) and F_lambda(n) = 2.
+ Cauchy-Schwarz with t in S_1 (F_lambda(t) = 1 + lambda m, m <= a-1), at lambda -> rho_1, rho_2:
+ |c + rho_1 s| < 1.49, |c + rho_2 s| < sqrt 2 a, rho_2 - rho_1 > a - 0.05, so |s| < 1.74 and |c| < 2.
+ With d_0 (F_lambda(d_0) = lambda mu_0, mu_0 <= 4a-1, rho_1 mu_0 <= 19/64): |p(n,d_0)| < 0.83, so 0.
+ Lemma U: M = Z v_1 + Z v_2 + Z v_3 (+)_p M', M' of signature (1,2) containing d_0 (primitive: Z d_0 = M n Q d_0).
+ n = sum c_i v_i + n', n' in M' n d_0^perp.  In signature (1,2) the orthogonal of an isotropic vector is negative
+ semidefinite with radical R d_0, so p(n') = 2 - sum c_i^2 <= 0 with equality iff n' in Z d_0.  As |c_i| <= 1:
+ sum c_i^2 in {2, 3}, giving (i) or (ii).  Last claim: y = t - eps n (eps = c_i) has p(y) = 1, q(y) =
+ q(t) - 2 eps q(t,n), hence y in S_1, y = +-t' with p(y, t) = 0, so t' is in another class.                    qed
+Use.  In the total-12 patterns (docs/20a, Thm T'(c)) the (2,2,2) cone 0 meets an N_1 containing vectors with
+H_1 = 2 (hex: three pairs; F5: one; (2,2,2) cone 1 with nu_1 = 2: d_1); by F5 they have q = 0, p = 2, so they are
+of the form (i) or (ii).  This pins N_1 to the cone-0 frame but does not yet give a contradiction.
+
+----------------------------------------------------------------------------------------------------------------
+PART 5.  WHAT A UNIFORM PROOF STILL NEEDS (updated)
+----------------------------------------------------------------------------------------------------------------
+After Lemma B the family-A item (a) is gone.  The remaining cases with tau_0 + tau_1 >= 11 (docs/20a T', 23e) are:
+ total 12: (2,2,2)+(2,2,2), (3,3)[hex/F5]+(2,2,2);  total 11: type II with (8,3), (7,4), (6,5), and (6,5) with the
+ 6-cone (3,3)[hex/F5] or (2,2,2).
+Two clean sufficient statements:
+ (S1) no (2,2,2) cone with six distinct square classes          ==>  N_2 <= 11 for all good a >= 5;
+ (S2) (S1) + no cone of type II / hex / F5 with >= 6 targets in distinct classes  ==>  N_2 <= 10.
+Data (a in the Part 2 range here, a <= 46 via docs/23e): no such cone occurs.  Tools now available: Lemma K for the
+r_0 = 2 types (reduces S2 to integer data (A, H, k, l) with [*] and K1/K2), Lemma Z for (S1).
+Not achieved: neither (S1) nor (S2) is proved; no a_0 is obtained, so the exact range was not extended
+(overlattice phase on rest pairs is negligible, so the certificate cost is now the
+domx enumeration alone, ~a^5).
+
+-------------------------------------------------------------------------------------------------
+Referee corrections (independent referee, R16; refereed items only)
+-------------------------------------------------------------------------------------------------
+- Lemma B (i), (ii) and Cor B': CONFIRMED, every step re-derived (Lemma A', the reversed domino, the counting in the
+  cases r0 = 1 and r0 = 2 via Theorem R of docs/20a).
+- Lemma K, Lemma Z and the computations of Parts 2-5 were not refereed.

@@ -1,0 +1,211 @@
+R15/OC — odd periods, runs with c > 1, and limsup S/s = 2 (even s): proofs
+==========================================================================
+Work dir: /tmp/claude-0/s/037428779592/scratchpad/r15/OC.  Notation of docs/21_R13.md §1-2 and docs/22a_limsup_proofs.txt
+(R14 Lemma 1-3, Thm 4, Thm 5, Prop 8 are cited as "R14.n").  y = [t; P, y], P a palindrome, M_P = [[h,g],[g,h2]],
+beta_{-1} = 1, beta_0 = y, alpha_j = beta_{2j-1}, mu_j = beta_{2j}, u_j = P~_{2j+1}, b_j = P~_{2j}; x0 = g/h; for a sail point
+x = p - A y' (p = tA + N), c(x) = N/A.  rho', rhobar' = roots of z^2 - bcz - 1;  rho_c = c rho' (roots of x^2 - ax - c^2, a = bc^2).
+
+=========================================================================================================
+PART A.  The overlattice of a frame lattice; limsup S/s = 2 over even s
+=========================================================================================================
+Setting of R14 Thm 4/5: P = (U, a^{2r+1}, U), U > a, X = [[i,m],[m,a-i]], m^2 = 1 + i(a-i), G = G_X = alpha_1 I + mu_1 X,
+s = 2r+4, eps = beta_n = hy + g (N eps = 1), DU := U^2 - aU - 1, J := (DU t + 2U - a)/h (R14 Prop 8: N(det G) = J^2).
+
+Lemma A1 (PROVED).  det G_X = J·eps exactly.
+Proof.  det G = DU y^2 + (2U-a) y + 1 (R14 Prop 8), and y^2 = ty + n0, so det G = Jh·y + c0 with c0 ∈ Z; hence
+det G - J eps = m ∈ Z.  N(J eps + m) = J^2 + Jm Tr(eps) + m^2 = J^2 forces m = 0 or m = -J Tr eps; in the latter case
+det G = -J eps' < 0 at the identity embedding (eps' = 1/eps > 0), contradicting total positivity.  ∎
+
+Lemma A2 (PROVED).  J ≡ (U - a)^{2r+2} (mod DU).  In particular J is a square mod DU.
+Proof.  In the proof of R14 Prop 8: (kappa y + 1)(kappa y' + 1) = rhobar^{2r+2} J in Z[rho], kappa = U - rhobar = U - a + rho.
+Reducing mod kappa: rhobar^{2r+2} J ≡ 1, so J ≡ rho^{2r+2} (rhobar = -1/rho).  kappa has rho-coefficient 1, so
+Z[rho]/(kappa) ≅ Z/N(kappa) = Z/DU with rho -> a - U.  ∎
+
+Lemma A3 (overlattice; PROVED).  Suppose J = j^2 (j ∈ Z_{>0}).  Put M := M_X + j·M_X^#, M_X^# = G^{-1} O^2 (dual for B).
+ (i) M is classical; (ii) for v ∈ O^2, w := j·eps·G^{-1} P v ∈ M (P = [[0,1],[-1,0]]) has Q(w) = eps·Q(v);
+ (iii) if gcd(m, a - 2i) = 1, M is free and unimodular with det ≡ eps mod (O^x)^2 (so Q(M) = eps Q(M), R13 Prop 21.6(c)).
+Proof. (i) j^2 G^{-1} = j^2 adj(G)/det G = adj(G)/eps has entries in O, so B(jM^#, jM^#) ⊆ O; B(M_X, jM^#) ⊆ O by definition.
+(ii) w ∈ jM^# since Pv ∈ O^2.  Q(w) = j^2 eps^2 v^T P^T G^{-1} P v and P^T G^{-1} P = P^T adj(G) P / det G = G/(j^2 eps)
+(for 2x2 matrices P^T adj(G) P = G), so Q(w) = eps Q(v).
+(iii) The content ideal of G contains m mu_1 and (a-2i) mu_1 (difference of the diagonal entries), hence mu_1, hence alpha_1;
+{alpha_1, mu_1} is a Z-basis of O, so G is primitive and M^#/M_X ≅ O/(det G) = O/(j^2) is cyclic.  Then
+M/M_X = j(M^#/M_X) ≅ O/(j): the index ideal is (j), principal.  Elementary divisors over the Dedekind ring O give
+st(M) = st(M_X)·[(j)]^{-1} = 1, so M is free, and det M = det(M_X)/(ju)^2 = eps/u^2 (u ∈ O^x).  ∎
+Remark.  M is X-stable (X is B-self-adjoint and lies in GL(M_X), so X M^# = M^#), i.e. an O_K[rho]-lattice, but it is not of
+the form O_K ⊗_Z b; R14's remark on such ideal lattices therefore does not obstruct it.  For the lower bound only (i), (ii) are used.
+
+Theorem A4 (PROVED; no imported input).  For every r >= 1 (s = 2r + 4 >= 6) there are infinitely many squarefree D ≡ 1 (mod 4)
+such that omega has period (P, t), P = (U, 9^{2r+1}, U), U ∈ {10, 11}, and S(Q(sqrt D), 2) = 2s.
+Hence S(K,2) = 2s for infinitely many K of every even period s >= 6, and limsup_K S(K,2)/s(K) = 2.
+Proof.  a = 9, i = 1, m = 3, X = [[1,3],[3,8]] (gcd(3,7) = 1).  Choose U ∈ {10,11} with h odd (R14 Thm 5); DU = 9 resp. 21, odd.
+t = t0 + kh, J(k) = J0 + DU·k (J is linear in t with slope DU/h).  By A2 pick j* ≡ (U-9)^{r+1} (mod DU); for j ≡ j* (mod DU),
+j^2 > J0, put k(j) = (j^2 - J0)/DU ∈ Z_{>=0}, so J(k(j)) = j^2.  Since k(j + DU) - k(j) = 2j + DU is odd, a class of j mod 2DU
+makes t odd.
+Values (R14 Thm 5): x_l = A_l + i mu_l (l = 0..r+1) and mirrors xbar_l; N_l(k) := N(x_l) = s_l(k - kappa_l), pairwise
+non-proportional, coprime to L_1 L_2 (R14 Lemma 3).  By A3 the lattice M represents x_l, xbar_l, eps x_l, eps xbar_l (2s
+indecomposables, two on each of the s edges mod (O^x)^2).  With lambda := ht + 2g + 2 ≡ eps (R14 Lemma 2) and x' ≡ N(x) x:
+classes = {x_l, lambda x_l, N_l x_l, lambda N_l x_l : l = 0..r+1}.
+Substitution: N_l(k(j)) = (s_l/DU)(j^2 - xi_l), xi_l := J(kappa_l); L_i(k(j)) = (sigma_i/DU)(j^2 - zeta_i), zeta_i := J(k_{L_i}).
+ Claim 1: xi_l ≠ 0, i.e. the root tau_l of N(x_l) (in t) differs from t_J = -(2U-a)/DU.  By R14 Lemma 3, with d = c - x0 =
+ A(xbar)/(hA(x)): tau = -(c + x0) - 1/(h^2 d), so tau = t_J iff  A(xbar)/(hA) + A/(h A(xbar)) = (2U-a)/DU - 2x0  (*).
+ The left side is < 1/A + 1/A(xbar) (A, A(xbar) < h).  The values have A(x_0) = U - 8, A(xbar_{r+1}) = U - 1 (points of E_0)
+ and A >= Q_1 + Q_2 = 10U + 1 on E_1..E_{r+1}; mirror pairs pair E_0 with E_{r+1}.  So LHS < 1/2 + 1/101 (U = 10), resp.
+ < 1/3 + 1/111 (U = 11).  RHS > 11/9 - 2/10 = 46/45 (U = 10), resp. > 13/21 - 2/11 = 101/231 (U = 11) (x0 < 1/U).  So (*) fails.
+ Claim 2: zeta_i ≠ 0: roots of L_i are t = -2(g ∓ 1)/h, |2(g±1)/h| < 2/U + 2/h < 0.3 < (2U-a)/DU.
+ Also xi_l ≠ xi_{l'} (l ≠ l') and xi_l ≠ zeta_i, since J is injective in k and the forms are non-proportional.
+CRT.  For each l pick an odd prime ell_l, distinct, not dividing 2h DU, the s_l, sigma_i, numerators/denominators of all
+xi, zeta and their pairwise differences, with xi_l a nonzero square mod ell_l (infinitely many such primes: prime divisors of
+den(xi) n^2 - num(xi), Schur).  j^2 ≡ xi_l has two simple roots mod ell_l; choose j mod ell_l^2 with ell_l || N_l(k(j)); then
+ell_l ∤ N_{l'}(k(j)) (l' ≠ l) and ell_l ∤ D(k(j)).  Combine with j mod 2DU by CRT.
+Squarefree.  L_1, L_2 are odd and coprime for t odd (R13 §2).  Each L_i(k(j)) is a quadratic in j with nonzero discriminant
+(Claim 2); for p ∤ (finite set) at most 2 classes mod p^2 are bad; for the finitely many other p (p | h DU, p = ell_l) the
+progression contains good classes (p | h: one bad class of k mod p^2, R13 §2; p | DU: j -> k(j) mod 9 resp. mod 9, 49 has image
+of size >= p > 2; ell_l: chosen class).  Tail: #{j <= X : p^2 | L_i(k(j)) for some p > z} <= sum_{z<p<<X} 2(X/p^2 + 1)
+= O(X/z) + O(pi(CX)) = o(X) + O(X/z) (Chebyshev).  So a positive proportion of j in the progression gives D squarefree,
+O_K = Z[y], period (P, t) primitive for t > U, s(K) = s.
+Distinct classes.  x_l x_{l'} q ∈ K^{x2} (q rational, l ≠ l') gives N_l N_{l'} ∈ Q^{x2}, but v_{ell_l} = 1.  Within l the ratios
+are lambda, N_l, lambda N_l; a rational is a square in K iff it is in Q^{x2} ∪ D Q^{x2}.  v_{ell_l}(N_l) = v_{ell_l}(lambda N_l) = 1
+and ell_l ∤ D; lambda = h2'^2 L_2 and lambda/D = h2'^2/L_1 are non-squares once L_1, L_2 > 1 (large k; D squarefree).
+So M has 2s classes: S >= 2s; S <= 2s (Cor. 16.2).  ∎
+Note.  This refutes the R14 §7 / ledger L20 HEURISTIC that infinitely many S = 2s along frame shapes "needs squarefree values
+on the sparse J = 1 family": the unimodular lattice needed by Thm 19.1(a) is the overlattice M, which exists for J = j^2.
+CERTIFIED (ovl_cert.py, ovl_records.jsonl): r = 1..7, U ∈ {10,11}, 2 members each with J = j^2 > 1 (j up to 40, D up to 35
+digits, squarefree by PARI factorisation + proven primality): Z-index [M:M_X] = J, M classical, exact_sq_classes on an HNF
+Z-basis of M gives 2s classes, two values on every edge; an R1-free check (explicit v, w = j eps G^{-1} P v, own arithmetic and
+square test) gives 2s values in 2s classes.  Also ov1.py: for J = 2, 3, 6 (not squares, not ramified) no isotropic vector exists
+in M_X^#/M_X in the tested cases; for J = 5 with 5 | D it does (J ∈ D Q^2-type case) — consistent with A3 being the mechanism.
+
+=========================================================================================================
+PART B.  Runs with c > 1
+=========================================================================================================
+Run (a = bc^2, b)^r: u_1 = .. = u_r = a, b_1 = .. = b_{r+1} = b, flanks u_0, u_{r+1} > a (R13 Thm 21.1).
+
+Theorem B1 (frame lattices for c >= 1; PROVED).  Let S ∈ Sym_2(Z), tr S = bc, det S = -1 (S = [[i,m],[m,bc-i]],
+m^2 = 1 + i(bc-i)), G_S := alpha_1 I + c mu_1 S.  Then
+ (i) G_S is classical, totally positive definite, det G_S = alpha_1 alpha_2 - c^2 mu_1^2 (independent of S);
+ (ii) the basis S^{j-1}(e_1,e_2) has Gram A_j I + c mu_j S, 0 <= j <= r+1 (A_j = alpha_j for j >= 1, A_0 = alpha_0 + (u_0 - a) mu_0);
+ (iii) values at positions ci, a - ci on E_1..E_{r+1} and u_0 - a + ci, u_0 - ci on E_0: for 1 <= i <= bc-1, 2(r+2)
+      distinct interior (indecomposable) points.  S_0 = [[0,1],[1,bc]] is the R13 run lattice.
+Proof. S^2 = bcS + I, S^3 = (b^2c^2+1)S + bcI, so S^T(alpha I + c mu S)S = (alpha + a mu) I + c(b alpha + (1+ab) mu) S,
+which is the sail step alpha_{j+1} = alpha_j + a mu_j, mu_{j+1} = mu_j + b alpha_{j+1} (for j = 0 with A_0: A_0 + a mu_0 = alpha_1,
+b A_0 + (1+ab) mu_0 = b alpha_0 + (1 + b u_0) mu_0 = mu_1).  S and S_0 are real symmetric with the same eigenvalues
+rho', rhobar', so at each real place alpha I + c mu S > 0 iff alpha + c mu rho' > 0 and alpha + c mu rhobar' > 0 iff
+alpha I + c mu S_0 > 0; the latter is R13 Thm 21.1(i).  det(alpha I + c mu S) = alpha^2 + a alpha mu - c^2 mu^2.  ∎
+
+Proposition B2 (uniqueness of the constant-shape step; PROVED).  Let X ∈ Sym_2(Z), T ∈ GL_2(Z) with
+T^T(alpha I + mu X)T = (alpha + a mu) I + (b alpha + (1+ab) mu) X for independent alpha, mu (i.e. one step maps a frame of shape X
+on E_j to a frame of the same shape X on E_{j+1}).  Then, up to T -> -T, T is symmetric with tr T = bc, det T = -1 and X = cT.
+So Theorem B1 lists all such lattices.
+Proof.  Y := T^T T = I + bX and T^T X T = aI + (1+ab)X give T^T Y T = (2+ab)Y - I.  Polar form T = O Y^{1/2}:
+O^T Y O = (2+ab) I - Y^{-1}.  det Y = 1; spectra {lam, 1/lam} = {2+ab-1/lam, 2+ab-lam} force lam + 1/lam = 2+ab (the other
+matching gives lam = 1, ab = 0).  Then Y + Y^{-1} = (2+ab) I, so O commutes with Y (distinct eigenvalues): O = ±I or ±(reflection
+in the eigenbasis).  O = ±I gives tr T = ±sqrt(ab+4) ∉ Z (b^2c^2 + 4 is not a square).  Otherwise T is symmetric with eigenvalues
+±(sqrt lam, -1/sqrt lam): det T = -1, (tr T)^2 = lam + 1/lam - 2 = ab = b^2c^2, T^2 = Y, X = (T^2 - I)/b = ±cT.  ∎
+
+Proposition B3 (determinant; PROVED).  For P = (U, b, (a,b)^r, U), U > a:  det G_S = DU_c y^2 + (2U - a) y + 1,
+N(det G_S) = J^2, J = (DU_c t + 2U - a)/h ∈ Z, DU_c := U^2 - aU - c^2, and det G_S = J eps.  J = 1 iff M_S unimodular, then
+det = eps, M_S is eps-self-similar and carries 2s values, two on each of the s edges.
+Proof.  Near-flank basis: det = A_0 alpha_1 - c^2 mu_0^2 = (1 + (U-a)y)(1 + Uy) - c^2 y^2 = (kappa y+1)(kappabar y+1),
+kappa = U - rhobar_c.  With L = diag(c,1), C = [[bc,1],[1,0]]: A_a A_b = L C^2 L^{-1}, A_b = c L^{-1} C L^{-1}, so
+A_b (A_a A_b)^r = c L^{-1} C^{2r+1} L^{-1}.  For x* = -1/kappa, A_U (x*,1)^T = x*(rhobar_c, 1)^T, L^{-1}(rhobar_c,1)^T = (rhobar',1)^T
+is a C-eigenvector (eigenvalue rhobar'), and as in R14 Prop 8, kappa^2 f(x*) = rhobar'^{2r+1}[(1 + t kappa)(U rhobar' + c) + kappa rhobar']
+= rhobar'^{2r+2} J h, using kappa(U rhobar' + c) = rhobar' DU_c and (U rhobar' + c) + kappa rhobar' = rhobar'(2U - a).  Hence
+(kappa y+1)(kappa y'+1) = rhobar'^{2r+2} J, conjugate factor rho'^{2r+2} J, product J^2.  det = J eps as in Lemma A1.  ∎
+CERTIFIED: N(det) = J^2 on 5 shapes x 3 flanks x r <= 2 x 3 members (e6.py).
+
+Answers for c > 1.
+ - More values per run length?  NO (PROVED): a non-unit edge carries <= 2 values (Cor. 16.2), and B1 gives exactly two on each
+   of the r + 2 run edges, as for c = 1.  Positions are multiples of c.  B2: no other constant-shape frame chain exists.
+ - Unimodular case: YES, J = 1 (one t per shape (U,b,c,r)).  CERTIFIED S(K,2) = 2s (2s classes; S <= 2s) for c > 1 at
+   s = 6, 8, ..., 32 (every even s), 34, 36, 38, 42, 44, 46, 48 — 93 lattices (c_gt1_uni*.jsonl, s34.jsonl), e.g.
+   s = 6: D = 519878 ((b,c) = (1,6), U = 38, X = [[12,18],[18,24]]), s = 10: D = 1082436374994 (same shape, r = 3),
+   s = 16: D = 23098987642383235 ((2,2), U = 11, X = [[2,4],[4,6]]), s = 34: D = 38961262386696239...668251215 ((3,4), U = 52).
+   Verified by exact_sq_classes (repo) and indep_c.py (no repo code; PARI only to factor D and prove its prime factors).
+   New periods relative to R14: 10, 16, 24, 26, 34, 38, 44, 48.  (Theorem A4 makes such tables secondary for even s.)
+
+=========================================================================================================
+PART C.  Odd periods (N(eps0) = -1)
+=========================================================================================================
+Setting.  s odd, y = [t; P, y], P a palindrome of EVEN length n = s - 1, M_P symmetric with h h2 - g^2 = +1, n0 = (tg + h2)/h,
+D h^2 = (ht + 2g)^2 + 4 (irreducible in t).  eps0 = beta_n, N eps0 = -1, eta = eps0^2 = beta_{2n+1}.  P~ := (P, t, P) is a
+palindrome of odd length 2n+1 and y = [t; P~, y], so R14 Lemma 1 applies to P~: beta_{2n-i} = (-1)^{i+1} eta sigma(beta_i),
+the mirror xbar = eta sigma(x) maps (j,q) to (n - j, u_j - q).  Edges mod (O^x)^2 = mod eta: E_0..E_n (s of them); E_c,
+c = n/2, is the unit edge: u_c = t, mu_c = eps0.  sigma E_j = E_{n-j} mod (O^x)^2 (conjugate pairs = mirror pairs).
+Also alpha_c = beta_{n-1} = -eps0 y' (left eigenvector argument of R14 Lemma 1; no determinant condition used), N(alpha_c) = n0.
+
+Lemma C1 (no self-mirror runs; PROVED).  (a) The reflection of P~ about the centre of P (x -> eps0 sigma(x), not totally
+positive) maps u-positions to b-positions (n even).  Positivity of a run lattice (proof of R13 Thm 21.1) needs every flank that is
+a u-entry to be > a and every flank that is a b-entry to be < b (c = 1: < a).  A block symmetric about the centre of P has its two
+flanks equal but of opposite types (impossible: V > a and V < a), and for c > 1 its interior entries at symmetric positions would
+force a = b.
+(b) A run symmetric about E_c would need u_c = t = a; reducedness gives n0 <= t = a, and P_1 = a forces n0 = 1, y = rho,
+s = 1.  So for s >= 3 no run is its own mirror: the R14 mechanism (mirror values on the same edges) is unavailable.
+(c) Each run block of P occurs in P~ once with correct parity (copy 1 or copy 2), its mirror once; for a u-flanked block in
+copy 1 the copy-2 occurrence has b-flanks > a and is not positive (and vice versa).
+Remark: positivity also holds for mixed flanks (u-flank > a on one side, b-flank < a on the other, even block length) — same proof
+as R13 Thm 21.1 — but (a) excludes them at the centre of P.
+
+Theorem C2 (t-flanked run lattice; PROVED).  Let P = (L^rev, V, W, V, L), L = (b, (a,b)^r), W an even palindrome (possibly empty),
+V > a, a = bc^2.  Run 1 := edges E_{c-r-1}..E_c (near flank u = V, far flank u_c = t > a).  Then G_S = alpha_{c-r} I + c mu_{c-r} S
+(Thm B1) has 2(r+2) values: positions V - a + ci, V - ci on E_{c-r-1}, ci, a - ci on E_{c-r}..E_c (unit edge included).
+None of them is a mirror of another (mirrors of run-1 edges are the run-2 edges E_c..E_{c+r+1}; on E_c positions ci, a-ci vs t - ci,
+t - a + ci).  Proof: B1 is local (positivity uses only u_{c-r-1} > a and u_c > a).  ∎
+
+Lemma C3 (norm forms, odd; PROVED).  For sail points x on E_j, j <= c (positions q < u_j on E_c taken with q < t): A(x), c(x) do not
+depend on t, and N(x) = A^2[(c - x0) t + c^2 - h2/h] is linear in t (hence in k), with c - x0 > 0.  Two such points have proportional
+forms iff they are equal; no form shares a root with D.
+Proof.  c - x0 = (z - q)(-1)^k/((Q_{k-1}+qQ_k)(Q_{k-1}+zQ_k)) with k = 2j < n, z = [P_{k+1}; .., P_n] > P_{k+1} >= q; for k = n,
+c - x0 = (N_{n-1}Q_n - N_n Q_{n-1})/(Q_n(..)) = 1/(..) > 0.  With d = c - x0 and h2/h - x0^2 = +1/h^2 (det M_P = +1) the root is
+tau = 1/(h^2 d) - 2x0 - d; tau(d) = tau(d') iff d = d' or d d' = -1/h^2, impossible for d, d' > 0; c is injective (gcd(N,A) = 1).
+D(t) h^2 = (ht+2g)^2 + 4 has no rational root.  ∎
+
+Theorem C4 (limsup over odd s >= 1/2; PROVED, no import).  For every r >= 1 there are infinitely many squarefree D ≡ 1 (mod 4) with
+s(Q(sqrt D)) = 4r + 5 and S >= 2r + 4 = (s+3)/2; likewise s = 4r + 7 with S >= 2r + 4 = (s+1)/2 (W = (w,w)).  Hence S(K,2) is
+unbounded along odd periods and limsup_{s odd} S/s >= 1/2.
+Proof.  a = 9, i = 1, X = [[1,3],[3,8]], c = 1, P = (9^{2r+1}, V, V, 9^{2r+1}) (resp. (9^{2r+1}, V, w, w, V, 9^{2r+1})),
+V, w ∈ {10,11}.  h mod 2 depends only on r mod 3 (A_1^3 ≡ I mod 2); finite check: some choice gives h odd for every r (oddpar.py).
+t = t0 + kh odd, t > 11.  Values x_1..x_{2r+4} of C2; norm forms pairwise non-proportional, slopes nonzero, no common root with D
+(C3).  CRT: a prime ell_j || N(x_j)(k) for each j, ell_j ∤ 2h, other forms, D(k).  No mirror pairs occur (C2), so Lemma 2-type
+separation is not needed: x_j x_l ∈ K^{x2} would give N(x_j)N(x_l) ∈ Q^{x2}, contradicting v_{ell_j} = 1.
+Squarefree: D(k) = h^2 k^2 + (2t0 h + 4g) k + D(0) has discriminant -16 (uses g^2 - h h2 = -1); D odd; for odd p ∤ h at most
+2 classes mod p^2 have p^2 | D; for p | h, D(k) mod p is linear with slope 4g ≢ 0 and D'(k) ≡ 4g (mod p), so exactly one bad
+class mod p^2 (Hensel); tail as in A4
+(D(k) << X^2, sum over z < p << X).  Positive proportion; O_K = Z[y]; period (P, t) primitive of odd length.  ∎
+CERTIFIED consistency (odd_check.py, odd_records.jsonl): c = 1 (a = 9) and c = 2 (a = 8, b = 2, X = [[2,4],[4,6]]), r = 1, 2, 3,
+three V, two members each: the complete count s□(M_S) = 2r + 4 exactly (exact_sq_classes; independent count agrees), values
+only on E_{c-r-1}..E_c.
+
+Proposition C5 (t-flanked run lattices are never unimodular; PROVED).  In C2 (any c >= 1):
+ N(det G_S) = x^2 + a x z - c^2 z^2,  x := n0 - c^2,  z := t - a,  and this is never 1 when s is odd.
+Proof.  Far-flank basis: det = alpha_c^2 + a alpha_c eps0 - c^2 eps0^2 = eps0^2 (y'^2 - a y' - c^2) (alpha_c = -eps0 y').
+N(y - w) = w^2 - tw - n0, so N(det) = prod_{w = rho_c, rhobar_c} ((a - t) w + c^2 - n0) = N_{Q(rho')}(x + z rho_c).
+If it equals 1: n0 > 0 and z >= 1 give x + z rho_c > x + z rhobar_c > 0 (else n0 < c^2 - z rho_c < 0), so x + z rho_c is a unit > 1 of
+norm 1 in Z[rho'] ⊇ Z[rho_c]; units of Z[rho'] are ±rho'^m (rho' = [bc; bc, ...] is the fundamental unit of its order; classical,
+IMPORTED), so x + z c rho' = rho'^{2k} = G_{2k-1} + G_{2k} rho' (G = bc-Fibonacci, k >= 1): t = a + G_{2k}/c, n0 = c^2 + G_{2k-1}.
+For Pi = (b, (a,b)^{k-1}): M_Pi = c L^{-1} C^{2k-1} L^{-1} = [[G_{2k}/c, G_{2k-1}], [G_{2k-1}, c G_{2k-2}]], and
+(G_{2k}/c) n0 = t G_{2k-1} + c G_{2k-2} (equivalent to G_{2k} = bc G_{2k-1} + G_{2k-2}); n0 <= t.  So y = [t; Pi, y] is the
+continued fraction of y, period length 2k: even, contradicting s odd.  ∎
+CERTIFIED: the formula N(det) = x^2 + axz - c^2 z^2 on all 36 odd_check fields (c = 1, 2).
+Corollary C6 (PROVED).  If a classical M contains a run-1 frame and a run-2 frame at E_c (Gram blocks alpha_c I + eps0 X and
+(alpha_c + (t-a) eps0) I + eps0 X'), then (M, T_{E_c}) ⊇ Z^4 of full rank, so M is unimodular (delta_c generates O^dual) and
+M ⊋ M_S; the index ideal b satisfies b^2 = (det G_S), so N(det G_S) is a perfect square.  (4x4 analysis: the Gram alpha_c I + eps0 N
+of four orthonormal vectors has K-rank 2, so N^2 = tN + n0 I, which forces tr X' = a and det(Y)^2 = N(det G_S) for the
+off-diagonal block Y, and det X' = det X.)  Squares of the quadratic N(det)(k) form a Pell-type sparse set: not CRT-able.
+Proposition C7 (frame lattices cannot reach 2s at odd s; PROVED for M_S): M_S is not unimodular (C5), so s□(M_S) <= 3(s+1)/2
+(R11 Thm 19.1(a)); and Lemma A3's overlattice needs N(det) ∈ Q^{x2} (Q(w) = (gamma^2/d) Q(v) must be a unit multiple), false
+except on the sparse set of C6.  So 2s, 2s+2 at odd s > 3 are not reached by frame lattices or their overlattices along CRT
+families.  OPEN: 2s + 2 at odd s > 3 by any lattice; limsup over odd s ∈ [1/2, 2].
+EMPIRICAL (scan_uni.py): no unimodular run lattice (any run (a=bc^2,b), any position, any flanks) in odd periods: 0 of 67218
+runs in 12771 squarefree D <= 2·10^5 (a partial continuation above 2·10^5 printed no hit; its range was not logged, so it is
+not claimed); control: 194 unimodular run
+lattices among even-period D <= 10^5.
+
+=========================================================================================================
+Reproduction (all in the work dir; repo read-only)
+=========================================================================================================
+python3 ovl_cert.py 7             # Thm A4 instances (R1 + R1-free), writes ovl_records.jsonl  (~5 min)
+python3 e7.py c_gt1_uni.jsonl 6   # c>1 unimodular certificates; e7b.py / e7c.py for larger r
+python3 indep_c.py FILE.jsonl     # R1-free certificate of c>1 records
+python3 odd_check.py              # odd periods: N(det) formula, s□(M_S) = 2r+4
+python3 scan_uni.py LO HI         # odd-period unimodular-run scan (scan_uni_even.py: control)
+python3 oddpar.py                 # parity of h for the odd shapes (r mod 3)

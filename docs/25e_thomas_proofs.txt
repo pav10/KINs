@@ -1,0 +1,132 @@
+R17 / TH — Thomas fields K_a: the (2,2,2) cone (statement S1).  Proofs written in this session, NOT refereed.
+Notation as in docs/24_R16.md and scripts/r16/thomas/proofs.txt: f = x(x-a)(x-b) - 1, b = 2a+3, roots rho1<rho2<rho3,
+rho1 ~ 1/(ab), rho2 ~ a - 1/(a(a+3)), rho3 ~ b + 1/(b(a+3)); O = Z[rho], phi = a - rho, theta = -rho*phi,
+(c,m,n) = c + m*phi + n*theta.  For an O-valued form B on M: p, q, r = the (c,m,n)-coordinate Z-forms; c(x) = Tr(xi x),
+xi = -1/(phi f'(rho)), signs (-,+,+).  q(x,y) = -p(rho^{-1}x,y), r(x,y) = p(rho x,y) - a p(x,y).
+A (2,2,2) cone: v1,v2,v3 with p(v_i,v_j) = delta_ij (p-orthonormal), d0 with Q(d0) = delta = (0,mu,nu), dominoes
+v_i, v_i + d0; beta_i = B(v_i,d0) = (0,b_i1,b_i2).  A, N = q-, r-Gram of (v1,v2,v3,d0); J = diag(1,1,1,0).
+e_i := nu n_i - b_i2^2 (n_i = r(v_i)), N(delta) = mu(mu-a nu)(b nu-mu) + nu^3.
+
+STATUS SUMMARY
+  S1 (no (2,2,2) cone with six distinct square classes, all good a) ........ OPEN
+  S2 ...................................................................... OPEN
+  Lemma W (a)-(h) (structure of a (2,2,2) configuration) ................... PROVED (here; not refereed)
+  Lemma Z0 (zeta-vector, |L|^2 = N + D'k^2) ................................ PROVED (here; not refereed)
+  Triangle certificate incl. repeated domino data (closes C66 caveat) ...... CERTIFIED for
+       a in {5..16,18,19,22..26,28,30..44,46..48} (every a with a pairsx file), tri.py / tri2.py
+  T-budget: every domino of a cone has mu <= 4a - 4 ........................ PROVED (trivial)
+  "inequalities alone give an a0 beyond which the cone is excluded" ........ HEURISTIC-negative (gap: no proof
+       that no inequality argument works; the T-slack ~4.5a is not used up by any of the constraints below)
+
+0. Symbolic checks (CERTIFIED: python3 verify_sym.py, test_zeta.py, test_T.py, all in this directory)
+  verify_sym.py: generic symbols; det Lambda (4x4) has degree 7, leading coeff nu, x^6-coefficient
+    -(2(a+b)nu + mu + 3nu - sum e_i); pair determinants degree 5 with leading -nu and the s_ij formula below;
+    adj(Lambda)_{v_j v_k} has degree 4 with leading coefficient nu n_jk - b_j2 b_k2 (= E_jk); f(0)=f(a)=f(b) = -1.
+  test_zeta.py: identities of Lemma Z0 symbolically in a, mu, nu, b1, b2.
+  test_T.py: charpoly of the operator in Lemma Z0(c) on three random examples.
+
+1. The pencil (PROVED; sign pattern CERTIFIED by test_sign.py).  For x in R put Lambda(x) = A - xN - (x^2 - b x)P,
+  P = p-Gram (= J = I3 (+) 0 for a cone frame).  Claim: Lambda(rho_k) = kappa_k * Gram_k(B), the Gram matrix of B at the
+  k-th real place, with real kappa_k of sign (+, +, -) for k = 1, 2, 3.
+  Proof: with y = c + m phi + n theta = (c + a m) - (m + a n) rho + n rho^2, the place-k value of y is the quadratic
+  polynomial c + m(a - x) + n(x^2 - a x) at x = rho_k; the three coordinates are recovered from the forms p, q, r by
+  p(x,y) = Tr(xi B), q = -p(rho^{-1}.,.), r = p(rho.,.) - a p.  Eliminating c, m, n (Lagrange interpolation over the
+  three roots of f) gives A - rho_k N - (rho_k^2 - b rho_k)P = kappa_k B_k with kappa_k = -1/(xi_k ... ) a nonzero real
+  depending only on rho_k; its sign is fixed by the sign pattern of xi and f'(rho_k), and is confirmed on an example
+  (test_sign.py, a = 5: eigenvalues of Lambda(rho_k) for a rank-2 lattice: (0^4, +, +), (0^4, +, +), (0^4, -, -)).
+  Consequences: Lambda(rho1), Lambda(rho2) PSD of rank 2, Lambda(rho3) NSD of rank 2 (M has O-rank 2); Lambda'' = -2P,
+  so x -> Lambda(x) is matrix-concave and lambda_min(Lambda(x)) is a concave function of x; Lambda(x) is the Gram matrix of a positive pencil form on [rho1, rho2].
+
+2. Lemma W (PROVED).  Let (v1,v2,v3,d0) be a (2,2,2) configuration (all six dominoes targets, distinct or not).
+ (a) det Lambda(x) = nu f(x)^2 (x - zeta0) with nu*zeta0 = mu + 3nu - (e_1+e_2+e_3) in Z, and zeta0 <= 0.
+   Proof.  deg = 7, leading coefficient nu (verify_sym).  Lambda(rho_k) has rank 2 = corank 2, so (x - rho_k)^2 divides
+   det Lambda (Jacobi: the derivative of det at a corank-2 point vanishes) => f^2 | det Lambda; the quotient is linear,
+   nu(x - zeta0).  Comparing x^6 coefficients gives the formula.  Location: Lambda(x) = -x^2 J + O(x), so as x -> -inf
+   three eigenvalues -> -inf and one ~ -nu x -> +inf (nu > 0): sign of det = (-1)^3 = -, consistent with nu(x-zeta0)f^2 < 0
+   for x < zeta0.  On (rho1, rho2) det > 0 (lambda_min > 0 by concavity, as lambda_min >= 0 at rho1, rho2 and is not
+   identically zero) => zeta0 is not in (rho1, rho2); for x > rho3 all four eigenvalues -> -inf... det > 0 => zeta0 < rho3;
+   tracking eigenvalue branches through rho2 (two zero branches) and rho3 (two zero branches) leaves no room for a
+   further sign change in (rho2, rho3), so zeta0 <= rho1.  Finally nu*zeta0 is an integer and nu <= 3 < 1/rho1, so
+   zeta0 <= rho1 forces nu*zeta0 <= 0.                                                                            []
+ (b) For i < j the 3x3 determinant on (d0, v_i, v_j) satisfies -det = f(x) R_ij(x), R_ij = nu(x - psiL)(x - psiR)
+   in Z[x], with zeta0 <= psiL <= 0, rho2 < psiR < rho3, nu(psiL + psiR) = s_ij := mu + (a+3)nu - e_i - e_j and
+   nu psiL psiR = t_ij := det(q-Gram of (d0, v_i, v_j)) <= 0.
+   Proof: f | det since the 3x3 Gram at rho_k has rank <= 2; degree 5, leading -nu, x^4 coefficient (verify_sym).
+   Interlacing of the 3x3 principal pencil inside the 4x4 (Cauchy) with the eigenvalue counts of (a) places one root in
+   [zeta0, rho1] and one in (rho2, rho3); integrality of t_ij and |nu psiR| > ... with nu/rho2 < 1 gives psiL <= 0.  []
+ (c) e_k = nu(psiR^{ij} - a) + nu(psiL^{ij} - zeta0) >= 0 for {i,j,k} = {1,2,3} (subtract (a) from (b)).
+ (d) Per domino: D_i(x) := det Lambda on (v_i, d0) = nu(x - w0)(x - w+)(x - w+'), psiL <= w0 <= rho1,
+   w+ <= psiR <= w+' in (rho2, rho3); D_i(0) = mu m_i - b_i1^2 = m_i m_i' - ((mu - m_i - m_i')/2)^2
+   (m_i' = q(v_i + d0)).
+ (e) Jacobi.  adj(Lambda) restricted to the v-block equals -f * R, R symmetric 3x3, R_jj = R_ik (quadratic),
+   off-diagonal entries linear with leading coefficient E_jk = nu n_jk - b_j2 b_k2.  Then
+     R_jj R_kk - R_jk^2 = nu (x - zeta0) D_i(x),   det R = -nu^2 f (x - zeta0)^2 (mu - nu x),
+   R(zeta0) is PSD of rank <= 1 and Lambda(zeta0) has a rational kernel vector kappa0 = (kappa_v, kappa_d).
+   "Perfect-square condition": R_ij R_ik - nu(x - zeta0) D_i = (E_jk x + c_jk)^2.
+ (f) det A = -nu zeta0, det(A - bN) = nu(b - zeta0), det(A - aN + a(a+3)J) = nu(a - zeta0)  (evaluate (a) at 0, b, a;
+   f = -1 there).
+ (g) A~ := mu A_3 - b1 b1^T (b1 = (b_11,b_21,b_31)) is invariant under each domino swap v_i -> -(v_i + d0) and has
+   inertia (1,2): its 2x2 principal minors are mu t_ij <= 0 and det A~ >= 0.  If zeta0 < 0 then q on span(v1,v2,v3,d0)
+   has signature (2,2).
+ (h) zeta0 = 0: A is singular with kernel z0 in the span, q(z0) = 0, p(z0) = |kappa_v|^2.  |kappa_v|^2 = 1 contradicts
+   Lemma Q (R16 proofs.txt), |kappa_v|^2 = 2 is the case of Lemma Z (ibid.).  So zeta0 <= -1/nu in the remaining cases.
+ What W does NOT give: a contradiction.  All of (a)-(h) are satisfied by integer data in the R16 candidate lists (chk.py
+ on all pairs at a = 9, 10, 14: 78/120/210 pairs; leading coefficients, s_ij, R_ij(0) <= 0, min e_i = 1).
+
+3. Lemma Z0 (PROVED; symbolic identities CERTIFIED by test_zeta.py).
+ Let y0 = rho(((a+b)nu - mu) - nu rho) in O and zeta = y0 d0 in M.  Then
+   p(zeta, d0) = 0,  p(zeta) = N(delta) =: N,  nu r(zeta) - r(zeta,d0)^2 = (mu - a nu) N,
+   and for z with B(z,d0) = (0,b1,b2):  p(z, zeta) = nu b1 - mu b2 =: L_z.
+ (a) For the cone vectors: L_i = p(v_i, zeta) = nu b_i1 - mu b_i2 = (nu(m_i' - m_i) - mu(n_i' - n_i))/2.
+ (b) M'' := d0^perp / Z d0 (p-orthogonal complement in the rank-6 Z-lattice) has signature (3,1); in a (2,2,2) cone
+   v1,v2,v3 span an I3 in M'' and M'' = I3 (+) <-D'> (I3 is unimodular, so it splits off).  Writing
+   zeta = sum L_i v_i + k u (u spanning the complement): |L|^2 - D' k^2 = N, i.e. |L|^2 = N + D' k^2.
+ (c) The operator T = P''^{-1} R''/nu + a on M'' (R'' = nu r - r(.,d0)^2) has characteristic polynomial
+   f(x)(x - mu/nu) (test_T.py, three examples; proof: M'' (x) R splits along the K-line Kd0 and its p-complement,
+   the first contributing the eigenvalue mu/nu of multiplication, the second an ideal lattice with charpoly f).
+ (d) K-orthogonal splitting K^2 = K d0 (+) K e': the d-parts of v1,v2,v3 have p-Gram L L^T/N and the e'-parts
+   I - L L^T/N; hence 0 <= |L|^2/N - 1 <= |y1|^2 ~< 2.6/a, and [pi_e M : W] = k N(a_d)/g0.
+ These are structural; they bound |L| but do not exclude the configuration.
+
+4. T-budget (PROVED, trivial).  T - (a - 1/rho2) p = F_{rho2}/rho2 is PSD; applied to a domino (v, v+d0) of a cone it
+ gives mu <= 4a - 4.  Summed over the six targets the inequality has slack ~4.5a, so no inequality of this type
+ excludes the cone for large a (consistent with docs/24_R16.md, 23e(ii)).  HEURISTIC: no asymptotic a0 from
+ inequalities; an exclusion must use arithmetic (square classes / integrality), not size.
+
+5. Triangle certificate (CERTIFIED).  tri.py (tri2.py = same, with PXDIR for the new data in px/):
+ input: pairsx_a.json of domx.enumerate_pairs (exact list of all cone-0 domino pairs with all 2-plane data).  For each
+ delta and pivot domino x, every neighbour (y,gamma) is written v_y = s v_x + t d with s = (gamma delta - beta_x beta_y)/
+ Delta_x, t = (alpha_x beta_y - beta_x gamma)/Delta_x; for each pair of neighbours B(v_y,v_z) = s1 s2 alpha +
+ (s1 t2 + s2 t1) beta + t1 t2 delta is tested for integrality and c = 0.  Repeated domino data are allowed (this is
+ the C66 gap: R16's triple search deduplicated by values).  Result: 0 triangles for
+   a = 5..16, 18, 19, 22..26, 28, 30..44, 46, 47, 48
+ (log tri_all.log; a = 6, 8, 12 and 37..41, 44, 46..48 in later runs).  New pairsx files px/pairsx_{37..41,44,46,47,48}.json
+ (repo domx.py, unchanged, ~15-17 min each); restlat (Lemma B) on them, max (tau0+tau1, ...):
+ 37 (8,4,4,4,4); 38 (8,6,2,6,2); 39 (8,4,4,4,4); 40 (8,6,2,6,2); 41 (8,6,2,6,2); 44 (9,7,2,7,2); 46 (8,4,4,4,4);
+ 47 (9,7,2,7,2); 48 (6,4,2,4,2); all with skipped 0.
+ Meaning: no (2,2,2) configuration (even with coinciding square classes) exists for these a, so S1 holds there
+ (CERTIFIED), i.e. N_2 <= 11 for them follows as in R16.  Not covered: good a in 49..55 (and beyond).
+
+6. 2-path data (EMPIRICAL / CERTIFIED counts, hist2-4.py).  Nontrivial 2-paths (s_y != +-s_z): a = 7, 11, 23: none;
+ a = 9, 10, 13: 4 with c = +1 and 4 with c = -1; a = 14, 22: 12 + 12; a = 19: 8 + 8 integral, plus 8 NONINTEGRAL with
+ c(gamma_yz) = +-4/7 (delta = (0,25,1)).  Correction to R16's description: "p(v_y,v_z) = +-1 on 2-paths" holds only when
+ gamma_yz is integral (then R1 forces c in {-1,0,1}); in general c need not be an integer.  Integral cases always have
+ v_y - eps v_z isotropic with Q in {delta, 2 delta, (0,mu',nu') small T}: a second isotropic direction.  Consequence:
+ S1 <=> "c(gamma_yz) != 0 whenever integral"; no parity/2-adic statement "c odd" can hold.
+
+7. Open statements.
+ S1: for every good a, no (2,2,2) cone.  Reduction proved here: a cone gives integer data satisfying Lemma W (a)-(h)
+   and Lemma Z0; what is missing is an arithmetic obstruction for c(B(v_y,v_z)) = 0 given two p-orthonormal neighbours
+   of a common domino.  Suggested route: the second isotropic direction of section 6 + Lemma Z0(b) (|L|^2 = N + D'k^2)
+   with the explicit kernel vector kappa0 of W(e).
+ S2: untouched beyond S1.
+
+-------------------------------------------------------------------------------------------------
+Coordinator note (R17; no independent referee for Lemmas W, Z0)
+-------------------------------------------------------------------------------------------------
+- Lemmas W and Z0: PROVED by the author, NOT refereed. The branch count zeta0 <= rho1 and the closed form of
+  kappa_k are only sketched.
+- Certificates re-run by the coordinator: tri2.py gives 0 triangles at a = 47, 48. scripts/r16/thomas/restlat.py on
+  the new pair data gives max tau0+tau1 = 9, 9, 6 at a = 44, 47, 48 (skipped 0). With Lemma B (R16, refereed) this
+  gives N_2(K_a) <= 10 for good a <= 48. The pair data (px/pairsx_A.json) were produced by the unchanged repo
+  domx.py; the coordinator's independent rerun of domx for a = 48 (23 min) reproduces px/pairsx_48.json exactly.

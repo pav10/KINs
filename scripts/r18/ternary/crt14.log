@@ -1,0 +1,9 @@
+pairwise resultants and discriminants nonzero
+X1 l = 71 k = 2350 mod 5041
+Y1 l = 79 k = 1677 mod 6241
+X4 l = 89 k = 1189 mod 7921
+Y4 l = 97 k = 7767 mod 9409
+X9 l = 127 k = 13487 mod 16129
+Y9 l = 131 k = 17078 mod 17161
+progression: k = 1227500233342025827321346 mod 1297999098186459021885842
+first members with D squarefree: k = [1227500233342025827321346]
