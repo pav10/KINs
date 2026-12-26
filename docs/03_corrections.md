@@ -236,3 +236,29 @@ C67. **R16 cubic author claims (docs/24e).**
 - Lemma 9 holds only for det X = −1.
 - Lemma 10's consequence is HEURISTIC.
 - The row "n = 202..210" is not certified.
+
+C68. **"(M) is a quartic squarefree sieve, not provable" (docs/24e Cor. 8 status, docs/24_R16.md §5).**
+Misdiagnosis: disc F_n = n·C(n), linear × cubic. Hooley (1967) handles it at odd p, and Dedekind at p = 2. (H) of
+R16 stays conditional because of (N). Unboundedness of cubic N₂ no longer needs (H) (Theorem D of R17, L23.1).
+"(M) ⟺ D squarefree" is false: (M) can hold with 4 | D.
+
+C69. **C63 (R16: "Thm 4.1 / Cor. 4.2 for s odd" GAP).** Resolved by R17 Theorem A (half-windows cut at the unit
+edge), with constant 2s + 24, not 2s + 20.
+
+C70. **R17 author claim "S(K,3) = S(K,2) + 2" (s = 2 family).** WRONG in general. At s = 2, S(K,2) ∈ {2, 3, 4}, and
+S(K,2) = 2 at D = 1835296275894, 137694, 164894, 188418. The correct statement is S(K,3) = 2s + 2 = 6 (≥ S(K,2) + 3
+for almost all members). Also "2s + 1 is the maximum" (24a Cor. 1.3) refers to decomposable lattices only.
+
+C71. **C65 "the k-plane bound holds for non-split planes only".** Lifted: split planes carry ≤ 2 classes (R17,
+L23.5). Also, in R17 Prop. G2 the average constant is 4/h, not 8/h; in Prop. G4 the divisor bound is over n ≤ D;
+the G3 empirical range is [0.109, 2.152].
+
+C72. **R16 "2-paths of rest pairs force p(v_y, v_z) = ±1" (docs/24d).** This holds only when γ_yz is integral. At
+a = 19 there are 8 non-integral 2-paths with c = ±4/7 (δ = (0,25,1)). C66 is closed for every a with pair data:
+tri2.py handles repeated domino data.
+
+C73. **R17 odd-shape author claims.**
+- The exceptional set is ≪ T/log T (proved); "~T^{1/2}" is HEURISTIC.
+- G2 counts values.
+- The Conjecture G corollary is (s+11)/2.
+- Do not quote "fixed shapes ≤ 3s/2" (24b Cor. 2.3) as sharp on generic t.

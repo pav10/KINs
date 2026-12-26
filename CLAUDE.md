@@ -8,10 +8,11 @@ Target theorem: decide whether S(K,2) := max_M s□(M) is bounded by an absolute
 constant, and if so prove it; if not, identify the governing invariant and growth rate.
 **Answer (R13–R15): unbounded, and limsup S/s = 2** (docs/23_R15.md): S = 2s for infinitely many K of every even
 period s ≥ 4; S ≤ 2s (+2) always. Lower-bound mechanism: frames along flanked runs or square-transfer stretches
-(the longest run does NOT bound S, C60). Open: odd s (limsup ≥ 1/2; fixed shapes ≤ 3s/2 off Pell-sparse t, R16),
-upper bounds in terms of D (one non-split plane carries ≤ 1.04 ln Δ + O(log 𝔇) values; R3 records are pairwise generic).
-Rank r (d = 2): limsup S(K,r)/s = r for even r, r − 1 ≤ limsup ≤ r for odd r; S(K,3) ≤ 2s + 20 when q < L (s even).
-Degree 3: N₂(K) ≥ 23 for one totally real cubic field (CERTIFIED), so no uniform c(2,3) ≤ 22; unbounded under (H) (R16).
+(the longest run does NOT bound S, C60). Open: odd s (limsup ≥ 1/2; fixed shapes ≤ max(G2(P), c) + 5 on generic t, R17),
+upper bounds in terms of D (a rational plane carries ≤ 1.04 ln Δ + O(log 𝔇) values, split ones ≤ 2; R3 records are pairwise generic).
+Rank r (d = 2): limsup S(K,r)/s = r for even r, r − 1 ≤ limsup ≤ r for odd r; S(K,3) ≤ 2s + 20 (s even), 2s + 24 (s odd) when q < L;
+S(K,r) = rs for infinitely many s = 2 fields (R17).
+Degree 3: sup N₂ = ∞ over totally real cubic fields (PROVED modulo Hooley 1967, R17); N₂(K) ≥ 81 CERTIFIED.
 Long-term: rank r, degree d — N_r(K) ≤ c(r,d)? (docs/01_problem.md).
 
 Collaborator: Pavlo Yatsyna (Charles University). Read docs in this order before work:
@@ -31,7 +32,8 @@ Collaborator: Pavlo Yatsyna (Charles University). Read docs in this order before
 → `docs/21_R13.md` (R13: **S(K,2) unbounded** — run lattices, S ≥ (s − 2)/4; records S ≥ s to s = 88; m_2 unbounded)
 → `docs/22_R14.md` (R14: **limsup S/s ≥ 1**; frame lattices; S = 2s at 16 periods up to 58, S = 116)
 → `docs/23_R15.md` (R15: **limsup S/s = 2**; even rank r gives r·s; odd s ≥ 1/2; S ≥ 0.2597 log D)
-→ `docs/24_R16.md` (R16: S(K,3) ≤ 2s + 20; odd-s Pell obstruction; plane bound; Thomas Lemma B; cubic N₂ ≥ 23).
+→ `docs/24_R16.md` (R16: S(K,3) ≤ 2s + 20; odd-s Pell obstruction; plane bound; Thomas Lemma B; cubic N₂ ≥ 23)
+→ `docs/25_R17.md` (R17: cubic N₂ unbounded, N₂ ≥ 81; S(K,r) = rs at s = 2; odd-s fixed shapes; split planes ≤ 2).
 Data: `docs/07_data.md`. History: `docs/08_history.md`.
 
 ## Working standards (non-negotiable)
@@ -98,6 +100,9 @@ scripts/r15/             R15: limsup/ (unimodular overlattices), odd_c/ (odd s, 
 scripts/r16/             R16: ternary/ (Thue lemma, block bound), odd/ (CM structure, Pell obstruction), planes/ (frame
                          transfer, plane chains), thomas/ (rest pairs, Lemma B), cubic/ (cubic run lattices), referee/
                          (incl. referee/cubic/aud.py, mn.py: unconditional cubic certificates)
+scripts/r17/             R17: cubic/ (twisted run lattice), ternary/ (odd s, s = 2 family N_v), odd/ (G2(P), gen.py),
+                         planes/ (split planes, genus G1/G2), thomas/ (tri2.py, new pair data px/), referee/
+                         (incl. referee/cubic/aud17.py: complete enumeration, N_2 >= 81)
 legacy/real_quadratic_gram.py   Sage version (corrected) — reference only
 ```
 Tests: `python3 -m pytest -q -m "not slow"` (~30 s); `python3 -m pytest -q -m slow` (~15 min).

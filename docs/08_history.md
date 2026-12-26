@@ -100,3 +100,9 @@
    - Planes: ≤ 1.04 ln Δ + O(log 𝔇) values per non-split plane; the R3 records are pairwise generic.
    - Thomas: Lemma B.
    - Degree 3: N₂ ≥ 23 for one totally real cubic field, unconditional (beyond the Thomas bound 12); unbounded under (H).
+26. R17: five agents, four referees.
+   - Cubic N₂ is unbounded (twisted run lattice, modulo Hooley); N₂ ≥ 81 certified.
+   - Rank 3: odd s, 2s + 24; S(K,r) = rs for infinitely many s = 2 fields.
+   - Odd s: fixed shapes give ≤ max(G2, c) + 5 on generic t.
+   - Split planes carry ≤ 2 classes; genus average ≪ D^ε.
+   - Thomas: N₂ ≤ 10 for good a ≤ 48.

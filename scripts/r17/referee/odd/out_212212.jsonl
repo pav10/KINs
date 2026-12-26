@@ -1,0 +1,120 @@
+{"t": 124, "D": 15560, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 197, "D": 39101, "s": 7, "u": [2, 2, 1, 197, 1, 2, 2], "uc": 3, "nlat": 62, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.1}
+{"t": 270, "D": 73300, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 343, "D": 118157, "s": 7, "u": [2, 2, 1, 343, 1, 2, 2], "uc": 3, "nlat": 25, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.1}
+{"t": 416, "D": 173672, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 489, "D": 239845, "s": 7, "u": [2, 2, 1, 489, 1, 2, 2], "uc": 3, "nlat": 56, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.2}
+{"t": 562, "D": 316676, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 635, "D": 404165, "s": 7, "u": [2, 2, 1, 635, 1, 2, 2], "uc": 3, "nlat": 23, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.1}
+{"t": 708, "D": 502312, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 781, "D": 611117, "s": 7, "u": [2, 2, 1, 781, 1, 2, 2], "uc": 3, "nlat": 57, "nondeg_with_right": 1, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [{"edge": 2, "X": [0, 0, 1], "C": [[1, 0], [0, 17]], "k": [0, 1, 2, 0, 1, 0, 0], "rc": 1}], "sec": 0.2}
+{"t": 854, "D": 730580, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 927, "D": 860701, "s": 7, "u": [2, 2, 1, 927, 1, 2, 2], "uc": 3, "nlat": 102, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.3}
+{"t": 1000, "D": 1001480, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 1073, "D": 1152917, "s": 7, "u": [2, 2, 1, 1073, 1, 2, 2], "uc": 3, "nlat": 33, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.1}
+{"t": 1146, "D": 1315012, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 1219, "D": 1487765, "s": 7, "u": [2, 2, 1, 1219, 1, 2, 2], "uc": 3, "nlat": 31, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.1}
+{"t": 1292, "D": 1671176, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 1365, "D": 1865245, "s": 7, "u": [2, 2, 1, 1365, 1, 2, 2], "uc": 3, "nlat": 61, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.2}
+{"t": 1438, "D": 2069972, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 1511, "D": 2285357, "s": 7, "u": [2, 2, 1, 1511, 1, 2, 2], "uc": 3, "nlat": 25, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.1}
+{"t": 1584, "D": 2511400, "skip": true, "sec": 0.0}
+{"t": 1657, "D": 2748101, "skip": true, "sec": 0.0}
+{"t": 1730, "D": 2995460, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 1803, "D": 3253477, "s": 7, "u": [2, 2, 1, 1803, 1, 2, 2], "uc": 3, "nlat": 36, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.2}
+{"t": 1876, "D": 3522152, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 1949, "D": 3801485, "s": 7, "u": [2, 2, 1, 1949, 1, 2, 2], "uc": 3, "nlat": 49, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.2}
+{"t": 2022, "D": 4091476, "skip": true, "sec": 0.0}
+{"t": 2095, "D": 4392125, "skip": true, "sec": 0.0}
+{"t": 2168, "D": 4703432, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 2241, "D": 5025397, "s": 7, "u": [2, 2, 1, 2241, 1, 2, 2], "uc": 3, "nlat": 44, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.2}
+{"t": 2314, "D": 5358020, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 2387, "D": 5701301, "s": 7, "u": [2, 2, 1, 2387, 1, 2, 2], "uc": 3, "nlat": 43, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.2}
+{"t": 2460, "D": 6055240, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 2533, "D": 6419837, "s": 7, "u": [2, 2, 1, 2533, 1, 2, 2], "uc": 3, "nlat": 85, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.3}
+{"t": 2606, "D": 6795092, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 2679, "D": 7181005, "s": 7, "u": [2, 2, 1, 2679, 1, 2, 2], "uc": 3, "nlat": 65, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.4}
+{"t": 2752, "D": 7577576, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 2825, "D": 7984805, "s": 7, "u": [2, 2, 1, 2825, 1, 2, 2], "uc": 3, "nlat": 35, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.2}
+{"t": 2898, "D": 8402692, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 2971, "D": 8831237, "s": 7, "u": [2, 2, 1, 2971, 1, 2, 2], "uc": 3, "nlat": 43, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.3}
+{"t": 3044, "D": 9270440, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 3117, "D": 9720301, "s": 7, "u": [2, 2, 1, 3117, 1, 2, 2], "uc": 3, "nlat": 163, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.6}
+{"t": 3190, "D": 10180820, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 3263, "D": 10651997, "s": 7, "u": [2, 2, 1, 3263, 1, 2, 2], "uc": 3, "nlat": 80, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.3}
+{"t": 3336, "D": 11133832, "skip": true, "sec": 0.0}
+{"t": 3409, "D": 11626325, "skip": true, "sec": 0.0}
+{"t": 3482, "D": 12129476, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 3555, "D": 12643285, "s": 7, "u": [2, 2, 1, 3555, 1, 2, 2], "uc": 3, "nlat": 32, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.4}
+{"t": 3628, "D": 13167752, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 3701, "D": 13702877, "s": 7, "u": [2, 2, 1, 3701, 1, 2, 2], "uc": 3, "nlat": 73, "nondeg_with_right": 1, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [{"edge": 2, "X": [0, 0, 1], "C": [[1, 0], [0, 37]], "k": [0, 1, 2, 0, 1, 0, 0], "rc": 1}], "sec": 0.3}
+{"t": 3774, "D": 14248660, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 3847, "D": 14805101, "s": 7, "u": [2, 2, 1, 3847, 1, 2, 2], "uc": 3, "nlat": 56, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.3}
+{"t": 3920, "D": 15372200, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 3993, "D": 15949957, "s": 7, "u": [2, 2, 1, 3993, 1, 2, 2], "uc": 3, "nlat": 53, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.5}
+{"t": 4066, "D": 16538372, "skip": true, "sec": 0.0}
+{"t": 4139, "D": 17137445, "skip": true, "sec": 0.0}
+{"t": 4212, "D": 17747176, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 4285, "D": 18367565, "s": 7, "u": [2, 2, 1, 4285, 1, 2, 2], "uc": 3, "nlat": 45, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.3}
+{"t": 4358, "D": 18998612, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 4431, "D": 19640317, "s": 7, "u": [2, 2, 1, 4431, 1, 2, 2], "uc": 3, "nlat": 55, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.5}
+{"t": 4504, "D": 20292680, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 4577, "D": 20955701, "s": 7, "u": [2, 2, 1, 4577, 1, 2, 2], "uc": 3, "nlat": 35, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.3}
+{"t": 4650, "D": 21629380, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 4723, "D": 22313717, "s": 7, "u": [2, 2, 1, 4723, 1, 2, 2], "uc": 3, "nlat": 31, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.3}
+{"t": 4796, "D": 23008712, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 4869, "D": 23714365, "s": 7, "u": [2, 2, 1, 4869, 1, 2, 2], "uc": 3, "nlat": 145, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.7}
+{"t": 4942, "D": 24430676, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 5015, "D": 25157645, "s": 7, "u": [2, 2, 1, 5015, 1, 2, 2], "uc": 3, "nlat": 55, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.4}
+{"t": 5088, "D": 25895272, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 5161, "D": 26643557, "s": 7, "u": [2, 2, 1, 5161, 1, 2, 2], "uc": 3, "nlat": 27, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.3}
+{"t": 5234, "D": 27402500, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 5307, "D": 28172101, "s": 7, "u": [2, 2, 1, 5307, 1, 2, 2], "uc": 3, "nlat": 55, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.6}
+{"t": 5380, "D": 28952360, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 5453, "D": 29743277, "s": 7, "u": [2, 2, 1, 5453, 1, 2, 2], "uc": 3, "nlat": 25, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.4}
+{"t": 5526, "D": 30544852, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 5599, "D": 31357085, "s": 7, "u": [2, 2, 1, 5599, 1, 2, 2], "uc": 3, "nlat": 39, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.4}
+{"t": 5672, "D": 32179976, "skip": true, "sec": 0.0}
+{"t": 5745, "D": 33013525, "skip": true, "sec": 0.0}
+{"t": 5818, "D": 33857732, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 5891, "D": 34712597, "s": 7, "u": [2, 2, 1, 5891, 1, 2, 2], "uc": 3, "nlat": 37, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.4}
+{"t": 5964, "D": 35578120, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 6037, "D": 36454301, "s": 7, "u": [2, 2, 1, 6037, 1, 2, 2], "uc": 3, "nlat": 51, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.5}
+{"t": 6110, "D": 37341140, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 6183, "D": 38238637, "s": 7, "u": [2, 2, 1, 6183, 1, 2, 2], "uc": 3, "nlat": 56, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.6}
+{"t": 6256, "D": 39146792, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 6329, "D": 40065605, "s": 7, "u": [2, 2, 1, 6329, 1, 2, 2], "uc": 3, "nlat": 31, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.4}
+{"t": 6402, "D": 40995076, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 6475, "D": 41935205, "s": 7, "u": [2, 2, 1, 6475, 1, 2, 2], "uc": 3, "nlat": 35, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.5}
+{"t": 6548, "D": 42885992, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 6621, "D": 43847437, "s": 7, "u": [2, 2, 1, 6621, 1, 2, 2], "uc": 3, "nlat": 37, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.6}
+{"t": 6694, "D": 44819540, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 6767, "D": 45802301, "s": 7, "u": [2, 2, 1, 6767, 1, 2, 2], "uc": 3, "nlat": 93, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.6}
+{"t": 6840, "D": 46795720, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 6913, "D": 47799797, "s": 7, "u": [2, 2, 1, 6913, 1, 2, 2], "uc": 3, "nlat": 33, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.4}
+{"t": 6986, "D": 48814532, "skip": true, "sec": 0.0}
+{"t": 7059, "D": 49839925, "skip": true, "sec": 0.0}
+{"t": 7132, "D": 50875976, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 7205, "D": 51922685, "s": 7, "u": [2, 2, 1, 7205, 1, 2, 2], "uc": 3, "nlat": 85, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.6}
+{"t": 7278, "D": 52980052, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 7351, "D": 54048077, "s": 7, "u": [2, 2, 1, 7351, 1, 2, 2], "uc": 3, "nlat": 37, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.5}
+{"t": 7424, "D": 55126760, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 7497, "D": 56216101, "s": 7, "u": [2, 2, 1, 7497, 1, 2, 2], "uc": 3, "nlat": 142, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 1.0}
+{"t": 7570, "D": 57316100, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 7643, "D": 58426757, "s": 7, "u": [2, 2, 1, 7643, 1, 2, 2], "uc": 3, "nlat": 29, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.5}
+{"t": 7716, "D": 59548072, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 7789, "D": 60680045, "s": 7, "u": [2, 2, 1, 7789, 1, 2, 2], "uc": 3, "nlat": 43, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.5}
+{"t": 7862, "D": 61822676, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 7935, "D": 62975965, "s": 7, "u": [2, 2, 1, 7935, 1, 2, 2], "uc": 3, "nlat": 175, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 1.0}
+{"t": 8008, "D": 64139912, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 8081, "D": 65314517, "s": 7, "u": [2, 2, 1, 8081, 1, 2, 2], "uc": 3, "nlat": 59, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.6}
+{"t": 8154, "D": 66499780, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 8227, "D": 67695701, "s": 7, "u": [2, 2, 1, 8227, 1, 2, 2], "uc": 3, "nlat": 63, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.6}
+{"t": 8300, "D": 68902280, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 8373, "D": 70119517, "s": 7, "u": [2, 2, 1, 8373, 1, 2, 2], "uc": 3, "nlat": 46, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.7}
+{"t": 8446, "D": 71347412, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 8519, "D": 72585965, "s": 7, "u": [2, 2, 1, 8519, 1, 2, 2], "uc": 3, "nlat": 42, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.6}
+{"t": 8592, "D": 73835176, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 8665, "D": 75095045, "s": 7, "u": [2, 2, 1, 8665, 1, 2, 2], "uc": 3, "nlat": 37, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 0.6}
+{"t": 8738, "D": 76365572, "skip": true, "sec": 0.0}
+{"P": [2, 1, 2, 2, 1, 2], "t": 8811, "D": 77646757, "s": 7, "u": [2, 2, 1, 8811, 1, 2, 2], "uc": 3, "nlat": 44, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 3, "max_s": 3, "ex": [], "sec": 1.0}

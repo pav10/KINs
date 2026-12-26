@@ -679,3 +679,32 @@ Setting: D ≡ 2, 3 (mod 4) squarefree, O = Z[√D].
   - N₂ unbounded in degree 3, N₂ ≫ log d_K: PROVED conditional on (H). (H) is EMPIRICAL and contains a
     C55-type squarefree input.
   - OPEN: any upper bound in terms of d_K.
+
+## L23 R17 (docs/25_R17.md; proofs docs/25a–25e; headline items independently refereed)
+- **L23.1 PROVED modulo IMPORTED Hooley 1967 (Theorem D, twisted run lattice): sup over totally real cubic K of
+  N₂(K) = ∞.** For every odd m ≥ m₀, some c₁ gives N₂ ≥ m/5 − O(1). No (H), (M), (N) or GRH is needed.
+  - c₁ is ineffective, so there is no bound in d_K. N₂ ≫ log d_K is OPEN; it holds conditional on (M) at c₁ = 1 for
+    infinitely many m.
+  - CERTIFIED (complete enumeration, unconditional): **N₂(K) ≥ 81** for f = n x³ − 2n x² + x + n, n = F₈₃F₈₁; also
+    27–69 at smaller m.
+  - Supersedes the "(H)" condition of L22.5 for unboundedness.
+- **L23.2 PROVED (c(r) IMPORTED). Odd s:** s□ ≤ (r−1)s + (r+1) + 2c(r)(1 + ⌊log q/log L⌋), so S(K,3) ≤ 2s + 24 when q < L,
+  and limsup S(K,r)/s ≤ r − 1 along Reg = o(s log Δ). This closes C63.
+- **L23.3 PROVED. S(K,r) = rs for infinitely many K with s = 2, every r ≥ 3** (N_v = (O^r, I + μvvᵀ)).
+  - S(K,3) = 6 = 2s + 2, from orthogonally indecomposable unimodular lattices: the first above 2s + 1 (s ≤ 2 only).
+  - CERTIFIED: s = 1, the unit edge attains 2r (D = 170, 226, 442; D = 1090 for r = 5).
+  - PROVED: Lemma D.
+  - OPEN: > 2s + 1 for s ≥ 4.
+- **L23.4 PROVED. Odd s, fixed shape P, all admissible t outside ≪ T/log T:**
+  - two-halves Theorem A; one-plane Theorem B; mirror values vanish;
+  - S ≤ max(G2(P), c) + 5, and S ≥ G2(P) on positive density.
+  - EMPIRICAL: Conjecture G, G2 ≤ c + 1 (so fixed shapes would be capped at (s+11)/2).
+- **L23.5 PROVED (referee; coordinator-checked). A split rational plane carries ≤ 2 classes.** So the plane bound
+  (L22.3) holds for all rational planes.
+  - PROVED: Lemma G1, Prop. G2 (avg_G s□ ≤ 4Σd₃/h(−8D); ≪ D^ε via Siegel, IMPORTED), Prop. G4 (second moment).
+  - OPEN: (PN) ⇒ max_G ≪ D^{1/4+o(1)}.
+  - EMPIRICAL: Poisson extreme-value fit. HEURISTIC: max_G = O(log D (log log D)^{O(1)}).
+- **L23.6 (Thomas).**
+  - CERTIFIED: (S1) for every a with pair data up to 48; N₂(K_a) ≤ 10 for good a ≤ 48 (via Lemma B).
+  - Lemmas W, Z0: PROVED, not refereed.
+  - (S1), (S2) in general: OPEN. Size inequalities alone cannot give an a₀ (HEURISTIC).

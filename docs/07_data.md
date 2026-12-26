@@ -262,3 +262,36 @@ Both runs need cypari2 and the sails package (read-only; SAILS_PATH, default ../
   - `cubic/aud.py n [Kmax]`: exact interval enumeration;
   - `cubic/mn.py n…`: unconditional (M) and (N);
   - `cubic/big.py`: n = 10⁹ + 6 (`big_1e9.txt`).
+
+## U. R17 (docs/25_R17.md), scripts in scripts/r17/
+- **cubic/**:
+  - `records.py m`: certifier, proved run m − 4;
+  - `cert.py`: certify(n, c1, u, v, K, maximal);
+  - `loc23.py`: 2- and 3-maximality;
+  - `brute.py`: float cross-check;
+  - `content.py`: sympy factorisations.
+- **ternary/**:
+  - `fam_gen.py a c v1 v2 v3`, `fam_r.py a c v…`: N_v certificates, s = 2;
+  - `cert_s2.py 38 1 0 1 3 1 4`: D = 38;
+  - `symcheck.py`, `odd1.py`;
+  - searches `s2search.py`, `esearch.py` (logs `s2_*`, `s4_*`).
+- **odd/**:
+  - `gen.py "[P]"`: G2(P);
+  - `exh.py`, `hill.py`, `scan*.py`, `per.py`: Conjecture G evidence;
+  - `valid.py`: edge-model consistency.
+- **planes/**:
+  - `tinj.py N`: Lemma G1;
+  - `poisson.py`: extreme-value fit on data/r3_scan_1e6.jsonl.gz;
+  - `tsplit.py`, `tglue*.py`.
+- **thomas/**:
+  - `tri2.py A`: (2,2,2) triangle search, PXDIR = data directory;
+  - `px/pairsx_A.json`, `px/restlat_A.json`: new exact pair data, a = 37–41, 44, 46–48;
+  - `verify_sym.py`, `test_zeta.py`: Lemmas W and Z0;
+  - `hist*.py`: 2-path counts.
+- **referee/**:
+  - `cubic/aud17.py m`: complete enumeration, N₂ ≥ m − 2;
+  - `cubic/sym.py`: disc_{c1} C, resultant;
+  - `ternary/famcheck.py`, `ternary/d38.py`;
+  - `odd/g2ind.py`, `odd/thmA2.py`;
+  - `planes/split.py`, `planes/split2.py`, `planes/splitframe.py`: split planes ≤ 2;
+  - `planes/g2check.py`: G2 on all p < 10⁶.

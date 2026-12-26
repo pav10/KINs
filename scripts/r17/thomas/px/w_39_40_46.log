@@ -1,0 +1,3 @@
+a 39 {'deltas': 160, 'candidates': 107320878, 'border': 2, 'dominoes': 3934286, 'zeroDelta': 2, 'pairs': 1218, 'distinctDelta': 1975122, 'valuepairs': 194, 'sqrtpairs': 194, 'configs': 0} time 1154.7
+a 40 {'deltas': 164, 'candidates': 121292956, 'border': 4, 'dominoes': 4398484, 'zeroDelta': 4, 'pairs': 1446, 'distinctDelta': 2207840, 'valuepairs': 335, 'sqrtpairs': 335, 'configs': 0} time 1391.1
+a 46 {'deltas': 188, 'candidates': 238782316, 'border': 2, 'dominoes': 8164717, 'zeroDelta': 2, 'pairs': 1774, 'distinctDelta': 4095318, 'valuepairs': 289, 'sqrtpairs': 289, 'configs': 0} time 1709.4

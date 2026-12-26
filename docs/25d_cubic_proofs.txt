@@ -1,0 +1,170 @@
+R17 / CU — Cubic N_2: removing (N); unconditional unboundedness.       (plain text; scratch, not in repo)
+Notation of docs/24e_cubic_proofs.txt (R16) throughout; a = t = 1 unless said otherwise; lam = (1+sqrt5)/2,
+F_j Fibonacci (all j in Z), p_k = F_{2k-1} + F_{2k} psi, X = [[0,1],[1,1]], V = |(psi1-psi2)(psi2-psi3)(psi3-psi1)|.
+
+0. The family.  For an odd m >= 5 and an integer c1 >= 1 put
+     v = F_m, u = F_{m-1}, n1 = c1 v - u, n = v n1,   c0 = 1 - c1,
+     F(x,y) = n (x^2 - x y - y^2)(x - y) + (c1 x + c0 y) y^2,    f(x) = F(x,1) = n x^3 - 2n x^2 + c1 x + (n + c0),
+   psi1 < psi2 < psi3 the roots, K = Q(psi), R = R_F (ring of the binary cubic form), g = -1/(psi - 1).
+   (General a: v = U_m(a), u = U_{m-1}(a), t = a, c0 = 1 - a c1; everything below goes through verbatim; we
+   write a = 1 to fix constants.)  L(x) = c1 x + c0 has L(1) = e = 1, L(lam) > 0 > L(lam')  (c1 >= 1), so R16's
+   Lemmas 1-4 apply (psi1 in (lam', lam'+eta), psi2 in (1, 1 + 2/n), psi3 in (lam - eta, lam)).
+
+Facts used (PROVED in R16 or elementary, re-derived here):
+ (F1) g is a root of the monic h(y) = y^3 + (n - c1) y^2 + n y - n  (= y^2 (y - c1) + n (y^2 + y - 1)), R = Z[g],
+      disc h = disc F =: D = n * C(n, c1), C = (n - c1)^2 (5n - 4c1) - 22 n^2 + 18 c1 n - 27 n   (sympy identity).
+      N(g) = n.  N(psi - 1) = -1/n.  N(x + y psi) = -F(-x, y)/n.
+ (F2) Cassini (m odd): u^2 + u v - v^2 = -1, hence F(-u, v) = v:  at (x,y) = (-u,v):
+      x^2 - xy - y^2 = u^2 + uv - v^2 = -1, x - y = -(u+v), L-part = (-c1 u + c0 v) v^2, and
+      n(-1)(-(u+v)) + (-c1 u + (1-c1) v) v^2 = v [ n1 (u + v) - c1 u v - c1 v^2 + v^2 ] ... = v  (expand n1 = c1 v - u
+      and use u^2 + uv - v^2 = -1).                                                                 PROVED
+ (F3) zeta := u + v psi has N(zeta) = -F(-u,v)/n = -v/n = -1/n1; sigma_2, sigma_3(zeta) > 0 (psi2, psi3 > 0), hence
+      sigma_1(zeta) < 0.  psi - 1 has signs (-, +, +).  So gamma := 1/(zeta (psi - 1)) >> 0.         PROVED
+ (F4) rho := U_m - U_{m+1} g = v - (u+v) g satisfies zeta = -rho/g (substitute psi = 1 - 1/g), so
+      gamma = g^2/rho.  rho R = (g, v) R  [R/gR = Z/n, rho = v mod g, and N(rho) = N(zeta) N(g)... |N rho| = v];
+      in particular g = rho sigma with sigma in R, |N sigma| = n1, and gamma = g sigma in R, gamma psi = sigma (g - 1) in R.
+      (These are the identities "rho >> 0, rho R = a_{n2}" of the R17 notes; CERTIFIED for every certificate below by
+      the integrality of G(X) = F(1 - uX, vX)/v, a monic integral cubic = char. poly of 1/zeta.)
+
+1. The twisted run lattice.
+ Theorem A (PROVED).  Let G := gamma (I_2 + psi X) = gamma [[1, psi],[psi, 1 + psi]].  Then
+  (i) G in M_2(O_K) (by F4: gamma, gamma psi in R);  (ii) G is totally positive definite (gamma >> 0 by F3; I + psi_j X
+  has eigenvalues 1 + psi_j lam, 1 + psi_j lam' > 0 since psi_j in (lam', lam));  (iii) Q(X^k e_1) = gamma p_k
+  (identity (I1) of R16);  (iv) gamma p_k is indecomposable in O_K iff p_k is indecomposable in the lattice
+  J_K := gamma^{-1} O_K = zeta (psi - 1) O_K  (multiplication by gamma >> 0 is an additive, positivity-preserving
+  bijection J_K -> O_K).
+ No hypothesis (N) is used: the narrow class of (psi - 1) O_K is irrelevant; gamma is explicit.
+
+ Lemma S (saturation; PROVED).  Write J_K ∩ (Q + Q psi) and let p be a prime.  Assume
+   (a) if p | n1: Z[g] is p-maximal;   (b) if p ∤ n1 and p ∤ v: Z[g] is p-maximal;   (c) if p | v: p ∤ c1.
+ Then J_K ∩ (Q + Q psi) is p-saturated, i.e. (x + y psi)/p in J_K with x, y in Z forces p | x, y.
+ Proof.  x + y psi = ((x+y) g - y)/g; put X' = x + y, Y = y.  As gamma^{-1} = rho/g^2 and g = rho sigma,
+ (x + y psi)/p in J_K  <=>  g (X' g - Y) in p rho O_K  <=>  sigma (X' g - Y) in p O_K.
+ Case p ∤ n1: sigma is prime to p (|N sigma| = n1), so X' g - Y in p O_K.  If p ∤ X' then (g - r)/p in O_K
+ for r = Y/X' mod p, so h(py + r)/p^3 in Z[y], whence h = (y - r)^3 mod p.  Under (b) this contradicts
+ p-maximality of Z[g] ((g - r)/p is not in Z[g]).  Under (c): h = y^2 (y - c1) mod p (p | n), and
+ y^2 (y - c1) = (y - r)^3 mod p forces r = 0 and c1 = 0 mod p, excluded.  So p | X', then p | Y.
+ Case p | n1: by (a) and Dedekind (h - y^2(y-c1) = n (y^2 + y - 1), value -n at 0), v_p(n) = 1.  If p ∤ c1,
+ pO_K = P^2 Q with P = (p, g), Q = (p, g - c1), v_P(g) = 1, v_Q(g) = 0; rho is prime to p (gcd(n1, v) = gcd(u,v) = 1),
+ so v_P(sigma) = 1, v_Q(sigma) = 0, and the condition reads v_P(X'g - Y) >= 1, v_Q(X'g - Y) >= 1, i.e. p | Y and
+ p | X' c1, so p | X', Y.  If p | c1, h is Eisenstein at p, pO_K = P^3, v_P(g) = v_P(sigma) = 1, the condition is
+ v_P(X'g - Y) >= 2, which forces p | Y (else valuation 0) and then p | X' (v_P(X'g) = 1 + 3 v_p(X')).  QED
+ Remark.  Without (a) saturation really fails: p^2 | n1 gives the observed failures (m, c1) = (7,2), (11,3), (27,1)
+ (n1 = 18, 212, 75025 = 5^2 * 3001); p^2 | v only costs index (m = 25, c1 = 1,2,3: index 5, run 19 instead of 21).
+
+ Lemma V (layer spacing; PROVED).  If J_K ∩ (Q+Q psi) = Z + Z psi, write J_K = Z + Z psi + Z w, w = x0 + y0 psi + H psi^2.
+ Then disc(J_K) = N(gamma^{-1})^2 d_K = d_K/(n n1)^2 and disc(1, psi, w) = H^2 disc(1, psi, psi^2) = H^2 D/n^4, so
+ H = v sqrt(d_K/D) = v / i,   i := [O_K : Z[g]].   R16's Lemma 3 holds for J_K with layer spacing |phi(w)| = H V.
+
+ Theorem B (indecomposable run, PROVED).  Under the hypotheses of Lemma S for all p, every k with
+   (R1) (psi3 - psi1) Tr(p_k) < (v/i) V        and        (R2) lam^{4|k|} < 1/(8 eta), eta := max(psi1 - lam', lam - psi3),
+ gives an indecomposable gamma p_k of O_K.  Proof: Lemma V + R16 Lemma 3 put every b in J_K with 0 << b << p_k in
+ Z + Z psi (saturation), R16 Lemma 4 (only uses (R2) and psi3 - psi1 > 2) excludes b != 0, p_k.  QED
+ Uniform constants (a = 1, any c1 >= 1, m >= m0): psi3 - psi1 < sqrt5, V -> sqrt5, Tr p_k <= 6 lam^{2|k|};
+ eta <= 3.5/v^2 (eta ~ (c1(lam-1)+1)/(n f0'(lam)), f0' (lam) = sqrt5/lam, n >= c1 v^2/3).  So (R1) holds for
+ lam^{2|k|} <= v/(7 i) and (R2) for lam^{2|k|} <= v/6: run length >= log_lam(v/i) - O(1).
+ With (M) (i = 1): run >= log_lam v - O(1) = m - O(1); observed exactly m - 4 for all certificates.
+
+ Proposition C (square classes).  N(gamma p_k) = +- n1 (n A_k + B_k), A_k = F_{2k+1}, B_k = F_{2k}^2 (c1 F_{2k+1} - F_{2k}),
+ and n A_k + B_k = alpha_k c1 - beta_k with alpha_k = F_{2k+1}(v^2 + F_{2k}^2), beta_k = F_{2k+1} u v + F_{2k}^3.
+ (i) PROVED: for fixed m and k != l, if alpha_k beta_l != alpha_l beta_k, at most O_{m,k,l}(sqrt X) values c1 <= X
+     put gamma p_k, gamma p_l in one class of K^x/K^x2 (R16 Prop 7(ii) argument).
+ (ii) PROVED (non-proportionality for 0 <= l < k <= K with F_{2K+1}^5 < v^2/10):
+     P(k,l) := alpha_k beta_l - alpha_l beta_k (up to sign)
+            = v^2 E + u v F_{2k+1} F_{2l+1}(F_{2l}^2 - F_{2k}^2) + F_{2k}^2 F_{2l}^2 (F_{2k} F_{2l+1} - F_{2l} F_{2k+1}),
+     E = F_{2k}^3 F_{2l+1} - F_{2l}^3 F_{2k+1}.  With u = v/lam + delta, delta = lam'^m (|delta| <= 1/v) and
+     F_{2j} - F_{2j+1}/lam = -lam^{-2j-1} (Binet), the v^2-coefficient becomes
+       W = F_{2l}^2 F_{2k+1} lam^{-2l-1} - F_{2k}^2 F_{2l+1} lam^{-2k-1},   5 sqrt5 W = Phi(x,y),  x = lam^{2k}, y = lam^{2l},
+       Phi = (y/x - x/y)(2 + lam^-2) + x/y^3 - y/x^3 + lam^-2 (x^2 - y^2)/(x^3 y^3).
+     For x >= lam^2 y >= lam^2 (k > l >= 0), with q = x/y: Phi <= -(2+lam^-2) q + (2+lam^-2)/q + q + lam^-2 <= -1.382 q + 1.3 < 0,
+     |Phi| >= 0.88 q >= 2.3, so |W| >= 0.2.  The other terms are <= F_{2K+1}^4 + F_{2K+1}^5.  Hence |P| >= 0.2 v^2 - 2 F_{2K+1}^5 > 0.
+     (Proportional pairs do occur at the edge: m = 29, (k,l) = (0,14), where F_{2l} = u, F_{2l+1} = v; outside (ii)'s range.)
+     (Numerically |Phi| >= lam^{2|k-l|} for all k != l in [-40,40], both signs; only k >= 0 is used in proofs.)
+ (iii) CERTIFIED for each certificate: exact class test (norm squares, then nfroots of T^2 - p_k p_l).
+
+2. Certificates (no class group, no units, no GRH).  Script: cert.py (exact: rational root isolation with
+ Fraction sign checks; F(-u,v) = v and integrality of 1/zeta; (M) by nfdisc with proven primes; HNF of J;
+ saturation; (R1) via 5 Tr^2 < disc(J) [(psi3 - psi1)^2 < 5 since psi1 > lam', psi3 < lam]; (R2) exactly with
+ eta bounded from the root intervals and a rational lam upper bound; tp of p_k by interval signs; classes).
+ records.py m ... : family c1 = 1 (c0 = 0, F = n(x^2-x-1)(x-1)y^0... i.e. f = n x^3 - 2n x^2 + x + n, n = F_m F_{m-2}).
+   m   n                          run         classes   log d_K   (all with (M); records.txt)
+   29  101003831722               [-12,12]    25        103.0
+   35  32522920134770             [-15,15]    31        126.1
+   41  10472279279564026          [-18,18]    37        149.2
+   47  3372041405099481410        [-21,21]    43        172.3
+   61  2396331108404986135046401  [-28,28]    57        226.2
+   71  3.62e28                    [-33,33]    67        264.7
+   83  3.76e33                    [-39,39]    79        310.8
+ => N_2(K) >= 79 for K = Q(x), f = n x^3 - 2n x^2 + x + n, n = F_83 F_81  (CERTIFIED; records.txt).  Cross-check: brute.py (independent enumeration of all b in J with
+ 0 << b << p_k, all layers) for n = 442, 3026, 75026: zero intermediate elements on the certified ranges (true runs are
+ 2-3 longer than the proved ones).  maximal=True mode of cert.py replaces R_F by O_K (nfbasis) and needs no (M).
+
+3. Unconditional unboundedness.
+ Lemma L23 (CERTIFIED, loc23.py).  For every odd m, c1 = 1 mod 36 makes Z[g] maximal at 2 and 3 (Dedekind's criterion
+ depends only on h mod 4, mod 9, i.e. on (u, v, c1) mod 36; (F_{m-1}, F_m) mod 36 has period 24; all 12 odd classes checked).
+ Lemma Cmod (PROVED).  For every odd prime p, n1 * C(n(c1), c1) is a non-zero polynomial in c1 mod p:
+   p | v: C = -4 c1^3 mod p;  p ∤ uv: at c1 = u/v (n = 0 mod p) C = -4 c1^3 != 0;  p | u, p != 3: linear coefficient -27 v^2;
+   p = 3 | u: C = -c1^2 mod 3.  Also Res_{c1}(n1, C) = +- v^3 C(0, u/v) = -+ 4 u^3 != 0, and disc_{c1}(C) is a polynomial in (u,v)
+   not vanishing identically on the conic v^2 - u v - u^2 = 1 (non-zero at m = 7), so it vanishes for only finitely many m.
+ Theorem D (unconditional modulo IMPORTED Hooley).  For every odd m >= m0 outside a finite set there is c1 >= 1 such
+ that the totally real cubic field K = Q(psi) has  N_2(K) >= K_m + 1,  K_m = floor( log(v^{2/5}/C0) / (2 log lam) ),
+ i.e. N_2(K) >= m/5 - O(1).  Hence  sup_{K totally real cubic} N_2(K) = infinity.
+ Proof.  Choose c1 in the progression c1 = 1 mod 36 v with n1 C(n(c1), c1) squarefree at every prime p >= 5, p ∤ v.
+ Such c1 have positive density (Hooley 1967, power-free values of polynomials whose irreducible factors have
+ degree <= 3 and no repeated factor; local densities positive by Lemma Cmod since deg <= 4 < p; p | v: n1 = -u,
+ C = -4 mod p are units).  Fix such c1 outside the O(sqrt X) exceptions of Prop C(i)-(ii) for the pairs 0 <= l < k <= K_m.
+ Index: i^2 = D/d_K, and v_p(D) = v_p(v) for p | v (p ∤ n1 C), v_p(D) <= 1 for p >= 5, p ∤ v; 2, 3 are not index
+ primes (L23).  So i <= prod_{p | v} p^{floor(v_p(v)/2)} <= sqrt v.  Lemma S applies at every p: p | n1 (p >= 5: v_p = 1
+ so Z[g] p-maximal; p = 2,3: L23); p ∤ v n1 (p >= 5: p ∤ i; 2,3: L23); p | v (c1 = 1 mod v).  Irreducibility of f:
+ a rational root x/y needs y^2 | n (gcd(x,y) = 1 in F(x,y) = 0), so y^2 | v (n1 squarefree away from 2,3, and L23),
+ y <= sqrt v; psi2 in (1, 1 + 2/n) is not x/y with y | n (y = n, x = n+1 would need n+1 | n + c0); psi1, psi3 lie within
+ 3.5/v^2 of lam', lam while |lam - x/y| >= 1/(3 y^2) >= 1/(3v).  Theorem B gives indecomposable gamma p_k for
+ lam^{2k} <= sqrt(v)/7 (R1 with i <= sqrt v) and Prop C gives K_m + 1 distinct classes for 0 <= k <= K_m.  QED
+ What is not obtained: a bound of c1 in terms of v (Hooley gives no effective small c1 for coefficients of size v^O(1)),
+ so Theorem D gives no lower bound in terms of log d_K.  N_2 >> log d_K infinitely often needs either (M) for
+ infinitely many members of a thin family (e.g. c1 = 1: N_2 >= m - O(1) = (1/(8 log lam) - o(1)) log d_K, 0.2598 log d_K),
+ i.e. squarefree values of n1 C with c1 <= v^{O(1)}: OPEN (EMPIRICAL: (M) holds for c1 = 1 at m = 29, 35, 41, 47, 61, 71, 83).
+
+4. Why the old route needed (N), and diagnosis of (M).
+ (PROVED) Any gamma >> 0 with gamma I ⊆ O_K is gamma = nu/(psi - t) with nu in O_K of sign sgn(psi - t); the run
+ length is governed by n/|N nu|.  (N) is the case nu a unit; here nu = 1/zeta, |N nu| = n1 = n/v, layer spacing v.
+ (PROVED) Families with n and nu polynomial in a parameter have |N nu| >= c n (the twisted family is exponentially
+ sparse in n for fixed c1, but linear in c1 for fixed m — this is what lets the sieve in c1 work).
+ R16 says (M) is "a squarefree sieve of a quartic in n, not provable": disc F = n * C(n) with C cubic, so (M) is a
+ linear x cubic squarefree condition, accessible to Hooley along any polynomial parametrisation of degree 1 in the
+ free variable (suggested correction).  For the R16 family (1,1,2,-1) (N) remains the obstruction; Theorem D bypasses it.
+
+5. Upper bound in terms of d_K: OPEN.  Nothing new; the per-face bound times #faces mod units is the only bound.
+
+-------------------------------------------------------------------------------------------------
+Referee corrections (independent referee, R17; scripts/r17/referee/cubic; these take precedence)
+-------------------------------------------------------------------------------------------------
+- Thm A (transfer), Lemma S, Lemma V, Thm B, Prop C: CORRECT. At p | v saturation needs only p ∤ c1. The run
+  length depends only on v/i, and the O(1) is uniform in c1 (eta_3 <= 3.07/v^2, maximal at c1 = 1). The root
+  bounds should be written as an explicit Lemma 1' with error terms.
+- R_F = Z[g]: F(X - Y, X) is monic, and GL_2-invariance (Delone-Faddeev, IMPORTED, standard) gives the equality.
+- Thm D: CORRECT WITH FIX. The squarefree input, written out:
+  Polynomial: f(c1) = n1(c1) C(c1), with n1 linear and C of degree 3 in c1 (leading coefficient
+  (v-1)^2(v+1)^2(5v^2-4)). C is irreducible for all odd m in [5, 139], but irreducibility is not needed.
+  disc_{c1} C = 16 v^2 (uv - 36v^2 + 27)^3 (u^2v^2 - u^2 + uv^3 - v^4), which is nonzero for all m >= 5 (on the conic
+  the last factor is -(u^2+v^2), and uv - 36v^2 + 27 = 0 would force v | 27). Res_{c1}(n1, C) = 4u^3 ≠ 0. So f is
+  squarefree with irreducible factors of degree <= 3.
+  Needed (Hooley 1967, Mathematika 14, for irreducible cubics; IMPORTED, not re-verified): for squarefree f ∈ Z[x]
+  with irreducible factors of degree <= 3, a progression a mod q and a finite set S ⊇ {p | q},
+  #{x <= X : x ≡ a mod q, p^2 ∤ f(x) for all p ∉ S} ~ c X, with c > 0 iff rho_f(p^2) < p^2 for all p ∉ S.
+  Reduction for products: if p ∤ Res(f1, f2), then p^2 | f1 f2 implies p^2 | f1 or p^2 | f2. The finitely many p
+  dividing the resultant go into S (local densities). The linear factor is elementary, and the cubic factor is
+  Hooley's theorem. Erdős 1953 alone is not enough: Prop C(i) removes O(sqrt X) values of c1, so a count
+  >> X^{1/2+eps} is needed.
+  Apply with c1 = 1 + 36 v t and S = primes of 6v. Local densities: p >= 5, deg f = 4, f ≢ 0 mod p, so
+  rho(p^2) <= 4p < p^2. At p | v, n1 ≡ -u and C ≡ -4 are units, so v_p(D) = v_p(v) and i <= sqrt v. At p = 2, 3,
+  c1 ≡ 1 mod 36 gives 2- and 3-maximality (Lemma L23, re-checked by Dedekind).
+  "Outside a finite set of m" should read "for every odd m >= m0": no m is exceptional.
+- Certificates (referee aud17.py, a complete enumeration of all b ∈ J with 0 << b << p_k, independent code):
+  the true runs give m - 2 values in distinct classes, namely 27, 33, 39, 45, 59, 69, 81 at m = 29, 35, 41, 47, 61,
+  71, 83. The author's R1/R2 sufficient conditions prove m - 4 (25 ... 79).
+  D is not squarefree (4 | D; 25 | D at m = 29, 83). (M) holds by Dedekind anyway, so "(M) <=> D squarefree" is
+  false.
+- R16 "(M) not provable": a misdiagnosis. For the R16 family disc F_n = n(5n^3 - 50n^2 + 61n - 32), and nC ≡ 0 mod 4
+  always. So one uses Dedekind at 2 (2-maximal iff n ≡ 2, 3 mod 4) and Hooley at odd p. (H) still needs (N), which
+  remains unprovable.

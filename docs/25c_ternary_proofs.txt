@@ -1,0 +1,231 @@
+R17/T3 — rank 3: odd periods, the per-edge bound attained at s <= 2, and structure for s >= 4
+==========================================================================================
+Notation as in docs/23d_rank_proofs.txt and docs/24a_ternary_proofs.txt (K = Q(sqrt D), O, edges E with
+(alpha_E, mu_E), Q_E = |N(mu_E)|, delta_E, T_E, k_E, c_E, Phi_V, c(r); q = K(u_1..u_{s-1}); B1 = docs/23d Thm B1;
+"Cor 16.2" = docs/16_R8.md).  M, N classical totally positive definite.  Throughout "limsup S/s" means, as in the
+repo, the limsup as s(K) -> infinity (bounded-s families do not affect it; e.g. D = 82 has S(K,2)/s = 4).
+
+STATUS SUMMARY
+  Thm A   (PROVED, modulo the IMPORTED c(r) of 24a Cor 2.2(b)): Thm 4.1 / Cor 4.2 of docs/24a for s ODD, with
+          half-windows; s_sq(M) <= (r-1)s + (r+1) + 2c(r)(1 + floor(log q / log L)); S(K,3) <= 2s + 24 if q < L.
+          Closes GAP C63 (first item).
+  Thm B   (PROVED; Cor 16.2(c) and Dress-Scharlau sail structure IMPORTED from the repo): for every r >= 3 there
+          are infinitely many K with s = 2 and S(K,r) = r s.  r = 3: S(K,3) = 6 = 3s = 2s + 2 = S(K,2) + 2,
+          attained by FREE UNIMODULAR orthogonally indecomposable lattices N_v = (O^3, I + mu v v^T).
+          First lattices beating the decomposable bound 2s + 1 (24a Cor 1.3); first odd r with S(K,r) = r s.
+  Prop C  (CERTIFIED; infinitude HEURISTIC): s = 1: the unit edge carries 2r values (r = 3: D = 170, 226, 442;
+          r = 5: D = 1090), so S(K,3) = 6 = r(s+1) there.  Answers 23d A3 ("2r = 6 at r = 3 OPEN").
+  Lemma D (PROVED): structure forced by s_sq(N) >= 2s + 2, s even (every plane section non-unimodular with
+          <= 3s/2 classes; frame determinants in one square class; two-plane Fischer inequality).
+  EMPIRICAL: two-plane gluings of R15 frame lattices fail at D = 500161637029 (s = 4); s = 4 searches (§4).
+  HEURISTIC: §5 (large regulator).
+
+-------------------------------------------------------------------------------------------------
+1. Odd s: the block bound with half-windows
+-------------------------------------------------------------------------------------------------
+Sail for s odd (IMPORTED: Blomer-Kala / Dress-Scharlau as in the repo; Cor 16.2(b): the norm -1 units form one
+orbit mod (O^x)^2; CERTIFIED for D = 41, 58, 73, 89, 97, 106, 113, 1061, 2141 by odd1.py).  N(eps) = -1,
+(O^x)^2 = O^{x,+} = <eta>, eta = eps^2.  One eta-period of the sail reads the partial quotients
+u_1, ..., u_s, u_1, ..., u_s (2s entries); edges sit at the odd positions j = 1, 3, ..., 2s - 1 (length u_{j mod s}),
+angles at the even ones.  The edge at position s (length u_s) is the UNIT edge (Q = 1); every other edge has Q >= 2.
+Positions s+1, ..., 2s-1 carry u_1, ..., u_{s-1}; position 2s is the angle u_s.
+Half-windows:  H+ = the edges at positions s+2, s+4, ..., 2s-1 (lengths u_2, u_4, ..., u_{s-1}),
+               H- = the edges at positions 2s+1, ..., 3s-2 (lengths u_1, u_3, ..., u_{s-2}).
+H+ and H- are separated by the angle u_s on one side and by the unit edge on the other; H+ ∪ H- ∪ {unit edge}
+represents each of the s edges mod (O^x)^2 exactly once.  Put u_max := max(u_1, ..., u_{s-1}) (all non-unit edge
+lengths), L := sqrt(Delta)/(u_max + 2) (referee's constant).
+
+Theorem A.  Let s be odd, r odd, L > 1.  For every classical totally positive M of rank r
+     s_sq(M) <= (r-1)(s-1) + 2r + 2c(r)(1 + floor(log q / log L)) = (r-1)s + (r+1) + 2c(r)(1 + floor(log q/log L)).
+r = 3: s_sq(M) <= 2s + 4 + 20(1 + floor(log q / log L)).
+Proof.  (i) Counting.  A non-unit edge carries <= k_E <= r values (Cor 16.2(a)), and if it carries fewer than r it
+carries <= r - 1.  The unit edge carries <= 2r (Cor 16.2(a)).  So s_sq(M) <= (r-1)(s-1) + 2r + #R, R := the set of
+non-unit edges (mod (O^x)^2) carrying r values, and it suffices to show #(R ∩ H) <= c(r)(1 + floor(log q/log L))
+for H = H+ and H = H-.
+(ii) Lemma 3.1, Lemma 3.2, Cor 3.3 of docs/24a hold for every NON-UNIT edge, whatever the parity of s: 3.1 uses only
+B1 (whose first part uses Thm 15.1, Thm 16.1, Cor 16.2: no parity), 3.2(a) is a statement about one edge, 3.2(b)
+is the sail recursion.  Cor 2.2 (r odd) needs no parity (it counts all edges of the sail).
+(iii) Greedy inside H (verbatim 24a Thm 4.1).  Order R ∩ H = {E_1 < E_2 < ...} along the sail.  i_1 = 1;
+i_{k+1} := the first j > i_k with c_{E_{i_k}}(far vertex of E_j) >= Q_{E_{i_k}}.  By Cor 3.3 the r-frames of all
+E_j, i_k <= j < i_{k+1}, lie in the Q-structure Q U_{E_{i_k}}; an edge with r values has a shape with pairwise
+distinct diagonal, hence non-scalar, so by Cor 2.2 (r odd: Phi_V is never ±q^{r/2}) there are <= c(r) of them.
+Let B_k be the string of partial quotients from the angle following E_{i_k} up to and including the length of
+E_{i_{k+1}}.  By Lemma 3.2(b) K(B_k) = c_{E_{i_k}}(far vertex of E_{i_{k+1}}) >= Q_{E_{i_k}}, and by 3.2(a)
+Q_{E_{i_k}} > sqrt(Delta)/(u_{E_{i_k}} + 2) >= L (E_{i_k} is a non-unit edge, so u_{E_{i_k}} <= u_max).
+B_k ends with the length of E_{i_{k+1}} and B_{k+1} starts with the angle after it: the B_k are pairwise disjoint
+contiguous substrings, in order, of the string strictly inside H: positions s+3..2s-1 (= u_3..u_{s-1}) for H+,
+positions 2s+2..3s-2 (= u_2..u_{s-2}) for H-.  Both are substrings of (u_1, ..., u_{s-1}); continuants are
+super-multiplicative (K(A)K(B) <= K(A,B)) and monotone under taking substrings, so prod_k K(B_k) <= q, and
+(N_H - 1) log L <= log q for the number N_H of anchors.  So #(R ∩ H) <= c(r) N_H <= c(r)(1 + floor(log q/log L)). ∎
+Remarks.  (a) The only parity-dependent input of 24a §4 was the window decomposition "edges = W ∪ eps W"; for s odd
+eps is not totally positive and the window between two u_s-angles contains the unit edge, where Lemma 3.1 fails
+(Q = 1: B1 does not apply and k_E can be 2r).  Cutting at the unit edge fixes this.
+(b) Nothing new is needed at the angle u_s: blocks never cross it (they stay inside one half-window).
+Corollary A' (r = 3, s odd).
+ (a) If q < L then S(K,3) <= 2s + 24, and inside each half-window all 3-value edges have frames that are bases of
+     ONE Z-lattice U_H (Cor 3.3 both ways: every sub-block has continuant <= q < L < Q_E).
+ (b) Fixed-shape odd families (u_1..u_{s-1} fixed, u_s -> infinity): q, u_max fixed, Delta -> infinity, so all but
+     finitely many members satisfy (a).
+ (c) For s odd, log eps = log q + (1/2) log Delta + O(1) (eps = p_{s-1} + q_{s-1} omega, q_{s-1} = q).  With the
+     referee's treatment of long edges (24a referee note: edges with u_E >= Delta^c number <= log q/(c log Delta)
+     and are counted separately), s_sq(M) >= (2 + theta)s forces Reg(K) >= (theta/40) s log Delta (1 - o(1)).
+     Along any sequence of odd-s fields with Reg = o(s log Delta): limsup S(K,3)/s <= 2; for odd r:
+     limsup S(K,r)/s <= r - 1.
+ (d) Even r, s odd (Cor 4.3 analogue, same proof): if q < L then in each half-window either <= c(r) edges carry r
+     values or all r-value frames lie in one Pell-type Q-structure.
+Thresholds for s odd (unchanged, C63): decomposable ternaries give <= S(K,2) + 1 <= 2s + 3.
+
+-------------------------------------------------------------------------------------------------
+2. s = 2: unimodular rank-one twists of I_r
+-------------------------------------------------------------------------------------------------
+Setting.  a >= 1, c >= 1 with c | 2a, c <= 2a; u := 2a/c; D := a^2 + c squarefree with D ≡ 2, 3 (mod 4), so
+O = Z[sqrt D].  mu := a + sqrt D, mu' = a - sqrt D:  mu + mu' = 2a, mu mu' = -c.  eta := 1 + u mu.
+Lemma 2.1 (sail).  (a) sqrt D = [a; u, 2a] (period s = 2 if c >= 2; s = 1 if c = 1).  (b) N(eta) = 1 and eta is
+the totally positive generator of O^{x,+} (eta = eps if c >= 2, eta = eps^2 if c = 1).  (c) The sail edge from 1
+is E_0 = {x_t := 1 + t mu : 0 <= t <= u}, Q_{E_0} = c, and 1 + t mu' = eta^{-1} x_{u-t}.
+Proof.  (a) a < sqrt D < a + 1, so floor((sqrt D + a)/c) = 2a/c (as (2a+1)/c < 2a/c + 1), remainder (sqrt D - a)/c,
+whose reciprocal sqrt D + a has floor 2a and remainder sqrt D - a.  (b) N(eta) = 1 + 2au - c u^2 = 1 (cu = 2a);
+eta = (au + 1) + u sqrt D is the convergent p/q = a + 1/u.  (c) Edge: the Dress-Scharlau semiconvergents
+(IMPORTED; repo convention), confirmed for every certified D by fam_gen.py / fam_r.py (assert against
+edgemodel.field: (alpha, mu, u, Q) = (1, a + sqrt D, u, c)).  Last identity:
+eta(1 + t mu') = 1 + t mu' + u mu - u t c = 1 + t(2a - uc) + (u - t) mu = x_{u-t}. ∎
+Consequences: for c >= 2 (s = 2) the edges mod (O^x)^2 = <eps^2> are E_0 and eps^{-1}E_0 ≡ eps E_0, and
+xbar_t := 1 + t mu' lies on eps^{-1}E_0; for c = 1 (s = 1, the unit edge, Q = 1) xbar_t ~ x_{u-t} (eta = eps^2 is
+a square), all on the single edge class E_0.
+
+Lemma 2.2 (the lattice).  Let r >= 1, v ∈ Z^r with v.v = u, and N_v := O^r with Gram G = I + mu v v^T.  Then
+ (a) N_v is free, classical, totally positive definite and unimodular: det G = 1 + u mu = eta.
+ (b) Q(e_i) = x_{v_i^2} and Q(e_i + v_i mu' v) = xbar_{v_i^2} (i = 1..r).
+Proof.  (a) G has entries in O; det(I + mu v v^T) = 1 + mu v.v (rank-one update).  G is totally positive definite:
+in each embedding mu_j v v^T has its only nonzero eigenvalue mu_j u, and 1 + mu_j u = eta_j > 0.
+(b) G v = eta v, so Q(v) = u eta and B(e_i, v) = eta v_i.  For beta ∈ K:
+Q(e_i + beta v) = 1 + mu v_i^2 + 2 beta eta v_i + beta^2 eta u.  With beta = v_i mu':
+mu' eta = mu' - uc, mu'^2 = 2a mu' + c, hence mu + 2 mu' eta + u mu'^2 eta
+  = mu + 2mu' - 2uc + u(2a mu' + c) - u^2 c mu' = mu + 2mu' - uc + u mu'(2a - uc) = mu + 2mu' - 2a = mu'.  ∎
+(No search: the vectors are explicit; CERTIFIED by exact assertion in fam_gen.py / fam_r.py.)
+
+Lemma 2.3 (classes).  Let T = {v_i^2} have r distinct positive elements, N_t := N(x_t) = 1 + c t(u - t).
+If (i) N_t ∉ Q^{x2} ∪ D Q^{x2} for every t ∈ T and (ii) N_t N_{t'} ∉ Q^{x2} for t ≠ t' in T, then the 2r elements
+x_t, xbar_t (t ∈ T) lie in 2r distinct classes of K^x/K^{x2}.
+Proof.  y ~ z (same class) implies N(y)N(z) ∈ Q^{x2}.  N(x_t x_{t'}) = N(x_t xbar_{t'}) = N_t N_{t'}: (ii) separates
+x_t from x_{t'}, xbar_{t'} and xbar_t from xbar_{t'}.  x_t xbar_t = N_t ∈ Q, and a rational number is a square in K
+iff it lies in Q^{x2} ∪ D Q^{x2}: (i) separates x_t from xbar_t. ∎
+
+Theorem B.  (a) In the setting above with c >= 2, if v satisfies the hypotheses of Lemma 2.3 then
+s_sq(N_v) = 2r = r s, hence S(K,r) = r s (upper bound Cor 16.2(c)).  For r = 3: S(K,3) = 6 = 3s = 2s + 2, and
+N_v is orthogonally indecomposable (Lemma 1.1 of 24a: a decomposable ternary has <= S(K,2) + 1 <= 2s + 1 = 5).
+(b) For every r >= 3 there are infinitely many squarefree D (s = 2) for which (a) applies.
+Proof of (a).  By Lemma 2.2 N_v represents x_t, xbar_t (t ∈ T), which are indecomposable (interior or end points
+of sail edges; t ∈ (0, u) since the other v_j are nonzero) and pairwise inequivalent by Lemma 2.3.  ∎
+Proof of (b).  Fix v with distinct positive v_i^2 and (C2) no v_i^2 = sum_{j≠i} v_j^2 (e.g. v = (1, 2, ..., r):
+for i < r, i^2 < r^2 <= the rest; for i = r, (r-1)r(2r-1)/6 = r^2 has no integer root).  Put u = v.v,
+a = u k, c = 2k (k odd), so D(k) = k(u^2 k + 2), N_t(k) = 1 + 2t(u-t) k.  k odd gives D ≡ 3 (mod 4) for u odd
+and D ≡ 2 (mod 4), v_2(D) = 1 for u even.
+For each t ∈ T pick a prime l_t not dividing P := 2u ∏_{t∈T} t(u-t)(u-2t) ∏_{t≠t'} (t-t')(u-t-t') (P ≠ 0:
+t ≠ u/2 by (C2), t + t' < u for r >= 3), distinct for distinct t.  Choose k_t mod l_t^2 with N_t(k_t) ≡ l_t
+(mod l_t^2) (the slope 2t(u-t) is a unit mod l_t).  At k ≡ k_t (mod l_t): k ≡ -1/(2t(u-t)), so l_t ∤ k;
+N_{t'}(k) ≡ (t(u-t) - t'(u-t'))/(t(u-t)) = (t-t')(u-t-t')/(t(u-t)) ≢ 0; u^2 k + 2 ≡ -(u-2t)^2/(2t(u-t)) ≢ 0.
+So for k ≡ k_t (mod l_t^2) for all t and k odd: v_{l_t}(N_t) = 1, l_t ∤ D, l_t ∤ N_{t'} (t' ≠ t), whence (i) and (ii).
+Squarefree sieve: gcd(k, u^2 k + 2) | 2; on the progression k ≡ k_0 (mod R), R := 2 ∏ l_t^2, the primes 2 and
+l_t divide D to order <= 1; for p ∤ R, #{k ≤ X : p^2 | D(k)} <= 2(X/p^2 + 1) and p^2 | D(k) needs
+p <= (u^2 X + 2)^{1/2}; so #{k <= X, k ≡ k_0 (R), D(k) squarefree} = C X + o(X), C = R^{-1} ∏_{p∤R}(1 - rho(p)/p^2)
+> 0, rho(p) <= 2 (inclusion-exclusion for p <= z, tail <= 2X/z + O(sqrt X)).  Distinct D give distinct K. ∎
+Explicit r = 3 family (as certified): v = (1, 2, 3), u = 14, a = 7k, c = k, D = k(49k + 1) (u even variant: k ≡ 1
+mod 4 gives D ≡ 2 mod 4), N_1 = 13k + 1, N_4 = 40k + 1, N_9 = 45k + 1; l = 5, 7, 11 give k ≡ 193533
+(mod 592900); first squarefree member k = 193533, D = 1835296275894 = 2·3·31·2081·4741559: CERTIFIED 6 classes.
+Small members (conditions checked directly): k = 5, 6, 10, 13, 14, 17: D = 1230, 1770, 4910, 8294, 9618, 14178,
+all 6 classes; k = 21 (D = 21630): 5 classes, because N_4 = 841 = 29^2 (condition (i) fails) — the conditions
+are needed.  Other certified members: D = n^2 + 2 (c = 2, u = n): n = 21, v = (1,2,4); n = 26, v = (1,3,4)
+(6 classes); n = 29, v = (2,3,4): 5 classes (N_9 = 361 = 19^2).  Rank 4: D = 902 (a = 30, c = 2, v = (1,2,3,4)):
+8 = 4s.  Rank 5: D = 3027 (a = 55, c = 2, v = (1,..,5)): 10 = 5s.
+Also CERTIFIED (cert_s2.py): D = 38 (n = 6 is not a sum of three distinct positive squares, so no N_v) has a
+different unimodular ternary with 6 classes: F = O^3, Gram I + mu Y, Y = [[1,0,1],[0,3,1],[1,1,4]]
+(chi_Y = x^3 - 8x^2 + 17x - 8 irreducible, disc 316), N(det F) = 43^2, unique unimodular overlattice of index 43;
+values 7 ± sqrt38, 19 ± 3 sqrt38, 25 ± 4 sqrt38.  So S(Q(sqrt 38), 3) = 6.  (s2search.py 38: search over the
+unimodular lattices with three distinct values on E_0 (same 200-cap caveat as §4), 16 found, 8 with 6 classes.)  D = 51, 93: that search
+finds at most 5 (D = 66: run stopped early, no information).
+Structure (PROVED, from Thm 2.1 of 24a): for N_v the frame shape is Y = v v^T, chi = x^{r-1}(x - u), so Phi_V has a
+repeated linear factor (case 2.2(c) degenerate: Phi = x^{r-1}·l); the frames of E_0 and of the dual edge lie in
+two different Q-structures.  The mechanism is B2 duality: one r-frame on E_0 plus unimodularity forces r values on
+sigma E_0, and for s = 2 these two edges are all edges.
+
+Prop C (s = 1, unit edge).  With c = 1 (D = a^2 + 1, a odd so D ≡ 2 mod 4, squarefree), u = 2a, v.v = 2a,
+distinct positive v_i^2, Lemma 2.2 gives 2r values x_t, x_{u-t} ~ xbar_t on the unit edge, pairwise distinct
+classes under (i), (ii) of Lemma 2.3.  Then s_sq(N_v) = 2r = r(s+1) = the bound of Cor 16.2(c) for s = 1.
+CERTIFIED: r = 3: D = 170 (v = (1,3,4)), 226 (1,2,5), 442 (1,4,5); r = 5: D = 1090 (1,2,3,4,6).  So the unit-edge
+bound 2r of 23d A1/A3 is attained for r = 3 and r = 5, and S(K,3) = 6 = r(s+1) at these D.
+Infinitely many: here u = 2a varies with D, so v cannot be fixed.  With v = (1, 2, w), w odd: a = (w^2 + 5)/2 and
+the CRT step works as in Thm B(b), but D = ((w^2+5)^2 + 4)/4 is an irreducible quartic in w: infinitude needs
+squarefree values of a quartic (OPEN unconditionally; follows from ABC, Granville).  HEURISTIC (gap named).
+
+-------------------------------------------------------------------------------------------------
+3. Structure forced by s_sq >= 2s + 2 (s even)
+-------------------------------------------------------------------------------------------------
+Lemma D.  Let s be even and N ternary with s_sq(N) >= 2s + 2.
+ (a) For every K-plane P, N ∩ P is not unimodular and carries <= 3s/2 classes; so the values of N are not carried
+     by one plane, and (s >= 4) at least two plane sections carry values.
+ (b) If E is an edge with k_E = 3 and F_E = O-span of its frame, then det(alpha_E I + mu_E Y_E) ∈ d_N K^{x2},
+     d_N := disc(KN); for N unimodular moreover N(det(alpha_E I + mu_E Y_E)) is a rational square.
+ (c) (two planes) If h, g_1, g_2 ∈ N are K-independent, L_i := O h + O g_i, then in each real embedding
+     det Gram(h, g_1, g_2) · Q(h) <= det Gram(h, g_1) · det Gram(h, g_2), equality iff the projections of g_1, g_2
+     orthogonal to h are orthogonal.
+Proof.  (a) If N ∩ P were unimodular, N = (N ∩ P) ⊥ (rank 1) (24a Lemma 1.2) and s_sq <= S(K,2) + 1 <= 2s + 1.
+A non-unimodular binary lattice has <= 3s/2 classes (Thm 19.1(a)).  (b) F_E ⊆ N has full rank: det F_E =
+det N · [N : F_E]^2 up to unit squares when N is free; in general det F_E ∈ d_N K^{x2}, and N(det F_E) =
+N(vol N) N([N:F_E])^2.  (c) det Gram(h,g1,g2) = Q(h) det Gram(g1', g2') (g_i' = projection orthogonal to h),
+det Gram(h, g_i) = Q(h) Q(g_i'), and det Gram(g1', g2') <= Q(g1')Q(g2') (Cauchy-Schwarz). ∎
+Use.  For two lattices L_i carrying the values of the two windows (e.g. L_1 = M_X, L_2 = eps M_X of R14/R15,
+det L_1 det L_2 = m^4 eps^4), a classical tp ternary N ⊇ L_1 + L_2 with L_1 ∩ L_2 ∋ h needs a common value
+A = Q(h) and a totally positive d = det N ∈ O with d A ≺ det L_1 det L_2 in both embeddings; with N(A) close to
+N(det L_1 det L_2) this is a unit-box condition that generically fails.
+
+-------------------------------------------------------------------------------------------------
+4. Experiments (EMPIRICAL; none of them bounds S(K,3))
+-------------------------------------------------------------------------------------------------
+ * Two-plane gluing at D = 500161637029 (s = 4, U = 30, a = 29, X = (5,11), m = 28): values of M_X and eps M_X with
+   norm <= m^8, all directions mod eps^2 (124 sail-point functionals): 1567 each; common values: one conjugate pair
+   A = 784(53041580 ∓ 75 sqrt D), N(A) = 0.989 m^8; the exact gluing (gen.py: all isometric embeddings psi with
+   psi(h) = h, classical, tp) has NO solution (the coset of admissible angles misses the box).  t7.py, t9.py.
+ * D = 174 (s = 4, cf [5,4,5,26], kappa_sq = 16): all unimodular ternaries with three distinct values on E_0 or on
+   E_1 (all admissible shapes Y; all unimodular overlattices; no shape skipped): max 7 classes, attained by
+   decomposable lattices <1> ⊥ B (per-edge [3,3,3,3] values, class collisions).  Every 3-value edge is ≡ E_0 or E_1
+   after a unit rescaling Q -> eps^{-1}Q, so: a ternary over Q(sqrt 174) with s_sq >= 10 = 2s + 2 must be
+   non-unimodular with k_E + k_{sigma E} = 5 on both conjugate pairs (B3).  (esearch.py 174 0 ; esearch.py 174 1;
+   caveat: ovl.max_isotropic stops after 200 maximal isotropic submodules per shape and does not report it, so this is
+   EMPIRICAL, not a certified complete enumeration.)
+ * D = 1393 (s = 4, cf [6,5,6,37], S(K,2) = 8 = 2s, kappa_sq = 20): same search, 54 shapes per edge, 12 skipped per
+   edge (discriminant order > 20000): max 9 = 2s + 1 (decomposable or glued <1>-type); the indecomposable ones found
+   have per-edge [3,0,0,3] (E_0 and its B2-dual only).  Incomplete.
+ * D = 1462: all candidate Y skipped (disc order > 20000): no information.
+ Reading: in all s = 4 data the B2 pair (E, sigma E) gets 3 values and nothing else does, unless the lattice splits.
+
+-------------------------------------------------------------------------------------------------
+5. Large regulator (HEURISTIC)
+-------------------------------------------------------------------------------------------------
+Necessary structure for s_sq >= (2 + theta)s (Thm 4.1 of 24a / Thm A): >= theta s - O(1) three-value edges, hence
+>= theta s/10 anchors, i.e. >= theta s/10 pairwise distinct Q-structures V_k carrying 3-frames, separated by blocks of
+continuant >= L.  Each V_k gives a frame lattice F_k ⊆ N with det F_k in one square class d_N K^{x2} (Lemma D(b)),
+and (if N is unimodular, needed for > 5s/2) N(det F_k) a rational square.  For rank-one shapes on an edge with
+vertex alpha, det F = alpha^2(alpha + |v|^2 mu) ≡ a sail point: theta s/10 sail points in ONE square class.
+Gap: no bound on the number of Q-structures one ternary lattice can host.  The rank-2 analogue (R16 planes: one
+non-split plane carries <= 1.04 ln Delta + O(log 𝔇) values) suggests S(K,3) - 2s = O(log Delta) for non-Pell
+mechanisms, which would give limsup S(K,3)/s = 2 whenever log Delta = o(s); the remaining case (log Delta ≍ s,
+Reg ≍ s log Delta, e.g. many partial quotients ≍ Delta^{c}) is exactly where Theorem A and Cor A'(c) are silent.
+Theorem B shows that the per-edge bound 3 is attainable on edges paired by B2 duality when nothing else competes
+(s <= 2); for limsup > 2 one would need ≍ s such pairs in one lattice.
+
+-------------------------------------------------------------------------------------------------
+Referee corrections (independent referee, R17; scripts/r17/referee/ternary; these take precedence)
+-------------------------------------------------------------------------------------------------
+- Thm A (odd s): CORRECT, modulo IMPORTED c(r). Fix in Cor A'(c): (theta/40) needs u_max = Delta^{o(1)}. With long
+  edges counted separately the constant is about theta/60. The limsup statement stands. This closes C63 item 1.
+- Thm B: CORRECT WITH FIX. "S(K,3) = S(K,2) + 2" is WRONG in general: at s = 2, S(K,2) ∈ {2,3,4} (R10 Thm 18.3),
+  and S(K,2) = 2 at D = 1835296275894, 137694, 164894, 188418. Read: S(K,3) = 2s + 2 = 6, and
+  S(K,3) >= S(K,2) + 3 for almost all members (18.3(d)). The explicit family D = k(49k+1) (a = 7k, c = k) is not the
+  family of the sieve proof; it is checked directly as a separate family (the conditions depend only on k mod l^2).
+- Structural remark: f_i = e_i + v_i mu' v is the dual basis G^{-1} e_i, a frame of shape vv^T on sigma E_0.
+- Prop C: CORRECT. N_v is also orthogonally indecomposable at s = 1 (6 > 2s + 3).
+- Lemma D: CORRECT. Delete the vacuous clause in (a), and tag the "Use" paragraph HEURISTIC.
+- "First lattices beating 2s + 1": true, but only at s <= 2.
+- Re-certified independently: D = 1230 and 1835296275894 (6 classes), D = 38 (6 classes, unimodular, unique
+  overlattice), D = 170, 226, 442 (6), D = 1090 (10).

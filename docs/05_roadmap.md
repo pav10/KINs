@@ -148,3 +148,13 @@ Next: prove (H) (narrow principality along the cubic family) or another route to
 odd s beyond 3s/2 (varying shapes); rank 3 over large-regulator fields; pairwise-generic values (genus arithmetic)
 for upper bounds in D; Thomas (S1).
 
+## R17 — DONE (docs/25_R17.md, ledger L23)
+- Degree 3: sup N₂ = ∞ (modulo Hooley); N₂ ≥ 81 certified.
+- Rank 3: odd s, S(K,3) ≤ 2s + 24 (q < L); S(K,r) = rs for infinitely many s = 2 fields.
+- Odd s: fixed shapes give S ≤ max(G2, c) + 5 on generic t (Conjecture G ⇒ ratio 1/2 is the limit of fixed shapes).
+- Planes: split planes carry ≤ 2 classes; genus average ≪ D^ε; second-moment reduction to (PN).
+- Thomas: N₂ ≤ 10 for good a ≤ 48; (S1) open.
+
+Next: N₂ ≫ log d_K in degree 3 ((M) at c₁ = 1) and an upper bound in d_K; S(K,3) > 2s + 1 for s ≥ 4; odd s via sparse
+t or varying shapes; (PN); Thomas (S1) by an arithmetic exclusion.
+
