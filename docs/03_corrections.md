@@ -341,3 +341,25 @@ C90. **28a §1 HEURISTIC ("the sign of ζ₁ is a second-order effect") and 28a 
 subfield to absorb square factors of d_K").** Superseded: the root pattern is PROVED for the R21 family for all odd m ≥ 11
 (ζ₁ < 0 forced exactly), and J = ζψR_F with disc f free of forced squares (misdiagnosis, cf. C79). The quintic record 13 is
 superseded by 67. Do not claim unconditional unboundedness in degree 5 ((H5) OPEN).
+
+C91. **29a Theorem 4 / L27.1 / Cor 5: "R_F = O_K" as a hypothesis of the layer lemma, and (H5) including irreducibility and a
+norm test with no proved control.** Superseded (R22 Theorem 4′, Lemma I, Lemma N): index cube-free and ≤ v/37 suffices;
+irreducibility is PROVED for m ≥ 31; the norm test fails for only v^{o(1)} values of t (given Δ_kl ≠ 0). The open hypothesis is now
+(H5*). Do not state HNF(J) = (1, 1, v, v², v²/index) as a theorem (CERTIFIED on examples), nor "squarefree index makes the z3 step
+automatic" without gcd(index, v) = 1.
+
+C92. **C89 update / 29b Remark (ii): the run mechanism.** "The R17–R21 run values are O(log d)" is now PROVED (R22 Cor R1, single
+λ^Z-orbits). "Every existing cubic construction has s□ ≪ log d" stays HEURISTIC (values off Ord^×e₁ uncontrolled). 30b Cor 5's
+clause "N(vol M) > d²N(δ²) ⇒ no indecomposables" is WRONG for split E (Q(e₁) = 1 counterexample); valid for E a field.
+
+C93. **C84, 26e/27e/28e scope notes (F6, "SCOPE FIX"): "upper bounds proved only for D ≡ 2, 3 mod 4".** Lifted (R22 Thm U*):
+Theorem U, Thm B′, Cor B′1/B′2 and Thm G (GRH) hold for every squarefree D. 29e's "det(𝔞O_E) = 𝔞²𝔡_{E/K}/4" is a typo for 𝔞⁴𝔡/4.
+
+C94. **29c / L27.3 "the m = 7 shape list (5 shapes)" and R21 referee "13 ≤ S ≤ 14 on F1 needs Thm F/X for D ≡ 1 mod 4".** For D ≡ 1 mod 4
+all seven m = 7 shapes occur ((7,1,5), (9,1,5) added); Thm F/X is now PROVED there, and the F1 statement holds for CRT-generic members
+only (C77). Do not state "non-split windows allow 14" (no candidate; det/Hasse fails at all 11 certified fields) nor "Siegel on norms
+settles each shape" (odd part of degree 2).
+
+C95. **29d Remark R3 / R21 referee next step: "two-parameter shapes of Richaud–Degert form give small t".** Qualify: uniform-in-r RD
+structure forces |l| ≤ (e−1)/2 (Cor T1), and small regulator means large class number; points also need [Q_P] in one of ≲ τ(el)
+target classes (HEURISTIC). The c = 4 family has no admissible points at all (CERTIFIED r ≤ 36).

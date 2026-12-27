@@ -1,0 +1,7 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+m=17 j=7187 log d=164.0 min run trace=1.225e+18 max=3.382e+24; B=3.675e+23
+qm 850632 7.34931131253279 E23
+vectors (mod ±): 425316
+run classes: 16
+indecomposable values: 13; classes 13 (run 16, new 0); orbit invariants |N(z)|: [(Fraction(1, 1), 13)]; 438s
+new classes with N(z): []

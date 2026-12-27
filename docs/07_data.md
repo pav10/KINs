@@ -342,3 +342,12 @@ Both runs need cypari2 and the sails package (read-only; SAILS_PATH, default ../
 - **genus/**: `cs.py` (Lemma CS consistency, GRH-conditional class groups).
 - **referee/**: `quintic/myroot.py`, `myc.py`, `roots71.py`; `ternary/indep.py`, `dch.py`; `odd/v1.py` (pellsolve miss), `fix.py`
   (corrected solver), `l2.py`, t3/t4.jsonl; `genus/le.py` (Lemma E/CS test).
+
+## Z. R22 (docs/30_R22.md), scripts in scripts/r22/
+- **quintic/**: `certidx.py m t` (e.g. `certidx.py 17 689`, index 3), `idx.py m`, `pairs.py m...` (Δ_kl ≠ 0; log pairs_all.log).
+- **cubic/**: `rho.py` (run bounds), `allval.py m s N` (EMPIRICAL value scan; out17_3e5.txt).
+- **ternary/**: `cfg.py D u1 u2 u3` then `pairs.py cfg_D.pkl` (S(K,3) ≤ 13 certificates; logs cfg_*.log), `siegel.py`, `sb.py`, `batch.sh`.
+- **odd/**: `cfscan.py a b c r Vmax ...`, `fam2.py`, `rdexact.py`, `cyc.py`, `lsq.py`, r2_*.jsonl.
+- **genus/**: `d1.py Dmax` (Case A inputs for D ≡ 1 mod 4), `bk.py`.
+- **referee/**: `quintic/myidx.py`, ind15/ind17.log; `cubic/chk_rho.py`; `ternary/indep_det.py`, `sbchk.py`, `real1.py`;
+  `odd/symT.py` (Lemma T(iv) symbolic), `rd5.py`, `cnt.py`, `ver633.py`; `genus/indep.py` (brute-force indecomposables), `lemS.py`.

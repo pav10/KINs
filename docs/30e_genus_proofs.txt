@@ -1,0 +1,149 @@
+R22/TH — Theorem U for every squarefree D; coset-minimum refinement; status of theta < 3/8.
+Inputs: 26e (Thm B, Lemmas W, R, E, F, L, Y0, (I1)-(I7)), 27e (Lemma F', Thm B', Lemma Q, transfer identity, Lemma C.1,
+Thm C), 28e (Lemma I, Cor I1, Thm G), 29e (Lemma E (extended classes), Lemma CS, Cor CS1, Thm U), docs/15 Cor 15.2.
+Scripts here: d1.py (checks of (I1')-(I3'), W', R', E'), bk.py (beta-set vs src/indec.py).
+
+=====================================================================================================
+1. D = 1 (mod 4): the Case A inputs
+=====================================================================================================
+K = Q(sqrt D), D = 1 mod 4 squarefree, D >= 5, O = Z[omega], omega = (1+sqrt D)/2, Delta_K = D,
+N(p + q omega) = F(p,q) := p^2 + pq - m q^2, m = (D-1)/4; F has discriminant D.
+theta := omega - 1 = (sqrt D - 1)/2 = (P_0 + sqrt D)/Q_0 with (P_0, Q_0) = (-1, 2); x_k = (P_k + sqrt D)/Q_k its complete
+quotients, a_k = floor x_k, P_{k+1} = a_k Q_k - P_k, Q_{k+1} = (D - P_{k+1}^2)/Q_k; p_k/q_k convergents of theta,
+alpha_k := p_k + q_k omega (alpha_{-1} = 1), beta_{j,t} := alpha_{j-1} + t alpha_j.
+(DS, IMPORTED, as used by src/indec.py for all D; Blomer–Kala count tested in repo): the indecomposables are
+{beta_{j,t} eta^k : j even mod s_eta, 0 <= t < a_{j+1}} (s = period of a_1, a_2, ...), N(indecomposable) <= D/4.
+
+(I3') (PROVED / classical).  For k >= 1: P_k odd, Q_k even, 2Q_k | D - P_k^2, 0 < P_k < sqrt D, sqrt D - P_k < Q_k,
+x_1, ..., x_s pairwise distinct, x_k purely periodic from k = 1, and Q_{k-1}Q_k = D - P_k^2.
+Proof.  Recurrence identities and reducedness (x_k > 1, -1 < conj x_k < 0 for k >= 1) are the classical theory of
+(P + sqrt D)/Q with Q | D - P^2 (IMPORTED, Perron).  Parity: Z + Z x_k is homothetic to Z + Z theta (unimodular
+Moebius maps), whose multiplier ring is O; Z + Z (P + sqrt D)/Q has multiplier ring O iff the module (Q/2)Z + ((P + sqrt D)/2)Z
+is an O-module, i.e. Q even, P odd and (D - P^2)/4 = 0 mod Q/2, i.e. 2Q | D - P^2.  ∎
+
+(Nα') (PROVED).  2 N(alpha_k) = (-1)^{k+1} Q_{k+1}  (k >= -1).
+(I1') (PROVED).  For j even, Q := Q_{j+1}, P := P_{j+1}, u := Qt - P (odd):   N(beta_{j,t}) = (D - u^2)/(2Q),
+i.e. (Q/2) N(beta_{j,t}) = (D - u^2)/4.
+Proof.  F_j(X,Y) := F(X p_j + Y p_{j-1}, X q_j + Y q_{j-1}) = N(X alpha_j + Y alpha_{j-1}) has discriminant D and leading
+coefficient N(alpha_j).  From theta = (p_j x + p_{j-1})/(q_j x + q_{j-1}), x = x_{j+1}: x conj(alpha_j)... precisely
+x (p_j - q_j theta) + (p_{j-1} - q_{j-1} theta) = 0, and conj(alpha_k) = p_k - q_k theta (conj omega = -theta), so x and
+conj x are the roots of F_j(X,1): F_j(X,1) = N(alpha_j)(X - x)(X - conj x).  The root formula x = (-b + sqrt D)/(2N(alpha_j))
+(b the middle coefficient, x > 0) compared with x = (P + sqrt D)/Q gives Q = 2|N(alpha_j)| and the sign
+(-1)^{j+1} (sign of conj alpha_j alternates, alpha_j > 0): (Nα').  Then N(beta_{j,t}) = F_j(t,1)
+= (-1)^{j+1}(Q/2)((t - P/Q)^2 - D/Q^2) = (-1)^j (D - u^2)/(2Q).  ∎   (Same derivation as 26e (I1) with F = X^2 - D Y^2.)
+Lemma W' (PROVED).  -sqrt D < u < 2N - sqrt D and Q < sqrt D - u, N := N(beta_{j,t}).  Moreover u^2 = D (mod 4N).
+Proof.  t + 1 <= a_{j+1} < x_{j+1} = (P + sqrt D)/Q gives Q < sqrt D - u; u >= -P > -sqrt D by (I3');
+N = (D - u^2)/(2Q) > (D - u^2)/(2(sqrt D - u)) = (sqrt D + u)/2.  D - u^2 = 2QN with Q even.  ∎
+(I2') (PROVED).  beta_{j,t} -> (u, N) is injective on eta-orbits (j even mod s_eta).
+Proof.  (u,N) gives Q = (D - u^2)/(2N); P = -u mod Q with P in (sqrt D - Q, sqrt D) (length Q, irrational ends) is unique;
+t = (u + P)/Q; (P, Q) = (P_{j+1}, Q_{j+1}) determines j + 1 mod s by (I3'); for s odd, j even mod 2s ↔ j + 1 mod s.  ∎
+Cor R' (PROVED).  #{eta-orbits of indecomposables of norm n} <= rho'(n) := #{u mod 2n : u^2 = D mod 4n} <= 4·2^{omega(n)};
+#{gamma in I2 : N gamma = n} <= 2 rho'(n).
+Proof.  By W', u lies in an open interval of length 2n with irrational ends, so u is fixed by u mod 2n, and
+u^2 mod 4n is well defined on u mod 2n.  Count: CRT; for odd p^e || n at most 2 roots (0 if p^2 | 4n with p | D, D squarefree);
+for 2^e || n the condition u^2 = D mod 2^{e+2} (D odd) has <= 4 roots mod 2^{e+2}, hence <= 4 classes mod 2^{e+1}.  ∎
+Lemma E' (PROVED).  #{k mod s : Q_k = Q} <= rho''(Q) := #{P mod Q : P^2 = D mod 2Q} <= 4·2^{omega(Q)}; hence the number of
+edges xi E_j (xi in Xi, j even mod s_eta) with Q_{j+1} <= Y is <= 8 Σ_{Q<=Y} 2^{omega(Q)} << Y log Y.
+Proof.  As 26e Lemma E: P_k in (sqrt D - Q_k, sqrt D) is fixed by P_k mod Q_k; P^2 mod 2Q is well defined on P mod Q since
+Q is even ((P+Q)^2 - P^2 = 2PQ + Q^2 = 0 mod 2Q); (P_k, Q_k) distinct in a period.  ∎
+(I4) holds for every K (docs/15 Cor 15.2: uses only that consecutive convergents are a Z-basis of O and Delta = disc O);
+(I5) holds for every K (n | gamma with n in Z_{>=2} gives gamma = gamma/n·1 + (n-1)gamma/n decomposable).
+CERTIFIED (vacuous checks; a failure would refute the corresponding lemma):
+  python3 d1.py 40000 -> all 8098 squarefree D = 1 mod 4, 5 <= D < 40000: (I3'), (Nα') for k <= 4s+4, (I1'), W', (I2'),
+     Cor R' (incl. rho' <= 4·2^omega), Lemma E' (incl. rho'' <= 4·2^omega), N <= D/4: 0 violations; max E'-ratio 1.0 (sharp).
+  python3 bk.py -> for all 79 squarefree D = 1 mod 4, D < 400: #{beta_{j,t}: j even mod s_eta} = #indecomposables mod O^{x,+}
+     from src/indec.py: 0 mismatches.
+
+THEOREM U* (PROVED; extends 29e Thm U to every squarefree D >= 2).  For every classical binary M over K = Q(sqrt D), D
+squarefree (any residue mod 4), any det class delta, any Clifford order, E = K(sqrt -delta):
+   s□(M) << D^{o(1)} ( D^{1/3} + D^{3/8} N(d_{E/K})^{-1/8} ) <= D^{3/8 + O(1/loglog D)};  D^{1/3+o(1)} for extended classes.
+Integral non-classical M: same (per-edge 6 -> 24).  Hence S(K,2) << D^{3/8+o(1)} for ALL real quadratic K.
+Proof.  29e's proof uses D = 2,3 mod 4 only through Case A (26e (I1)-(I3), W, R, E) and the constant Delta_K = 4D in Lemma C.1.
+Case A: a represented square class has a representative gamma = xi beta_{j,t}; if Q_{j+1} <= Y it lies on the edge xi E_j,
+(I4) gives <= c_E per edge, c_E|Xi| <= 6, Lemma E' bounds the edges: << Y log Y.  Case B: Q_{j+1} > Y gives
+N(gamma) = (D - u^2)/(2Q_{j+1}) < D/(2Y) <= T := D/Y; Lemma I (any K: Hasse index, |mu_E| <= 12 — includes Q(zeta_5) ⊃ Q(sqrt 5)),
+Cor I1, Lemma E (29e: only O ⊆ (1/2)Tr O_E ⊆ (1/2)O, det(aO_E) = a^2 d_{E/K}/4, transfer identity, Lemma C.1 — the lattice
+determinant becomes sqrt(D Pi) instead of 2 sqrt(D Pi): constant factor 2), Lemma CS (any CM quadratic extension) and
+Cor CS1 hold verbatim.  Divisor factors: N(gamma) <= D/4, N det M <= D^2, so all are D^{o(1)}.  Optimise Y as in 29e.  ∎
+COROLLARY (PROVED, same transfer).  For D = 1 mod 4 also: Thm B'/Cor B'2 (rational det class: << D^{o(1)} sqrt D Delta(delta)^{-1/4}
+<= D^{3/8+o(1)}; Lemma F', L general; Thm B's Case B uses Cor R' (2 rho' <= 8·2^omega); Lemma Y0 general with
+|Cl(K)[2]| <= 2^{omega(D)-1}); Cor B'1 (det class 1, E = K(i), k = Q(sqrt -D) with Delta = 4D): s□ <= D^{1/4+o(1)};
+Thm G: GRH => s□(M) << D^{1/3+eps} (d_E = D^2 N d_{E/K}, R_E << sqrt D log D).  So C84's scope restriction "D = 2,3 mod 4"
+is removed for Thm G, Thm B', Thm U.
+
+=====================================================================================================
+2. Coset-minimum refinement (PROVED)
+=====================================================================================================
+For a class C of Cl(E) let b~(C) := min{N_{E/Q}(B0) : B0 ⊆ O_E integral, [B0] in C·iota(Cl K) ∪ conj(C)·iota(Cl K)}
+(a function of the image of C in Cl(E)/iota(Cl K) up to conjugation; b~ = 1 iff C in iota(Cl K) up to ... i.e. 29e F4).
+LEMMA S.  A_C(X) <= A_{iota(c0)}(X b~(C)) for a suitable c0 in Cl K; hence, uniformly,
+   A_C(X) <= (D X b~)^{O(1/loglog)} ( X b~/sqrt(D N d_{E/K}) + sqrt(X b~) + 1 ).
+Proof.  Take B0 attaining b~ with [B0] = C iota(c') (the conj case is symmetric: use B -> B B0 with [B0] = conj(C) iota(c')).
+iota(Cl K) is fixed by conjugation (conj(aO_E) = aO_E), so [conj B0] = conj(C) iota(c') and for B in C:
+[B conj(B0)] = C conj(C) iota(c') = iota(Nm C · c') (29e Lemma CS: C conj C = iota(Nm C)).  B -> B conj(B0) is injective
+(cancellation in the ideal group) and N(B conj B0) = N(B) b~ < X b~.  Apply 29e Lemma E with Y = X b~.  ∎
+COROLLARY S (PROVED).  With C = [J]^{-1} the class of M (28e Lemma I) and b~ = D^beta, N d_{E/K} = D^{o(1)}:
+   s□(M) << D^{o(1)} min( (D b~)^{1/3} + D^{1/4} b~^{1/2},  D^{3/8} ),
+so theta <= 1/3 + beta/3 < 3/8 whenever b~(C) <= D^{1/8 - eps}.  (Case B count 12 A_C(D/(rY)) <= 12 A_C(D/Y); Y = (D b~)^{1/3}
+for b~ <= sqrt D.)  Also b~(C) <= b(C) <= m(M)/r when the Clifford order is maximal (Lambda = J, every integral B in C is
+some B_z), so Lemma S contains Thm C's nu-bound in the form nu -> m/r.  It does NOT close the gap: classes with b~ <= D^{1/8}
+number <= D^{1/8+o(1)} (ideals of norm <= D^{1/8}) out of |Cl(E)/iota Cl K| ≍ h^-(E) (typically D^{1/2 ± o(1)}).
+
+=====================================================================================================
+3. theta < 3/8 in general: status and diagnosis
+=====================================================================================================
+OPEN.  Neither Hölder over the class group nor torsion tricks help: if C^k in iota(Cl K) then A_C^k <= tau·A_ext(X^k) gives
+X D^{-1/(2k)}, worse than CS (k = 2 via conjugation, which needs no torsion hypothesis); pairing C with C·iota(c) sums over
+h_K classes (worse).  B1 conj(B2) for B1, B2 in C carries no information beyond [B1 conj B2] = iota(Nm C) (B1 = lambda B2 gives
+B1 conj B2 = (lambda) iota(N B2): exactly the extended class).
+HEURISTIC diagnosis (gap: per-class equidistribution).  True sizes: A_C(X) ≈ X R_E/(w sqrt d_E) ≈ X/h_E·L-factor,
+A_ext(Z) ≈ Z R_E/(D sqrt Nd).  Lemma E's main term Z/sqrt(D Nd) exceeds the truth by ≍ h_K (the beta-lattice count
+ignores that beta must factor as xi·sigma(eta) with (xi)x^{-1} in a FIXED class of Cl(K)); CS then loses
+sqrt(A_ext(X^2))/A_C(X) ≍ sqrt(h_E/h_K) ≍ sqrt(h^-(E)).  Worst case h_K = D^{o(1)}, R_K ≍ sqrt D, h^- ≍ sqrt(D Nd): loss D^{1/4},
+exactly 3/8 vs 1/4+... .  An R_K-sensitive extended count A_ext(Z) << D^{o(1)}(Z/(h_K sqrt(D Nd)) + sqrt Z) would give
+theta <= max(1/3, 3/8 - (log h_K)/(4 log D)): < 3/8 whenever h_K >= D^delta (OPEN: needs a uniform per-class count of
+K-ideals of norm < y with error ~ sqrt y — the same problem one level down; the worst case h_K = D^{o(1)} is untouched).
+Below 3/8 in the worst case one needs a power saving in per-class counts in Cl^-(E) at X ≍ D^{2/3}, i.e. beyond CS:
+no unconditional method known to us (OPEN); GRH gives 1/3 (Thm G).
+
+4. Lower side.  OPEN: infinitely many K with S(K,2) >= D^delta (nothing new; 29e (b), C60, C84 stand).
+5. Numerics.  All bounds asymptotic; at computable D far above 2s + 2 (e.g. D^{3/8} ≈ 178 at D = 10^6 before divisor factors).
+
+==== Referee corrections (R22 referee, independent; scripts/r22/referee/genus/) ====
+  R22 referee (AUD_TH) of r22/TH/proofs.txt — verdict summary
+  (1) D = 1 mod 4 transfer (Thm U*, Thm B'/Cor B'1/B'2, Thm G):            CORRECT (two cosmetic fixes F1, F2)
+      (I3') parity: CORRECT; cleaner proof by induction: Q_{k+1} = (D-P_k^2)/Q_k - a^2 Q_k + 2aP_k is even since 2Q_k | D-P_k^2,
+            P_{k+1} = aQ_k - P_k odd, and 2Q_{k+1} | D-P_{k+1}^2 = Q_kQ_{k+1} iff Q_k even (base P_0=-1, Q_0=2, 4 | D-1).
+      (Nalpha'): CORRECT (disc F_j = D forces Q = 2|N alpha_j|; sign = sign conj(alpha_j), alternating). (I1'): CORRECT, sign
+            (-1)^j(D-u^2)/(2Q) checked. W': CORRECT (window length 2N, u^2 = D mod 4N since Q even). (I2'): CORRECT.
+      Cor R': CORRECT (in fact rho'(n) <= 2*2^{omega(n_odd)}). Lemma E': CORRECT (<= 4*2^omega, P^2 mod 2Q well defined, Q even).
+      (I4) Cor 15.2: general K (Delta = disc O; N(mu_E) = -1 forces N eps = -1 also for D = 1 mod 4) -> c_E|Xi| <= 6 holds.
+      (I5): reduces to integer divisibility n | gamma -> general. Lemma Y0: |Cl(K)[2]| <= 2^{omega(D)-1}: correct.
+      Lemma I (|mu_E| <= 12 incl. Q(zeta_5)), Lemma F', Lemma L, Lemma CS, Cor CS1, transfer identity: residue-free.
+      Lemma C.1: det = sqrt(Delta_K Pi) = sqrt(D Pi) (factor 2 in the area term only): correct. 29e Lemma E: t = (1/2)Tr O_E,
+            nu <= N(2) = 4, Hasse index: residue-free. No other use of Z[sqrt D] / Delta_K = 4D / 2-adic orders found.
+      Cor B'1: Q(sqrt -D) has disc -4D for D = 1 mod 4 (−D = 3 mod 4): Delta = 4D as stated, correct.
+      Thm G: d_E = D^2 N d_{E/K}, R_E <= 2R_K << sqrt D log D: correct.
+      F1: "det(aO_E) = a^2 d_{E/K}/4" copies a 29e typo; it is a^4 d_{E/K}/4 (29e referee); Pi >= N(a)^4 N d/256 unaffected.
+      F2: bk.py is a self-consistency check only (src/indec.py builds the same alpha/beta set); independent brute force below.
+  (2) Lemma S, Cor S:                                                     CORRECT (minor wording fixes F3, F4)
+      conj fixes iota(Cl K) pointwise (E/K conj fixes K); [B conj B0] = C conj(C) iota(c') = iota(Nm C * c'); conj case B -> B B0;
+      injective; norm < X b~. Cor S: Y = (D b~)^{1/3} + D^{1/4} b~^{1/2} majorises all three terms; theta <= 1/3 + beta/3 < 3/8
+      iff beta < 1/8. Correct.
+      F3: b(C) <= m(M)/r holds for every Clifford order (B_z in C, N B_z = N Q(z)/r); "maximal" not needed for that inequality.
+          Divisor factors need b~ <= D^{O(1)}: true by Minkowski (b~ <= sqrt d_E), should be said.
+      F4: "Lemma S contains Thm C's nu-bound (nu -> m/r)" is loose: Cor S gives (D m/r)^{1/3}, Thm C (D nu/sqrt(N det))^{1/3};
+          neither contains the other. Rephrase as a comparison remark.
+  (3) Diagnosis: tags correct (OPEN / HEURISTIC / conditional implication), one factor error (CORRECT WITH FIX):
+      F5: "CS loses sqrt(A_ext(X^2))/A_C(X) ≍ sqrt(h_E/h_K) = sqrt(h^-)" is off by h_K. Against the Lemma E bound the loss is
+          D^{3/4}(Nd)^{1/4}/R_E ≍ sqrt(h_K h_E) = h_K sqrt(h^-) (up to L(1,chi)); against the true A_ext it is sqrt(h_E).
+          In the stated worst case h_K = D^{o(1)} all agree (loss D^{1/4}); conclusions unaffected.
+      The implication "R_K-sensitive A_ext ⇒ theta <= max(1/3, 3/8 - log h_K/(4 log D))" re-derived: correct (hypothesis OPEN).
+      "Neither Hölder nor torsion tricks help": the exponent computations for the listed routes are correct; phrase as
+      "these routes give nothing below CS" (not a general no-go). h^- = (D Nd)^{1/2+o(1)} holds always (Brauer–Siegel, ineffective).
+  Computations (auditor copies, AUD_TH/): d1.py 8000 -> 1619 fields, 0 violations, max E-ratio 1.0; bk.py -> 79 fields, 0 mismatch.
+    indep.py (own exact CF via floor((A+B sqrtD)/C), brute-force indecomposables by decomposition test, no CF/DS input):
+      python3 indep.py 400 3000 -> 43 fields (D = 1 mod 4, D < 400, eta small): brute-force indecomposables mod eta = beta-set,
+      (Nalpha') for k <= 49, (I1'): 0 violations; python3 indep.py 2000 3000 -> 117 fields (eps = (a+b sqrtD)/2, b <= 3000): 0.
+    lemS.py (PARI, GRH-conditional class groups; consistency only): E = K(sqrt-(a+omega)), D = 65, 105, 145, 221:
+      A_C(X) <= max_{c0 in iota Cl K} A_{c0}(X b~) for every class: 0 violations.
