@@ -112,3 +112,9 @@
    - S(K,r) = rs for infinitely many s = 4 fields; S(K,3) = 2s + 4.
    - Conjecture G proved: fixed odd shapes give ratio exactly 1/2.
    - Genus of ⟨1, ε⟩: s□ ≤ D^{1/4+o(1)} unconditionally.
+28. R19: five agents, five referees (all headlines confirmed).
+   - Degree 4: N₂ unbounded, ≫ log d_K effectively; N₂ ≥ 197.
+   - Every degree: N_r ≤ C(n,r)·R_K without sail input.
+   - Rank 3 at s = 6: ≤ 2s on most fixed shapes; R16's broad 2s + 1 claim refuted.
+   - Odd s: both halves need Pell-sparse t.
+   - Genus bound extended to every Clifford order and to all det classes.

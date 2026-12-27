@@ -280,3 +280,22 @@ C76. **R17 open items superseded by R18.**
   Thm C has no log d factor.
 - 25a §3 "(PN) would give max_G ≪ D^{1/4}": the bound holds unconditionally (R18 Cor B1). State (PN) with PP*
   (class-sharing pairs), not the raw PP.
+
+C77. **L22.1 (second bullet) and docs/24_R16.md Cor 4.2(b): "2s + 1 ≤ S(K,3) on all but finitely many members of each
+fixed-shape even-s family".** Too broad (extends C63): 24a Cor 4.2(b) proves it only for the CRT-generic F1/D4 shape
+families. REFUTED for other shapes: S(K,3) ≤ 2s for all but finitely many members of the (4,1,2,1,4) family (R19 Thm F +
+Cor F1; the family is infinite), CERTIFIED at D = 4129882, 4314806. The upper bound 2s + 20 is unaffected.
+
+C78. **26e §6(a) / 26_R18.md §5: "non-maximal Clifford orders: Lemma F loses powers of N(𝔣)".** Retracted: Lemma F′ holds
+with 𝔞 = N_{E/k}(𝔄O_E) and r ∈ Z≥1. Also wrong: "unimodular lattices / R15 overlattices lie outside Thm B" (they are rational
+class, Lemma Q). The OPEN item is now "irrational det classes with N(det) = D^{o(1)} and large orthogonal defect".
+
+C79. **R18 degree 4 (26a Part II, 26_R18.md §1): "the forced index from Q(√(AB)) must be shown not to shorten the
+projection".** Misdiagnosis: A²B² = d_k² is discriminant, not index; under squarefree AB, tC the index is 1 (R19 Thm Q1).
+The quartic record 61 is superseded by 197.
+
+C80. **26d Cor 2.2(c)/(d), Part 3, 25b §4.4(b): "ratio > 1/2 needs t ∈ E_P; on E_P ∖ E_P′ up to s + 5 is not excluded".**
+Superseded by R19 Thm H: off E_P′ ∪ Z_P (≪ √T), l ≥ 2 ⇒ r ≤ 1; values on both halves need Pell-sparse t.
+
+C81. **R19 draft (27b §4): "whether S(K,2) ≪ R^θ (θ < 1) is OPEN".** False: S ≍ R on the R14/R15 bounded-quotient frame
+fields (s = 58 record S/R = 0.49). Also: do not state "N₂ ≪ R requires I1" or "degree ≥ 4 has no upper bound" (Thm P).

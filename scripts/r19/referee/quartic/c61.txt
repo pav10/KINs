@@ -1,0 +1,7 @@
+PARI stack size set to 4000000000 bytes, maximum size set to 4000002048
+m=61 t=1 v=2504730781961 : (H) True  [t=1 mod 4v,5!|t: True; squarefree t,A,B,C: [True, True, True, True]]  (factorisations 0.0s)
+   roots isolated; eta < 7.1284e-26 (v^2 eta < 0.4472); run |k| <= 29 guaranteed (59 values)
+   class separation (rational tests): failures []
+   => CERTIFIED (Theorem Q + exact checks): N_2(K) >= 59, K = Q(psi), f = 6273676290102962523005521x^4 - 12547352580205925046011042x^3 + 2x^2 + 6273676290102962523005519x - 1; log d_K = log(tA^2B^2C) = 287.1
+   nf check: d_K == tA^2B^2C: True; J == J': True
+   time 0.3s

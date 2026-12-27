@@ -1,0 +1,5 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+sign [4, 0]  log d_K 104.24096811056285
+gamma, gamma psi integral True True  gamma tp True
+run -11 11 23 {-13: 'DEC', -12: 'DEC', 12: 'DEC', 13: 'DEC'}
+same-class pairs []

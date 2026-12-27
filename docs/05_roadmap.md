@@ -168,3 +168,13 @@ t or varying shapes; (PN); Thomas (S1) by an arithmetic exclusion.
 Next: the quartic layer lemma; cubic θ < 1/2 or a per-plane log bound; S(K,3) ≥ 2s + 2 at s ≥ 6; odd s beyond 1/2
 (exceptional t or varying shapes); non-maximal Clifford orders / irrational det classes; Thomas (S1).
 
+## R19 — DONE (docs/27_R19.md, ledger L25)
+- Degree 4: sup N₂ = ∞, N₂ ≫ log d_K effectively; N₂ ≥ 197 certified.
+- Every degree: N_r ≤ C(n,r)·R_K (no sail input), N_r ≪ √d log^{2n−2} d.
+- Rank 3, s = 6: S(K,3) ≤ 2s on most fixed shapes, ≤ 2s + 2 on five; R16's broad 2s + 1 claim refuted (C77).
+- Odd s: at a fixed shape, both halves need Pell-sparse t.
+- Any Clifford order: rational det class ≤ D^{3/8+o(1)}; all classes ≤ D^{1/2+o(1)}N(det)^{−1/8}.
+
+Next: degree ≥ 5 and primitive quartics; cubic sub-regulator bounds; 2s + 2 at s ≥ 6 (gluing two split windows); odd s via
+Pell points or varying shapes; irrational det classes with small N(det) (Conjecture L); Thomas (S1).
+

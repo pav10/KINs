@@ -309,3 +309,16 @@ Both runs need cypari2 and the sails package (read-only; SAILS_PATH, default ../
 - **referee/**: `cubic/indep.py`, `indep4.py` (independent PARI certificates), `disc_ind.py`, `roots.py`, `propc.py`, `sat.py`;
   `cbound/aud.py SEED N` (independent Euler audit); `ternary/cnt.py`, `res.py`, `exshape.py`, `big.py`;
   `odd/planes_full.py`, `l13b.py`; `genus/lem.py`, `thmb.py`.
+
+## W. R19 (docs/27_R19.md), scripts in scripts/r19/
+- **quartic/**: `cert19.py m t [--nf]` (Theorem Q certificate, no enumeration; e.g. `cert19.py 199 1 --nf`, N₂ ≥ 197),
+  `hyp.py` (Q1 with controls), `hyplist.py` (which m pass at t = 1), `L.py`.
+- **cbound/**: `kappa.py FIELDS START COUNT` (exact κ□; sails read-only) with `kappa_all.jsonl`, `kappa_simplest.jsonl`;
+  `ftest.py` (Lemma F(a)) with `ftest_all.jsonl`.
+- **ternary/**: `wall4.py`, `wall5.py` (Theorem F window maxima; outputs w4_*.txt, w5_*.txt), `valid.py`, `chkg.py`, `evl.py`
+  (Prop M), `chunk.py` (enumeration chunks; c_*.log incomplete runs), searches `srch6.py`, `pot.py`, `pencil.py`, `triple*.py`.
+- **odd/**: `hident.py` (mirror identities), `hscan.py "[P]" K TL` (both-halves scan; hs_*.jsonl), `pellpts.py`.
+- **genus/**: `fp.py N M` (Lemma F′ integrality), `lc.py` (line counts).
+- **referee/**: `quartic/q1.py`, `sym.py`, `ind199.py`; `cbound/deg2.py N`, `kap2.py`, `checks.py`; `ternary/indep.py`
+  (independent window maxima, indep_all.txt), b4129882.log, b4314806.log (complete searches via scripts/r18/ternary/batch.py
+  10 D); `odd/hpairs.py`; `genus/f1drv.py`, `f1c1.py`, `f1.gp` (Lemma 1.1, run from that directory), `tr.py`.

@@ -728,3 +728,18 @@ Setting: D ≡ 2, 3 (mod 4) squarefree, O = Z[√D].
   every lattice with Clifford order O_{K(√−2)}; ≪ D^{3/8+o(1)} for rational det classes with maximal Clifford order.
   - PROVED: PP* ≪ D^{5/6+o(1)}, ≪ h(K)D^{3/4+o(1)}; s□(⟨1, ε⟩) ≤ 2|Cl(K)[2]|.
   - OPEN: (PN); infinitely many K with s ≥ D^{1/4+δ}; irrational det classes; non-maximal Clifford orders.
+
+## L25 R19 (docs/27_R19.md; proofs docs/27a–27e; every headline independently refereed)
+- **L25.1 PROVED (effective, unconditional). sup N₂ = ∞ over totally real quartic fields; N₂ ≥ (1/(46 log λ) − ε) log d_K
+  for infinitely many** (non-primitive). CERTIFIED: N₂ ≥ 197 (m = 199, t = 1). Closes L24.3 OPEN. EMPIRICAL: ratio ≈ 0.207 at t = 1.
+- **L25.2 PROVED. Regulator ceiling, every degree:** N_r ≤ (3^{nr} − 1)2^{n−2}(ln 2)^{1−n}·R_K for integral lattices (no I1);
+  R_K ≤ √d(1 + ½ log d)^{n−1}(½ log d)^{n−1}, so N_r ≪ √d log^{2n−2} d unconditionally. Supersedes the I1-dependent
+  N₂ < 4.7·10⁵R of L24.2. PROVED given I1: R/log²(6d) ≤ F_Γ < 7460R (degree 3). PROVED (KT IMPORTED): κ□ ≫ √d/log² d on
+  monogenic simplest cubics while N₂ ≪ log² d. Degree 2: S ≍ R on frame fields (s = 58 record CERTIFIED).
+- **L25.3 Rank 3, s = 6.** PROVED: Lemma W; R18 twists carry exactly 2s. PROVED + CERTIFIED: S(K,3) ≤ 2·max(6, m) on s = 6
+  fixed shapes (all but finitely many members); m ≤ 7 on 232 scanned shapes (7 only split). CERTIFIED: S(K,3) ≤ 12 at
+  D = 4129882, 4314806. OPEN: 2s + 2 at s ≥ 6.
+- **L25.4 PROVED (Siegel IMPORTED). Odd s, fixed shape:** S ≤ (s+17)/2 off ≪ log T; S ≤ (s+11)/2 off ≪ √T; values on both
+  halves need Pell-sparse t.
+- **L25.5 PROVED. Any Clifford order:** rational det class ⇒ s□ ≪ D^{3/8+o(1)}; det class 1 (free) ⇒ D^{1/4+o(1)}; all
+  classes ⇒ D^{1/2+o(1)}N(det)^{−1/8}. OPEN: irrational classes with small N(det); Conjecture L (⇒ S(K,2) ≪ D^{1/3+o(1)}).
