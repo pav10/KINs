@@ -10,12 +10,14 @@ constant, and if so prove it; if not, identify the governing invariant and growt
 period s ≥ 4; S ≤ 2s (+2) always. Lower-bound mechanism: frames along flanked runs or square-transfer stretches
 (the longest run does NOT bound S, C60). Open: odd s (limsup ≥ 1/2; fixed shapes give exactly 1/2: ≤ (s+17)/2 off ≪ log T t, both halves need Pell-sparse t, R19),
 upper bounds in terms of D (rational det class, any Clifford order: ≤ D^{3/8+o(1)}, det class 1 ≤ D^{1/4+o(1)}; all classes
-≤ D^{1/2+o(1)}N(det)^{−1/8}, R19; open: irrational classes with small N(det)).
+≤ D^{1/2+o(1)}N(det)^{−1/8}, R19; GRH ⇒ every class ≪ D^{1/3+ε}, R20; unconditional θ < 1/2 open).
 Rank r (d = 2): limsup S(K,r)/s = r for even r, r − 1 ≤ limsup ≤ r for odd r; S(K,3) ≤ 2s + 20 (s even), 2s + 24 (s odd) when q < L;
 S(K,r) = rs for infinitely many s = 2 (R17) and s = 4 (R18) fields; S(K,3) ≥ 2s + 2 open for s ≥ 6 (s = 6 fixed shapes:
-≤ 2s on most, ≤ 2s + 2 on five, R19; the 2s + 1 lower bound is NOT shape-uniform, C77).
+≤ 2s + 2 on every shape, ≤ 2s + 1 on all 232 scanned, R20; the 2s + 1 lower bound is NOT shape-uniform, C77).
 Degree 3: N₂ ≫ log d_K infinitely often (PROVED, effective, R18); N₂ ≤ 504√d_K(1 + ½ log d_K)² always (R18); N₂ ≥ 81 CERTIFIED.
+Simplest cubics: N₂ ≤ 7 (PROVED, unconditional, R20; not the Thomas fields).
 Degree 4: N₂ ≫ log d_K infinitely often (PROVED, effective, R19); N₂ ≥ 197 CERTIFIED.
+Degree 5: N₂ ≥ 13 CERTIFIED (R20); unboundedness open.
 Any degree: N_r ≤ C(n,r)·R_K and N_r ≪ √d (log d)^{2n−2} (PROVED, no sail input, R19).
 Long-term: rank r, degree d — N_r(K) ≤ c(r,d)? (docs/01_problem.md).
 
@@ -39,7 +41,8 @@ Collaborator: Pavlo Yatsyna (Charles University). Read docs in this order before
 → `docs/24_R16.md` (R16: S(K,3) ≤ 2s + 20; odd-s Pell obstruction; plane bound; Thomas Lemma B; cubic N₂ ≥ 23)
 → `docs/25_R17.md` (R17: cubic N₂ unbounded, N₂ ≥ 81; S(K,r) = rs at s = 2; odd-s fixed shapes; split planes ≤ 2)
 → `docs/26_R18.md` (R18: cubic log growth + √d upper bound; quartic N₂ ≥ 61; S(K,r) = rs at s = 4; Conjecture G; genus ≤ D^{1/4})
-→ `docs/27_R19.md` (R19: quartic N₂ unbounded, N₂ ≥ 197; regulator ceiling every degree; s = 6 ternary obstruction; two halves need Pell; any Clifford order).
+→ `docs/27_R19.md` (R19: quartic N₂ unbounded, N₂ ≥ 197; regulator ceiling every degree; s = 6 ternary obstruction; two halves need Pell; any Clifford order)
+→ `docs/28_R20.md` (R20: quintic N₂ ≥ 13; simplest cubics N₂ ≤ 7; s = 6 gluing impossible; odd-s conic; GRH ⇒ D^{1/3}).
 Data: `docs/07_data.md`. History: `docs/08_history.md`.
 
 ## Working standards (non-negotiable)
@@ -114,6 +117,8 @@ scripts/r18/             R18: cubic/ (line family cert18.py, quartic deg4.py), c
                          (Lemmas W/E/Y0), referee/ (independent certificates)
 scripts/r19/             R19: quartic/ (cert19.py, Thm Q), cbound/ (kappa.py, Pareto ceiling data), ternary/ (wall4/wall5 window
                          maxima, chkg.py), odd/ (hident.py, hscan.py), genus/ (fp.py, Lemma F'), referee/ (independent checks)
+scripts/r20/             R20: quintic/ (cert5.py), cubic/ (symcheck.py, tiling), ternary/ (m8.py, chains.py), odd/ (sym.py, Lemma P1),
+                         genus/ (runs2.py, Lemma P), referee/ (incl. quintic/ind5.py exact certificate)
 legacy/real_quadratic_gram.py   Sage version (corrected) — reference only
 ```
 Tests: `python3 -m pytest -q -m "not slow"` (~30 s); `python3 -m pytest -q -m slow` (~15 min).

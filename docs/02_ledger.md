@@ -743,3 +743,19 @@ Setting: D ≡ 2, 3 (mod 4) squarefree, O = Z[√D].
   halves need Pell-sparse t.
 - **L25.5 PROVED. Any Clifford order:** rational det class ⇒ s□ ≪ D^{3/8+o(1)}; det class 1 (free) ⇒ D^{1/4+o(1)}; all
   classes ⇒ D^{1/2+o(1)}N(det)^{−1/8}. OPEN: irrational classes with small N(det); Conjecture L (⇒ S(K,2) ≪ D^{1/3+o(1)}).
+
+## L26 R20 (docs/28_R20.md; proofs docs/28a–28e; every headline independently refereed)
+- **L26.1 Degree 5.** PROVED: quintic twisted run lattice (Lemma 1), odd-degree normalisation (Lemma 2). CERTIFIED (two independent
+  exact certificates): N₂ ≥ 13 for a totally real quintic field (m = 13), N₂ ≥ 10 (m = 11). OPEN: sup N₂ = ∞ in degree 5.
+- **L26.2 PROVED (unconditional, no I1). Monogenic simplest cubics x³ − ax² − (a+3)x − 1: N_r ≤ 3r + 1 for classical M (N₂ ≤ 7),
+  non-classical N₂ ≤ 37**, via an explicit unit tiling of the totally positive cone and a trace form with T1 = 1 on all
+  indecomposables off [1], [h]. So N₂ = o(R) on this family (Cusick IMPORTED). CERTIFIED: N₂ ≥ 3 at a = 4, 6. Not the Thomas
+  fields (C42). OPEN: limsup N₂/R > 0 over cubic fields.
+- **L26.3 Rank 3, s = 6.** PROVED: m ≤ 7 on every s = 6 shape (Thm X), so S(K,3) ≤ 2s + 2 on every s = 6 shape; two split windows
+  share a square class (Thm G). PROVED + CERTIFIED: S(K,3) ≤ 2s + 1 on all 232 scanned s = 6 shapes (all but finitely many members,
+  D ≡ 2, 3 mod 4). Conditional on three split types: ≤ 2s + 1 on every s = 6 shape. Supersedes L25.3's OPEN gluing case (C83).
+- **L26.4 Odd s.** PROVED: Lemma P1 (Pell conic of every run shape has a rational point; disc independent of r): no Q- or Q_v-level
+  uniform obstruction. limsup_{s odd} S/s > 1/2 OPEN.
+- **L26.5 PROVED given GRH (Perron IMPORTED): s□(M) ≪ D^{1/3+ε} for every binary M over Q(√D), D squarefree ≡ 2, 3 mod 4.**
+  PROVED: Lemma N (defect forced: m_id/N(det) ≤ ν ≤ m_id), Lemma I (lines ↔ ideals in one class of K(√−δ), fibres ≤ 12),
+  Lemma P (periodic stretches ≤ 4.7 ln D + 13; generalises R15 Lemma B′). Unconditional θ < 1/2 OPEN.

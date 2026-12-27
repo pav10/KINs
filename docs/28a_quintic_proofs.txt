@@ -1,0 +1,55 @@
+R20/D5 — degree 5: a quintic twisted run lattice (scratch; plain text)
+Notation as docs/27a: lam, lam', F_j, m odd, v=F_m, u=F_{m-1} (v^2-uv-u^2=1), p_k=F_{2k-1}+F_{2k}psi, X=[[0,1],[1,1]].
+
+1. Ansatz (d = 5).  f(x) = (x^2-x-1) B(x) + x,  B = b3 x^3 + b2 x^2 + b1 x - 1,  b3 = v*beta3,
+   with  -beta3 u^2 + b2 u - b1 v = (u+v) - v^3        (*)   [= the general (u+v)(e0 v^2+1) - e1 v^3 at E = e1 x + e0 = x].
+ Lemma 1 (PROVED).  (*) <=> F(-u,v) = v (F the binary form of f).  Then f(0) = 1, v | lead f, and
+   1/psi, 1/zeta in O_K (zeta = u + v psi); gamma := 1/(zeta psi), gamma psi = 1/zeta in O_K.
+ Proof.  F(-u,v) = (u^2+uv-v^2)B(-u,v) + v^4 E(-u,v) = -B(-u,v) - u v^4; expand B(-u,v), substitute b3 = v beta3 and
+   v^2 - 1 = u(u+v): F(-u,v) = v  <=>  (*).  f(0) = -B(0) = 1, so x^5 f(1/x) is monic: 1/psi integral.  With X = 1/zeta,
+   psi = (1-uX)/(vX), F(1-uX, vX) = 0; its X^5-coefficient is F(-u,v) = v and every coefficient is divisible by v (the
+   x^5-term has coefficient b3 = v beta3, all others carry (vX)^i, i >= 1), so F(1-uX,vX)/v is monic integral.     QED
+ Then G = gamma(I + psi X) is classical (entries gamma, gamma psi, gamma(1+psi)), totally positive definite iff gamma >> 0
+ and all psi_i in (lam', lam), and Q(X^k e_1) = gamma p_k (as R18 (c)).
+ Lemma 2 (PROVED, exact).  F(-u,v) = v f(0) mod u for every E = e1 x + e0 (v^2 = 1 mod u); hence with |F(-u,v)| = v one
+   must take F(-u,v) = v f(0).  For gamma >> 0 with sign pattern (psi_1 < 0 < psi_2..5) one needs N(psi) < 0, i.e.
+   f(0)/lead > 0 (d odd); then N(zeta) = -F(-u,v)/lead < 0 holds automatically.
+ HEURISTIC (first order in 1/lead; gap: second-order root terms): the middle root near 0 is positive only for f(0) = +1
+   (lead > 0, B'(0) > 0); with f(0) = -1 it is negative (this is why the first search, f(0) = -1, found nothing), and
+   E(lam') < 0 < E(lam) is needed (odd number of middle roots); psi_1 - lam' = 1/(sqrt5 v^2) + o(v^-2) is forced by
+   F(-u,v) = v, so the sign of zeta_1 is a second-order effect (EMPIRICAL: it is right on many solutions of (*)).
+ The quartic's even-degree perturbation y^2(c x(x-y) - y^2) cannot be used in odd degree: f(lam), f(lam') must have
+   opposite signs (O2 for odd d, resolved by E = x).
+
+2. Certificates (cert5.py m b3 b2 b1 KR; nfinit with PROVEN prime factorisation of disc; exact integrality and total
+   positivity by charpoly signs; complete enumeration of b in O_K with 0 << b << gamma p_k via qfminim on
+   sum (b_i/a_i)^2 <= 5 at 300 digits — the same standard as R18 referee indep4.py; classes by nfroots(T^2 - a_k a_l)).
+   m=11: (b3,b2,b1) = (2670,-5914,3245), K totally real, d_K = 2^3*787*4007*34237211*569325555247 (log 61.5);
+         gamma, gamma psi integral, gamma >> 0; run k = -4..5: 10 indecomposables, 10 distinct square classes.
+   m=13: (27960,-43532,16704), d_K = 2^3*7*97*117109*1748158283*592778891280101 (log 75.6); run k = -6..6:
+         13 indecomposables, pairwise distinct classes.
+   => N_2(K) >= 13 for a totally real quintic field (first degree-5 data point).  Searches: q5d.py / q5e.py (screen
+   solutions of (*) by root pattern and zeta/psi sign agreement).
+
+3. Status.  Unboundedness in degree 5: OPEN.  Missing: (a) a one-parameter subfamily of (*) with the root/sign pattern
+   for all m (proved), (b) a layer lemma (J explicit) — no subfield to absorb square factors (5 prime), (c) O1: disc f
+   along a pencil is generically an irreducible octic in the parameter, so even (a)+(b) leave squarefree values of a
+   degree-8 polynomial (beyond Hooley/Erdos; would need ABC or a family whose discriminant splits).
+   Remark (HEURISTIC; the containment J ⊇ O_K is PROVED): J = gamma^{-1} O_K contains O_K (1 in J), so any subfield k != Q of K must satisfy
+   O_k cap (layer box) = Z; a FIXED subfield k (compositum K = K4*F, F fixed) makes the R19 layer-lemma proof fail
+   (Lambda_beta contains O_k).  [Only the proof method fails; the run itself is not shown to fail.]
+
+==== Referee corrections (R20 referee, independent; scripts/r20/referee/quintic/) ====
+- Verdict: Lemma 1 PROVED (sym.py: F(−u,v) − v = −uv·[(*) LHS − RHS] mod Cassini, so (*) ⇔ F(−u,v) = v for m >= 3; all coefficients
+  of F(1 − uX, vX) divisible by v; Q(X^k e1) = γ p_k for k = −7..7; det G = γ²(1 + ψ − ψ²)). Certificates CORRECT.
+- Lemma 2 CORRECT WITH FIX: the congruence is F(−u,v) ≡ v^5 f(0) ≡ v f(0) mod u; "must take F(−u,v) = v f(0)" needs f(0) = ±1
+  and u ∤ 2v (m >= 5). "Settles the odd-degree part of O2" OVERCLAIMS: O2 concerns compositions g(x² − x) (even degree); Lemma 2
+  fixes the odd-degree normalisation only; uniform root placement in odd degree is OPEN.
+- Correction to 27a §7: the normalisation F(−u,v) = −v², F(0,1) = −1 is impossible in odd degree (F(−u,v) ≡ v^d f(0) mod u and
+  v mod u = F_{m−2} ≠ ±1 for m >= 5); valid for even d only. Use F(−u,v) = v f(0) in odd degree (C85).
+- Independent exact certificate ind5.py (polredbest model, proven disc factorisation, nfcertify = [], polsturm = 5, exact
+  char-poly positivity, exact Fincke–Pohst on the rational form Tr(b²/a²) <= 5, nfroots square classes):
+  m = 13: k = −6..6 indecomposable, 13 distinct classes: N₂ >= 13 CONFIRMED; m = 11: k = −4..5, N₂ >= 10 CONFIRMED.
+  Commands (scripts/r20/referee/quintic): python3 ind5.py 13 27960 -43532 16704 8 (~1 min); python3 ind5.py 11 2670 -5914 3245 7.
+- cert5.py only prints F(−u,v) and does not assert the result; its 300-digit enumeration with bound 5 + 1e-30 is sound
+  (exact rerun makes this moot).

@@ -322,3 +322,13 @@ Both runs need cypari2 and the sails package (read-only; SAILS_PATH, default ../
 - **referee/**: `quartic/q1.py`, `sym.py`, `ind199.py`; `cbound/deg2.py N`, `kap2.py`, `checks.py`; `ternary/indep.py`
   (independent window maxima, indep_all.txt), b4129882.log, b4314806.log (complete searches via scripts/r18/ternary/batch.py
   10 D); `odd/hpairs.py`; `genus/f1drv.py`, `f1c1.py`, `f1.gp` (Lemma 1.1, run from that directory), `tr.py`.
+
+## X. R20 (docs/28_R20.md), scripts in scripts/r20/
+- **quintic/**: `cert5.py m b3 b2 b1 KR` (e.g. `cert5.py 13 27960 -43532 16704 10`, N₂ ≥ 13), searches `q5*.py`.
+- **cubic/**: `symcheck.py` (tiling determinants, symbolic in a), `numcheck.py A N` (tiling cross-check), `lowsearch.py a B`.
+- **ternary/**: `m8.py U2 U3lo U3` (u1 = ∞ superset model, big.txt), `chains.py` (chain uniqueness / splitness on m = 7 shapes),
+  `lemtest.py` (Lemma X random test), `show.py`.
+- **odd/**: `inv.py`, `sym.py` (Lemma P1), `lc.py`, `ne.py`, `ps.py`.
+- **genus/**: `runs.py`, `runs2.py` (Lemma P check, D < 2·10⁵, ~15 min).
+- **referee/**: `quintic/ind5.py m b3 b2 b1 K` (independent exact certificate), `sym.py`; `cubic/lem1.py`, `brute.py`, `lat.py`,
+  `ex.py`, `ex6.py`; `ternary/aud.py`, `chains.py`, `lemtest.py`, `m8.py`; `odd/p1.py`, `num.py`; `genus/ac.py` (per-class main term).

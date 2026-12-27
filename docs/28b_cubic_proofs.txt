@@ -1,0 +1,119 @@
+R20 / CU — degree 3: N_2 is not governed by the regulator.  Simplest cubic fields have N_2 <= 8.     (scratch, plain text)
+==================================================================================================================
+Notation as in docs/26b, 27b.  K_a = Q(rho), f = x^3 - a x^2 - (a+3) x - 1 (a >= -1), O = O_K; we assume O = Z[rho]
+(monogenic: d = (a^2+3a+9)^2; true for a^2+3a+9 squarefree, a positive-density set).  sigma(rho) = -1/(1+rho).
+Roots: rho2 < -1 < rho3 < 0 < rho1 (f(-1) = 1 > 0, f(0) = -1 < 0, product of roots 1).  N(rho+1) = -f(-1) = -1.
+eta1 = rho^2, eta2 = (rho+1)^2, G = <eta1, eta2> ⊆ Gamma = O^{x2} ⊆ U+.  For u in K, [u] := u(K^x)^2.
+M: totally positive definite O-lattice of rank r, integral (Q(M) ⊆ O); classical if B(M,M) ⊆ O.
+Coordinates: p = p0 + p1 rho + p2 rho^2 <-> (p0,p1,p2) ∈ Z^3.  det_O(x,y,z) := det of the coordinate matrix.
+
+Explicit data (symcheck.py, sympy, symbolic in a):
+ 1/rho = rho^2 - a rho - (a+3),  1/(rho+1) = -rho^2 + (a+1) rho + 2,  eta1/eta2 = (-a-1) + (-(a^2+3a+3)) rho + (a+2) rho^2.
+ Up triangle    U = (1, eta1, eta2):                det_O = -2.
+ Down triangle  D = (eta1, eta1 eta2, eta2):        det_O = -(a^2+3a+3);  its G-translate D' = (eta1/eta2, eta1, 1).
+ T1(p) := p0 + p2 equals 1 at 1, eta1, eta1/eta2.   h := 1 + rho + rho^2 = (1 + eta1 + eta2)/2.
+
+----------------------------------------------------------------------------------------------------------------
+Lemma 1 (delta_1; PROVED).  T1 = Tr(delta_1 ·) with delta_1 = (rho^2 - a rho - a - 2)/f'(rho) ∈ O^vee, and delta_1 >> 0.
+Hence T1(beta) ∈ Z_{>=1} for every beta ∈ O+ (O = Z[rho]); every beta ∈ O+ with T1(beta) = 1 is indecomposable.
+Proof.  Euler: for f(x)/(x - rho) = b0 + b1 x + x^2 (b1 = rho - a, b0 = rho^2 - a rho - (a+3)), {b_j/f'(rho)} is the
+trace-dual basis of {1, rho, rho^2}; T1 has coefficient vector (1,0,1), so delta_1 = (b0 + 1)/f'(rho) = g(rho)/f'(rho),
+g(x) = x^2 - a x - a - 2.  Signs: f'(rho2) > 0, f'(rho3) < 0, f'(rho1) > 0.  The roots r± = (a ± sqrt(a^2+4a+8))/2 of g
+satisfy f(r±) = -r± - 1 (reduce f mod g).  r- < -1 (as a+2 < sqrt(a^2+4a+8)), so f(r-) > 0 and r- < 0 < rho1, whence
+rho2 < r- < rho3; r+ > 0 > rho3 and f(r+) < 0, whence r+ < rho1.  So g(rho2) > 0, g(rho3) < 0, g(rho1) > 0 and delta_1 >> 0.
+T1 is Z-valued on O = Z[rho] by construction; for beta >> 0, Tr(delta_1 beta) > 0.  If beta = beta' + beta'' in O+, then
+T1(beta) >= 2. ∎
+
+Theorem T (tiling; PROVED, unconditional — no I1).  Let Psi: R^2 -> R^3_{>0} be affine on each triangle of the standard
+triangulation of R^2 (vertices Z^2, edges parallel to (1,0), (0,1), (1,-1)) with Psi(i,j) = embedding of eta1^i eta2^j.
+Then every open ray of the positive orthant meets Psi(R^2) exactly once.  Consequently every beta ∈ O+ lies in
+g·cone(U) or g·cone(D) for some g ∈ G (cone = closed cone R_{>=0}-spanned by the three vertices).
+Proof.  (i) All triangles have the same orientation: an up triangle (P, P+e1, P+e2) maps to u(1, eta1, eta2), a down
+triangle (P+e1, P+e1+e2, P+e2) (both listed counter-clockwise) to u(eta1, eta1 eta2, eta2), u = eta^P with N(u) = 1;
+det(u x, u y, u z) = det(x,y,z) (u totally positive, norm 1), and det_O(U) = -2, det_O(D) = -(a^2+3a+3) have the same sign
+for every a (embedding determinants are det_O times the fixed nonzero det of (sigma_i(rho^k))).
+(ii) Let S = {x > 0 : x1x2x3 = 1}, nu(x) = x/N(x)^{1/3}, Phi = nu∘Psi: R^2 -> S.  Psi(z + (i,j)) = eta1^i eta2^j Psi(z)
+(componentwise product; Psi is affine on triangles and the vertex values are multiplied by the same vector), so Phi is
+equivariant for Z^2 -> L := {eta1^i eta2^j} acting on S by multiplication.  eta1, eta2 are multiplicatively independent:
+Reg<rho, rho+1> = log^2 rho1 + log|rho2| log(rho1+1) > 0 (|rho2+1| = 1/rho1, as in 27b Cor K(ii)); so S/L is a torus.
+On each closed triangle Phi is injective (the plane of a non-degenerate cone misses 0; nu is injective on a plane not
+through 0) and, by (i), all triangles are mapped with the same orientation; two triangles sharing an edge [p,q] have third
+vertices on opposite sides of span(p,q) (det(p,q,s), det(q,p,t) of equal sign), so Phi is a local homeomorphism at
+every point not in Z^2.  The induced map phi: R^2/Z^2 -> S/L is continuous between closed oriented surfaces, a local
+homeomorphism off finitely many points, preserving orientation at every non-vertex point; hence deg(phi) = #phi^{-1}(y) >= 1
+for every y outside the finite vertex image.  phi_* on H_1 is the isomorphism Z^2 -> L, e_k -> eta_k, so deg(phi) = ±1,
+hence = 1.  A vertex image with local degree k would give k preimages to nearby generic points, so k = 1; phi is a
+continuous bijection of compact Hausdorff spaces, a homeomorphism, and its equivariant lift Phi is bijective.  So each
+ray meets Psi(R^2) exactly once, in some Psi(triangle) = g·U or g·D, g ∈ G. ∎
+
+Lemma 2 (indecomposables over the tiles; PROVED).  (a) The indecomposables in cone(U) are 1, eta1, eta2, h.
+(b) The indecomposables in cone(D') (and in g·cone(D) up to the factor g) are exactly the lattice points of the triangle
+D' (all have T1 = 1).  D' has b = 3 boundary and (a+1)(a+2)/2 interior lattice points (Pick).
+Proof.  (a) L0 = Z + Z eta1 + Z eta2 has index |det_O(U)| = 2 in O and h = (1+eta1+eta2)/2 ∈ O, so O = L0 ∪ (L0 + h).
+A point of O in cone(U) is sum t_i e_i (e_i the vertices) with all t_i ∈ Z_{>=0} or all t_i ∈ 1/2 + Z_{>=0}; in the first case
+it is decomposable unless it is a vertex, in the second it is h + (sum of vertices with coefficients t_i - 1/2), decomposable
+unless it equals h.  (Sums of vertices with nonnegative coefficients, not all 0, are totally positive.)
+(b) T1 = 1 on the vertices of D'; Lemma 1: T1 is a primitive functional (T1(1) = 1).  Triangulate the lattice triangle D'
+(in the plane T1 = 1, lattice O ∩ {T1 = 1}) into empty lattice triangles Delta (Pick: normalised area 1); the vertices
+w1, w2, w3 of each Delta form a Z-basis of O (edge vectors: basis of ker T1 ∩ O; T1(w1) = 1).  So O ∩ cone(Delta) =
+sum Z_{>=0} w_i, whose indecomposables are among w1, w2, w3 (T1 = 1).  Conversely T1 = 1 points are indecomposable
+(Lemma 1).  Edge vectors (-1,0,1), (-a-2, -(a^2+3a+3), a+2), (-a-1, -(a^2+3a+3), a+1) are primitive (gcd(a+2, (a+1)(a+2)+1)
+= 1, etc.), so b = 3 and 2·area = a^2+3a+3 = 2i + 1. ∎
+Corollary 2 (PROVED modulo IMPORTED: Thomas 1979, U = ±<rho, rho+1> (so G = U+ = U^2), and KT for indecomposability of h).  iota(K_a) = (a+1)(a+2)/2 + 2: by Theorem T every
+indecomposable is G-equivalent to a point of Lemma 2; the three vertices of D' and 1, eta1, eta2 are G-equivalent to 1; the
+(a+1)(a+2)/2 interior points of D' are pairwise G-inequivalent (Theorem T: distinct points of one tile are not G-related,
+a point in two tiles lies on their common boundary, and interior points of D' are in no other tile) and inequivalent to h
+(h ∉ plane T1 = 1 up to G: T1(h) = 2 and h lies in the interior of cone(U)).  Matches Kala–Tinková Thm 1.2 and the sails
+counts (kappa_simplest.jsonl, all monogenic a ≤ 60: iota = (a+1)(a+2)/2 + 2 and F_{U+} = 2, CERTIFIED).
+
+Theorem S (PROVED, unconditional).  For every monogenic simplest cubic field K_a and every integral totally positive
+definite rank-r O-lattice M:
+   s□(M) ≤ #{Q(v) : v ∈ M, Tr(delta_1 Q(v)) = 1}/± + 2 ≤ 3r + 2 (M classical),  ≤ |Phi_{3r}|/2 + 2 (M integral),
+Phi_n = largest simply-laced root system of rank ≤ n (|Phi_6| = 72 (E6)).  Hence N_2(K_a) ≤ 8, N_2^{nc}(K_a) ≤ 38,
+N_r(K_a) ≤ 3r + 2.
+Proof.  Let alpha = Q(v) be indecomposable.  By Theorem T, alpha ∈ g·cone(U) ∪ g·cone(D') for some g = u^2 ∈ G (u ∈ O^x);
+then Q(u^{-1}v) = alpha/u^2 is an indecomposable value of M (u^{-1}M = M) in [alpha], lying in cone(U) or cone(D').  In
+cone(U) its class is [1] (vertices are squares) or [h] (Lemma 2a).  In cone(D') it satisfies T1(Q(w)) = 1, w = u^{-1}v
+(Lemma 2b).  The Z-bilinear form b(x,y) = Tr(delta_1 B(x,y)) on M ≅ Z^{3r} is positive definite (delta_1 >> 0) with
+b(x,x) = T1(Q(x)) ∈ Z_{>=1} (Lemma 1, Q(M) ⊆ O+).  Classical M: b is Z-valued; two vectors with b = 1 have |b(x,y)| < 1
+unless y = ±x (Cauchy–Schwarz), so they are orthonormal: ≤ 3r pairs.  Integral M: 2b is an even integral form and the
+b = 1 vectors are its roots: ≤ |Phi_{3r}| vectors.  Each ± pair gives one value. ∎
+
+Corollary S1 (PROVED; Cusick or Thomas IMPORTED for R -> ∞).  On the monogenic simplest cubic fields N_2 ≤ 8 while
+R_K ≥ (1/16) log^2(d/4) (Cusick 1984; or R = Reg<rho, rho+1> ≍ log^2 a by Thomas 1979) and kappa□ ≫ sqrt(d)/log^2 d
+(27b Cor K).  So N_2/R_K -> 0 and N_2 = O(1) along an infinite family: Theorem P (N_2 < 3031 R) is not sharp in degree 3
+uniformly, unlike degree 2 (S ≍ R on frame fields, C81).  The governing quantity there is the facet geometry: one facet
+of lattice distance 1 (≤ 3r values) and one empty facet (≤ 2 classes).
+CERTIFIED lower bound (lowsearch.py a BOX): N_2(K_a) ≥ 3 for a = 4, 6: M = (O^2, [[rho^2-5rho, -rho],[-rho, rho^2-2rho]])
+(a = 4) has the T1 = 1 values -1-8rho+2rho^2, -2rho+rho^2, -5rho+rho^2 in three distinct square classes (nfroots test);
+a = 6: [[rho^2-7rho, -rho],[-rho, rho^2-3rho]].  Search over alpha, gamma ∈ D', beta ∈ {-2..2}^3 (a = 4): max 3.  So
+3 ≤ N_2(K_a) ≤ 8 for a = 4, 6 (the h-class and unit class are not tracked by the search).
+Numerical cross-check of Theorem T (numcheck.py a N): 300 random beta ∈ O+ for a = 1, 4, 10, 30 all found in a G-translate
+of cone(U) ∪ cone(D) (exact rational coefficients).  Cross-check with sails (read-only): facets mod U+ for a = 4, 6, 10:
+two triangles, r_F = 1 with volume a^2+3a+3 and r_F = 2 with volume 1 (= |det_O| 2), as Theorem T/Lemma 2 predict.
+
+Remarks / scope.
+ - Theorem T is a general certificate: for any totally real cubic K and independent eta1, eta2 ∈ U+ with
+   sign det(1, eta1, eta2) = sign det(eta1, eta1 eta2, eta2) ≠ 0, the cones over the <eta1,eta2>-translates of the two
+   triangles tile the orthant (same proof).  Then every indecomposable is equivalent to one of ≤ |det_O U| + |det_O D| + 4
+   explicit elements, and a tile with a functional delta ∈ O^vee, delta >> 0, equal to 1 on its vertices contributes ≤ 3r
+   values (classical).  This removes I1 for such fields.
+ - Ennola cubics x^3 + (a-1)x^2 - a x - 1 (sails, a = 3..13 sampled): F_{U+} = 2 with facets (r_F, vol) = (1,1), (a,1);
+   EMPIRICAL there; given I1, Theorem A gives N_2 ≤ 63 F_Gamma (bounded if [U+:Gamma] bounded).  The r_F = a facet is not
+   covered by Lemma 2 (needs the supporting property T ≥ a on O+, i.e. I1-type input).
+ - What remains OPEN: lower bounds N_2 ≫ R^theta (theta > 0) infinitely often; any family with N_2 → ∞ and F_Gamma
+   bounded is impossible given I1 (Theorem A), so a cubic frame analogue needs fields with growing facet counts.
+
+==== Referee corrections (R20 referee, independent; scripts/r20/referee/cubic/) ====
+  - Lemma 1, Thm T (tiling; topological argument complete; polish: finite preimages near vertices, local index k >= 1), Lemma 2, Thm S CORRECT,
+    unconditional, only O = Z[rho] used; Thomas 1979 NOT needed (G = <rho^2,(rho+1)^2> ⊆ U^2 by definition; all tp units squares anyway since
+    signs of rho, rho+1, -1 span F_2^3).
+  - SHARPENING: class [1] is among the T1 = 1 values, so N_r <= 3r + 1, N_2 <= 7, non-classical N_2 <= 37 (E6: 72 roots).
+  - brute.py: exhaustive indecomposables a = 1 (Tr<=14), 2 (Tr<=35), 4 (Tr<=45: 55 indec, 17 reps = iota) all reduce to {1,eta1,eta2,h} or T1=1.
+  - lat.py a = 4, 3000 random lattices: classical max 2, non-classical max 11.
+  - Cor S1 FIX A: "Thm P not sharp in degree 3, unlike degree 2" is a FALSE contrast: degree 2 s = 1 fields (D = n^2+1) have S <= 4 with R -> inf.
+    Correct: N_2 = O(1) = o(R) on simplest cubics; limsup N_2/R > 0 over cubics OPEN.
+  - FIX B: K_a here = simplest (Shanks) cubics x^3 - a x^2 - (a+3)x - 1, NOT the ledger's Thomas fields x(x-a)(x-2a-3) - 1 (10 <= sup N_2 <= 12;
+    C42 refuted "N_2 <= 8 for Thomas fields"). Must disambiguate.
+  - 27b Cor K(iii) "N_2 << log^2 d" superseded by N_2 <= 7.
+  - CERTIFIED N_2 >= 3 at a = 4 (norms 47, 23, 11; products non-squares) and a = 6 (Z[rho] = O, nfdisc = poldisc = 3969).

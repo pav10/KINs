@@ -1,0 +1,63 @@
+R20/T3 — s = 6 rank 3: shape-uniform m <= 7, universal chain determinant, gluing obstruction (S(K,3) <= 2s+1)
+Notation docs/27c §3.  Pencil on a window frame span U (Z-rank 3): P0 + P2 = w P1, w = 2 + u2 u3 >= 3, P_k = T_{E_k}|U
+integral positive definite.  Points on E_k <-> norm-1 vectors of P_k (pairwise P_k-orthogonal, so <= 3, and 3 iff P_k = I3).
+
+Lemma X (Split Lemma, PROVED; no spectral or congruence hypothesis).  Let P1 = I3, M := P0 with det M = 1, A := P2 =
+wI - M (w >= 3), and suppose A has two orthonormal vectors z1, z2.  Then there is x' with I(x') = M(x') = 1, A(x') = w-1,
+and x' is orthogonal to L := Zz1+Zz2 for I, M and A; I|L, M|L, A|L are all = I2.
+Proof.  L is A-unimodular, so Z^3 = L ⊕ Zx with A(x,L) = 0, d := A(x) = det A.  In the A-basis (z1,z2,x) put X := I-Gram
+(det 1); M = wX - diag(1,1,d), det M = 1 gives -d ≡ 1 (mod w), so d >= w-1.  Write G = I|L, b = I(L,x), c = I(x).
+Schur complements: 1 = det G (c - b^T G^{-1} b);  1 = det(wG - I2) (wc - d - w^2 b^T (wG-I2)^{-1} b)  (M|L = wG - I2 > 0,
+M(L,x) = wb).  Since w^2 (wG-I)^{-1} = wG^{-1} + w G^{-1}(wG-I)^{-1}, the second identity reads
+   d = w/det G - beta - 1/det(wG - I2),  beta = w b^T G^{-1}(wG-I)^{-1} b >= 0.
+Hence w - 1 <= d < w/det G, so det G = 1 (w >= 3) and d = w - 1.  G (det 1, pos. def.) = I2, so Z^3 = L ⊕ Zx' with
+I(x',L) = 0, I(x') = 1.  In the basis (z1,z2,x'): A = [[I2, a],[a^T, alpha]], alpha - |a|^2 = d = w-1, and
+M = [[wG - I2, -a],[-a^T, 1 - |a|^2]], det M = det(wG-I2)(1 - |a|^2 - a^T (wG-I2)^{-1} a) = 1 > 0 forces a = 0,
+hence M(x') = 1, det(wG - I2) = 1.  ∎   (Random test, lemtest.py: 165 configurations with w >= 3, 0 failures; the
+6 failures have w = 2, M = A = I3, outside the hypothesis.)
+
+Theorem X (m <= 7 for EVERY shape, PROVED).  m(u1,u2,u3) <= 7 for all u1,u2,u3 >= 1.  Hence (Thm F) for every s = 6
+fixed shape, S(K,3) <= 14 = 2s + 2 for all but finitely many members.
+Proof.  8 distinct closed-window points need per-edge counts (3,3,>=2) or (>=2,3,3) (<= 3 per edge; P0, P2 not both I3 by
+Cor W1).  So P1 = I3 and (WLOG, the other case is M <-> A, i.e. reversing the window) P0 = I3, P2 with >= 2 norm-1 vectors.
+Lemma X: x' is norm-1 for P0 and P1, i.e. its value is the vertex beta1 counted on E0 and E1; and P2(x') = w-1 != 1, so the
+E2 points come from L only.  Distinct points <= 3 + 3 + 2 - 1 = 7.  ∎
+Corollary X1 (PROVED).  A 7-point window of type (3,3,2) [sharing a vertex] is orthogonally split U = Zx' ⊥ L with
+L a binary chain (P0|L = P1|L = P2|L = I2) and x' at a vertex.  Other 7-types ((3,2,2), (2,3,2), (3,3,1) without
+coincidence and mirrors): split CERTIFIED only on the 232 scanned shapes (R19 wall4; re-run chains.py: 0 non-split).
+Cross-check (CERTIFIED, m8.py / runbig.sh -> big.txt): u1 = infinity superset model, u2 in {1..6}, u3 <= 20 (u2 <= 5) /
+<= 18 (u2 = 6): no configuration with 8 points (consistent with Theorem X).
+
+Lemma C (universal chain determinant, PROVED).  If a binary Z-lattice U' ⊂ N has P0|U' = P1|U' = P2|U' = I2 (a binary
+chain on the window), then in an E1-orthonormal basis Gram_B(U') = beta1 I + mu1 Y1' with tr Y1' = u3, det Y1' = -u3/u2.
+In particular u2 | u3 and det Gram_B(U') = beta1^2 + u3 beta1 mu1 - (u3/u2) mu1^2 =: Dch depends only on the field.
+Proof.  Gram = T_{E1}-Gram·beta1 + (Tr nu_{E1} B)-Gram·mu1 = beta1 I + mu1 Y1' (basis (beta1,mu1) of O, dual basis).  P0 =
+I + u2 Y1', P2 = (1+u2u3) I - u2 Y1' (Prop S, case B).  t = tr, delta = det: det P0 = 1 gives t + u2 delta = 0;
+det P2 = 1 gives (w-1)^2 - 1 = u2 t (w-1) - u2^2 delta = u2 t w; (w-1)^2 - 1 = w u2 u3, so t = u3, delta = -u3/u2.  ∎
+(Data: (6,1,5) Y1' = [[1,3],[3,4]]; (9,2,8) Y1' = [[2,4],[4,6]]: tr 8, det -4.  chains.py: on each m = 7 shape the chain
+position set is unique and tau-symmetric.)
+
+Theorem G (gluing obstruction, PROVED given split windows).  Let N be classical tp ternary over an s = 6 field in (SB),
+with both half-open windows W, eps W carrying 7 points through ORTHOGONALLY SPLIT frame spans U = Zx ⊥ U',
+V = Zz ⊥ V' (V the frame span of (N, eps^{-1} Q)).  Then Q(x) ≡ Q(z) mod K^{x2}; so s_sq(N) <= 13.
+Proof.  U and V are Z-bases of K-bases of KN, so det Gram_B(U) ≡ det Gram_B(V) mod K^{x2}.  det Gram_B(U) = Q(x)·Dch
+(Lemma C for U'); det Gram_B(V) = eps^3 det Gram_{eps^{-1}B}(V) = eps^3 (eps^{-1}Q(z)) Dch ≡ Q(z) Dch.  ∎
+Corollary G1 (PROVED reduction + CERTIFIED split data).  On the realisable m = 7 shapes (6,1,5), (8,1,5), (10,1,5),
+(9,2,8), (10,2,8): S(K,3) <= 13 = 2s + 1 for all but finitely many members.  With Cor F1: S(K,3) <= 2s + 1 on all 232
+scanned shapes (a.b.f.m.m.), and S(K,3) = 2s + 2 never occurs there.  The Cor F2 gluing problem is settled NEGATIVELY.
+Corollary G2.  For every s = 6 shape: S(K,3) <= 13 (a.b.f.m.m.) provided every 7-point window configuration is split;
+by Cor X1 only the 7-types (3,2,2), (2,3,2), (3,3,1) (no shared vertex) remain to be shown split (OPEN in general).
+
+==== Referee corrections (R20 referee, independent; scripts/r20/referee/ternary/) ====
+  - Lemma X CORRECT WITH FIX: "G = I2" and "I|L, M|L, A|L all = I2" are FALSE; only unimodular (≅ I2) with tr G = w (example (6,1,5):
+    G = [[2,3],[3,5]]). Add hypothesis M positive definite. Nothing downstream uses the false version. lemtest's 6 "failures" (w = 2, M = A = I3)
+    are a test artefact; argument works for w >= 2.
+  - Theorem X (m <= 7 every s = 6 shape) CORRECT: 8 distinct values force counts (3,3,2)/(2,3,3)/(3,2,3)/(3,3,3); last two excluded by Cor W1(b);
+    Lemma X forces the shared vertex point. Purely algebraic (needs (SB), Prop S, Cor W1). m8.py is a genuine superset. big.txt has u2 = 6 to u3 = 20;
+    u2 = 8, 10 runs missing.
+  - Cor X1 fix "= I2" -> "≅ I2". Lemma C CORRECT (needs u2 | u3; Dch basis independent). aud.py: 68 seven-point configurations in members
+    D = 240243 (6,1,5), 6391355 (8,1,5), 1915711 (10,1,5), 3752378 (9,2,8): all split, det Gram_B(U') = Dch exactly. (10,2,8): no member a0 < 3000.
+  - Theorem G CORRECT WITH FIX: add that Q(x) in [1, eps) and Q(z) in [eps, eps^2) are distinct counted items (if Q(x) = eps closed count 8,
+    contradicting Thm X). Second window uses same Dch (det Gram_B(V) = eps^2 Q(z) Dch).
+  - Cor G1 CORRECT (all but finitely many members, D = 2,3 mod 4): S(K,3) <= 13 on the five m = 7 shapes, <= 12 on rest of 232.
+    Cor G2 CORRECT conditional; a split 7-window is automatically a chain. Lemma C => (3,3,2) windows impossible if u2 ∤ u3.

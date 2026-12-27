@@ -118,3 +118,9 @@
    - Rank 3 at s = 6: ≤ 2s on most fixed shapes; R16's broad 2s + 1 claim refuted.
    - Odd s: both halves need Pell-sparse t.
    - Genus bound extended to every Clifford order and to all det classes.
+29. R20: five agents, five referees.
+   - Degree 5: quintic twisted run lattice, N₂ ≥ 13 certified.
+   - Simplest cubics: N₂ ≤ 7 unconditionally.
+   - Rank 3, s = 6: gluing impossible; S(K,3) ≤ 2s + 1 on all scanned shapes.
+   - Odd s: no Q-level obstruction (still open).
+   - GRH ⇒ s□ ≪ D^{1/3+ε}.

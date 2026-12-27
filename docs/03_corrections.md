@@ -299,3 +299,21 @@ Superseded by R19 Thm H: off E_P′ ∪ Z_P (≪ √T), l ≥ 2 ⇒ r ≤ 1; val
 
 C81. **R19 draft (27b §4): "whether S(K,2) ≪ R^θ (θ < 1) is OPEN".** False: S ≍ R on the R14/R15 bounded-quotient frame
 fields (s = 58 record S/R = 0.49). Also: do not state "N₂ ≪ R requires I1" or "degree ≥ 4 has no upper bound" (Thm P).
+
+C82. **27b Cor K(iii) / L25.2: "N₂ ≪ log² d on monogenic simplest cubics".** Superseded: N₂ ≤ 7 (classical), ≤ 37
+(non-classical), unconditionally (R20 Thm S). Do not read this as a statement about the ledger's Thomas fields (C42), and do not
+state "Theorem P is sharp in degree 3" or "unlike degree 2" (period-1 quadratic fields also have bounded S with R → ∞).
+
+C83. **27_R19.md §3, 27c Cor F2, L25.3: "S(K,3) ≤ 14 = 2s + 2 on the m = 7 shapes; equality needs two split windows glued
+(OPEN)".** Equality is impossible (R20 Thm G: the two orthogonal values share a square class): ≤ 13 = 2s + 1. Also "m ≤ 7 on 232
+scanned shapes" is now PROVED for every shape (Thm X). The R19 draft line "G = I₂" analogue: in R20 Lemma X the restrictions are
+only unimodular (≅ I₂, tr G = w), not equal to I₂.
+
+C84. **R20 drafts (28e): "S(K,2) ≪ D^{1/3+ε} under GRH for every K"** holds only for D squarefree ≡ 2, 3 mod 4; and "every
+existing lower-bound mechanism is O(log D)" is wrong: the R2/R3 class-group lattices are non-periodic (S ≥ 76, C60). Only
+the PROVED mechanisms (runs, frames, square-transfer stretches) are O(log D) per stretch. Side note: 24b Lemma 4.2's
+e(V) = V(V − a) is the c = 1 case of ℓ_P = V² − aV + 1 − c².
+
+C85. **27a §7 (degree ≥ 5 plan): "normalise F(−u,v) = −v², F(0,1) = −1 for degree d".** Impossible for odd d
+(F(−u,v) ≡ v^d f(0) mod u, v mod u = F_{m−2} ≠ ±1 for m ≥ 5); valid for even d only. Odd degree uses F(−u,v) = v·f(0),
+f(0) = +1 (R20 Lemma 2). A y²-type perturbation cannot give the odd-degree sign pattern.

@@ -178,3 +178,13 @@ Next: the quartic layer lemma; cubic θ < 1/2 or a per-plane log bound; S(K,3) �
 Next: degree ≥ 5 and primitive quartics; cubic sub-regulator bounds; 2s + 2 at s ≥ 6 (gluing two split windows); odd s via
 Pell points or varying shapes; irrational det classes with small N(det) (Conjecture L); Thomas (S1).
 
+## R20 — DONE (docs/28_R20.md, ledger L26)
+- Degree 5: quintic run lattice, N₂ ≥ 13 certified; unboundedness open.
+- Simplest cubics: N₂ ≤ 7 unconditionally (N₂ = o(R)).
+- Rank 3, s = 6: m ≤ 7 on every shape; gluing impossible; S(K,3) ≤ 2s + 1 on all scanned shapes.
+- Odd s: no Q-level obstruction (Lemma P1); still open.
+- GRH ⇒ s□ ≪ D^{1/3+ε} for every binary M.
+
+Next: a proved quintic subfamily + layer lemma; cubic frame analogue (F_Γ → ∞); the three 7-point window types and s ≥ 8;
+odd s at Pell points; unconditional θ < 1/2.
+
