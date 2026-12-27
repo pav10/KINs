@@ -759,3 +759,17 @@ Setting: D ≡ 2, 3 (mod 4) squarefree, O = Z[√D].
 - **L26.5 PROVED given GRH (Perron IMPORTED): s□(M) ≪ D^{1/3+ε} for every binary M over Q(√D), D squarefree ≡ 2, 3 mod 4.**
   PROVED: Lemma N (defect forced: m_id/N(det) ≤ ν ≤ m_id), Lemma I (lines ↔ ideals in one class of K(√−δ), fibres ≤ 12),
   Lemma P (periodic stretches ≤ 4.7 ln D + 13; generalises R15 Lemma B′). Unconditional θ < 1/2 OPEN.
+
+## L27 R21 (docs/29_R21.md; proofs docs/29a–29e; every headline independently refereed)
+- **L27.1 Degree 5.** PROVED: explicit family with root pattern for all odd m ≥ 11 (exact intervals), index lemma, layer lemma:
+  N₂ ≥ m − 4 when R_F = O_K and the norm test passes; (H5) ⇒ sup N₂ = ∞ in degree 5 (N₂ ≫ log d_K). (H5) OPEN.
+  CERTIFIED: N₂ ≥ 67 (m = 71), two independent certificates. Supersedes L26.1's 13.
+- **L27.2 Cubic.** PROVED: R ≥ log²(d/64)/48 (every totally real cubic); one relative-unit orbit gives O(log d) indecomposables
+  (N(vol) ≤ d^{O(1)}); ≤ 4 unimodular facet forms (given I1). limsup N₂/R OPEN; needs ≫ log d orbits.
+- **L27.3 Rank 3, s = 6.** CERTIFIED: non-split 7-point windows (3,2,2) at D = 7431443, (3,3,1) at D = 78642363. S(K,3) ≤ 2s + 1 on
+  every s = 6 shape OPEN again (C86); ≤ 2s + 2 (every shape) and ≤ 2s + 1 (232 scanned) stand. PROVED: split criterion, Lemma T.
+- **L27.4 Odd s.** PROVED: Lemma R (Pell points = primitive representations by Q_P, finitely many orbits), 2-adic Lemma L2.
+  CERTIFIED: R16 pellsolve incomplete (C88); s = 5 Prop 4.1 overlattice with 8 classes. limsup_{s odd} S/s > 1/2 OPEN.
+- **L27.5 PROVED (unconditional): S(K,2) ≪ D^{3/8+o(1)}** for D squarefree ≡ 2, 3 mod 4, all det classes and orders; refined
+  D^{o(1)}(D^{1/3} + D^{3/8}N(𝔡_{E/K})^{−1/8}); D^{1/3+o(1)} for extended Clifford classes. Supersedes L25.5/L26.5's "θ < 1/2
+  OPEN" (C87). OPEN: θ < 3/8; S(K,2) ≥ D^δ infinitely often.

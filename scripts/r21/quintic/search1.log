@@ -1,0 +1,10 @@
+== m=17
+t=782 CERTIFICATE (Thms 5.1-5.3 apply): True  => N_2(K) >= 13  log d_K = 114.2
+== m=19
+t=2048 CERTIFICATE (Thms 5.1-5.3 apply): True  => N_2(K) >= 15  log d_K = 129.6
+== m=21
+t=5363 CERTIFICATE (Thms 5.1-5.3 apply): True  => N_2(K) >= 17  log d_K = 145.0
+== m=23
+t=14042 CERTIFICATE (Thms 5.1-5.3 apply): True  => N_2(K) >= 19  log d_K = 160.4
+== m=25
+t=36762 CERTIFICATE (Thms 5.1-5.3 apply): True  => N_2(K) >= 21  log d_K = 175.8

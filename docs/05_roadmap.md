@@ -188,3 +188,13 @@ Pell points or varying shapes; irrational det classes with small N(det) (Conject
 Next: a proved quintic subfamily + layer lemma; cubic frame analogue (F_Γ → ∞); the three 7-point window types and s ≥ 8;
 odd s at Pell points; unconditional θ < 1/2.
 
+## R21 — DONE (docs/29_R21.md, ledger L27)
+- Degree 5: proved family + layer lemma; N₂ ≥ 67 certified; unboundedness conditional on (H5).
+- Cubic: R ≫ log² d; one orbit gives O(log d); N₂ ≍ R needs ≫ log d orbits.
+- Rank 3, s = 6: non-split 7-windows exist; ≤ 2s + 1 on every shape open again.
+- Odd s: Pell points = binary-form representations; R16 solver incomplete.
+- Unconditionally S(K,2) ≪ D^{3/8+o(1)}.
+
+Next: (H5) via a family with factorable discriminant; gluing many orbits in degree 3; non-split windows at s = 6 (bound or a
+14-value lattice); small-regulator odd shapes; θ < 3/8.
+

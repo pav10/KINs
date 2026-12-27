@@ -1,0 +1,89 @@
+R21/T3 — s = 6 seven-point windows: the splitting route to S(K,3) <= 2s+1 FAILS (non-split 7-windows exist)
+Notation docs/27c §3, docs/28c.  Scripts in this directory (pure Python + repo code read-only).
+
+1. Points vs vectors.  In the pencil model a point (value) is determined by: case B (P1 = I): E1 point e_i <-> M_ii,
+   E0 point y (M(y)=1) <-> |y|^2, E2 point y (A(y)=1) <-> |y|^2; case A (P0 = I, P1 = X, P2 = wX - I): E0 <-> X_ii,
+   E1 <-> |y|^2, E2 <-> |y|^2 (positions as in wall4.ptsA/ptsB).  Distinct norm-1 VECTORS may give the same point
+   (pm.py vector counts produce spurious "8-vector" configurations at w = 5, 6, 9; they have <= 7 distinct values).
+   pm2.py counts values.
+
+2. Split criterion (PROVED).  U = Zx ⊥ U' (B-orthogonal) with U' a chain forces det P_k = P_k(x) det P_k|U', so P(x) = 1
+   for the identity form P of the 3-valued edge: x = ±e_i.  Hence "split" <=> the pencil matrix (M in case B, X in
+   case A) is block diagonal 1+2 in the frame basis (and then the complement is a chain iff det M = M_ii,
+   det A = w - M_ii).  This is exactly wall4.split.
+
+3. Theorem N (non-split 7-point windows exist; REFUTES the hypothesis of Cor G2 for types (3,2,2) and (3,3,1)).
+   (a) CERTIFIED (exact, repo tern.classes): D = 7431443 = 2726^2 + (2*2726*104+7)/1545, sqrt D = [2726; 14,1,5,1,14,5452],
+       N = O^3 with Gram I + mu0 Y, Y = 15 I - X, X = [[2,3,3],[3,5,5],[3,5,9]] (case A, E0-frame basis):
+       classical, tp definite, 7 square classes, per-edge counts (3,2,2,0,0,0) on (E0,E1,E2,eps E0, eps E1, eps E2);
+       X not block diagonal => window not split.  Also X = [[2,3,3],[3,5,5],[3,5,10]], [[2,3,2],[3,5,3],[2,3,12]],
+       [[2,3,2],[3,5,3],[2,3,13]] (same counts).   Command:  python3 evalA.py 7431443 14 1 5 A
+   (b) CERTIFIED: D = 78642363, sqrt D = [8868; 18,1,7,1,18,17736] (case B, E1-frame), Gram beta1 I + mu1 (M - I):
+       M = [[2,0,1],[0,3,-4],[1,-4,6]]: 7 classes, counts (3,3,1,0,0,0); M = [[3,4,1],[4,6,0],[1,0,7]]: (1,3,3,0,0,0).
+       Neither block diagonal; no shared vertex.   Command: python3 evalB1.py 78642363 "[[2,0,1],[0,3,-4],[1,-4,6]]"
+   (c) Theorem G's mechanism really fails there (CERTIFIED, detchk.py): for the four non-split X in (a),
+       det Gram_B(U) is not ≡ v·Dch (nor ≡ v) mod K^x2 for any of the 7 window values v; for a split control
+       X = [[2,3,0],[3,5,0],[0,0,7]] exactly one v has det ≡ v·Dch (as Lemma C predicts).
+   (d) Limit model (Thm F superset, positivity + closed limit bounds), u2 = 1 (minu1.py, minu1A.py): non-split 7-windows
+       occur for all u1 >= u1_min(w) with e.g. (3,2,2) at w = 7 (u3 = 5) from u1 = 13; (3,3,1)/(1,3,3) at w = 9 (u3 = 7)
+       from u1 = 18, w = 11 (u1 >= 55), w = 12 (u1 >= 24), w = 13, 14, 15, 17, 20, ...  Since the bounds are monotone in u1,
+       each such Y is realised (N = O^3, Gram in frame basis) for all but finitely many members of every realisable shape
+       (u1,1,u3) with u1 >= u1_min.  The R19/R20 data (u1 <= 10) could not see them: they need u1 >= 13.
+   Structure seen in (a): L = Ze1 + Ze2 IS a chain (I|L = I2, X|L = [[2,3],[3,5]], (7X - I)|L = [[13,21],[21,34]], dets 1)
+   carrying 6 points, and e3 carries the 7th, but X(e3, L) ≠ 0: U = L ⊕ Ze3 is not B-orthogonal, so
+   det Gram_B(U) = Dch · Q(e3^perp) with e3^perp ∈ KU not a lattice value.  (3,3,1) windows contain no 6-point chain
+   (E2 has one point).
+
+4. Consequences.
+   - Cor G2's program ("only (3,2,2), (2,3,2), (3,3,1) remain to be shown split") cannot succeed: two of the three types
+     have non-split realisations.  S(K,3) <= 2s+1 on EVERY s = 6 shape is OPEN; PROVED: <= 2s+2 (Thm X), <= 2s+1 on the
+     232 scanned shapes (Cor G1, unaffected: there all 7-windows are split, wall4/indep data).
+   - The m = 7 shape list (27c Thm F / R19 referee) is only the list for u1 <= 10: m = 7 also holds (Thm F limit model)
+     e.g. for (u1,1,5), u1 >= 13, and (u1,1,7), u1 >= 18 (wall4.ptsB/ptsA counts 7 in minu1*.py output).
+   - For the shapes of 3(d) the gluing question is open again: a 14-value lattice would need non-split windows on BOTH
+     W and eps W (if one window is split and the other non-split, Thm G's proof does not apply either; it needs both).
+     Constraint left: det Gram_B(U) ≡ eps · det(model Gram of eps W) mod K^x2 and isometry of the two ternary spaces.
+
+5. Type (2,3,2) (case B, P1 = I, M and A = wI - M each with an orthonormal pair, no shared vertex).
+   Lemma T (PROVED).  det M + det A = w, and (after the reversal M <-> A if necessary) the M-orthonormal pair spans an
+   I-unimodular plane L = Ze_i + Ze_j.  If the A-orthonormal pair spans the same plane, the window is split with
+   x = ±e_k and L a chain.
+   Proof.  For F ∈ {M, A} with orthonormal pair spanning L_F, Z^3 = L_F ⊕ Zx (F(x, L_F) = 0, F(x) = det F); with
+   G = I|L_F, g = det G, k_F = det(F'|L_F) (F' = wI - F), the two Schur complements give (Lemma X computation)
+        det F' / k_F + det F + beta_F = w / g,   beta_F = w b^T (wG^2 - G)^{-1} b >= 0,  b = I(L_F, x).      (★)
+   Hence det M < w and det A < w.  det A = det(wI - M) ≡ -det M (mod w) and det M, det A >= 1 give det M + det A = w.
+   If g_M, g_A >= 2, adding the two (★) gives det M + det A + (positive) <= w: contradiction.  So WLOG g_M = 1;
+   L_M is then an I-unimodular plane of Z^3 = I3, i.e. spanned by two of the e_i.  If L_A = L_M then k_M = det(A|L_M) = 1
+   (A has an orthonormal pair there), (★) gives beta_M = det A (1 - 1/k_M) = 0, so b = 0: x is I- and M-orthogonal to
+   L, I(x) = 1/g = 1, and det M|L = det A|L = 1: split with chain L.  ∎
+   Remaining sub-cases (OPEN): g_A >= 2, or g_A = 1 with L_A ≠ L_M.  EMPIRICAL: in the pure positivity-only model
+   (superset of the Thm F model for u2 = 1, hence of every u2 with the same w), w <= 22, every (2,3,2) configuration
+   is split and has g_M = g_A = 1, L_A = L_M (pm2.py B 3 22, t232.py 16).
+
+6. Goal (2) (is 13 = 2s+1 attained at s = 6?).  Already PROVED (IMPORTED, not re-verified here): R15 Thm F1 (23d) +
+   R16 Cor 1.3/4.2: S(K,3) >= 2s + 1 for infinitely many fields of every even s >= 4 (orthogonal sum of an S(K,2) = 2s
+   binary with a rank-one lattice).  With Thm X: 13 <= S(K,3) <= 14 on all but finitely many members of those
+   fixed-shape F1 families; = 13 if their shape is one of the 5 split m = 7 shapes of Cor G1 (it cannot be another of
+   the 232 scanned shapes, where S <= 12).  NOT checked here which shape the s = 6 F1 family has.
+
+7. Goal (3) (s >= 8 window reduction): not attempted beyond the remark that the s = 6 lesson transfers: a window
+   reduction giving 2s + c must handle non-split windows (no Theorem-G-type coincidence available); Lemma W/Cor W1
+   still bound the number of 3-valued edges sharing a span.  OPEN.
+
+==== Referee corrections (R21 referee, independent; scripts/r21/referee/ternary/) ====
+  - Counting fix CORRECT; nothing in R19/R20 affected (wall4, m8.py, chains.py all count value sets).
+  - Split criterion CORRECT (does not need U' to be a chain).
+  - Theorem N CORRECT, independently re-verified with no repo code: D = 7431443 (= 3 mod 4, squarefree, CF [2726; 14,1,5,1,14,5452]),
+    G = I + mu0(15I - X): 7 semiconvergent values (E0 j = 6,10,13; E1 j = 1,4; E2 j = 1,4), pairwise inequivalent mod K^x2, non-split;
+    D = 78642363 (CF [8868; 18,1,7,1,18,17736]), M1: (3,3,1), M2: (1,3,3), non-split. detchk/dch.py: Dch = 1798427498 + 659715 sqrt D,
+    det·v·Dch and det·v non-squares for all 7 v (non-split), exactly one v for the split control.
+  - 3(d): finite-a0 positivity interval strictly contains the limit interval at every a0 (both cases), so limit-model configurations are
+    realised for every member; u1_min values (13, 18, ...) are float-based: EMPIRICAL.
+  - Cor G2 still a true conditional, but its hypothesis FAILS for (3,2,2), (3,3,1): S(K,3) <= 13 on every s = 6 shape OPEN; Thm G gives no
+    obstruction to non-split windows, so 14 = 2s + 2 not excluded. Cor G1 untouched.
+  - Lemma T CORRECT (partial; g_A >= 2 or L_A != L_M OPEN).
+  - m = 7 list holds only for the scanned range (u1 <= 10). Certified R15 s = 6 S(K,2) = 12 lattices have shapes (17,1,16), (37,1,36),
+    (38,1,36), (65,1,64), (66,1,64), (30,7,28): all outside the scanned range.
+  - Goal (2) FIX: R15 F1 family shapes at s = 6 are (U, a, a), a >= 9 odd (D = 1 mod 4); never among the 232 scanned shapes (u2 <= 3): no
+    contradiction with Cor G1, equality case vacuous. "13 <= S <= 14 on F1 families" needs Thm F/X for D = 1 mod 4 (not written): GAP.
+    Unconditionally F1 gives >= 13 and <= 2s + 20.

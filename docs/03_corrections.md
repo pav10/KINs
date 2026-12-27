@@ -317,3 +317,27 @@ e(V) = V(V − a) is the c = 1 case of ℓ_P = V² − aV + 1 − c².
 C85. **27a §7 (degree ≥ 5 plan): "normalise F(−u,v) = −v², F(0,1) = −1 for degree d".** Impossible for odd d
 (F(−u,v) ≡ v^d f(0) mod u, v mod u = F_{m−2} ≠ ±1 for m ≥ 5); valid for even d only. Odd degree uses F(−u,v) = v·f(0),
 f(0) = +1 (R20 Lemma 2). A y²-type perturbation cannot give the odd-degree sign pattern.
+
+C86. **28c Cor G2 / 28_R20.md §3 / L26.3: "S(K,3) ≤ 2s + 1 on every s = 6 shape, conditional only on the splitness of
+(3,2,2), (2,3,2), (3,3,1)".** The conditional is true but its hypothesis is false: non-split (3,2,2) and (3,3,1) windows exist
+(R21 Thm N, CERTIFIED at D = 7431443, 78642363). Do not state "S(K,3) ≤ 2s + 1 on every s = 6 shape" or that 2s + 2 is excluded;
+Thm X (≤ 2s + 2) and Cor G1 (≤ 2s + 1 on the 232 scanned shapes) stand. "m = 7 only for (6,1,5), (8,1,5), (10,1,5), (9,2,8),
+(10,2,8)" (27c, 28c) holds for the scanned range u1 ≤ 10 only. Window counts are counts of values, not norm-1 vectors.
+
+C87. **L25.5, L26.5, 28e Remark (b), CLAUDE.md: "unconditional θ < 1/2 OPEN; needs base-field-aspect equidistribution".**
+Superseded: unconditionally S(K,2) ≪ D^{3/8+o(1)} (R21 Thm U, Cauchy–Schwarz on ideal pairs + extended-class count). L-function
+input is needed only below 3/8.
+
+C88. **24b Part 4 / 24_R16.md §2: "pscan/pscan2 … t ≤ 10^40 found admissible Pell points only for non-interior shapes and one
+interior one".** WRONG (EMPIRICAL claim withdrawn): `scripts/r16/odd/pellsolve.py` never visits the orbits −b·U^j, b·U^{−j}
+(j > 0), misses e.g. t = 3563049 for P = (9,10,10,9), and a corrected rerun finds further interior points at s = 11. No PROVED
+result used pellsolve. 28d H1's "explains the R16 negative searches" is weakened: existence is common, small points are rare.
+
+C89. **R21 drafts (29b): "Theorem V proves the 26b §4 per-pencil-plane bound" and "the R17/R18 run lattices are single
+orbits in Theorem V's sense".** Both wrong as stated (bound is per relative-unit orbit; the runs use Θ ∈ K(√5)); "every existing
+cubic construction is O(log d)" is HEURISTIC until the generalised Theorem V is written.
+
+C90. **28a §1 HEURISTIC ("the sign of ζ₁ is a second-order effect") and 28a §3(a)–(b) / L26.1 ("no proved subfamily; no
+subfield to absorb square factors of d_K").** Superseded: the root pattern is PROVED for the R21 family for all odd m ≥ 11
+(ζ₁ < 0 forced exactly), and J = ζψR_F with disc f free of forced squares (misdiagnosis, cf. C79). The quintic record 13 is
+superseded by 67. Do not claim unconditional unboundedness in degree 5 ((H5) OPEN).

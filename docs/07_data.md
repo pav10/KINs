@@ -332,3 +332,13 @@ Both runs need cypari2 and the sails package (read-only; SAILS_PATH, default ../
 - **genus/**: `runs.py`, `runs2.py` (Lemma P check, D < 2·10⁵, ~15 min).
 - **referee/**: `quintic/ind5.py m b3 b2 b1 K` (independent exact certificate), `sym.py`; `cubic/lem1.py`, `brute.py`, `lat.py`,
   `ex.py`, `ex6.py`; `ternary/aud.py`, `chains.py`, `lemtest.py`, `m8.py`; `odd/p1.py`, `num.py`; `genus/ac.py` (per-class main term).
+
+## Y. R21 (docs/29_R21.md), scripts in scripts/r21/
+- **quintic/**: `rootcert.py 89 43/100 55/100 240` (Lemma 2), `symq5.py` (Lemmas 0, 3), `cert21.py m t` (e.g. `cert21.py 71
+  150950145373335`, N₂ ≥ 67), `fast.py`, `search.sh`, logs fast_*.log, s_*.log.
+- **cubic/**: `lemc.py` (Lemma C vs stored fields), `vcheck.py A T` (relative units, EMPIRICAL).
+- **ternary/**: `evalA.py D u1 u2 u3 A`, `evalB1.py D "M"` (Theorem N), `detchk.py`, `pm2.py`, `minu1.py`, `minu1A.py`, `t232.py`.
+- **odd/**: `red.py` (Lemma R solver), `brute.py`, `cert.py t1b.jsonl` (s = 5 overlattice), `loc2.py`, `scanreg.py`, `symA.py`.
+- **genus/**: `cs.py` (Lemma CS consistency, GRH-conditional class groups).
+- **referee/**: `quintic/myroot.py`, `myc.py`, `roots71.py`; `ternary/indep.py`, `dch.py`; `odd/v1.py` (pellsolve miss), `fix.py`
+  (corrected solver), `l2.py`, t3/t4.jsonl; `genus/le.py` (Lemma E/CS test).

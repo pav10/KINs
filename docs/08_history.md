@@ -124,3 +124,9 @@
    - Rank 3, s = 6: gluing impossible; S(K,3) ≤ 2s + 1 on all scanned shapes.
    - Odd s: no Q-level obstruction (still open).
    - GRH ⇒ s□ ≪ D^{1/3+ε}.
+30. R21: five agents, five referees.
+   - Degree 5: proved family and layer lemma, N₂ ≥ 67.
+   - Unconditionally S(K,2) ≪ D^{3/8+o(1)}.
+   - Cubic: one orbit gives O(log d).
+   - Rank 3: non-split s = 6 windows exist (R20 conditional route fails).
+   - Odd s: Pell points reduced to binary forms; R16 solver bug found.
