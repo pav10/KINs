@@ -1,0 +1,11 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+{"U": 10, "a": 9, "r": 5, "i": 1, "s": 14, "t": 25751407148621, "m": 8, "D": "663134970134058930301221701", "squarefree": "PARI", "classical": true, "unimodular": true, "values_ok": true, "nvalues": 28, "distinct": 28, "classes": 28, "R1_classes": 28, "R1_per_edge_min": 2, "nedges": 14, "sec": 0.2}
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+nonsqf m= 2
+{"U": 11, "a": 9, "r": 6, "i": 1, "s": 16, "t": 4424118759156967, "m": 16, "D": "19572826795124582972387238415229", "squarefree": "PARI", "classical": true, "unimodular": true, "values_ok": true, "nvalues": 32, "distinct": 32, "classes": 32, "R1_classes": 32, "R1_per_edge_min": 2, "nedges": 16, "sec": 0.2}
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+{"U": 10, "a": 9, "r": 7, "i": 1, "s": 18, "t": 177349937293428429, "m": 8, "D": "31453000257982995950587895357151045", "squarefree": "PARI", "classical": true, "unimodular": true, "values_ok": true, "nvalues": 36, "distinct": 36, "classes": 36, "R1_classes": 36, "R1_per_edge_min": 2, "nedges": 18, "sec": 0.2}
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+{"U": 10, "a": 9, "r": 8, "i": 1, "s": 20, "t": 14717907738864191309, "m": 8, "D": "216616808209718452558256964793820612933", "squarefree": "PARI", "classical": true, "unimodular": true, "values_ok": true, "nvalues": 40, "distinct": 40, "classes": 40, "R1_classes": 40, "R1_per_edge_min": 2, "nedges": 20, "sec": 0.4}
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+{"U": 11, "a": 9, "r": 9, "i": 1, "s": 22, "t": 39508624802551784899, "m": 2, "D": "1560931433788810064310530215582149449813", "squarefree": "PARI", "classical": true, "unimodular": true, "values_ok": true, "nvalues": 44, "distinct": 44, "classes": 44, "R1_classes": 44, "R1_per_edge_min": 2, "nedges": 22, "sec": 1.4}

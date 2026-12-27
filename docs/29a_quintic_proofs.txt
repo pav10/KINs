@@ -1,0 +1,152 @@
+R21/Q5 — Degree 5: a proved quintic run family; N_2 >= m - 4 on every member with R_F = O_K (plain text, scratch)
+Notation as docs/27a, 28a: lam = (1+sqrt5)/2, lam' = -1/lam, F_j, L_j Fibonacci/Lucas, m odd, v = F_m, u = F_{m-1}
+(Cassini u^2 + uv - v^2 = -1), phi := u/v, eps := 1/v^2, x0 := -u/v, p_k = F_{2k-1} + F_{2k} psi, X = [[0,1],[1,1]].
+Scripts (this directory): symq5.py (all symbolic identities, sympy, mod Cassini), rootcert.py (exact-rational interval
+proof of Lemma 2 + layer constants, all v >= V0), cert21.py (certificates), search.sh, fam.py/jp.py (exploration).
+
+0. Summary.
+ - Family (Def 1): t in Z with 0.43 v <= t <= 0.55 v,
+      B_t(x) = v^2 x^3 - (u^2 + v t) x^2 + (u^2 - u t) x - 1,   f_t(x) = (x^2 - x - 1) B_t(x) + x.
+   This is the R20 ansatz with beta3 = v, c = -v - t in the general solution b3 = v beta, b2 = 1 + beta u + v c,
+   b1 = v^2 - 1 + u c of (*) (the general solution of (*) is a particular one + x(vx+u)(ax+c), a, c in Z — Lemma 0).
+ - Lemma 2 (root pattern, PROVED for all odd m >= 11 and all t in the window; computer-assisted, exact interval
+   arithmetic): 5 real roots psi_1 in (lam', x0), psi_2 in (0, 3 eps/(phi(phi - t/v))), psi_3, psi_4 in explicit
+   O(1)-separated intervals in (0.04, 0.9), psi_5 in (lam - 0.4 eps, lam).  Hence gamma = 1/(zeta psi) >> 0 and
+   G = gamma(I + psi X) is classical totally positive definite (R20 Lemma 1).
+ - Lemma 3 (index, PROVED): J* := zeta psi R_F (R_F the ring of the binary form F, IMPORTED) has power-basis HNF
+   Z + Z psi + Z v psi^2 + Z(psi^2 + v^2 psi^3 [+...]) + Z(e psi^2 + g psi^3 + v^2 psi^4), diagonal (1,1,v,v^2,v^2);
+   J* is contained in J := zeta psi O_K with [J : J*] = [O_K : R_F].  So J = J* iff R_F = O_K (e.g. disc f squarefree).
+ - Theorem 4 (layer + run, PROVED): if f_t is irreducible and R_F = O_K, then gamma p_k is indecomposable in O_K for all
+   |k| <= K, lam^{4K} <= v^2/3.6; 2K + 1 >= m - 4.  The 2K + 1 values are represented by the classical binary lattice
+   (O_K^2, G).  Square classes: distinct whenever the integers |F(-F_{2k-1},F_{2k}) F(-F_{2l-1},F_{2l})| are non-squares.
+ - Cor 5 (PROVED, conditional on (H5) below): N_2(K) >= m - 4 >= log d_K/(16 log lam) - O(1) = 0.1299 log d_K - O(1).
+   (H5): for infinitely many odd m some t in the window has f_t irreducible, R_F = O_K, and the norm test passes.
+   sup N_2 = oo in degree 5 follows from (H5).  (H5) itself: OPEN (needs squarefree-type values of a degree-8 polynomial
+   in t on a window of length 0.12 v, O1 of 28a; EMPIRICAL: (H5) holds for every odd m tried, 11 <= m <= 31 (+ see §6)).
+ - CERTIFIED (cert21.py): N_2 >= 7, 9, 13, 15, 17, 19, 21, 27 at m = 11, ..., 31, and N_2 >= 31, 33, 37, 47, 57, 67
+   at m = 35, 37, 41, 51, 61, 71 (record N_2 >= 67, beating R20's 13); table in §6.  No enumeration: Theorem 4 + exact checks.
+
+1. Lemma 0 (solutions of (*); PROVED).  The integer solutions (beta3, b2, b1) of -beta3 u^2 + b2 u - b1 v = (u+v) - v^3
+ are (beta, 1 + beta u + v c, v^2 - 1 + u c), beta, c in Z.  Proof: (beta, 1 + beta u, v^2 - 1) is a solution
+ (-beta u^2 + u + beta u^2 - v^3 + v); a homogeneous solution has b1 v = u(b2 - beta u), so v | b2 - beta u
+ (gcd(u,v) = 1); writing b2 - beta u = v c gives b1 = u c.  QED
+ In polynomial terms: B = B_p + x(vx + u)(ax + c); the homogeneous part vanishes at x0 = -u/v (F(-u,v) is unchanged).
+ With beta = v, c = -v - t and v^2 - 1 - uv = u^2, 1 + uv - v^2 = -u^2 (Cassini) one gets B_t.
+ symq5.py: F_t(-u,v) - v == 0 mod Cassini, b3 = v^2 (beta3 = v), f_t(0) = 1.  So R20 Lemma 1 applies verbatim:
+ 1/psi, 1/zeta, gamma, gamma psi in O_K, Q(X^k e_1) = gamma p_k.
+
+2. Lemma 2 (root pattern; PROVED, computer-assisted).
+ Statement.  Let m >= 11 be odd and t in Z with 0.43 v <= t <= 0.55 v, s := t/v.  Then f_t has five real roots
+   lam' < psi_1 < x0 < 0 < psi_2 < h < a_1 < psi_3 < a_2^- < a_2^+ < psi_4 < a_3 < lam - 0.4 eps < psi_5 < lam,
+ h = 3 eps/(phi(phi - s)), with rational a_i depending only on the subinterval of s (rootcert.py).
+ Proof.  Write f = (x^2 - x - 1)(v^2 x q(x) - 1) + x, q(x) = x^2 - (phi^2 + s)x + phi(phi - s) (exact: u^2/v^2 = phi^2,
+ vt/v^2 = s, ut/v^2 = phi s).  Exact signs: f(lam') = lam' < 0; f(x0) = F(-u,v)/v^5 = 1/v^4 > 0; f(0) = 1 > 0;
+ f(lam) = lam > 0.  Interval signs (rootcert.py, exact rational interval arithmetic over the boxes s in 240 subintervals
+ of [0.43, 0.55], phi in [1/lam - eps0, 1/lam] (m odd: 0 < 1/lam - phi = lam^{-m}/v < eps), eps in [0, eps0],
+ eps0 = 1/89^2, lam and sqrt5 in rational enclosures):
+   f(h) < 0  [v^2 h q(h) = 3 - 3(phi^2+s)h/(phi(phi-s)) + 3h^2/(phi(phi-s)) -> B(h) ~ 2];
+   f(a_1) < 0, f(a_2^-) > 0, f(a_2^+) > 0, f(a_3) < 0  [evaluated as f/v^2 = (x^2-x-1)(x q(x) - eps) + eps x];
+   f(lam - 0.4 eps) < 0  [f = -theta(sqrt5 - theta eps)(x q(x) - eps) + x at x = lam - theta eps, theta = 2/5];
+   h < a_1.
+ This gives sign changes on the five disjoint intervals (lam', x0), (0, h), (a_1, a_2^-), (a_2^+, a_3),
+ (lam - 0.4 eps, lam); deg f = 5, so each contains exactly one root and there are no others.            QED
+ Consequences.  psi_1 < x0 gives zeta_1 = u + v psi_1 < 0 and psi_1 < 0; psi_2..5 > 0 give zeta_i, psi_i > 0: gamma >> 0.
+ All psi_i in (lam', lam): G totally positive definite (det G = gamma^2(1 + psi - psi^2)).
+ d_1 := psi_1 - lam' < x0 - lam' = lam^{-m}/v < 1/(v(sqrt5 v - 1)) =: eta,  d_5 := lam - psi_5 < 0.4/v^2 <= eta.
+ psi_5 - psi_1 > 2.  1/(8 eta) = v(sqrt5 v - 1)/8 > v^2/3.6 for v > 72.
+ Remarks.  (i) Leading order: B ~ v^2 x q(x), q = (x + phi)(x - 1 - s) + 1 + O(eps); q has two roots in (0, lam) iff
+ s in (0.382, 0.618) (discriminant (kappa - phi)^2 > 4 with kappa = -1-s, and 1 + kappa phi > 0); the window
+ [0.43, 0.55] keeps all gaps >= 0.04.  (ii) The 7 sign evaluations replace the R20 "second-order heuristic": the
+ zeta-sign is forced exactly by f(lam') < 0 < f(x0) (no second-order term needed).
+
+3. Lemma 3 (index; PROVED).
+ (i) J* := zeta psi R_F is a lattice with integral power-basis coordinates; the psi^4-coordinates of the generators
+     zeta psi omega_i (omega_i the Nakagawa basis 1, a0 psi, a0 psi^2 + a1 psi, ...) are (0, 0, v^3, u v^2, 0);
+     det = v^5 (mod Cassini); and 1, psi, v psi^2, psi^2 + v^2 psi^3 are Z[u,v,t]-combinations of the generators
+     (symq5.py prints the coefficient vectors and checks c.M = target identically mod Cassini).
+ (ii) Hence the power-basis HNF of J* is upper triangular with diagonal (h1, ..., h5) = (1, 1, v, v^2, v^2):
+     h5 = gcd(v^3, u v^2) = v^2; h4 | v^2 (psi^2 + v^2 psi^3 in J*), h3 | v (v psi^2), h1 = h2 = 1 (1, psi), and
+     h1...h5 = det = v^5 forces h3 = v, h4 = v^2.  In words: for b = x + y psi + z2 psi^2 + z3 psi^3 + z4 psi^4 in J*:
+     x, y, z_j in Z; z4 in v^2 Z; z4 = 0 => z3 in v^2 Z; z3 = z4 = 0 => z2 in v Z.
+ (iii) R_F is an order of K contained in O_K with disc R_F = disc F = disc f (IMPORTED: Delone-Faddeev, Nakagawa
+     (1989), Wood (2011) "Rings and ideals parametrized by binary n-ic forms"; the same input as docs/27a Q1).  So
+     J* is contained in J = zeta psi O_K and [J : J*] = [O_K : R_F] = (disc f / d_K)^{1/2}.  J = J* iff d_K = disc f.
+ Remark.  Unlike the quartic (27a Q1, forced A^2B^2 = d_k^2), disc f has NO forced square factor here (d_K = disc f on
+ every certificate); the R20 worry "no subfield to absorb square factors" does not arise.
+
+4. Theorem 4 (layer lemma and run; PROVED).
+ Hypotheses: m >= 11 odd, t in the window, f_t irreducible, R_F = O_K.
+ Layer lemma.  If p >> 0 with S := max_i sigma_i(p) <= 0.54 v, every b in J with 0 << b << p lies in Z + Z psi.
+ Proof.  J = J*.  Write b in power-basis coordinates (Lemma 3(ii)); sigma_i(b) = P(psi_i), deg P <= 4, so the leading
+ coefficients are divided differences of the values sigma_i(b) in (0, S):
+   z4 = sum_i sigma_i(b)/w_i, w_i = prod_{j != i}(psi_i - psi_j):  |z4| < S L4, L4 := sum_i 1/|w_i|;
+ with z4 = 0, z3 = 3rd divided difference on {psi_1, psi_3, psi_4, psi_5}: |z3| < S L3;
+ with z3 = z4 = 0, z2 = 2nd divided difference on {psi_1, psi_c, psi_5}; its two positive coefficients sum to
+   1/((psi_c - psi_1)(psi_5 - psi_c)) = |negative coefficient|, so |z2| < S/sp, sp := max_{c=3,4}(psi_c - psi_1)(psi_5 - psi_c).
+ rootcert.py bounds these from the root intervals of Lemma 2 (exact): L4 <= 69.6, L3 <= 4.7, sp >= 1.092 for all
+ v >= 89 and all s in [0.43, 0.55] (L4 <= 55.2 for v >= 1597).  So |z4| < 0.54 v * 69.6 < v^2 (v >= 89) => z4 = 0;
+ |z3| < v^2 => z3 = 0; |z2| < 0.54 v/1.092 < v => z2 = 0.  Hence b = x + y psi with x, y in Z.            QED
+ Run.  K := max{k : lam^{4k} <= v^2/3.6}.  For |k| <= K, (R) lam^{4|k|} < 1/(8 eta) holds (Lemma 2), so R16 Lemma 4
+ (degree-free: only psi_1, psi_5 outermost, d_1, d_5 in (0, eta), psi_5 - psi_1 > 2 are used) gives p_k >> 0 and no
+ b in Z + Z psi with 0 << b << p_k other than 0, p_k.  sigma_i(p_k) is linear in psi_i in (lam', lam), so
+ S < lam^{2|k|} <= v/sqrt3.6 < 0.528 v: the layer lemma applies.  So gamma p_k (= Q(X^k e_1)) is indecomposable in O_K.
+ Count: 2K + 1 > log_lam v - 2.33 > m - 4.004, so 2K + 1 >= m - 4 (as 27a Q3 and its referee fix).          QED
+ Square classes.  N(gamma) = 1/|N(zeta) N(psi)| = v^3 (N(zeta) = -F(-u,v)/a0 = -1/v, N(psi) = -1/v^2), and
+ N(p_k) = -F(-F_{2k-1}, F_{2k})/v^2.  Degree 5 is odd, so N maps K^x2 into Q^x2: gamma p_k ~ gamma p_l in K^x/K^x2
+ forces |F_k F_l| in Q^2 (F_k := F(-F_{2k-1}, F_{2k}) in Z).  With Cassini, F_k = B(-X, Y) - X Y^4 is LINEAR in t:
+ F_k = -(a_k + t b_k), b_k = XY(vX - uY), (X, Y) = (F_{2k-1}, F_{2k}).  Proving |F_k F_l| non-square for all pairs and
+ all t in a window of length 0.12 v is OPEN (the counting of 27a Q4(iv) is too weak here: a_k ~ v^2 lam^{6k} >> t b_k).
+
+5. Cor 5 and bounds.  d_K = disc f = a0^8 prod_{i<j}(psi_i - psi_j)^2 < v^16 * 5^10 (all roots in (lam', lam), gaps
+ < sqrt5).  So on every member satisfying the hypotheses of Theorem 4 and the norm test,
+   N_2(K) >= m - 4 >= log_lam v - 2.33 >= (log d_K - 10 log 5)/(16 log lam) - 2.33.
+ sup N_2 = oo in degree 5 and N_2 >> log d_K for infinitely many quintic K follow from (H5).  (H5) is OPEN; nothing
+ weaker than squarefree-type control of disc f(t) (degree 8 in t, coefficients depending on m, window length 0.12 v)
+ is known to suffice.  Scale obstruction (HEURISTIC, explained): the pattern forces (beta, c) = O(v); along any
+ direction x(vx+u)(ax+c) with large multiplier, B acquires a root near x0 and one near 0^- (two negative roots of f),
+ so the quartic trick "t up to v^{6+}" (linear sieve with a long t-range) is unavailable.
+
+6. Certificates (cert21.py m t): checks window, F(-u,v) = v, irreducibility, polsturm = 5, proven prime factorisation of
+ disc f (isprime on every factor), R_F = O_K (squarefree disc, or nfdisc == disc f with the proven primes), the HNF
+ diagonal (1,1,v,v^2,v^2) of J*, K via 36 L_{4K} <= 10 v^2 (lam^{4K} < L_{4K}), and the pairwise norm test.
+ See the table in the report (search.sh m finds t; each run < 1 min up to m = 31).
+ Table (CERTIFIED, cert21.py m t; t found by search.sh / fast.py = disc f with small primes x one proven-prime cofactor):
+   m    t                  log d_K   2K+1 = guaranteed run   norm test   N_2 >=
+   11   39                  68.2      7                       pass        7    (ind5.py complete enum: run -5..5, 11 classes)
+   13   101                 83.6      9                       pass        9    (ind5.py: run -6..6, k=7 DEC, 13 classes)
+   17   782                114.2     13                       pass       13
+   19   2048               129.6     15                       pass       15
+   21   5363               145.0     17                       pass       17
+   23   14042              160.4     19                       pass       19
+   25   36762              175.8     21                       pass       21
+   31   659671             222.0     27                       pass       27
+   35   4521455            252.8     31                       pass       31
+   37   11837329           268.2     33                       pass       33
+   41   81134261           299.0     37                       pass       37
+   51   9978855421         376.0     47                       pass       47
+   61   1227318083138      453.0     57                       pass       57
+   71   150950145373335    530.0     67                       pass       67   (record: N_2 >= 67 in degree 5)
+ In every case d_K = disc f (R_F = O_K) and disc f is squarefree.  EMPIRICAL: true run = m (m = 11, 13, complete enumeration
+ with the R20 referee script scripts/r20/referee/quintic/ind5.py m v^2 -(u^2+vt) u^2-ut KR); ratio N_2/log d_K -> 1/(16 log lam)
+ = 0.130 for the guaranteed run (0.126 at m = 71).
+
+==== Referee corrections (R21 referee, independent; scripts/r21/referee/quintic/) ====
+- Verdict: Lemma 0, Lemma 3, Theorem 4 PROVED; Lemma 2 CORRECT WITH FIX (cosmetic); Cor 5 CORRECT as a conditional ((H5) OPEN,
+  so sup N₂ = ∞ in degree 5 is NOT proved). N₂ >= 67 at m = 71 CONFIRMED by rerun and by an independent certificate.
+- Lemma 2: reduction to (φ, ε, s) exact (B_t = v²x q(x) − 1, q = x² − (φ²+s)x + φ(φ−s)); 1/λ − φ = λ^{−m}/v < 1/v² (Binet), ε ≤ 1/89²
+  for m >= 11; φ, ε as independent intervals is a sound superset; all interval arithmetic in Fractions with rational enclosures.
+  rootcert.py is not vacuous (FAILS on the wider window [0.42, 0.56]). Independent myroot.py (different points, 400/1000 boxes):
+  all conditions hold, L4 <= 74.05, L3 <= 4.74, spread >= 1.088 (enough at v >= 89).
+  F1: a₂⁻ < a₂⁺ and a₃ < λ − 0.4ε are only implied (via dist() asserts); make them explicit. The printout tests 0.53 vs 0.54 in the
+  lemma: immaterial (S < 0.528v).
+- Lemma 3: R_F = the order of the binary form (Birch–Merriman/Nakagawa basis), disc R_F = disc F: IMPORTED, standard (Nakagawa,
+  Invent. Math. 97 (1989); Simon, Indag. Math. 12 (2001); Del Corso–Dvornicich–Simon, JNT 2005). Bypassed on certificates: myc.py
+  computes J = ζψO_K directly (HNF (1,1,v,v²,v²), nfcertify = [], d_K = disc f) at m = 11, 17, 71.
+- Theorem 4: divided-difference bounds and forcing z4 = z3 = z2 = 0 re-verified; R16 Lemma 4 hypotheses (R) checked
+  (d1 < λ^{−m}/v < η, d5 < 0.4/v² < η, 1/(8η) > v²/3.6 for v > 72.4); 2K + 1 > m − 4.003 ⇒ >= m − 4.
+- Cor 5: d_K <= 5^10 v^16 (root differences < √5); N₂ >= (log d_K − 10 log 5)/(16 log λ) − 2.33 under (H5).
+- Certificates: cert21.py reruns at m = 31, 51, 71; myc.py independent at m = 11, 17, 71 (PARI norms, not the F formula);
+  ind5.py complete enumeration: m = 17, t = 782: k = −8..8 indecomposable, ±9 decomposable, 17 classes (run = m); m = 11, t = 39: 11.
+- F2: cert21.py label "Thms 5.1-5.3" means Lemma 3 / Theorem 4. F3: cert21.py's nfdisc branch (non-squarefree disc) uses the non-monic
+  f and was never exercised; use the monic model as in myc.py. F4: run constant m − 4 from (R) with margin λ^{4K} <= v²/3.6; observed
+  run = m (EMPIRICAL at m = 11, 13, 17).

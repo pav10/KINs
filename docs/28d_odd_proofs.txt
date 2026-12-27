@@ -1,0 +1,52 @@
+R20/OD — odd periods: the Pell conics of t-flanked run shapes (varying shapes).  Notation of docs/24b, 25b, 27d.
+Shape P = (L, X, L), L = (b, (a,b)^r) (a palindrome, so L^rev = L), X = (V, W, V) any even palindrome (V > a: the run is
+t-flanked on both sides of the unit edge), a = b c^2.  M_P = M_L M_X M_L = [[h,g],[g,h2]], h h2 - g^2 = 1.
+Admissible (t, n0): h n0 - g t = h2; explicitly t = g h2 + k h, n0 = h2^2 + k g (k in Z, polynomial in the digits of P;
+uses h h2 - g^2 = 1).  x := n0 - c^2, z := t - a, F(x,z) := x^2 + a x z - c^2 z^2 = N(det G_S) (24b Part 4, the C6 conic).
+e := a^2 + 4c^2 = c^2(b^2c^2 + 4).  T := M_a M_b = [[ab+1, a],[b, 1]].
+
+Lemma P1 (PROVED; sympy check inv.py).  Along the admissible line, F_P(k) := F(x,z) = A k^2 + B k + C with
+ (a) A = F(g, h) = g^2 + a g h - c^2 h^2;
+ (b) disc_k(F_P) = B^2 - 4AC = e * l_P^2,  l_P := h x - g z = h2 - c^2 h + a g  (constant on the line);
+ (c) l_P = tr(M_X N), N := M_b Q M_b, Q := [[-c^2, a/2],[a/2, 1]]: l_P does NOT depend on r;
+ (d) the conic Y^2 = F_P(k) has the rational point k* = (a - g h2)/h (t = a, z = 0, Y = x); hence it is Q-isomorphic to P^1
+     for EVERY shape: the Hilbert symbol (A, e) is trivial and there is no local/Brauer obstruction over Q to
+     N(det G_S) in Q^{x2}, uniformly in (r, V, W).
+Proof.  (a),(b): for a binary quadratic form F with matrix S (det S = -e/4) and a line p + k d, the k-discriminant is
+4[(p^T S d)^2 - (p^T S p)(d^T S d)] = -4 det S (p ∧ d)^2 = e (p ∧ d)^2; here d = (g, h), p ∧ d = h x - g z, and on the line
+h x - g z = h(n0 - c^2) - g(t - a) = h2 - c^2 h + a g.  (c) l_P = tr(M_P Q) (expand).  M_L = M_b T^r and M_L symmetric give
+M_L Q M_L = (T^T)^r (M_b Q M_b) T^r, and T^T N T = N (sympy: inv.py, identity in b, c).  So tr(M_P Q) = tr(M_X M_L Q M_L)
+= tr(M_X N).  (d) z = 0 gives F = x^2.  ∎
+Remarks.  (1) T^T N T = N says the run block acts on the C6 conic as an automorph (a unit of Q(sqrt e)): this is the
+square-transfer structure of the run seen on N(det).  It does NOT transport admissible points from r to r + 1: A_r = F(g_r, h_r)
+changes by non-square factors (e.g. (a,b,c,V) = (4,4,1,7): A_0 = 17996, A_1 = 5809124), so the Pell equations
+X^2 - 4 A_r Y^2 = e l^2 live in different quadratic fields (EMPIRICAL, lc.py).
+(2) Consequence for route (b): any uniform (shape-independent) obstruction to "unimodular chain on both halves" cannot come from
+the norm condition N(det G_S) in Q^{x2} over Q.  It would have to be integral (admissibility k in Z, e.g. 24b Prop 4.3 mod 8),
+the ideal-square condition (det G_S) = b^2, or Z[y] = O_K.  Over Z the norm equation X^2 - 4A Y^2 = e l^2 is solvable for most
+shapes tested (ne.py: 22 of 26 shapes (a,b,c,r) in {(4,4,1,0),(9,9,1,0),(9,9,1,1)}, small V), so there is no visible uniform
+integral obstruction either (EMPIRICAL); whether the admissible congruence X ≡ B (mod 2A) is met is shape-by-shape.
+
+Heuristic H1 (HEURISTIC; gap: independence of squareness of F_P(k) from the shape, and positivity of the local densities).
+For fixed (a,b,c,r) and |W| = m, the number of (V, W, k) with t <= T and F_P(k) a square is ≍ kappa_{r,m} log T, kappa_{r,m} ≍
+(ab+2)^{-4r} * O(1)^m: Prob(F square) ≍ 1/t, sum_k 1/t_k ≍ log(T)/h, sum_{V,W} 1/h converges.  So: infinitely many Pell points
+per run class (consistent with Pell orbits), but the expected count of points with t <= T is O(log T) with a constant decaying
+like 10^{-5r}; the least admissible point of a given shape is typically of size exp(O(sqrt A)) (regulator of Q(sqrt A)).
+Hence certification of S > (s+17)/2 by the 24b Prop 4.1 unimodular overlattice (needs r >= 2, s >= 13, so A >= 10^9) is out of
+reach of exact methods; this explains the R16 negative searches (pscan*.py, t <= 10^40).
+
+What the obstruction needs, and where it fails for varying shapes (HEURISTIC, no proof):
+ Theorem C+ uses three fixed-shape inputs: (i) Lst_P finite (25b Lemma 1: |b1| <= 2C needs t >> entries of P);
+ (ii) limit-positivity (G_q psd, Phi(R^2 - 0) ⊂ C = cone(1, eps0)), which drives 26d Lemmas 1.2-1.3 and Theorem G';
+ (iii) 25b Thm B (one rational plane).  Lemma 1.3 of 27d (d_{G1} sigma(d_{G2}) in K^{x2}) is shape-uniform.  For t < t_P the
+ actual totally positive cone C_t = cone((|y'|, 1), (y, -1)) is strictly larger than C, and a plane carrying both left and right
+ values need not have G_q psd; so Theorem G' (c + 1 per plane) is not available and a single plane might carry > c + 1 points.
+ No counterexample known.
+
+==== Referee corrections (R20 referee, independent; scripts/r20/referee/odd/) ====
+  t = a NOT admissible (k* non-integer, not t-flanked); say "no obstruction over Q or Q_v for k in Q_v" (integral 2-adic obstructions exist,
+  24b Prop 4.3); needs l_P != 0 hypothesis (checked for X=(V,V), V>a>=c^2: l_P = V(V-a)+1-c^2 > 0).
+  Remark 1 CORRECT (EMPIRICAL). Remark 2: norm eq solved in maximal order of Q(sqrt A), not integers X,Y; bnfinit GRH-conditional.
+  H1 HEURISTIC: exponent kappa ~ (ab+2)^{-2r} not -4r; A >~ 1e8 (not 1e9); Prop 4.1 gives s_sq >= #distinct classes (R16 referee fix).
+  Obstruction section: "identity (*) of 27d Lemma 1.3 is shape-uniform" (not the t_P framing).
+  Side finding: 24b Lemma 4.2 e(V) = V(V-a) is c = 1 only; general e(V) = l_P = V^2 - aV + 1 - c^2.

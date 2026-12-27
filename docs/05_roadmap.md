@@ -126,3 +126,75 @@ Degree 3 (t_3 ≤ 3; enumerate T_δ vectors of norm ≤ 3), rank 3, Kitaoka conn
 ## R12 — DONE (docs/20_R12.md, ledger L18): S = 2s + 2 at s = 3; exact S at s = 4; Thomas 10 ≤ sup N₂ ≤ 12; sporadic scheme settled; S_nc ≤ 3s + 17 (s odd), s = 2 exact.
 
 ## R13 — DONE (docs/21_R13.md, ledger L19): **S(K,2) is unbounded (PROVED)**: run lattices, S ≥ (s − 2)/4; records S ≥ s up to s = 88; S = 2s infinitely often at s = 4. Next: docs/21_R13.md §7 (limsup S/s; growth against D; rank r and degree d).
+
+## R14 — DONE (docs/22_R14.md, ledger L20): **limsup S/s ≥ 1 PROVED**; frame lattices; S = 2s CERTIFIED at 16 periods up to 58 (S = 116). Next: limsup = 2 (sparse squarefree problem), 3/2 via non-unimodular lattices, growth against D, rank r / degree d.
+
+## R15 — DONE (docs/23_R15.md, ledger L21)
+- **limsup S/s = 2 PROVED.**
+- limsup S(K,r)/s = r for even r.
+- Odd s: limsup ≥ 1/2.
+- S ≥ 0.2597 log D infinitely often; the longest-run invariant is refuted as an upper bound.
+
+Next: odd s (2s + 2?), odd rank (unimodular ternary?), upper bounds in D, degree d ≥ 3.
+
+## R16 — DONE (docs/24_R16.md, ledger L22)
+- Rank 3: S(K,3) ≤ 2s + 20 when q < L (s even); limsup S(K,3)/s ≤ 2 along Reg = o(s log Δ).
+- Odd s: fixed shapes give ≤ 3(s+1)/2 off a Pell-sparse set; CM structure of unimodular lattices; still limsup ≥ 1/2.
+- Planes: ≤ 1.04 ln Δ + O(log 𝔇) values per non-split plane; the R3 records are pairwise generic.
+- Thomas: Lemma B (rest pairs only); (S1)/(S2) open.
+- Degree 3: N₂ ≥ 23 for one cubic field (unconditional); unbounded under (H).
+
+Next: prove (H) (narrow principality along the cubic family) or another route to unbounded N₂ in degree 3;
+odd s beyond 3s/2 (varying shapes); rank 3 over large-regulator fields; pairwise-generic values (genus arithmetic)
+for upper bounds in D; Thomas (S1).
+
+## R17 — DONE (docs/25_R17.md, ledger L23)
+- Degree 3: sup N₂ = ∞ (modulo Hooley); N₂ ≥ 81 certified.
+- Rank 3: odd s, S(K,3) ≤ 2s + 24 (q < L); S(K,r) = rs for infinitely many s = 2 fields.
+- Odd s: fixed shapes give S ≤ max(G2, c) + 5 on generic t (Conjecture G ⇒ ratio 1/2 is the limit of fixed shapes).
+- Planes: split planes carry ≤ 2 classes; genus average ≪ D^ε; second-moment reduction to (PN).
+- Thomas: N₂ ≤ 10 for good a ≤ 48; (S1) open.
+
+Next: N₂ ≫ log d_K in degree 3 ((M) at c₁ = 1) and an upper bound in d_K; S(K,3) > 2s + 1 for s ≥ 4; odd s via sparse
+t or varying shapes; (PN); Thomas (S1) by an arithmetic exclusion.
+
+## R18 — DONE (docs/26_R18.md, ledger L24)
+- Degree 3: N₂ ≫ log d_K infinitely often (effective, unconditional); N₂ ≪ √d_K log² d_K always (given I1).
+- Degree 4: quartic run lattice, N₂ ≥ 61 certified; unboundedness needs one layer lemma.
+- Rank r: S(K,r) = rs for infinitely many s = 4 fields (S(K,3) = 2s + 4).
+- Odd s: Conjecture G proved; fixed shapes give exactly ratio 1/2.
+- Genus of ⟨1, ε⟩: s□ ≤ D^{1/4+o(1)} unconditionally.
+
+Next: the quartic layer lemma; cubic θ < 1/2 or a per-plane log bound; S(K,3) ≥ 2s + 2 at s ≥ 6; odd s beyond 1/2
+(exceptional t or varying shapes); non-maximal Clifford orders / irrational det classes; Thomas (S1).
+
+## R19 — DONE (docs/27_R19.md, ledger L25)
+- Degree 4: sup N₂ = ∞, N₂ ≫ log d_K effectively; N₂ ≥ 197 certified.
+- Every degree: N_r ≤ C(n,r)·R_K (no sail input), N_r ≪ √d log^{2n−2} d.
+- Rank 3, s = 6: S(K,3) ≤ 2s on most fixed shapes, ≤ 2s + 2 on five; R16's broad 2s + 1 claim refuted (C77).
+- Odd s: at a fixed shape, both halves need Pell-sparse t.
+- Any Clifford order: rational det class ≤ D^{3/8+o(1)}; all classes ≤ D^{1/2+o(1)}N(det)^{−1/8}.
+
+Next: degree ≥ 5 and primitive quartics; cubic sub-regulator bounds; 2s + 2 at s ≥ 6 (gluing two split windows); odd s via
+Pell points or varying shapes; irrational det classes with small N(det) (Conjecture L); Thomas (S1).
+
+## R20 — DONE (docs/28_R20.md, ledger L26)
+- Degree 5: quintic run lattice, N₂ ≥ 13 certified; unboundedness open.
+- Simplest cubics: N₂ ≤ 7 unconditionally (N₂ = o(R)).
+- Rank 3, s = 6: m ≤ 7 on every shape; gluing impossible; S(K,3) ≤ 2s + 1 on all scanned shapes.
+- Odd s: no Q-level obstruction (Lemma P1); still open.
+- GRH ⇒ s□ ≪ D^{1/3+ε} for every binary M.
+
+Next: a proved quintic subfamily + layer lemma; cubic frame analogue (F_Γ → ∞); the three 7-point window types and s ≥ 8;
+odd s at Pell points; unconditional θ < 1/2.
+
+## R21 — DONE (docs/29_R21.md, ledger L27)
+- Degree 5: proved family + layer lemma; N₂ ≥ 67 certified; unboundedness conditional on (H5).
+- Cubic: R ≫ log² d; one orbit gives O(log d); N₂ ≍ R needs ≫ log d orbits.
+- Rank 3, s = 6: non-split 7-windows exist; ≤ 2s + 1 on every shape open again.
+- Odd s: Pell points = binary-form representations; R16 solver incomplete.
+- Unconditionally S(K,2) ≪ D^{3/8+o(1)}.
+
+Next: (H5) via a family with factorable discriminant; gluing many orbits in degree 3; non-split windows at s = 6 (bound or a
+14-value lattice); small-regulator odd shapes; θ < 3/8.
+

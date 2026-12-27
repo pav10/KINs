@@ -1,0 +1,23 @@
+nonsqf m= 8
+{"U": 10, "a": 9, "r": 0, "i": 1, "s": 4, "t": 10221, "m": 10, "D": "104472885", "squarefree": true, "classical": true, "unimodular": true, "values_ok": true, "nvalues": 8, "distinct": 8, "classes": 8, "R1_classes": 8, "per_edge": [2, 2, 2, 2], "sec": 0.0}
+nonsqf m= 17
+{"U": 10, "a": 9, "r": 0, "i": 1, "s": 4, "t": 36901, "m": 19, "D": "1361698401", "squarefree": true, "classical": true, "unimodular": true, "values_ok": true, "nvalues": 8, "distinct": 8, "classes": 8, "R1_classes": 8, "per_edge": [2, 2, 2, 2], "sec": 0.0}
+{"U": 11, "a": 9, "r": 0, "i": 1, "s": 4, "t": 211, "m": 2, "D": "44597", "squarefree": true, "classical": true, "unimodular": true, "values_ok": true, "nvalues": 8, "distinct": 8, "classes": 8, "R1_classes": 8, "per_edge": [2, 2, 2, 2], "sec": 0.0}
+nonsqf m= 16
+{"U": 11, "a": 9, "r": 0, "i": 1, "s": 4, "t": 35763, "m": 26, "D": "1279005045", "squarefree": true, "classical": true, "unimodular": true, "values_ok": true, "nvalues": 8, "distinct": 8, "classes": 8, "R1_classes": 8, "per_edge": [2, 2, 2, 2], "sec": 0.1}
+nonsqf m= 8
+{"U": 10, "a": 9, "r": 1, "i": 1, "s": 6, "t": 848321, "m": 10, "D": "719648854685", "squarefree": true, "classical": true, "unimodular": true, "values_ok": true, "nvalues": 12, "distinct": 12, "classes": 12, "R1_classes": 12, "per_edge": [2, 2, 2, 2, 2, 2], "sec": 0.0}
+{"U": 10, "a": 9, "r": 1, "i": 1, "s": 6, "t": 5734657, "m": 26, "D": "32886293176605", "squarefree": true, "classical": true, "unimodular": true, "values_ok": true, "nvalues": 12, "distinct": 12, "classes": 12, "R1_classes": 12, "per_edge": [2, 2, 2, 2, 2, 2], "sec": 0.1}
+{"U": 11, "a": 9, "r": 1, "i": 1, "s": 6, "t": 70247, "m": 4, "D": "4934666301", "squarefree": true, "classical": true, "unimodular": true, "values_ok": true, "nvalues": 12, "distinct": 12, "classes": 12, "R1_classes": 12, "per_edge": [2, 2, 2, 2, 2, 2], "sec": 0.0}
+nonsqf m= 10
+{"U": 11, "a": 9, "r": 1, "i": 1, "s": 6, "t": 531247, "m": 11, "D": "282223566281", "squarefree": true, "classical": true, "unimodular": true, "values_ok": true, "nvalues": 12, "distinct": 12, "classes": 12, "R1_classes": 12, "per_edge": [2, 2, 2, 2, 2, 2], "sec": 0.1}
+{"U": 10, "a": 9, "r": 2, "i": 1, "s": 8, "t": 45056333, "m": 8, "D": "2030073161233733", "squarefree": true, "classical": true, "unimodular": true, "values_ok": true, "nvalues": 16, "distinct": 16, "classes": 16, "R1_classes": 16, "per_edge": [2, 2, 2, 2, 2, 2, 2, 2], "sec": 0.1}
+{"U": 10, "a": 9, "r": 2, "i": 1, "s": 8, "t": 70400521, "m": 10, "D": "4956233384925885", "squarefree": true, "classical": true, "unimodular": true, "values_ok": true, "nvalues": 16, "distinct": 16, "classes": 16, "R1_classes": 16, "per_edge": [2, 2, 2, 2, 2, 2, 2, 2], "sec": 0.1}
+{"U": 11, "a": 9, "r": 2, "i": 1, "s": 8, "t": 23318823, "m": 8, "D": "543767514501117", "squarefree": true, "classical": true, "unimodular": true, "values_ok": true, "nvalues": 16, "distinct": 16, "classes": 16, "R1_classes": 16, "per_edge": [2, 2, 2, 2, 2, 2, 2, 2], "sec": 0.1}
+{"U": 11, "a": 9, "r": 2, "i": 1, "s": 8, "t": 145742647, "m": 20, "D": "21240919207040285", "squarefree": true, "classical": true, "unimodular": true, "values_ok": true, "nvalues": 16, "distinct": 16, "classes": 16, "R1_classes": 16, "per_edge": [2, 2, 2, 2, 2, 2, 2, 2], "sec": 0.1}
+{"U": 11, "a": 9, "r": 3, "i": 1, "s": 10, "t": 120948835, "m": 2, "D": "14628620731404053", "squarefree": true, "classical": true, "unimodular": true, "values_ok": true, "nvalues": 20, "distinct": 20, "classes": 20, "R1_classes": 20, "per_edge": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2], "sec": 0.1}
+{"U": 11, "a": 9, "r": 3, "i": 1, "s": 10, "t": 7740725479, "m": 16, "D": "59918830944026776445", "squarefree": true, "classical": true, "unimodular": true, "values_ok": true, "nvalues": 20, "distinct": 20, "classes": 20, "R1_classes": 20, "per_edge": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2], "sec": 0.1}
+nonsqf m= 8
+{"U": 10, "a": 9, "r": 4, "i": 1, "s": 12, "t": 484848386321, "m": 10, "D": "235077957718269493469885", "squarefree": true, "classical": true, "unimodular": true, "values_ok": true, "nvalues": 24, "distinct": 24, "classes": 24, "R1_classes": 24, "per_edge": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], "sec": 0.1}
+nonsqf m= 26
+{"U": 10, "a": 9, "r": 4, "i": 1, "s": 12, "t": 3801211348765, "m": 28, "D": "14449207717981334442095205", "squarefree": true, "classical": true, "unimodular": true, "values_ok": true, "nvalues": 24, "distinct": 24, "classes": 24, "R1_classes": 24, "per_edge": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], "sec": 0.2}

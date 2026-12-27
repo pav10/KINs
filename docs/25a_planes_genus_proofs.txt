@@ -1,0 +1,202 @@
+R17/GE — split planes, the genus average, a second-moment reduction, and the growth heuristic.  Proofs.
+=====================================================================================================
+Notation as in docs/24c_planes_proofs.txt (K, O, Delta, edges E, delta_E, T_E, rational plane L, F0 = T_E|L,
+B|L = alpha_E F0 + mu_E G0, eigen-coordinates (y+, y-), Lambda_± = alpha_E + lambda_± mu_E >> 0 in K (x) R,
+zeta_± = Tr(delta_{E'} Lambda_±) > 0, R_L, DD_L = disc R_L, d_L = det Gram_K of a Z-basis of L).
+Scripts (scratch): tsplit.py, tglue*.py, tinj.py, poisson.py in scripts/r17/planes.
+
+-----------------------------------------------------------------------------------------------------
+1. Split planes (the R16 gap; PROVED)
+-----------------------------------------------------------------------------------------------------
+L is SPLIT if DD_L is a square.  Two cases: DD_L = 0 (lambda+ = lambda-, "scalar plane") and DD_L > 0.
+
+Lemma S0 (scalar planes; PROVED).  If DD_L = 0, all indecomposable values of L are equal; L carries <= 1 class.
+Proof.  DD_L = (lambda+ - lambda-)^2 det(F0)^2 = 0 gives G0 = lambda F0, lambda in Q, so B|L = Lambda F0 with
+Lambda = alpha_E + lambda mu_E in K.  Two values Q(x), Q(x') are then rational multiples: Q(x') = r Q(x), r = u/v > 0
+in lowest terms.  Indecomposables are primitive (gamma = m gamma' with m >= 2 gives gamma = gamma' + (m-1)gamma').
+v Q(x') = u Q(x) with Q(x) primitive and gcd(u, v) = 1 forces v = 1 (v divides both Z-coordinates of Q(x)), and
+symmetrically u = 1.  So r = 1.  ∎
+
+Setting for DD_L > 0 square.  lambda± are rational and distinct, so the eigenlines R e± are rational:
+l± := L ∩ R e± = Z f± with f± primitive in L.  e+, e- are F0- and G0-orthogonal, so B(f+, f-) = 0 and
+Q(y+ e+ + y- e-) = Lambda+ y+^2 + Lambda- y-^2, T_{E'}(.) = zeta+ y+^2 + zeta- y-^2 for every edge E'.
+Put A := |y+(f+)|, B := |y-(f-)|.  "Off-axis" = L \ (l+ ∪ l-).  For z = (z1, z2) := (y+(z), y-(z)) put
+z~ := (z1, -z2) (reflection; z~ lies in L ⊗ Q, not necessarily in L) and P(z) := (|z1|, |z2|).
+R_L(z) = ± sqrt(DD_L/det F0) z1 z2 is a non-zero integer for every off-axis z in L.
+
+Lemma S1 (PROVED).  Let x in L be off-axis with Q(x) indecomposable, on the edge E' (T_{E'}(x) = 1).
+ (a) |x1| < A and |x2| < B.
+ (b) If x' in L \ {0} and P(x') <= P(x) coordinatewise, then x' in {±x, ±x~}.
+ (c) If x~ in L, then x in {(±f+ ± f-)/2}, all four of these lie in L, and they are the ONLY off-axis vectors of L
+     with indecomposable value; then L carries at most 3 classes.
+Proof.  (b) T_{E'}(x') = zeta+ x1'^2 + zeta- x2'^2 <= T_{E'}(x) = 1 and T_{E'}(x') is a positive integer, so equality
+holds termwise (zeta± > 0): |x_i'| = |x_i|.  (a) T_{E'}(f+) = zeta+ A^2 is a positive integer, while
+zeta+ x1^2 < zeta+ x1^2 + zeta- x2^2 = 1 (x2 ≠ 0); so x1^2 < A^2.  Same for B.
+(c) x + x~ = 2 x1 e+ lies in L ∩ R e+ = Z f+, so 2|x1| in A Z; with 0 < |x1| < A this gives |x1| = A/2; likewise
+|x2| = B/2, so {±x, ±x~} = {(±f+ ± f-)/2} ⊂ L.  Let z be any off-axis value vector; by (a) 0 < |z_i| < (A, B)_i.
+Choose w in {(±f+ ± f-)/2} with the signs of z.  Then | z1 - w1 | = | |z1| - A/2 | < A/2 = |x1| and likewise
+for the second coordinate, so z - w lies in the closed box of x and strictly inside it; by (b) z - w in
+{0, ±x, ±x~}, and the last four have |coordinates| exactly (A/2, B/2): so z = w.  The four vectors have one value
+Q = (Lambda+ A^2 + Lambda- B^2)/4.  Axis vectors t f± have values t^2 Q(f±), indecomposable only for t = ±1.
+Total <= 1 + 2 classes.  ∎
+
+Relative minima up to reflection.  Let MM := {z in L \ {0} : every z' in L \ {0} with P(z') <= P(z) lies in
+{±z, ±z~}}.  f± in MM (primitive on the axes).  By S1(b) every off-axis value vector lies in MM.
+ - Antichain: z, z' in MM with P(z) <= P(z') gives z in {±z', ±z'~}, i.e. P(z) = P(z').  So the points P(z), z in MM,
+   are totally ordered with first coordinate strictly increasing and second strictly decreasing.
+ - Off-axis z in MM has |z1| < A (else f+ is in the box of z and f+ ∉ {±z, ±z~}) and |z2| < B.  Hence MM/~ is finite:
+   P_0 = P(f-) = (0, B), P_1, ..., P_n = P(f+) = (A, 0), P_k = (x_k, y_k), 0 = x_0 < x_1 < ... < x_n = A,
+   B = y_0 > y_1 > ... > y_n = 0.  Call P_k NON-STRICT if both sign patterns occur (z and z~ both in L).
+
+Lemma S2 (chain; PROVED).
+ (i) For 0 <= k < n the open box U_k = {|z1| < x_{k+1}, |z2| < y_k} contains no non-zero point of L.
+ (ii) If some P_k (1 <= k <= n-1) is non-strict, then n = 2.
+ (iii) If no P_k is non-strict, then for 1 <= k, k+2 <= n-1, representatives m_k = (x_k, ±y_k) satisfy:
+      consecutive off-axis members have second coordinates of opposite signs, and x_{k+2} >= x_{k+1} + x_k.
+Proof.  (i) Let z ≠ 0 in U_k.  Among the non-zero points of L in the closed box of z (finite, non-empty) choose m
+minimising (|m1|, |m2|) lexicographically.  If m' ≠ 0, P(m') <= P(m), then m' is in the box of z, so |m'1| = |m1| by
+minimality and then |m'2| = |m2|: m' in {±m, ±m~}.  So m in MM.  |m1| <= |z1| < x_{k+1}, so P(m) is one of
+P_0..P_k and |m2| >= y_k > |z2| >= |m2|: contradiction.
+(ii) Let P_k be non-strict, 1 <= k <= n-1, with representatives m, m~ (first coordinate x_k > 0, second ±y_k).
+If k+1 <= n-1, take a representative m' of P_{k+1} with positive first coordinate; one of m, m~ has the sign of m'
+in the second coordinate, call it m°.  Then m' - m° has |first| = x_{k+1} - x_k < x_{k+1}, |second| = y_k - y_{k+1}
+< y_k, and is non-zero: it lies in U_k, contradicting (i).  So k + 1 = n.  Symmetrically (U_{k-1}, the vector
+m° - m'' for a representative m'' of P_{k-1}, off-axis if k - 1 >= 1) k - 1 = 0.  So n = 2.
+(iii) Same proofs as docs/24c Lemma 6 (ii), (iii): for off-axis consecutive m_k, m_{k+1} with equal sign patterns,
+m_{k+1} - m_k is a non-zero point of U_k.  With m_k = (x0, y0), m_{k+1} = (x1, -y1), m_{k+2} = (x2, y2) (all
+off-axis), z = m_{k+2} - m_k has |z1| = x2 - x0 < x2 and |z2| = |y0 - y2| < y0; (i) for the pair (k, k+1) gives
+x2 - x0 >= x1.  ∎
+
+Theorem S (split planes; PROVED).  Let L be a split rational plane of M (classical, totally positive, binary).
+ (a) DD_L = 0: L carries <= 1 class (one value).
+ (b) DD_L > 0: the off-axis value vectors of L (mod ±, and mod x ~ x~ when x~ in L) are members of the finite chain
+     P_1..P_{n-1} of Lemma S2, in sail order, and their number j_off satisfies
+         j_off <= max(1, 2 + log( sqrt(Delta·DD_L) / (2 N(d_L)^{1/4}) ) / log phi );
+     the axes carry <= 2 further values (Q(f+), Q(f-)).  Hence the number of classes in L is at most
+         2 + max(1, 2 + log( sqrt(Delta·DD_L) / (2 N(d_L)^{1/4}) ) / log phi )
+       = 4 + 1.039 ln Delta + 1.039 ln DD_L - 0.520 ln N(d_L) - 1.44   (when the max is the second term).
+Proof.  (a) Lemma S0.  (b) If some value vector x has x~ in L, Lemma S1(c) gives <= 3 classes.  Otherwise every
+off-axis value vector is a STRICT member of MM; if some P_k is non-strict, n = 2 by S2(ii), so there is at most one
+off-axis member and j_off <= 1.  Otherwise S2(iii) holds on the off-axis part, and the counting of docs/24c Thm 7
+applies verbatim: order the value vectors x_1..x_j by |y+|; they are m_a..m_b (1 <= a <= b <= n-1), b - a >= j - 1,
+and x_{a+r} >= F_{r+1} x_a gives |y+(x_j)| >= phi^{j-2} |y+(x_1)|.  Upper end: sigma_i Q(x) >= sigma_i(Lambda+) y+^2
+and N Q(x) <= Delta/4 (Dress–Scharlau, IMPORTED as in the repo) give |y+| <= (Delta/(4 N Lambda+))^{1/4}.  Lower end:
+|R_L(x)| >= 1 (x off-axis) gives |y+ y-| >= sqrt(det F0 / DD_L), and |y-| <= (Delta/(4 N Lambda-))^{1/4}.  With
+N(d_L) = det(F0)^2 N(Lambda+) N(Lambda-) this is phi^{j-2} <= sqrt(Delta DD_L)/(2 N(d_L)^{1/4}).  Sail order: as in
+Thm 7 (r = y+^2/y-^2 increases along the chain; the axis values are the two extreme directions Lambda-, Lambda+).  ∎
+Remarks.  (1) The bound is index-free (DD_L and N(d_L)^{1/2} scale alike), identical to Thm 7 plus the two axis
+values; in the split case one may also replace the upper end by min(A, (Delta/(4 N Lambda+))^{1/4}) (Lemma S1(a)).
+(2) For frame planes Thm 3(e) already gives one frame edge; Theorem S covers all values (one- and two-value edges).
+(3) The pair phenomenon the referee anticipated ("values come in pairs x, x~") occurs only in the index-2 glue case
+S1(c), with a single value.
+
+Corollary S3 (all planes; PROVED, with Thm 7 of docs/24c).  For every rational plane L of M:
+   #classes(L) <= 4 + max(0, log( sqrt(Delta DD_L)/(2 N(d_L)^{1/4}) )/log phi).
+Hence the k-plane bound of docs/24c Cor. 8(b) (referee form: 1.04 ln Delta + 1.04 ln DD_L - 0.52 ln N(d_L) + O(1)
+per plane) holds for ALL planes, split or not: if the values of M lie in k rational planes L_1..L_k, then
+   s□(M) <= Σ_i [4 + 1.039 ln Delta + 1.039 ln DD_{L_i} - 0.520 ln N(d_{L_i})]_+ ,
+and for frame planes (DD < Delta/Q_E^2, F0 = I): s□ <= k (4 + 2.08 ln Delta).  The §5 statement of docs/24c
+("any construction whose values lie in k planes with DD_L <= Delta^{O(1)} has s□ <= k·C log Delta") is now PROVED
+without the non-split restriction.
+
+Tests (CERTIFIED, vacuous): scripts tsplit.py (edge model, all X with |x_ij| <= 1, 2 <= D <= 80, and |x_ij| <= 2,
+2 <= D <= 150) and tglue*.py (~930 synthetic glued lattices O f+ + O f- + O (a f+ + b f-)/N): no split plane with
+>= 3 value orbits occurs, so no violation is possible there.  Split planes with >= 3 values seem rare in small
+fields; no example is known (OPEN; not needed for the proof).
+
+-----------------------------------------------------------------------------------------------------
+2. The genus average (goal 1; PROVED + IMPORTED)
+-----------------------------------------------------------------------------------------------------
+Setting of docs/13_R5.md: D ≡ 3 (mod 4) squarefree with (H), E = K(sqrt -2), A, genus G of <1, eps>, |G| = |A| =
+h(-8D)/2 proper classes.  CF of sqrt D: (P_k, Q_k), beta_{j,t} = alpha_{j-1} + t alpha_j (j even, 0 <= t < a_{j+1})
+the iota indecomposables mod <eps>; u_{j,t} := Q_{j+1} t - P_{j+1}, N_{j,t} := N(beta_{j,t}), Q_{j+1} N_{j,t} = D - u^2
+(Lemma 11.0).
+
+Lemma G1 (PROVED; inputs: standard facts on reduced complete quotients, IMPORTED/classical).  The map
+beta_{j,t} ↦ (u_{j,t}, N_{j,t}) is injective on the iota orbits, |u| < sqrt D, and N_{j,t} | D - u^2.
+Proof.  u^2 = D - Q N < D.  From (u, N) recover Q_{j+1} = (D - u^2)/N, then P_{j+1}: P ≡ -u (mod Q) and, x_{j+1}
+being reduced, sqrt D - Q < P < sqrt D, an interval of length Q, so P is unique.  The pairs (P_k, Q_k) are distinct
+for distinct k in one period (the complete quotients x_k are), so j + 1 is determined, then t = (u + P)/Q.  ∎
+(CERTIFIED by tinj.py for every prime p ≡ 3 mod 4, p < 20000: 288170 orbits, no collision; moreover beta ≡ y(u + sqrt p)
+mod N, i.e. (beta) = [N, u + sqrt p], in all cases.)
+
+Proposition G2 (PROVED).  Σ_{M in G} s□(M) <= 2 Σ_{|u| < sqrt D} d_3(D - u^2), and
+   avg_G s□ <= (8 / h(-8D)) Σ_{|u| < sqrt D} d_3(D - u^2).
+Proof.  Thm 13.3: Σ_G s□ <= Σ_{gamma in I(K)/(O^x)^2} Σ_{m | N gamma} chi_{-8}(m).  Each eta-orbit (eta = eps under (H))
+gives two elements gamma, gamma·eps mod (O^x)^2 of equal norm; Σ_{m|n} chi_{-8}(m) <= d(n); by Lemma G1,
+Σ_{orbits} d(N) <= Σ_{|u|<sqrt D} Σ_{N | D - u^2} d(N) = Σ_u d_3(D - u^2).  Divide by |A| = h(-8D)/2.  ∎
+Corollary G3.
+ (a) (PROVED; Siegel IMPORTED, ineffective) avg_G s□ <<_e D^e for every e > 0  (d_3(n) << n^e, h(-8D) >>_e D^{1/2-e}).
+ (b) (IMPORTED, not re-verified: K. Henriot, Nair–Tenenbaum bounds uniform with respect to the discriminant, Math.
+     Proc. Camb. Phil. Soc. 152 (2012); applied to Q(u) = D - u^2, interval length 2 sqrt D = ||Q||^{1/2}):
+     Σ_{|u|<sqrt D} d_3(D - u^2) << sqrt D (log D)^C for an absolute C.  Then avg_G s□ << (log D)^C / L(1, chi_{-8D}),
+     and under GRH (L(1, chi) >> 1/log log) avg_G s□ << (log D)^C log log D.
+ EMPIRICAL: Σ_u d_3(p - u^2) / (sqrt p log^2 p) in [0.7, 2.2] for the p tested (tinj.py); avg ≈ 3.3 iota/sqrt p (R3).
+What this does NOT give: the maximum.  max_G s□ <= Σ_G s□ << D^{1/2+o(1)}, no better than 2s + 2.  The genus sum is an
+average statement; the max/average ratio is the extreme-value question of §4.
+
+-----------------------------------------------------------------------------------------------------
+3. A second-moment reduction for the maximum (goal 1; PROVED reduction, target OPEN)
+-----------------------------------------------------------------------------------------------------
+Let I2 := indecomposables mod (O^x)^2 (2 iota elements).  For gamma in I2 and c in A write gamma ⊢ c if some integral
+𝔅 in c has 𝔅𝔅̄ = gamma O_E.  Let
+   PP := #{(gamma, gamma') in I2 x I2, gamma ≠ gamma' : gamma gamma' = a^2 + eps b^2 for some a, b in O}
+(products of two indecomposables represented over O by the principal form <1, eps> = (O_E, N_{E/K})).
+
+Proposition G4 (PROVED).  For every M in G:
+   s□(M)^2 <= Σ_{c in A} n(c)^2 <= 2 Σ_{|u|<sqrt D} d_3(D - u^2) + (max_{n <= D/4} d(n)) · PP.
+Proof.  s□(M_c) = n(c^{-1}) <= #{gamma in I2 : gamma ⊢ c^{-1}} (each represented square class has a member gamma ⊢ c^{-1}).
+So Σ_c n(c)^2 <= Σ_{(gamma, gamma')} #{c : gamma ⊢ c, gamma' ⊢ c}.  Diagonal: Σ_gamma #{c : gamma ⊢ c} <= Σ_gamma d(N gamma)
+<= 2 Σ_u d_3 (as in G2).  Off-diagonal: if 𝔅, 𝔅' in c with 𝔅𝔅̄ = gamma O_E, 𝔅'𝔅̄' = gamma' O_E, then 𝔅'𝔅̄ = 𝔅'𝔅^{-1}·gamma
+is integral and principal, = z O_E; N_{E/K}(z) O_K = N(𝔅') N(𝔅) = gamma gamma' O_K and N(z) >> 0, so N(z) = gamma gamma'
+eps^k; replacing z by z theta^{-k} (N theta = eps, theta in O_E^x) gives N(z) = gamma gamma'.  Under (H) O_E = O_K[theta]
+(Lemma 10.1), so z = a + b theta and gamma gamma' = a^2 + eps b^2: the pair is counted in PP.  Given the pair, c is
+determined by 𝔅, and there are <= d(N gamma) choices of 𝔅 (Lemma 11.2).  ∎
+Consequence.  (PN) "PP << D^{1/2+o(1)}" would give max_G s□ << D^{1/4+o(1)}, i.e. S_G(K) = o(s) whenever s >= D^{1/4+δ}
+(typical fields).  (PN) is OPEN.  D^{1/4} is the limit of this method: Σ_c n(c)^2 >= (Σ_c n(c))^2/|A|, which is
+D^{1/2-o(1)} on h(K) = 1 primes given the EMPIRICAL Σ_c n(c) ≈ 3.3 iota |A|/sqrt D.  Heuristically PP ≈ (2 iota)^2 x
+(probability that a product of two indecomposables is a norm from O_E) ≈ iota^2/|A| = D^{1/2+o(1)}: (PN) is an
+equidistribution statement for PAIRS (products gamma gamma' among the classes of A), weaker than equidistribution of
+single indecomposables but still beyond current tools (the products form no multiplicatively structured set).
+
+-----------------------------------------------------------------------------------------------------
+4. Growth beyond log D (goal 2; HEURISTIC + EMPIRICAL, no theorem)
+-----------------------------------------------------------------------------------------------------
+EMPIRICAL (poisson.py on data/r3_scan_1e6.jsonl.gz, all 39322 primes p ≡ 3 mod 4, p < 10^6, p >= 1000): the value
+nu*(p) = max_c n(c) agrees with the median maximum of |A|/2 independent variables 2·Poisson(avg/2) (n(c) = n(c^{-1}),
+n(c) even), avg = 2 Σ_f nu(f)/h(-8p): mean actual/predicted = 0.92, 0.96, 1.01 on the decades 10^3, 10^4, 10^5
+(mean actual 13.3, 19.5, 26.3 vs predicted 14.6, 20.6, 26.4); fraction with actual > predicted + 4: 0.4%, 2.3%, 6.4%
+(a slow excess).
+HEURISTIC consequence.  In the Poisson model, if avg = a·log N (N = |A|/2 ≍ sqrt p), the maximum is λ(a)·log N with
+λ log(λ/a) - λ + a = 1 (Chernoff), so max ≍ avg + log N.  avg ≈ 3.3 iota/sqrt p, and iota/sqrt p ≍ log p · L(1, chi_{4p})
+on h(Q(sqrt p)) = 1 (Prop 11.5(c)), << log p log log p under GRH.  So the genus mechanism predicts
+   max_G s□ = Θ(log D · (log log D)^{O(1)}),  NOT (log D)^{1+δ};
+the records (S/ln Delta rising 2.5 → 4.4) are consistent with an extra log log factor (fields with L(1, chi_{4p}) large).
+A proof of S ≥ (log D)^{1+δ} along R3 lattices is therefore not expected; what the heuristic does predict is
+limsup S/log D = ∞ (via L(1, chi_{4p}) ≍ log log p on a thin set of h = 1 primes), conditional on (G1) [infinitely many
+such primes — includes the real class-number-one problem] and (G2) of docs/11_R3.md §5.  No unconditional statement
+beyond S ≥ 0.2597 log D (Thm 23.7) was obtained.
+
+-------------------------------------------------------------------------------------------------
+Referee corrections (independent referee, R17; scripts/r17/referee/planes; these take precedence)
+-------------------------------------------------------------------------------------------------
+- Theorem S, Lemmas S0-S2, Cor S3: CORRECT but superseded by the following sharper statement.
+  Referee theorem (proof checked by the coordinator). A split rational plane carries <= 2 values, hence <= 2 classes.
+  Proof. Let L be non-scalar split, f± primitive on the eigenlines, n = [L : Zf+ + Zf-]. L/(Zf+ + Zf-) embeds in
+  Q/Z, so it is cyclic and L = {(a f+ + b f-)/n : a ≡ a0 b mod n}, gcd(a0, n) = 1.
+  (i) n = 1: an off-axis value a^2 Q(f+) + b^2 Q(f-) is a sum of two totally positive elements, hence decomposable.
+  (ii) n >= 2: B(g, f+) = a0 Q(f+)/n ∈ O for g = (a0 f+ + f-)/n, so Q(f±) ∈ nO, and both axis values are
+  decomposable. For every edge E', n | T_E'(f±). Put s± = T_E'(f±)/n >= 1. An off-axis value on E' has
+  (a^2 s+ + b^2 s-)/n = 1, so a^2 + b^2 <= n. For two K-independent values, ab' - a'b ≡ 0 mod n and is nonzero, and
+  |ab' - a'b| <= sqrt(a^2+b^2) sqrt(a'^2+b'^2) <= n. So equality holds: a^2+b^2 = a'^2+b'^2 = n, aa' + bb' = 0, and
+  s± = 1 on both edges. Then T_E'|L = T_E''|L, and the pencil lemma (24c Lemma 1) gives E' = E''. A third value
+  is orthogonal to x with the same length, hence ±x'.  ∎  The bound 2 is attained: D = 10, alpha = 1,
+  mu = 3 + sqrt 10, X = [[1,2],[2,4]].
+- Cor S3: in the summed bracket form use max(1, 4 + max(0, Y)), or simply cite the split-plane theorem.
+- Prop G2: the average constant is 4/h(-8D), not 8/h(-8D). Checked on all 39322 primes p ≡ 3 mod 4 below 10^6:
+  Sum_G s_sq <= 0.121 * 2 Sum d3.
+- Cor G3: the EMPIRICAL range of Sum d3/(sqrt p log^2 p) is [0.109, 2.152] on the full data, not [0.7, 2.2].
+- Prop G4: use max_{n <= D} d(n), not n <= D/4. PP contains the trivial pairs (gamma, gamma eps); this is harmless.
+- §4: weaken Theta(.) to an upper heuristic O(.), concerning one genus only. Note the drift of actual/predicted
+  (0.92 -> 1.01). For avg = o(log N) the Chernoff maximum is log N / log(log N/avg). "limsup S/log D = infinity"
+  also needs h = 1 primes with large regulator.

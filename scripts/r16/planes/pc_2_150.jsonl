@@ -1,0 +1,91 @@
+{"D": 2, "s": 1, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 3, "s": 2, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 5, "s": 1, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 6, "s": 2, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 7, "s": 4, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 10, "s": 1, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 11, "s": 2, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 13, "s": 1, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 14, "s": 4, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 15, "s": 2, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 17, "s": 3, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 19, "s": 6, "planes3": 20, "maxj": 4, "viol": 0, "worst": [0.5088594089112007, 3, 5.9, 5]}
+{"D": 21, "s": 2, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 22, "s": 6, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 23, "s": 4, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 26, "s": 1, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 29, "s": 1, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 30, "s": 2, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 31, "s": 8, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 33, "s": 4, "planes3": 8, "maxj": 3, "viol": 0, "worst": [0.5115194901460324, 3, 5.86, 5]}
+{"D": 34, "s": 4, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 35, "s": 2, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 37, "s": 3, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 38, "s": 2, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 39, "s": 2, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 41, "s": 5, "planes3": 100, "maxj": 3, "viol": 0, "worst": [0.5709630299118275, 3, 5.25, 5]}
+{"D": 42, "s": 2, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 43, "s": 10, "planes3": 24, "maxj": 4, "viol": 0, "worst": [0.5308752688358054, 3, 5.65, 5]}
+{"D": 46, "s": 12, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 47, "s": 4, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 51, "s": 2, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 53, "s": 1, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 55, "s": 4, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 57, "s": 6, "planes3": 16, "maxj": 4, "viol": 0, "worst": [0.6218168970974297, 4, 6.43, 5]}
+{"D": 58, "s": 7, "planes3": 76, "maxj": 3, "viol": 0, "worst": [0.41248433337784896, 3, 7.27, 17]}
+{"D": 59, "s": 6, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 61, "s": 3, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 62, "s": 4, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 65, "s": 3, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 66, "s": 2, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 67, "s": 10, "planes3": 24, "maxj": 4, "viol": 0, "worst": [0.38261527460248296, 3, 7.84, 17]}
+{"D": 69, "s": 4, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 70, "s": 6, "planes3": 12, "maxj": 3, "viol": 0, "worst": [0.4385395300929267, 3, 6.84, 5]}
+{"D": 71, "s": 8, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 73, "s": 9, "planes3": 68, "maxj": 3, "viol": 0, "worst": [0.5813807422210413, 3, 5.16, 5]}
+{"D": 74, "s": 5, "planes3": 28, "maxj": 3, "viol": 0, "worst": [0.3986108448731794, 3, 7.53, 17]}
+{"D": 77, "s": 2, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 78, "s": 4, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 79, "s": 4, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 82, "s": 1, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 83, "s": 2, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 85, "s": 1, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 86, "s": 10, "planes3": 48, "maxj": 4, "viol": 0, "worst": [0.566991645820542, 4, 7.05, 5]}
+{"D": 87, "s": 2, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 89, "s": 7, "planes3": 28, "maxj": 3, "viol": 0, "worst": [0.38426093091718583, 3, 7.81, 17]}
+{"D": 91, "s": 8, "planes3": 20, "maxj": 3, "viol": 0, "worst": [0.5112703056180383, 3, 5.87, 5]}
+{"D": 93, "s": 2, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 94, "s": 16, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 95, "s": 4, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 97, "s": 9, "planes3": 84, "maxj": 3, "viol": 0, "worst": [0.5227008388014814, 3, 5.74, 5]}
+{"D": 101, "s": 3, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 102, "s": 2, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 103, "s": 12, "planes3": 16, "maxj": 3, "viol": 0, "worst": [0.47227193235704856, 3, 6.35, 5]}
+{"D": 105, "s": 6, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 106, "s": 9, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 107, "s": 6, "planes3": 40, "maxj": 4, "viol": 0, "worst": [0.45466485260152056, 3, 6.6, 5]}
+{"D": 109, "s": 7, "planes3": 40, "maxj": 3, "viol": 0, "worst": [0.540538381115473, 3, 5.55, 5]}
+{"D": 110, "s": 2, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 111, "s": 6, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 113, "s": 7, "planes3": 120, "maxj": 3, "viol": 0, "worst": [0.5753148659887499, 3, 5.21, 5]}
+{"D": 114, "s": 6, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 115, "s": 10, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 118, "s": 10, "planes3": 28, "maxj": 3, "viol": 0, "worst": [0.39237931881464316, 3, 7.65, 8]}
+{"D": 119, "s": 4, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 122, "s": 1, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 123, "s": 2, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 127, "s": 12, "planes3": 32, "maxj": 3, "viol": 0, "worst": [0.44271846769261364, 3, 6.78, 5]}
+{"D": 129, "s": 10, "planes3": 36, "maxj": 3, "viol": 0, "worst": [0.38300685596010076, 3, 7.83, 17]}
+{"D": 130, "s": 3, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 131, "s": 6, "planes3": 8, "maxj": 3, "viol": 0, "worst": [0.275398836830995, 3, 10.89, 89]}
+{"D": 133, "s": 4, "planes3": 12, "maxj": 3, "viol": 0, "worst": [0.5108364555353603, 3, 5.87, 5]}
+{"D": 134, "s": 14, "planes3": 72, "maxj": 4, "viol": 0, "worst": [0.4925996422471987, 3, 6.09, 5]}
+{"D": 137, "s": 7, "planes3": 20, "maxj": 3, "viol": 0, "worst": [0.49195077086098676, 3, 6.1, 5]}
+{"D": 138, "s": 4, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 139, "s": 18, "planes3": 16, "maxj": 3, "viol": 0, "worst": [0.36669618265364423, 3, 8.18, 17]}
+{"D": 141, "s": 4, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 142, "s": 4, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 143, "s": 2, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 145, "s": 3, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 146, "s": 2, "planes3": 0, "maxj": 0, "viol": 0, "worst": null}
+{"D": 149, "s": 5, "planes3": 96, "maxj": 3, "viol": 0, "worst": [0.41489107720953994, 3, 7.23, 17]}

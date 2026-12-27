@@ -1,0 +1,147 @@
+R15/TH -- Thomas fields K_a: referee of docs/22b (Lemmas P, Q, Q', U), exact per-a computation, uniform attack
+================================================================================================================
+Notation as in docs/20a_thomas_proofs.txt and docs/22b_thomas_pairs_proofs.txt.  Work dir: this directory.
+Scripts: domx.py (exact pair enumeration), pairs_latx.py (overlattices, = scripts/r14/thomas/pairs_lat.py fed by domx),
+cmp.py (exact vs float pair sets), lemP_check.py, lemU_check.py.  Logs: logs/plx_A.log; data plx_A.json, pairsx_A.json.
+
+----------------------------------------------------------------------------------------------------------------
+PART 1.  REFEREE REPORT
+----------------------------------------------------------------------------------------------------------------
+Lemma P  -- CORRECT (re-derived).
+ * tau_0 >= 6 after the swap; the target vectors chosen one per square class are pairwise != +-, lie in S_1; shapes
+   from Theorem R: r = 0 gives <= 4; r = 1 forces k = 3 classes of exactly 2 (and then S_1/+- = the 6 targets);
+   r = 2 forces two classes with target counts (4,2), (3,3), (4,3), (4,4).  OK.
+ * (2,2,2): in-class differences lie in N_0 = Z g, T(kg) = k^2 T(g) >= k^2 a > 4a-1 for |k| >= 2 (F4c), so the
+   differences are +-g.  OK.  Domino pair = dominoes of two different classes, p(v_1, v_2) = 0.  OK.
+ * r_0 = 2: X5 transfers to cone 0 with H = r|N_0 (theta-coordinate form): r(d) = nu(d) >= 1 on N_0 \ 0 by F4c,
+   r is an integral quadratic form, differences have nu <= 3 (R1) and are not in 2N_0 (Minkowski), so the proof of
+   X5 is verbatim.  H = I: Theorem S with cones exchanged.  OK.
+ * The lattice claims (D12: every 3-class contains +-n_1, +-n_2, every 4-class contains all admissible differences,
+   any two 3-classes share a difference; hex, F5: every 3-class contains all admissible differences; no 4-classes)
+   CERTIFIED by brute force: python3 lemP_check.py.
+ * Consequence paragraph: correct, with two remarks.
+   (R1) The rank-2 identity (gamma delta - beta_v beta_w)^2 = Delta_v Delta_w is equivalent to det Gram(v,w,d) = 0
+        (delta != 0), i.e. it is the only Diophantine condition besides integrality; s_sq(M*) = number of square
+        classes of all targets of M* (the 'tot' of pairs_lat.py), which is what is maximised -- correct.
+   (R2) GAP IN THE COMPUTATION (not in the lemma): dom.py never pairs a domino with itself (np.triu_indices(.,1)
+        and comp[w] = False).  Two dominoes {v, v+d}, {w, w+d} of a pair may carry IDENTICAL data
+        (alpha, alpha', beta): then lambda = -Delta, w = -s_d(v) = -v + (2 beta/delta) d (reflection) and
+        gamma = 2 beta^2/delta - alpha.  Such "self-pairs" exist in abundance: exact enumeration finds
+        8, 20, 36, 56 extra pairs at a = 5, 7, 9, 10 (cmp.py; every extra pair is a self-pair, and the float
+        pair set is otherwise reproduced exactly for a in {5,7,9,10,11,12,14,19}).  The R14 certificate
+        'N_2(K_a) <= 10 for a <= 46' therefore did not cover lattices containing only self-pairs.  Repaired in
+        Part 2 (domx.py includes i = j; the overlattices of the new pairs are computed).
+ * Not a gap, for the record: if v, w, d were K-proportional, L would have rank 1; pairs_lat.py asserts D2 != 0 and
+   the assertion never fired (a <= 46).
+
+Lemma Q  -- CORRECT (re-derived).  z in S_1 since T(z) = a; relabelling d_0 -> -d_0 is legitimate; F_lambda
+ Cauchy-Schwarz with p(x,z) = 0; rho_2^2 - (a-1) rho_2 - 1 > (a - a^{-2})(1 - a^{-2}) - 1 > 0 for a >= 5; then
+ q(d_0,z) = 0 and q(v_1 + d_0) = T(d_0) >= a > a - 1 >= m.  (If z = -v_1 the same.)
+
+Corollary Q'  -- CORRECT WITH FIX (wording).  For d_0 the "symmetric" vector is NOT d_0 itself (p_1(d_0) = -q(d_0)
+ = -mu); the correct witness is z = rho d_0: Q'(rho d_0) = rho Q(d_0) = (nu, 0, b nu - mu) (F1), so
+ p'(z) = nu, q'(z) = 0, and nu = 1 contradicts Lemma Q for (M, Q') (whose cone 0 is cone 1 of Q).  For d_1 the
+ statement is as written (F5).  The edge-target part is correct (enlarged N stays rank 1 since k = 3 <= 4 - r).
+
+Lemma U  -- CORRECT.  Gram matrices CERTIFIED symbolically in a (lemU_check.py: [[1,0,0],[0,0,-1],[0,-1,b]],
+ det -1; [[0,1,0],[1,a,0],[0,0,-1]], det 1; c(u z) = -m(z), i.e. q(x,y) = -p(ux,y)).  Splitting off the unimodular
+ Z v_1 + Z v_2 + Z v_3 is standard; M' has signature (1,2) and contains d_0 (R2).
+
+Computation of R14 (docs/22b "RESULTS")  -- GAP (self-pairs, R2 above) + float prefilter; both removed in Part 2.
+
+----------------------------------------------------------------------------------------------------------------
+PART 2.  EXACT PER-a COMPUTATION
+----------------------------------------------------------------------------------------------------------------
+Objects exactly as in docs/22b; domx.py differs from dom.py in: (i) pairs (i, i) are included; (ii) no float
+decision is unproved; (iii) (2,2,2) configurations are tested by exact rank of the 4x4 Gram of (v_1,v_2,v_3,d).
+
+Lemma E (float rejection of Delta is rigorous).  Let x = (c,m,n) in Z^3, |c|,|m|,|n| < 2^40, s_k(x) = c + m phi_k
+ + n theta_k (k = 1,2,3), A_k(x) = |c| + |m||phi_k| + |n||theta_k|, u = 2^-53.  Let phih_k, thetah_k be the doubles
+ nearest to the 60-digit values (|phih - phi| <= u|phi|(1 + 10^-40)), and sh = fl(fl(c + fl(m phih)) + fl(n thetah)).
+ Then |sh - s| <= 4.01 u A.  For Delta = alpha delta - beta^2 and Dh = fl(fl(sh_alpha sh_delta) - fl(sh_beta^2)):
+      |Dh - s_k(Delta)| <= 10.04 u (A_alpha A_delta + A_beta^2) < 1.12e-15 (A_alpha A_delta + A_beta^2).
+ Proof.  |c + m phih + n thetah - s| <= u(1+eps) A.  Each of the three terms of the float sum suffers at most three
+ relative roundings (product, two additions), so the float sum is within gamma_3 = 3u/(1-3u) of the exact sum of
+ the (perturbed) terms, relative to sum |terms| <= (1+2u) A.  Total <= (gamma_3 + u)(1+2u) A <= 4.01 u A; also
+ |sh| <= (1 + 4.01u) A.  Product: |fl(sh_1 sh_2) - s_1 s_2| <= u|sh_1 sh_2| + |sh_1||sh_2 - s_2| + |s_2||sh_1 - s_1|
+ <= (u + 8.02u + O(u^2)) A_1 A_2 <= 9.03 u A_1 A_2.  Subtraction adds u(1 + 9.03u)(A_alpha A_delta + A_beta^2).  qed
+ domx.py rejects a candidate only if some Dh_k < -E, with E = 1e-13 * fl(Ah_alpha Ah_delta + Ah_beta^2) (Ah computed
+ in floating point from nonnegative terms, relative error <= 4u), and E > 1.12e-15 (...) with a factor > 80 to spare;
+ so a rejected candidate has s_k(Delta) < 0.  It accepts Delta >> 0 only if all Dh_k > E.  All others ('border') are
+ decided exactly: Delta = 0 by integer coordinates, else the characteristic polynomial of the integer multiplication
+ matrix (Delta >> 0 iff tr, e_2, N > 0).  Magnitudes: all coordinates < 10^3, far below 2^40.
+
+Exact pair test (domx.pairs_for_delta).  For a fixed delta and dominoes i, j: a pair exists iff some gamma in O with
+ c(gamma) = 0 satisfies (gamma delta - beta_i beta_j)^2 = Delta_i Delta_j.  Put lambda = gamma delta - beta_i beta_j.
+ * Delta_i = 0 (or Delta_j = 0): lambda = 0, gamma = beta_i beta_j / delta; tested for every j (including i).
+ * Delta_i = Delta_j (same exact value, including i = j): lambda = +-Delta_i.
+ * Delta_i != Delta_j: Delta_i Delta_j must be a square in K, which forces chi_P(Delta_i) = chi_P(Delta_j) at every
+   degree-1 prime P = (p, rho - r) dividing neither (Legendre symbol); values are compared only if their signatures
+   at 40 such primes (p > 2000) agree wherever both are nonzero (necessary condition, so nothing is lost); then
+   lambda = +- the exact square root from PARI nfroots(nf, x^2 - Delta_i Delta_j) (checked: lambda^2 = product).
+ * gamma = (beta_i beta_j + lambda)/delta in O iff adj(M_delta)(beta_i beta_j + lambda) = 0 mod N(delta), M_delta the
+   integer multiplication matrix (int64 used only when |entries| * max|adj| * 3 < 2^62, else Python integers);
+   then c(gamma) = 0 is tested.  Multiplication in the basis (1,phi,theta) is checked against PARI at every run.
+ So the pair set is computed exactly.  Validation: it contains the float pair set of dom.py, and the difference
+ consists exactly of the self-pairs (a in {5,7,9,10,11,12,14,19}, cmp.py).
+
+RESULTS (CERTIFIED; command: python3 pairs_latx.py A  for each good A in [5,46]; logs/plx_A.log, plx_A.json):
+ * all 36 good a in [5,46]: domino counts identical to R14; exact pair counts = R14 pair counts + self-pairs
+   (identical for all 36 a: the float filter itself lost nothing; the only loss was the self-pairs);
+   'border' cases = exactly the Delta = 0 dominoes (2 or 4 per a): no nonzero Delta needed the exact fallback;
+   (2,2,2) configurations (exact rank test): 0 for every a; overlattice searches: 'skipped 0' for every a.
+ * max over all pairs and all maximal classical overlattices of s_sq = tau-total:
+     10 at a = 34, 43;  9 at a = 14, 19, 26, 44;  <= 8 at all other good a <= 46  (unchanged from R14).
+ * Hence (Lemma P):  N_2(K_a) <= 10 for every good a in [5,46], and N_2(K_34) = N_2(K_43) = 10.  CERTIFIED
+   without the floating-point caveat, and now including the self-pairs.  (Runtime per a: up to ~15 CPU-min,
+   25-35 min wall for a = 42..46 on a loaded machine.)
+
+----------------------------------------------------------------------------------------------------------------
+PART 3.  UNIFORM ATTACK (a >= 47)
+----------------------------------------------------------------------------------------------------------------
+Goal: sup N_2 = 10, or at least N_2 <= 11, for all good a.  Status: OPEN.  What was obtained:
+
+Lemma S (PROVED; self-pairs are reflections).  If a domino pair {v,v+d}, {w,w+d} has identical data (alpha,alpha',
+ beta), then Delta != 0, lambda = -Delta, w = -s_d(v) = -v + (2 beta/delta) d, gamma = 2 beta^2/delta - alpha, and
+ c(2 beta^2/delta) = 1.
+ Proof.  Write w = x v + y d (if Delta = 0 then lambda = 0 and gamma = beta^2/delta = alpha, c(alpha) = 1 != 0).
+ x = lambda/Delta = +-1; x = +1 gives gamma = (beta^2 + Delta)/delta = alpha, excluded by c(gamma) = 0.  So x = -1,
+ y = (alpha beta - beta gamma)/Delta = beta(2 alpha - 2 beta^2/delta)/Delta = 2 beta/delta.  qed
+
+Lemma A (PROVED; the dominant family delta = 2 phi^2).  phi = a - rho is a unit (N(phi) = f(a) = -1), and
+ (0, 2a, 2) = 2 phi^2.  If Q(d) = 2 phi^2 then e := phi^{-1} d is in M, Q(e) = 2, and for every domino {v, v+d}
+ (beta = (0,b_1,b_2)): B(v,e) = beta/phi = b_1 - b_2 rho = (b_1 - a b_2) + b_2 phi in O [theta = -rho phi], so the
+ reflection w = -s_d(v) = -v + (b_1 - b_2 rho) e lies in M automatically, and {v,v+d},{w,w+d} is a (self-)pair iff
+ (b_1 - a b_2)^2 = 1 [c((b_1 - b_2 rho)^2) = (b_1 - a b_2)^2 since c(rho) = a, c(rho^2) = a^2].  Then
+ O v + O w + O d = O v + O e with Gram [[alpha, eps + t phi], [eps + t phi, 2]], eps = +-1, t = b_2.
+ EMPIRICAL (a <= 46, all good a): every pair with delta = 2 phi^2 (self or not) has (b_1 - a b_2)^2 = 1 for both
+ dominoes; it carries 32-100% of the pairs (analysis.txt); every lattice built from it has tot <= 5 (a <= 46).
+ Self-pairs also occur outside this family (e.g. a = 19, 26, 34, 43).
+
+Lemma A' (PROVED, a >= 3).  Let d in M with Q(d) = 2 phi^2, e = phi^{-1} d (Q(e) = 2), and {v, v+d} a domino of
+ cone-0 targets (so beta = B(v,d) = (0,b_1,b_2), c(beta) = 0 by R2).  Put P := p(v,e) = c(beta/phi) = b_1 - a b_2.
+ Then b_2 = -1, b_1 = P - a, Q(v+d) = Q(v) + 2P phi, and:
+   P = 0:       Q(v+d) = Q(v);
+   P = eps = +-1: u := e - eps v is a cone-0 target with Q(u) = Q(v+d) and p(u,v) = p(u,v+d) = 0.
+ Proof.  |P| <= 1: otherwise y = v - sgn(P) e has p(y) = 3 - 2|P| <= -1, so T(y) >= 2a^2 + 2a (F4b), while
+ T(y) <= 2T(v) + 2T(e) <= 2(2a-1) + 4a < 2a^2 + 2a.  b_1 = (m' - m - 2a)/2 lies in [-(3a-1)/2, -(a+1)/2] and
+ a b_2 = b_1 - P, so b_2 = -1, b_1 = P - a, m' = m + 2P, n' = n, i.e. Q(v+d) = Q(v) + 2P phi.  B(v,e) = beta/phi =
+ b_1 - b_2 rho = P + b_2 phi = P - phi.  For P = eps: Q(u) = 2 - 2 eps (eps - phi) + Q(v) = Q(v) + 2 eps phi = Q(v+d);
+ p(u,v) = P - eps = 0, p(u,d) = c(2 phi) - eps p(v,d) = 0.  u is in M since phi is a unit.  qed
+Corollary A'' (PROVED, a >= 5).  In a cone of shape (2,2,2) whose six targets lie in six distinct square classes,
+ Q(d_0) != 2 phi^2.  [S_1/+- consists exactly of the six targets (Theorem R), with distinct values.  By Lemma A' each
+ domino has Q(v_i + d_0) = Q(v_i) (excluded), or a target u in S_1 with value Q(v_i + d_0), hence u = +-(v_i + d_0),
+ contradicting p(u, v_i) = 0 != p(v_i + d_0, v_i) = 1.]  Together with Cor. Q': in the total-12 pattern
+ (2,2,2)+(2,2,2), each Q(d_k) is (0,mu,3) or (0,mu,2) with mu != 2a.  (Partial; the pattern is not excluded.)
+
+Why the uniform statement is not reached.  (i) The pair data form a ~a^2-size box (Cauchy-Schwarz at the three
+ places bounds gamma = (0,g_1,g_2) by |g_1| <~ a, |g_2| <~ a), and the rank-2 identity is 3 integer equations in
+ 12 unknowns, so solutions come in positive-dimensional families: the number of pairs grows roughly linearly in a
+ (16 at a = 5, 1786 at a = 43).  A uniform proof needs a classification of ALL solutions, not a finite list.
+ (ii) Pure inequality arguments (the pencil F_lambda, as in Lemma Q and X3) cannot exclude a (2,2,2) cone: in the
+ place-2-dominated decomposition p = xi_2 B_2 + xi_3 B_3 - |xi_1| B_1 (xi_2 ~ 1, xi_1, xi_3 ~ +-1/(2a^3)) the
+ required Gram identities are consistent over R; the obstruction is arithmetic (pairs exist, triples do not).
+ (iii) What a proof would need: Lemma A handles the delta = 2 phi^2 family structurally (L = O v + O e); one would
+ have to (a) bound N_2 on all classical overlattices of [[alpha, eps + t phi],[eps + t phi, 2]] uniformly in a
+ (EMPIRICAL: max tot over this family is small, see table), and (b) classify the "other" pairs into finitely many
+ polynomial families with an a-priori completeness proof.  Neither is done.

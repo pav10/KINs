@@ -1,0 +1,184 @@
+R19/NM — non-maximal Clifford orders, irrational det classes, and S(K,2) << D^theta.   Proofs.
+==========================================================================================================
+Scripts (this dir): fp.py (Lemma F' check), lc.py (line-count check for Prop C.2).
+Inputs: docs/26e_genus_proofs.txt (I1)-(I7), Lemmas W, R, E, F, L, Y0, Thm B (all PROVED there, refereed);
+docs/14_R6 / 15_R7 per-edge lemma L1.4 (classical: c_E = 3 or 4 per edge; non-classical, Q(M) ⊆ O: <= 12).
+K = Q(sqrt D), D squarefree = 2,3 mod 4, O = Z[sqrt D], Δ_K = 4D, Xi, rho_D, omega* as in 26e.
+For a binary M: KM ≅ (E, c^{-1}N_{E/K}) with E = K(sqrt(-δ)), δ = det class, c >> 0; M ≅ 𝔄 an O-lattice in E.
+
+STATUS SUMMARY
+ PROVED  Lemma F' : Lemma F of 26e holds for EVERY O-lattice 𝔄 in E with Q(𝔄) ⊆ O (no order hypothesis):
+         N(Q(z)) ∈ r f(Z^2), r = N_{E/Q}(𝔄O_E)/N_{K/Q}(c) ∈ Z_{>=1}, f reduced of disc d_k.  No N(𝔣)-loss.
+ PROVED  Thm B' : Thm B holds verbatim for every classical binary M of rational det class, ANY Clifford order
+         (in particular det class 1, where no classical M has maximal order).  Non-classical integral M: same
+         with 6 -> 24.  26e §6(a) ("r possibly a fraction, counts lose powers of N(𝔣)") is WRONG.
+ PROVED  Lemma Q : det class δ is rational (δ ∈ Q^x K^{x2}) <=> N_{K/Q}(δ) ∈ Q^{x2}; then E = K(sqrt(-d)) with
+         d = 2 sqrt(N δ) + Tr δ.  Hence: every unimodular M (det ∈ O^{x,+}) is of rational class; all frame
+         lattices G_X (N det = J^2, docs/22) are of rational class; R13 run lattices are rational class iff
+         N(det) is a square (EMPIRICAL there).
+ PROVED  Cor B'1: det class 1: s□(M) <= D^{1/4+O(1/loglog D)} (k = Q(sqrt -D), Δ = D or 4D).
+         Cor B'2: rational class δ: s□(M) << D^{o(1)} sqrt(D) Δ(δ)^{-1/4} <= D^{3/8+o(1)}, Δ(δ) = max(|d_{Q(√-d)}|,
+         |d_{Q(√-dD)}|).  Unimodular, N eps = +1, det class eps: d = 2 + Tr eps.
+ PROVED  Lemma A0 (Case A only): s□(M) <= 6 Σ_{Q <= D/m} rho_D(Q), m := min_{v≠0} N(Q(v)).
+ PROVED  Thm C (all det classes, all orders): with ν(M) the orthogonal defect (§2),
+         s□(M) <= 6Σ_{Q<=Y}rho_D(Q) + 2 + d*(πTν/(2 sqrt(D N det M)) + 3.05 sqrt(Tν) N(det M)^{-1/4} + 1), T = D/Y.
+ PROVED  Cor C1: M = O e1 ⊥ (rank 1) (ν = 1; e.g. every diagonal <α, β>): s□ << D^{1/3+o(1)} N(det)^{-1/6}.
+ PROVED  Cor C2: every classical binary M: s□(M) << D^{o(1)} min(D/m, (Dν/sqrt(N det))^{1/3}) <= D^{1/2+o(1)} N(det M)^{-1/8}.
+ PROVED  Cor C3: s□(M) >= D^theta with theta > 3/8 forces: irrational class, N(det M) <= D^{8(1/2-θ)+o(1)},
+         m <= D^{1-θ}, ν(M) >= D^{3θ-1-o(1)} sqrt(N det).  S(K,2) << D^{max(3/8, 1/2 - b/8)+o(1)} whenever every
+         δ >> 0 with N(δ) non-square has N(δ) >= D^b.
+ OPEN    S(K,2) << D^{θ}, θ < 1/2, for all K: the only uncovered lattices are irrational class, N(det) = D^{o(1)},
+         ν ≍ m ≍ D^{1/2}.  The ν-loss is methodological (lc.py: brute-force line counts are far below the cone
+         superset when ν > 1); a ν-free line count (Conj. L) would give S(K,2) << D^{1/3+o(1)} for all K.
+ CERTIFIED (vacuous checks) fp.py: r ∈ Z on 6640 + 2876 (lattice, k) pairs, D < 200, incl. 2876 det-class-1
+         lattices (non-maximal order for D = 3 mod 4); lc.py: L_bf <= superset and #beta <= Lemma C.1 on 7 lattices.
+
+-----------------------------------------------------------------------------------------------------
+1. Non-maximal Clifford orders: no loss
+-----------------------------------------------------------------------------------------------------
+Lemma 1.1 (local generator; PROVED).  Let v be a prime of K, O_v the localization, O_{E,v} = O_E ⊗ O_v, and 𝔄_v an
+O_v-lattice in E.  There is x ∈ 𝔄_v with x O_{E,v} = 𝔄_v O_{E,v}.
+Proof.  O_{E,v} is semilocal Dedekind, hence a PID: 𝔄_vO_{E,v} = wO_{E,v}; L := w^{-1}𝔄_v ⊆ O_{E,v} and LO_{E,v} = O_{E,v}.
+If v is inert or ramified in E, O_{E,v} is local; L ⊆ 𝔓 would give LO_{E,v} ⊆ 𝔓, so L contains a unit l.  If v splits,
+O_{E,v} = O_v × O_v; L lies in neither maximal ideal, so there are l1 = (u1, *), l2 = (*, u2) in L with u1, u2 units.  If
+neither is a unit, l1 = (u1, πa), l2 = (πb, u2), and l1 + l2 = (u1 + πb, u2 + πa) is a unit.  Put x = wl.  ∎
+Lemma F' (PROVED).  Let M = (𝔄, c^{-1}N_{E/K}) with Q(M) ⊆ O (classical or not), E = K(sqrt(-d)), d ∈ Q_{>0}, k ⊂ E
+imaginary quadratic, Δ = |d_k|.  Put 𝔞 := N_{E/k}(𝔄O_E) (ideal of O_k).  Then r := N𝔞/N_{K/Q}(c) ∈ Z_{>=1} and
+N_{K/Q}(Q(z)) = r f_𝔞(x, y) for z ∈ 𝔄 (λ = N_{E/k}(z) = x w1 + y w2), f_𝔞 primitive of disc d_k (I7).
+Proof.  z ∈ 𝔄 ⊆ 𝔄O_E gives zO_E = (𝔄O_E)𝔅, 𝔅 integral, so λ ∈ 𝔞 and N_{K/Q}(Q(z)) = N_{E/Q}(z)/N(c) = N_{k/Q}(λ)/N(c)
+= r f_𝔞(x,y).  For integrality: by Lemma 1.1, (𝔄O_E)_v = x_vO_{E,v} with x_v ∈ 𝔄_v, so N_{E/K}(𝔄O_E)_v = N(x_v)O_v and
+c^{-1}N(x_v) = Q(x_v) ∈ O_v.  So N_{E/K}(𝔄O_E)c^{-1} is integral, and r = N_{K/Q}(N_{E/K}(𝔄O_E)c^{-1}) >= 1.  ∎
+Remark.  26e's Lemma F used 𝔞 = N_{E/k}(𝔄) for an O_E-ideal; for an ideal of a smaller order one must use 𝔄O_E.
+Values only shrink (λ ranges over N_{E/k}(𝔄) ⊆ 𝔞), so nothing is lost: 26e §6(a) is retracted.
+Theorem B' (PROVED).  Theorem B of 26e (statement and constants unchanged) holds for every classical binary M of
+rational det class, whatever its Clifford order.  For integral non-classical M (Q(M) ⊆ O) it holds with the first
+term 6Σ replaced by 24Σ (per-edge bound 12, L1.4).
+Proof.  The proof of Thm B uses M only through (I4) (per-edge lemma, any classical M) and Lemma F (now F').  Lemmas W, R,
+E, L, Y0 do not involve M.  ∎
+Lemma Q (PROVED).  δ ∈ K^x, N = N_{K/Q}.  δ ∈ Q^x K^{x2} iff N(δ) ∈ Q^{x2}.  If N(δ) = m^2, m > 0, and δ >> 0, then
+δ ≡ d := 2m + Tr δ (mod K^{x2}), and E = K(sqrt -δ) = K(sqrt -d).
+Proof.  (=>) N(q β^2) = q^2 N(β)^2.  (<=) α := m + δ ≠ 0 (δ >> 0).  α' = m + δ' = m + m^2/δ = mα/δ, so δ = mα/α' =
+mα^2/N(α), and N(α) = m^2 + m Tr δ + N δ = m(2m + Tr δ).  So δ ≡ m·m(2m + Tr δ) ≡ 2m + Tr δ.  ∎
+Corollaries (PROVED).
+ (a) det class 1 (e.g. genera of <1,1>, all unimodular M when N eps = -1, since then O^{x,+} = O^{x2}): E = K(i),
+     k = Q(sqrt -D), Δ = D (D = 3 mod 4) or 4D (D = 2 mod 4); Y = D^{1/4} in Thm B': s□(M) <= D^{1/4+O(1/loglog D)}
+     (Thm B' with Y = D^{1/4}; all other terms are D^{o(1)}).
+ (b) unimodular M, N eps = +1: det class 1 or eps; eps ≡ 2 + Tr eps = N(1 + eps) (Lemma Q, m = 1).  2 + Tr eps = d0 g^2
+     with d0 | Δ_K squarefree ((1+eps) is an ambiguous ideal).  s□(M) << D^{o(1)} sqrt(D) Δ(d0)^{-1/4} <= D^{3/8+o(1)},
+     and <= D^{1/4+o(1)} when min(d0, D/gcd(d0,D)) <= D^{o(1)}.
+ (c) frame lattices G_X (docs/22: N(det G_X) = J^2) and their overlattices: rational class, so (b)/Cor B'2 apply.
+     Consequence: a frame construction with S = 2s on K forces 2s << D^{o(1)} sqrt(D) Δ^{-1/4} <= D^{3/8+o(1)}.
+     Consistency: in all R13–R15 families log D ≍ s, far below.
+ (d) every lattice in the genus G of <1, eps> (Cor B1) and every R2/R3 certificate lattice: as in 26e.
+So every lattice class that has produced a record (R2/R3 genus, R14/R15 frames; R13 runs if N(det) is a square, as
+observed) is covered by D^{3/8+o(1)}.
+
+Lemma A0 (PROVED).  If m = min_{v ≠ 0} N(Q(v)) then s□(M) <= 6 Σ_{Q <= D/m} rho_D(Q) << (D/m) log D.
+Proof.  Every represented indecomposable γ = ξ β_{j,t} has N(γ) >= m, and Q_{j+1} = (D - u^2)/N(γ) <= D/m (I1).  So all of
+them are in Case A of Thm B with Y = D/m.  ∎
+
+-----------------------------------------------------------------------------------------------------
+2. All det classes: the transfer to Hermitian matrices and a line count
+-----------------------------------------------------------------------------------------------------
+Setup.  M classical binary (any det class δ, any order).  Fix a primitive e1 ∈ M, A := Q(e1) >> 0, and f ∈ KM with
+B(e1, f) = 0, F := Q(f) >> 0.  Write z = ξ e1 + η f (ξ, η ∈ K).  Let 𝔵 := {ξ(z) : z ∈ M} = A^{-1}𝔫, 𝔫 := B(e1, M)
+(ξA = B(z, e1)), 𝔶 := {η(z)}; P := 𝔵e1 ⊕ 𝔶f ⊇ M.  Orthogonal defect: ν(e1) := N(A)/N(𝔫) = N[P : M] (index ideal norm;
+M -> 𝔵 is onto with kernel M ∩ Kf, M ∩ Ke1 = Oe1, so [P : M] = [𝔵 : O] = 𝔵^{-1}); ν(M) := min_{e1} ν(e1).  ν(M) = 1 iff
+M = Oe1 ⊥ (M ∩ Kf).  ν(M) <= m (take N(A) = m).  Π := N(det P) = N(A)N(F)N(𝔵)^2N(𝔶)^2 = N(det M)/ν(e1)^2.
+Transfer identity (PROVED, algebra).  φ(z) := (N ξ, N η, β), β := ξ η'.  Then
+   N_{K/Q}(Q(z)) = N(A) (Nξ)^2 + N(F) (Nη)^2 + A1F2 β1^2 + A2F1 β2^2       (β_i = σ_i(β), A_i = σ_i(A)),
+all four terms >= 0; φ(uz) = N(u)φ(z) for u ∈ O^x (units disappear); β ∈ 𝔏 := 𝔵σ(𝔶), a fractional ideal.
+(Expand (Aξ^2 + Fη^2)(A'ξ'^2 + F'η'^2); σ1(ξ^2η'^2) = β1^2, σ1(ξ'^2 η^2) = β2^2.)  [The point: N(Q(z)) is a positive
+quadratic form in φ(z), which lies on the quadric ac = N(β) ≅ R_{K/Q}P^1; no fundamental domain for O^x is needed.]
+Lemma C.1 (planar count; PROVED).  For a lattice Λ ⊂ R^2 with first minimum λ1 and a convex set C:
+   #(Λ ∩ C) <= area(C)/det Λ + (1 + 2/sqrt 3) diam(C)/λ1 + 1.
+Proof.  Slice by lines parallel to a shortest vector b1, spacing h = det Λ/λ1.  A chord of length s_k holds <= s_k/λ1 + 1
+points; at most w/h + 1 lines meet C (w = width <= diam).  The chord length is unimodal in the offset, so
+Σ_k h s_k <= area + h·diam.  Total <= area/det + diam/λ1 + w λ1/det + 1, and λ1^2 <= (2/sqrt 3) det Λ.  ∎
+Applied to the ellipse 𝓔_T: A1F2β1^2 + A2F1β2^2 < T and Λ = 𝔏 after u_i := sqrt(A_iF_{3-i}) β_i (a diagonal map):
+𝓔_T becomes the disc of radius sqrt T; det = sqrt(Δ_K) N(𝔏) sqrt(N(A)N(F)) = 2 sqrt(D Π); for γ ∈ 𝔏 ∖ 0,
+|u|^2 >= 2|u1u2| = 2 sqrt(N(A)N(F)) |N γ| >= 2 sqrt Π.  Hence
+   #(𝔏 ∩ 𝓔_T) <= πT/(2 sqrt(D Π)) + 3.05 sqrt(T) Π^{-1/4} + 1 = πTν/(2 sqrt(D N det)) + 3.05 sqrt(Tν) N(det)^{-1/4} + 1.
+Proposition C.2 (line count; PROVED).  #{K-lines l ⊂ KM : l ∩ M ∋ z with N(Q(z)) < T} <= 2 + d* #(𝔏 ∩ 𝓔_T ∖ 0),
+d* := max{d(k) : 1 <= k <= Tν/(2 sqrt(N det))}.
+Proof.  Such z has φ(z) with β ∈ 𝔏 ∩ 𝓔_T (transfer identity).  β = 0: z ∈ Ke1 ∪ Kf, two lines.  β ≠ 0: a' := Nξ/N𝔵,
+c' := Nη/N𝔶 are integers with a'c' = k_β := N(β)/N(𝔏), |k_β| = |u1u2|/sqrt Π < T/(2 sqrt Π); the slope ξ/η = β/(c'N𝔶)
+determines l.  So l is determined by (β, c'), c' a signed divisor of k_β (2d(|k_β|) choices), and (β, c'), (-β, -c')
+give the same slope.  ∎
+Theorem C (PROVED).  For every classical binary M, every Y >= 1, T = D/Y, every primitive e1 (ν = ν(e1)):
+   s□(M) <= 6 Σ_{Q<=Y} rho_D(Q) + 2 + d* (πTν/(2 sqrt(D N det M)) + 3.05 sqrt(Tν) N(det M)^{-1/4} + 1).
+Proof.  Case A of Thm B (per-edge lemma + Lemma E) gives the first term.  In Case B each remaining square class has a
+representative v with N(Q(v)) = N(γ) < T; values on a K-line are one square class (Q(κv) = κ^2 Q(v)), so distinct
+classes give distinct lines; Prop C.2 and Lemma C.1.  ∎
+(For integral non-classical M: 6 -> 24.  d* = D^{O(1/loglog D)}: if s□ >= 2 then N(det M) <= N(γ1γ2 - b^2) <= N(γ1)N(γ2) <= D^2
+(sublattice spanned by two values; Dress–Scharlau N(γ) <= D) and ν <= m <= D, so k <= D^3.)
+Cor C1 (PROVED).  ν = 1 (M has an orthogonal O-summand; all diagonal lattices; any det class):
+   Y = D^{1/3} N^{-1/6}:  s□(M) <= D^{1/3+O(1/loglog D)} N(det M)^{-1/6}.
+Cor C2 (PROVED).  For ν <= sqrt(D N), Y = (Dν/sqrt N)^{1/3} balances the three terms; with Lemma A0 and ν <= m:
+   s□(M) << D^{o(1)} min( D/m, (Dν/sqrt N)^{1/3} ) <= D^{o(1)} (D/m)^{1/4} (Dm/sqrt N)^{1/4} = D^{1/2+o(1)} N(det M)^{-1/8}.
+ (If ν > sqrt(DN) then m > sqrt(D N) and Lemma A0 gives D/m < sqrt(D/N).)
+Cor C3 (PROVED).  Write m = D^a, N(det) = D^b, ν = D^c (c <= a).  The exponent of Cor C2 is min(1 - a, (1 + c - b/2)/3)
+<= 1/2 - b/8, with equality only at c = a = 1/2 + b/8.  So s□(M) >= D^{θ+o(1)} with θ > 3/8 forces: irrational class
+(Thm B'), b <= 8(1/2 - θ), a <= 1 - θ, c >= 3θ - 1 + b/2.  If every totally positive δ with N(δ) ∉ Q^2 has N(δ) >= D^b,
+then S(K,2) << D^{max(3/8, 1/2 - b/8) + o(1)}.  (By Lagrange's criterion, IMPORTED classical: |N(x + y sqrt D)| < sqrt D
+with gcd(x,y) = 1 forces x/y to be a convergent; so the δ with N(δ) < sqrt D are g·unit·α_k with N(α_k) = +Q_{k+1} > 0,
+and b >= 1/2 - o(1) as soon as all such Q_{k+1} are squares: then S(K,2) << D^{7/16+o(1)}.)
+
+-----------------------------------------------------------------------------------------------------
+3. What is best possible, and the obstruction
+-----------------------------------------------------------------------------------------------------
+ - Lower bounds: no lattice class is known with s□ >= (log D)^{1+δ} (S >= c log D, R15; records <= 4.4 ln Δ).  So in
+   every class the true exponent may be 0; the exponents above are upper bounds only.
+ - Barrier of the Case A/B method: Case A costs Y log Y; Case B counts lines of transfer height < T, whose number is
+   ≍ T·L(1, χ_D)/sqrt(D N det) by Schanuel's theorem for P^1(K) (IMPORTED heuristic scale; the main term of Lemma C.1 is
+   exactly this when ν = 1).  So any proof that bounds Case B by all lines cannot beat Y + sqrt(D)/Y, i.e. D^{1/4}:
+   going below 1/4 in any class needs the R18 inputs (i)/(ii) (few small-Q edges carry values; equidistribution).
+ - Rational class: D^{1/4} (Δ >= D^{1-o(1)}) to D^{3/8} (Δ ≈ sqrt D, d | D, d ≈ sqrt D); min with Thm C.
+ - Decomposable (ν = 1): D^{1/3} (√T error of Lemma C.1: points of 𝔏 on one short progression β = kβ0, whose slopes
+   q β0/(c'N𝔶), q ∈ Q, are generically in distinct classes — genuine for the method).
+ - Uncovered: irrational class δ with N(δ) = D^{o(1)} and ν(M) ≍ m(M) ≍ D^{1/2} ("near-unimodular, orthogonally
+   indecomposable, irrational").  Such δ exist on many fields (e.g. D = p ≡ 7 mod 8 has δ >> 0 with N δ = 2, δ ∉ Q K^2 (p = 7: 3 + sqrt 7);
+   δ = convergents with N(α_k) = +Q_{k+1} non-square).
+ - The ν-loss is an artifact (EMPIRICAL, lc.py): D = 14, ν = 9, T = 1500: 67 lines vs 668 β's; D = 11, ν = 9: 38 vs 340;
+   for ν = 1 the two agree to within a factor ~1.5 (D = 7: 92 vs 82, 790 vs 836).
+ Conjecture L (OPEN; would follow from a Schanuel count for P^1(K) with the transfer height, uniform in K and M, with
+   error << sqrt T).  #{l : h_M(l) < T} << D^{o(1)}(T/sqrt(D N det M) + sqrt T + 1) for all M.
+   Then Theorem C holds with ν = 1 and S(K,2) << D^{1/3+o(1)} for every K.
+ Why ν appears: the count runs over cone points of the decomposable overlattice P (index ν); lines with h_P < T but
+   h_M >= T are not excluded.  Projecting the Z-span of φ(M) instead recovers only ord(B mod AO), not ν (free M, Gram
+   [[A,B],[B,C]]: the β-span is N(A)^{-1}(AO + BZ)).
+ Irrational classes and quartic norm forms: E = K(sqrt -δ) has no imaginary quadratic subfield; its Galois closure's
+   quadratic subfields are all real (N δ > 0), so there is no binary-form descent; the transfer to the quadric
+   ac = N(β) replaces it and removes the unit problem (P13) — the remaining loss is ν only.
+
+-----------------------------------------------------------------------------------------------------
+4. Checks
+-----------------------------------------------------------------------------------------------------
+ python3 fp.py 200 40      -> 6640 (lattice, k) pairs, D < 200, rational class (d ∈ {1,2,3,5,6,7,D,2D}), both imaginary
+                              subfields; r ∈ Z always.  Plus 2876 det-class-1 pairs (inline run, D ∈ {3,...,43}):
+                              r ∈ {1,2,4,5,6,8,9}, always integral.  A non-integral r would have refuted Lemma F'.
+ python3 lc.py D A0 A1 B0 B1 C0 C1 T  (Gram [[A,B],[B,C]], A = A0 + A1 sqrt D):
+   7 1 0 0 0 3 1 200   N det 2  ν 1  lines 92   superset 336   #β 82   C.1-bound 121
+   7 1 0 0 0 3 1 2000  N det 2  ν 1  lines 790  superset 5402  #β 836  C.1-bound 955
+   7 2 0 1 1 5 1 1000  N det 4  ν 2  lines 290  superset 3482  #β 580  C.1-bound 691
+   14 3 0 1 0 5 1 1500 N det 70 ν 9  lines 67   superset 4040  #β 668  C.1-bound 801
+   23 2 0 1 0 7 1 1500 N det 77 ν 4  lines 34   superset 1072  #β 224  C.1-bound 305
+   7 1 0 0 0 1 0 1000  N det 1  ν 1  lines 544  superset 3510  #β 596  C.1-bound 691
+   11 3 0 2 1 9 2 800  N det 100 ν 9 lines 38   superset 1760  #β 340  C.1-bound 424
+ (brute force: all z with Tr Q(z) <= sqrt T (eps + 1/eps), which covers a unit-normalized point of each line.)
+
+==== Referee corrections (R19 referee, independent; scripts/r19/referee/genus/) ====
+- Verdict: Lemma 1.1 / Lemma F', Thm B', Lemma Q, Cor B'1, Cor B'2, Lemma A0, transfer identity, Lemma C.1, Prop C.2,
+  Thm C, Cor C1, Cor C3 PROVED; Cor C2 CORRECT WITH FIX (F1). 26e §6(a) ("Lemma F loses powers of N(f)") is retracted.
+- F1: nu <= m needs the minimum vector on a principal line; define nu for any line M ∩ K e1 = c e1: nu = N(c)N(A)/N(n),
+  classicality gives c n ⊆ O, so nu <= N(A) = m (4m non-classical).
+- F2: Lemma 1.1: O_{E,v} is a semilocal PID with <= 2 maximal ideals; an abelian group is never a union of two proper
+  subgroups, so residue field F_2 is harmless. (The split case O_v x O_v holds only after completion.) Corollary:
+  N_{E/K}(A O_E) = ideal generated by {N(z) : z in A}.
+- F3: "every unimodular M has det in O^{x,+}" is for free M. Basis-free: rational class iff N(d_M) in Q^{x2}; every
+  unimodular M is rational class, but Cor (a)/(b) (det class 1 or eps) are for free M; non-free unimodular -> Cor B'2.
+- F4: R13 runs: "rational iff N(det) square" PROVED (Lemma Q); the squareness itself is EMPIRICAL.
+- F5: the Cor C3 Lagrange clause has no known family on which it improves anything (only small-period shapes satisfy it).
+- F6: scope D squarefree = 2, 3 mod 4 (inherited from 26e). F7: the det-class-1 run is f1c1.py (2000 tests, 0 mismatches).
+- Independent: f1.gp/f1drv.py/f1c1.py (4250 random O-lattices, incl. F_2 residue fields and det classes 1, eps: 0 mismatches);
+  tr.py (transfer identity, 20000 random cases). All bounds are asymptotic only; consistent with every record.

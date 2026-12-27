@@ -1,0 +1,16 @@
+5 {'deltas': 24, 'candidates': 9568, 'border': 4, 'dominoes': 674, 'zeroDelta': 4, 'pairs': 16, 'distinctDelta': 359, 'valuepairs': 2, 'sqrtpairs': 2, 'configs': 0} 0.10198760032653809
+6 {'deltas': 28, 'candidates': 20396, 'border': 2, 'dominoes': 1383, 'zeroDelta': 2, 'pairs': 30, 'distinctDelta': 731, 'valuepairs': 0, 'configs': 0} 0.15851807594299316
+7 {'deltas': 32, 'candidates': 39150, 'border': 2, 'dominoes': 2546, 'zeroDelta': 2, 'pairs': 34, 'distinctDelta': 1332, 'valuepairs': 1, 'sqrtpairs': 1, 'configs': 0} 0.2675504684448242
+8 {'deltas': 36, 'candidates': 69660, 'border': 2, 'dominoes': 4376, 'zeroDelta': 2, 'pairs': 54, 'distinctDelta': 2275, 'valuepairs': 0, 'configs': 0} 0.3609921932220459
+9 {'deltas': 40, 'candidates': 116568, 'border': 2, 'dominoes': 7150, 'zeroDelta': 2, 'pairs': 78, 'distinctDelta': 3694, 'valuepairs': 24, 'sqrtpairs': 24, 'configs': 0} 0.5734138488769531
+10 {'deltas': 44, 'candidates': 185836, 'border': 2, 'dominoes': 11205, 'zeroDelta': 2, 'pairs': 120, 'distinctDelta': 5764, 'valuepairs': 22, 'sqrtpairs': 22, 'configs': 0} 0.8590407371520996
+11 {'deltas': 48, 'candidates': 284494, 'border': 4, 'dominoes': 16688, 'zeroDelta': 4, 'pairs': 108, 'distinctDelta': 8552, 'valuepairs': 15, 'sqrtpairs': 15, 'configs': 0} 1.2201204299926758
+12 {'deltas': 52, 'candidates': 421100, 'border': 2, 'dominoes': 24140, 'zeroDelta': 2, 'pairs': 124, 'distinctDelta': 12339, 'valuepairs': 3, 'sqrtpairs': 3, 'configs': 0} 1.8025126457214355
+14 {'deltas': 60, 'candidates': 849516, 'border': 4, 'dominoes': 46717, 'zeroDelta': 4, 'pairs': 210, 'distinctDelta': 23773, 'valuepairs': 26, 'sqrtpairs': 26, 'configs': 0} 3.3123939037323
+15 {'deltas': 64, 'candidates': 1166238, 'border': 2, 'dominoes': 62712, 'zeroDelta': 2, 'pairs': 190, 'distinctDelta': 31859, 'valuepairs': 24, 'sqrtpairs': 24, 'configs': 0} 7.416966199874878
+16 {'deltas': 68, 'candidates': 1570876, 'border': 2, 'dominoes': 82752, 'zeroDelta': 2, 'pairs': 242, 'distinctDelta': 41983, 'valuepairs': 17, 'sqrtpairs': 17, 'configs': 0} 16.40273141860962
+18 {'deltas': 76, 'candidates': 2714540, 'border': 2, 'dominoes': 137277, 'zeroDelta': 2, 'pairs': 272, 'distinctDelta': 69488, 'valuepairs': 13, 'sqrtpairs': 13, 'configs': 0} 23.289849281311035
+22 {'deltas': 92, 'candidates': 6957100, 'border': 2, 'dominoes': 325231, 'zeroDelta': 2, 'pairs': 486, 'distinctDelta': 164127, 'valuepairs': 181, 'sqrtpairs': 181, 'configs': 0} 57.127766132354736
+23 {'deltas': 96, 'candidates': 8582158, 'border': 2, 'dominoes': 393676, 'zeroDelta': 2, 'pairs': 761, 'distinctDelta': 198553, 'valuepairs': 23, 'sqrtpairs': 23, 'configs': 0} 89.9205801486969
+24 {'deltas': 100, 'candidates': 10497116, 'border': 2, 'dominoes': 473070, 'zeroDelta': 2, 'pairs': 470, 'distinctDelta': 238478, 'valuepairs': 21, 'sqrtpairs': 21, 'configs': 0} 172.17753076553345
+25 {'deltas': 104, 'candidates': 12739608, 'border': 2, 'dominoes': 564442, 'zeroDelta': 2, 'pairs': 530, 'distinctDelta': 284404, 'valuepairs': 84, 'sqrtpairs': 84, 'configs': 0} 247.79032468795776

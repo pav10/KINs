@@ -1,0 +1,160 @@
+R19/OD — odd periods: two halves need a Pell set.  For a fixed shape, S(K_t,2) <= c + 9 off a finite union of Pell sets.
+==========================================================================================================================
+Work dir: scripts/r19/odd.  Notation of docs/25b (Parts 0-3) and docs/26d:
+P an even palindrome of length n = 2c (s = n + 1), M_P = [[h,g],[g,h2]], h h2 - g^2 = 1, x0 = g/h, admissible t, n0 = (tg + h2)/h,
+y = [t; P, y], y^2 = t y + n0, y' = t - y, Delta_t = t^2 + 4 n0, eps0 = h y + g (N eps0 = -1), eta = eps0^2.  Z[y] = O_K and t >= t_P
+throughout.  Left points: Pts_L (t-independent p + q y, q >= 0, q = 0 only for the point 1).  Right points: eta sigma(Pts_L).
+Lst_P: the finite list (25b Lemma 1) of t-independent Gram matrices G(y) = G_p + y G_q (G_p, G_q in Sym_2(Z)) of pairs v1, v2 of a
+classical binary M with distinct left values.  For t >= t_P every G in Lst_P that is positive definite at t is limit-positive
+(G_q psd, G(-x0) pd; 25b Lemma 2(i) and its proof).  d_G(y) := det(G_p + y G_q) = A y^2 + B y + C in Z[y] (formal variable y,
+t-independent coefficients), A = det G_q >= 0; G is DEGENERATE if A = 0.  F_G(t) := N_{K/Q}(d_G(y)) (25b Lemma 2).
+A LEFT PAIR of M: v1, v2 in M whose values are left points in distinct square classes (so K-independent); a RIGHT PAIR: w1, w2 in M
+with right values in distinct classes.  l, r := numbers of square classes of left / right values of M.
+
+-----------------------------------------------------------------------------------------------------------------------
+1. Three elementary facts
+-----------------------------------------------------------------------------------------------------------------------
+Lemma 1.1 (the mirror involution; PROVED; hident.py checks (I1)-(I4) symbolically).  For z in C put z* := -(h2 + g z)/(h z + g).
+ (a) eps0 sigma(y - z) = -(h z + g)(y - z*)   in K (x) C, for every t.
+ (b) (z + x0)(z* + x0) = -1/h^2; * is an involution of P^1(R) without real fixed points; z < -x0 <=> z* > -x0.
+ (c) N(y - z) = (z^2 - h2/h) - t (z + x0) = -(z + x0)(t - tau(z)), tau(z) := (z^2 - h2/h)/(z + x0); tau(z) = tau(w) <=> w in {z, z*}.
+ (d) If d(y) = A (y - r1)(y - r2), A != 0, then eta sigma(d) = d*(y) := A* (y - r1*)(y - r2*), A* = h^2 d(-x0).
+Proof.  (a) Expand (hy + g)(t - y - z) with y^2 = ty + n0, h n0 = tg + h2: = -(hz + g) y - h2 - g z.  (b) z* + x0 = (x0^2 - h2/h)/(z + x0)
+and h2/h - x0^2 = 1/h^2.  (c) N(a + b y) = a^2 + abt - b^2 n0; the fibre of tau over T is the root pair of z^2 - Tz - (h2/h + T x0), whose
+roots z, w satisfy (z + x0)(w + x0) = x0^2 - h2/h = -1/h^2, i.e. w = z*.  (d) eta sigma(d) = A [eps0 sigma(y - r1)][eps0 sigma(y - r2)] = A (h r1 + g)(h r2 + g)(y - r1*)(y - r2*) by (a), and
+A (h r1 + g)(h r2 + g) = h^2 A (r1 + x0)(r2 + x0) = h^2 d(-x0).  (Checked symbolically, (I4).)  ∎
+
+Lemma 1.2 (root location; PROVED, = 25b Lemma 2(iii)/(iv) restated).  Let G in Lst_P be limit-positive.
+ (a) A > 0: d_G has two distinct real roots r1, r2 < -x0, and tau(r1) != tau(r2) (F_G has nonzero discriminant).
+ (b) A = 0: d_G = B y + C0 with B > 0 and C0 - B x0 > 0, so its root r = -C0/B is < -x0.
+ Consequently tau is injective on the set of all roots of all limit-positive G (all lie in (-oo, -x0), and * maps (-oo,-x0) into
+ (-x0, oo), Lemma 1.1(b,c)).  In particular F_{G2} is proportional to F_{G1} iff d_{G2} = lambda d_{G1}, lambda = A2/A1 (resp. B2/B1) > 0.
+Proof.  (a) 25b Lemma 2(iii): r_i = -x0 - 1/m_i, m1 != m2 > 0.  (b) 25b Lemma 2(iv): B = m c'' > 0, C0 - B x0 != 0; det G(y') > 0 at
+y' -> -x0 forces B(-x0) + C0 >= 0.  The roots of F_G in t are the tau(r_i) (Lemma 1.1(c)); F proportional <=> same tau-root multiset
+<=> same y-roots.  ∎
+
+Lemma 1.3 (determinant classes; PROVED).  Let M be classical binary, (v1, v2) a left pair with Gram G1(y) in Lst_P, (w1, w2) a right pair.
+Then w_i' := eps0 sigma(w_i) is a left pair of M^sigma with Gram G2(y) in Lst_P, Gram_M(w1, w2) = eta sigma(G2(y)), and
+        d_{G1}(y) . sigma(d_{G2}(y))  in  K^{x2}.                                                                       (*)
+Proof.  Q(w_i) = eta sigma(gamma_i), gamma_i left points; Q^sigma(eps0 sigma w_i) = eps0^2 sigma(eta) gamma_i = gamma_i, distinct classes.
+25b Lemma 1 applies to M^sigma.  Both pairs are K-bases of V = M (x) K, so their Gram determinants agree mod K^{x2}; det(eta sigma G2) =
+eta^2 sigma(det G2).  ∎
+
+-----------------------------------------------------------------------------------------------------------------------
+2. Theorem H (two halves)
+-----------------------------------------------------------------------------------------------------------------------
+Theorem H (PROVED; Siegel's theorem IMPORTED for the finite sets).  Fix P.  There are sets Z_P^nd ⊆ Z_P of admissible t,
+   #(Z_P^nd ∩ [1,T]) <<_P log T  (a finite union of finite sets and Pell sets {t : Q(t) = square}, Q quadratic, nonzero discriminant),
+   #(Z_P ∩ [1,T])    <<_P sqrt T (in addition finitely many quadratic progressions {t : l(t) = square}, l linear),
+such that for every admissible t >= t_P with Z[y] = O_K, t not in Z_P^nd (resp. Z_P), and every classical binary O_K-lattice M:
+ (a) M does not have both a non-degenerate left pair and a non-degenerate right pair;
+ (b) [t not in Z_P] M does not have both l >= 2 and r >= 2.
+Proof.  For each pair (G1, G2) in Lst_P x Lst_P (finite) let Z(G1,G2) := {t : (*) holds}; Z_P := union, Z_P^nd := union over
+non-degenerate pairs.  By Lemma 1.3 it suffices to bound Z(G1, G2).  Taking norms in (*): F1(t) F2(t) in Q^{x2} (F_i := F_{G_i}).
+ Non-degenerate pair (deg F_i = 2, each with two distinct roots, Lemma 1.2(a)):
+  (i) F1, F2 without common root: F1 F2 is squarefree of degree 4: Y^2 = F1 F2(t) has genus 1, finitely many integral points (Siegel).
+  (ii) exactly one common root: F1 = a l1 l2, F2 = b l1 l3 with l2 != l3 (l_i linear over Q, as the common root is then rational):
+      a b l2(t) l3(t) must be a rational square; clearing denominators, an integral quadratic with nonzero discriminant is a square:
+      O(log T) values of t (Lemma 3(b) of 25b: points on X^2 - 4 lc Y^2 = disc != 0).
+  (iii) both roots common: by Lemma 1.2, d2 = lambda d1 with lambda > 0 rational.  Then d1 sigma(d2) = lambda d1 sigma(d1) = lambda F1(t) in Q,
+      and Q ∩ K^{x2} = Q^{x2} ∪ Delta_t Q^{x2}.  lambda F1(t) in Q^{x2}: Pell set (F1 has nonzero discriminant), O(log T).
+      lambda F1(t) Delta_t in Q^{x2}: F1 has real roots, h^2 Delta_t = (ht + 2g)^2 + 4 has non-real roots: squarefree quartic, finite.
+  [The mirror alternative d2 ∝ d1* — the only other way to get F2 ∝ F1 — is excluded by Lemma 1.2: its roots r_i* are > -x0.]
+ Degenerate pairs (F_i linear for degenerate G_i):  (deg, non-deg): F1 F2 cubic; if F1's root is a root of F2 the condition is
+  "linear(t) = rational square" (a quadratic progression, O(sqrt T)), otherwise genus 1, finite.  (deg, deg): same root => d2 = lambda d1
+  (Lemma 1.2(b)), condition lambda F1(t) in Q^{x2} (quadratic progression) or lambda F1(t) Delta_t in Q^{x2} (cubic, three distinct roots,
+  finite); different roots => quadratic with nonzero discriminant = square, O(log T).
+ (a): a non-degenerate left pair and a non-degenerate right pair give a non-degenerate (G1, G2) with t in Z(G1, G2) ⊆ Z_P^nd.
+ (b): l >= 2 and r >= 2 give some pair (G1, G2), t in Z_P.  ∎
+Remarks.  (1) No identity case survives: for no pair (G1, G2) does (*) hold for all t.  The two candidates for an identity —
+ d2 ∝ d1 (then d1 sigma(d2) ∝ N(d1), a Pell condition) and the mirror d2 ∝ d1* (then d1 sigma(d2) ∝ d1^2/eta, a square for all t) —
+ are respectively Pell-sparse and impossible (root location).  Geometrically: the mirror relation would say N_{G2} = kappa N_{G1} o tau^{-1}
+ (kappa = A2/A1* > 0) for the norm forms N(w) = det g_w of 26d; positivity of N_{G1}, N_{G2} on C would make N_{G1} >= 0 on a closed
+ half-plane, hence psd, hence (never definite: g_w is pd on C°, nd on -C°, R^2 - 0 connected) singular — a double root.
+ (2) Theorem H is Theorem A (25b) for the question "values on both halves", with the exceptional set E_P (<< T/log T, square divisors
+ m ≍ sqrt t of F_L(t)) replaced by Pell sets (non-degenerate planes) and quadratic progressions (degenerate planes).  Thm A's other
+ statement (no right value at all for non-degenerate L) is not touched: one right class is allowed by H.
+
+Lemma D (all pairs degenerate; PROVED).  If every left pair of M is degenerate then l <= 4 (at most 3 classes besides the class of 1).
+Proof.  Let v1, ..., v_k be left value vectors in distinct classes with values not in the class of 1, so q_i := q-part of Q(v_i) > 0.
+Let B_q be the y-coordinate of B (a Q-bilinear form on V = M (x) Q, Q-dim 4): b_ij := B_q(v_i, v_j), b_ii = q_i.  B_q(x, x) =
+(Q(x)^(1) - Q(x)^(2))/(y - y') has signature (2,2) on V (x) R.  Degenerate pairs: q_i q_j = b_ij^2, so b_ij = s_ij sqrt(q_i q_j), s_ij = ±1,
+and the Gram matrix of B_q on (v_i) is D S D, D = diag(sqrt q_i), S = (s_ij), s_ii = 1.
+ (1) Every triangle has s_ij s_ik s_jk = -1.  Otherwise S restricted to {i,j,k} has rank 1.  If v_k ∈ Q v_i + Q v_j, the rational plane
+     M ∩ (Q v_i + Q v_j) is degenerate, hence split (d has the rational root -C0/B, so both roots are rational), and carries <= 2 classes
+     (R17 split-plane theorem, docs/25_R17.md §4, PROVED there): contradiction.  Otherwise W = Q v_i + Q v_j + Q v_k is 3-dimensional and
+     B_q|W has rank 1; its radical R (dim 2) has B(R, R) ⊆ Q and B(R, W) ⊆ Q.  R is not inside a K-line (B(x, lambda x) = lambda Q(x) in Q
+     with Q(x) in Q^x forces lambda in Q), so a Q-basis r1, r2 of R is a K-basis of V with rational invertible Gram G_R; writing
+     v_i = a r1 + b r2 (a, b in K), (a, b) G_R in Q^2 gives (a, b) in Q^2 and Q(v_i) in Q: q_i = 0, contradiction.
+ (2) k <= 3: for k = 4, switching (s_ij -> e_i e_j s_ij, which preserves triangle signs and inertia) makes s_12 = s_13 = s_14 = 1, and (1)
+     forces s_23 = s_24 = s_34 = -1: S is the Sylvester Hadamard matrix H_4 (H_4^2 = 4I, trace 4), eigenvalues 2, 2, 2, -2.  But the
+     positive index of a Gram matrix of B_q is at most that of B_q, which is 2.  Contradiction.  So l <= 3 + 1.  ∎
+
+-----------------------------------------------------------------------------------------------------------------------
+3. Consequences
+-----------------------------------------------------------------------------------------------------------------------
+Theorem C+ (PROVED).  Fix P.  For admissible t >= t_P with Z[y] = O_K:
+ (a) t not in Z_P^nd ∪ E_P^Pell:   S(K_t, 2) <= max(c + 9, 12)  (= (s + 17)/2 for s >= 7),
+ (b) t not in Z_P ∪ E_P':          S(K_t, 2) <= c + 6 = (s + 11)/2,
+where E_P^Pell is the part of E_P' coming from non-degenerate L in 25b Thm B (finitely many Pell sets, 25b Thm B proof) and E_P' is the
+exceptional set of 25b Thm B (<< sqrt T).  So #(exceptional t <= T) <<_P log T in (a) and <<_P sqrt T in (b).
+Proof.  u <= 4 values on E_c (Cor 16.2).  (b) If l >= 2 and r >= 2: excluded (H(b)).  If l >= 2, r <= 1: Thm B (t not in E_P') puts the
+left values in one rational plane, 26d Lemma 2.1 + Thm G' give l <= c + 1; total <= c + 1 + 1 + 4.  Symmetric for r >= 2 (M^sigma).
+(a) If M has a non-degenerate left pair, Thm B for that pair (exceptions: Pell sets) and G' give l <= c + 1; by H(a) every right pair is
+degenerate, so r <= 4 (Lemma D for M^sigma) or r <= 1; total <= c + 1 + 4 + 4.  Symmetric if M has a non-degenerate right pair.
+If neither: l, r <= 4 (Lemma D, or <= 1 class), total <= 12.  So S <= max(c + 9, 12) (= c + 9 for c >= 3).  ∎
+
+Corollary C+.1 (PROVED).  For every fixed odd shape, the t with S(K_t, 2) > (s + 17)/2 lie in a finite union of Pell sets and finite sets
+(<<_P log T elements up to T); those with S > (s + 11)/2 lie in a set <<_P sqrt T.  So:
+ - goal (2) of R19 holds in a stronger form: on E_P - E_P' (indeed on everything outside Z_P ∪ E_P') l + r <= c + 2, and the
+   "E_P route" (square divisors m ≍ sqrt t, R17 Thm A dichotomy) cannot beat ratio 1/2;
+ - goal (1) as posed (fixed shape, t in an exceptional quadratic progression / E_P, >= 2 values on both halves) is impossible outside
+   Pell sets, finitely many t, and quadratic progressions attached to degenerate planes; and on the latter the degenerate side carries
+   <= 4 classes (Lemma D), so quadratic progressions cannot beat 1/2 either (Thm C+(a));
+ - any family with S/s >= 1/2 + delta at odd s uses either Pell-sparse t for a fixed shape (where squarefree values of D(t) are out of
+   reach of current sieves; 24b Part 4 remark, HEURISTIC assessment), or shapes P_t varying with t (t < t_{P_t}).
+ Compare: Cor 2.2 of 26d (exceptional set << T/log T) and Thm C'' (s + 5 off E_P').
+
+-----------------------------------------------------------------------------------------------------------------------
+4. Checks (CERTIFIED as stated; consistency checks, not evidence for the asymptotic statements)
+-----------------------------------------------------------------------------------------------------------------------
+ python3 hident.py      sympy: identities (I1) eps0 sigma(y - r) = -(hr+g)(y - r*), (I2) (r+x0)(r*+x0) = -1/h^2, (I3) N(y-r) and
+                        tau(r) = tau(r*), (I4) eta sigma(d) = d*: all True.
+ python3 hscan.py P K TL  real fields (repo edge model, R17 referee helpers thmA2.py imported read-only): all lattices containing a frame on
+                        a left edge, admissible t = t0 + k h, k <= K, D squarefree (factorint), D ≡ 1 mod 4; records lattices with l >= 2 and
+                        r >= 2 ("both").  Output hs_*.jsonl; summary in section 5.
+ Prediction of Theorem H (exact algebra, small t included): every "both" lattice is either degenerate (E_0, det X = 0; quadratic
+ progression of t) or non-degenerate on a Pell set (here: unimodular, F_frame(t) a square, 24b Thm 2.2).
+
+5. Data (filled from hs_*.jsonl)
+ hscan.py, admissible t = t0 + kh, squarefree D ≡ 1 mod 4, frame lattices on left edges (time-capped runs):
+   P            t range      fields  t with a "both" lattice    non-degenerate "both"
+   (3,3)        <= 4003      372     19 (all degenerate, unimodular, C = diag(1,m), n0(t) = m^2: t = 13, 83, 163, 333, ...)   none
+   (1,2,2,1)    <= 4005      372      2                          t = 25, 1585 (unimodular, frame E_1, X = [[1,1],[1,2]])
+   (4,1,1,4)    <= 16377     178      0                          -
+   (2,1,2,2,1,2)<= 29251     179      0                          -
+   (10,4,4,10)  <= 136533     34      1 (t = 4739, degenerate)   none
+   (5,4,5,5,4,5)<= 454467     16      0                          -
+ pellpts.py: for (1,2,2,1), E_1, X = [[1,1],[1,2]]: F(t) = N(det) is a square at admissible t <= 10^7 exactly for t = 25, 1585, 2918785
+ (a Pell set; the non-degenerate "both" lattices occur exactly at its points in range).  The degenerate (3,3) occurrences form the
+ quadratic progression n0(t) = (3t+1)/10 = m^2 (F_frame = N(1 + 3y) = n0).  Every observed lattice with l, r >= 2 has <= 2 classes on
+ each side.  All as predicted by Theorem H; no counterexample.
+
+6. What remains
+ - Varying shapes (t < t_{P_t}) are untouched: Theorem H is a statement about polynomial identities in t at a fixed shape.
+ - Pell sets: here both halves can carry many values (unimodular lattices, 24b); C'' gives s + 5 off E_P'.  Whether some Pell point of
+   some shape with large c gives S >= (1 - o(1)) s with Z[y] = O_K certifiable is the remaining fixed-shape route to limsup >= 1 (single
+   fields suffice for limsup if c -> oo along a sequence of shapes; each needs a factorisation of D(t) at Pell t, typically huge).
+ - Lemma D's constant 4 is probably not sharp (data: <= 2).
+
+==== Referee corrections (R19 referee, independent; scripts/r19/referee/odd/) ====
+- Verdict: Lemmas 1.1-1.3, Theorem H (a), (b), Lemma D, Theorem C+ (a), (b) PROVED (Siegel IMPORTED). Headline confirmed:
+  fixed odd shape, t admissible, t >= t_P (ineffective), Z[y] = O_K: S <= max(c + 9, 12) = (s + 17)/2 (s >= 7) off a set
+  << log T (finite + Pell); S <= (s + 11)/2 off a set << sqrt T. Ratio > 1/2 at a fixed shape needs Pell-sparse t.
+- Lemma 1.3: t_P must be chosen so that no non-limit-positive member of Lst_P is positive definite beyond t_P (25b Lemma 2(i)).
+- Theorem H statement: "Pell sets {t : Q(t) = square}" -> "Q(t) in Q^{x2}".
+- Remark (1)'s geometric sentence (half-plane / psd / double root) is not load-bearing: HEURISTIC.
+- Cor C+.1 first bullet: "on E_P - E_P'" -> "on E_P - (E_P' ∪ Z_P)".
+- §5 data table: (10,4,4,10) has 37 fields up to t = 147219; (5,4,5,5,4,5) has 18 up to t = 504631; no new "both" cases.
+- Independent consistency test hpairs.py (P = (1,2,2,1), 16129 ordered plane pairs, 120 admissible t): no identity, hits
+  only in the predicted cases (proportional / degenerate progressions).

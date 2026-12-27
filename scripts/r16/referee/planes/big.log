@@ -1,0 +1,9 @@
+D 294319 s 1316 edges in eps^2-domain 1316 vectors 64 time 6.4
+square classes 56 (certificate lower bound 56 )
+vectors 64 float candidates 123504 max #classes in one plane (all orbit reps, unit rescaling): 2 [] time 26.8
+D 636931 s 1858 edges in eps^2-domain 1858 vectors 64 time 16.2
+square classes 60 (certificate lower bound 60 )
+vectors 64 float candidates 124248 max #classes in one plane (all orbit reps, unit rescaling): 2 [] time 46.4
+D 814531 s 1966 edges in eps^2-domain 1966 vectors 76 time 19.9
+square classes 64 (certificate lower bound 64 )
+vectors 76 float candidates 208236 max #classes in one plane (all orbit reps, unit rescaling): 2 [] time 74.1

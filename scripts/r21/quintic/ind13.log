@@ -1,0 +1,25 @@
+PARI stack size set to 4000000000 bytes, maximum size set to 4000002048
+f= 54289*x^5 - 98558*x^4 - 3828*x^3 + 38076*x^2 - 6190*x + 1
+polsturm (real roots) = 5  irreducible 1
+F(-u,v)==v True  (*) True True
+nfcertify: []
+sign [5, 0] d_K= [5, 2; 11, 1; 56663, 1; 130731600311257655525193290161, 1] log 83.60
+1/psi,1/zeta,gamma,gamma*psi integral: True True True True
+gamma>>0 True  1+psi-psi^2>>0 True  detG>>0 True
+-7 ('DEC', 46, 4420388333413781)
+-6 ('indec', 8, 109682684820577)
+-5 ('indec', 4, 5001888191968)
+-4 ('indec', 4, 269941346849)
+-3 ('indec', 4, 15057793925)
+-2 ('indec', 4, 872577544)
+-1 ('indec', 4, 62821693)
+0 ('indec', 6, 12649337)
+1 ('indec', 4, 24407216)
+2 ('indec', 4, 250984105)
+3 ('indec', 4, 4110669181)
+4 ('indec', 4, 73259828312)
+5 ('indec', 4, 1373892119333)
+6 ('indec', 6, 32262359817169)
+7 ('DEC', 52, 1515579179501440)
+indecomposable k: [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6]
+same-class pairs: []  #ks 13

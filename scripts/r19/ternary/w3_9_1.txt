@@ -1,0 +1,3 @@
+9 1 1 m 5 n7 0 nonsplit []
+9 1 2 m 5 n7 0 nonsplit []
+9 1 3 m 6 n7 0 nonsplit []

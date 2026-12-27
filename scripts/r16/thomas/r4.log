@@ -1,0 +1,2 @@
+42 {'deltas': 172, 'candidates': 153598700, 'border': 2, 'dominoes': 5456455, 'zeroDelta': 2, 'pairs': 1484, 'distinctDelta': 2738149, 'valuepairs': 329, 'sqrtpairs': 329, 'configs': 0} 775.2210049629211
+43 {'deltas': 176, 'candidates': 172148238, 'border': 4, 'dominoes': 6055202, 'zeroDelta': 4, 'pairs': 1786, 'distinctDelta': 3038225, 'valuepairs': 300, 'sqrtpairs': 300, 'configs': 0} 1102.2150540351868

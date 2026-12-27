@@ -190,7 +190,7 @@ constructions suggest sup_K T(K) = ∞, which would make s_u non-uniform already
 EMPIRICAL support that square classes contain several unit orbits: κ□ < 2ι for D = 19 (10 < 14),
 D = 31 (12 < 16) with N(ε) = +1.
 
-**L5.2 SETTLED (R13, L19.1): S(K,2) is UNBOUNDED — PROVED unconditionally (Theorem 21.3: S ≥ (s − 2)/4 on explicit families; S ≤ 2s (+2) by R8). What remains OPEN is limsup S/s ∈ [1/4, 2] and the growth against D. Original entry — central dichotomy [R8: S ≤ 2s (+2) PROVED; growth PROVED under (P), L14.4] (reformulated after L6.3; sub-question (i) settled by L7.4).**
+**L5.2 SETTLED (R13, L19.1): S(K,2) is UNBOUNDED — PROVED unconditionally (Theorem 21.3: S ≥ (s − 2)/4 on explicit families; S ≤ 2s (+2) by R8). R14 (L20): limsup S/s ≥ 1 PROVED and S = 2s CERTIFIED at 16 periods up to s = 58. R15 (L21): **limsup S/s = 2 PROVED** (S = 2s infinitely often for every even s ≥ 4); S ≥ c log D infinitely often (c < 0.2597). OPEN: odd s (limsup ∈ [1/2, 2]) and upper bounds in terms of D. Original entry — central dichotomy [R8: S ≤ 2s (+2) PROVED; growth PROVED under (P), L14.4] (reformulated after L6.3; sub-question (i) settled by L7.4).**
 Is S(K,2) bounded, or ≍ s? (Exact values: L7.2, 09_R1_complete.md.)
 The earlier "faces-touched lemma" (one lattice meets O(1) edges) is contradicted by data:
 extremal lattices meet all or almost all edges of a period (L6.3). What stays small is the number
@@ -624,3 +624,152 @@ Setting: D ≡ 2, 3 (mod 4) squarefree, O = Z[√D].
 - **L19.5 PROVED (Thm 21.7, Lemma 21.8, Prop. 21.9).** Frame-point identity 4d_Eμ_E′² = (T_E ± √Δ)² − 𝔇_EQ_E²; common-divisor mechanism; ≤ 2log₂Δ + 2 − log₂n − 2log₂N𝔣 edges per index ideal.
   - REFUTED: "few frame points per lattice"; "m₂ ≤ 2log₂Δ + 2 − log₂n" (D = 7081: m₂ = 28).
   - CERTIFIED: m₂ = s = 2m + 2 for D = (2^m + 1)(2^m + 9), 13 values of m ≤ 47. OPEN: m₂ ≪ Δ^ε.
+
+## L20 R14 — limsup S/s  (docs/22_R14.md; proofs docs/22a_limsup_proofs.txt)
+- **L20.1 PROVED (Lemmas 22.1–22.3).** Mirror lemma β_{n−1−i} = ±εσ(β_i); ε ≡ ht + 2g + 2 mod K^{×2}; norm forms of all sail points have a common root iff mirrors.
+- **L20.2 PROVED (Thm 22.4).** Frame lattices G_X = α₁I + μ₁X (tr X = a, det X = −1) on a run (a, a)^r with flanks U > a: frames on all r + 2 edges; interior X gives two interior values per edge.
+- **L20.3 PROVED (Thm 22.5, Cor. 22.6). limsup S/s ≥ 1**, unconditionally (S ≥ s for infinitely many K of each even period s ≥ 6). R13 run lattices: r + 3 distinct classes generically.
+- **L20.4 PROVED (Prop. 22.7).** N(det G_X) = J²; J = 1 ⇒ det = ε, ε-self-similar, two values on all s edges. Explains the R13 unimodular pattern.
+- **L20.5 CERTIFIED.** S(K,2) = 2s at s = 6, 8, 12, 14, 18, 20, 22, 28, 30, 32, 36, 42, 46, 52, 54, 58; record S = 116. Squarefree by proven-prime factorisation (referee).
+- Independently refereed (no gap; one overclaim downgraded: "> 3s/2 impossible for CRT families" is PROVED only for frame lattices, HEURISTIC beyond).
+- [Superseded by L21.1: limsup S/s = 2 PROVED; the J = 1 obstruction applies only to M_X itself.] OPEN items moved to L21.
+- **L20.6 (Thomas, docs/22_R14.md §6).** Lemma P (N₂ ≥ 11 ⇒ a cone-0 domino pair exists) and Lemma Q: PROVED, not refereed. N₂(K_a) ≤ 10 for all good a ∈ [5, 46]: CERTIFIED, with a floating-point prefilter followed by exact verification. sup N₂ = 10: EMPIRICAL; the bound 10 ≤ sup N₂ ≤ 12 still stands for general a.
+
+## L21 R15 (docs/23_R15.md; proofs docs/23a–23d; all items independently refereed)
+- **L21.1 PROVED (Thm 23.3). limsup S(K,2)/s = 2.** For every even s ≥ 4 there are infinitely many K with S(K,2) = 2s. The lower bound imports nothing; S ≤ 2s carries the L1.5 sail-structure import. The construction: det G_X = Jε; J = m² on a quadratic progression; a unimodular overlattice of M_X (Lemmas 23.1–23.2). CERTIFIED at every even s from 4 to 34 and at s = 40. Found independently by two agents.
+- **L21.2 PROVED (Thm 23.6). Rank r:** limsup S(K,r)/s = r for even r; r − 1 ≤ limsup ≤ r for odd r. A non-unimodular M has s□ ≤ (2r−1)s/2. CERTIFIED: S(K,4) = 4s at s = 4, 6, 8, 10.
+- **L21.3 PROVED (Thm 23.4). limsup over odd s of S/s ≥ 1/2.** S is unbounded along odd periods. Frame lattices need a conic condition to exceed 3(s+1)/2 (PROVED); "not reachable along CRT families" is HEURISTIC. OPEN: 2s + 2 at odd s > 3.
+- **L21.4 PROVED.** Frame lattices for runs with c > 1, with det = Jε. CERTIFIED: 87 unimodular examples with S = 2s, s ≤ 48.
+- **L21.5 PROVED (Thm 23.7, Lemma 23.8, Thm 23.9).**
+  - S ≥ c log D infinitely often, for every c < 1/(8 log φ).
+  - A run has length r ≤ 1 + log(6Δ)/(4 log φ), so one stretch gives at most ≈ 1.04 ln Δ + O(1) values.
+  - Frames also propagate along square-transfer blocks, giving S ≥ s/3 with no flanked constant run, so S is not bounded by any function of the longest flanked constant run.
+  - HEURISTIC: S = (log Δ)^{O(1)}. OPEN: any upper bound better than 2s + 2 in terms of D.
+- **L21.6 (Thomas, docs/23_R15.md §6).**
+  - Lemmas P, Q, U: PROVED and refereed. Cor. Q′: PROVED, with the witness fix.
+  - N₂(K_a) ≤ 10 for good a ∈ [5, 46]: CERTIFIED exactly. This supersedes the L20.6 certificate, which omitted self-pairs.
+  - Lemmas S, A, A′ and Cor. A″: PROVED.
+  - sup N₂ = 10: EMPIRICAL. OPEN for a > 46.
+
+## L22 R16 (docs/24_R16.md; proofs docs/24a–24e; headline items independently refereed)
+- **L22.1 PROVED for s even (Thm 4.1, Cor. 4.2; c(3) = 10 IMPORTED from Bennett, not re-verified).**
+  - S(K,3) ≤ 2s + 20 whenever q < L.
+  - 2s + 1 ≤ S(K,3) ≤ 2s + 20 on all but finitely many members of each fixed-shape even-s family.
+  - limsup S(K,r)/s ≤ r − 1 for odd r along Reg = o(s log Δ); odd r ≥ 5 rests on Evertse / Bombieri–Schmidt.
+  - Decomposable ternary lattices: s□ ≤ S(K,2) + 1 (PROVED).
+  - OPEN: odd s (C63); a construction above 2s + 20.
+- **L22.2 PROVED (Thm 2.2, Cor. 2.3).** Fixed palindrome shape P (odd s, Z[y] = O_K): S(K_t,2) ≤ max(⌊3(s+1)/2⌋, s + 5)
+  outside O_P(log T) admissible t ≤ T. This is not a limsup bound.
+  - PROVED: CM structure of unimodular lattices (Thm 1: det ≡ d₁, never free for 1 < d₁ < D); Cor. 1.1; Prop. 4.3
+    (mod-8 obstruction).
+  - EMPIRICAL: s□ ≤ s + 5 at odd s ≥ 5 in all data.
+  - HEURISTIC/OPEN: limsup_{s odd} S/s ≥ 1.
+- **L22.3 PROVED (Thm 3 with TᵀT = ζ(X)⁻¹, Cor. 4, Thm 7, Cor. 8).** A non-split rational plane holds
+  ≤ 1.04 ln Δ + 1.04 ln 𝔇_L + O(1) values, in sail order on a periodic chain of relative minima; for frame planes
+  ≤ 2.08 ln Δ.
+  - CERTIFIED (complete enumeration by the referee): the 8 R3 records have ≤ 2 classes per rational plane.
+  - REFUTED: ≤ 2 frame algebras per lattice (D = 571 has 3).
+  - OPEN: split planes; (F), (F′); any upper bound in D.
+- **L22.4 (Thomas).** Lemma B / Cor. B′: PROVED and refereed (family A and self-pairs drop out). Lemmas K, Z: PROVED,
+  not refereed. CERTIFIED (consistency): rest-pair overlattices reproduce the R15 maxima for good a ≤ 43.
+  OPEN: (S1) ⇒ N₂ ≤ 11; (S2) ⇒ N₂ ≤ 10.
+- **L22.5 CERTIFIED, unconditional: sup over totally real cubic K of N₂(K) ≥ 23** (n = 10⁹ + 6,
+  d_K ≈ 5.0·10³⁶; also 19, 16, 14, 11 at smaller n).
+  - Thm 6 (cubic run lattice): PROVED.
+  - N₂ unbounded in degree 3, N₂ ≫ log d_K: PROVED conditional on (H). (H) is EMPIRICAL and contains a
+    C55-type squarefree input.
+  - OPEN: any upper bound in terms of d_K.
+
+## L23 R17 (docs/25_R17.md; proofs docs/25a–25e; headline items independently refereed)
+- **L23.1 PROVED modulo IMPORTED Hooley 1967 (Theorem D, twisted run lattice): sup over totally real cubic K of
+  N₂(K) = ∞.** For every odd m ≥ m₀, some c₁ gives N₂ ≥ m/5 − O(1). No (H), (M), (N) or GRH is needed.
+  - c₁ is ineffective, so there is no bound in d_K. N₂ ≫ log d_K is OPEN; it holds conditional on (M) at c₁ = 1 for
+    infinitely many m.
+  - CERTIFIED (complete enumeration, unconditional): **N₂(K) ≥ 81** for f = n x³ − 2n x² + x + n, n = F₈₃F₈₁; also
+    27–69 at smaller m.
+  - Supersedes the "(H)" condition of L22.5 for unboundedness.
+- **L23.2 PROVED (c(r) IMPORTED). Odd s:** s□ ≤ (r−1)s + (r+1) + 2c(r)(1 + ⌊log q/log L⌋), so S(K,3) ≤ 2s + 24 when q < L,
+  and limsup S(K,r)/s ≤ r − 1 along Reg = o(s log Δ). This closes C63.
+- **L23.3 PROVED. S(K,r) = rs for infinitely many K with s = 2, every r ≥ 3** (N_v = (O^r, I + μvvᵀ)).
+  - S(K,3) = 6 = 2s + 2, from orthogonally indecomposable unimodular lattices: the first above 2s + 1 (s ≤ 2 only).
+  - CERTIFIED: s = 1, the unit edge attains 2r (D = 170, 226, 442; D = 1090 for r = 5).
+  - PROVED: Lemma D.
+  - OPEN: > 2s + 1 for s ≥ 4.
+- **L23.4 PROVED. Odd s, fixed shape P, all admissible t outside ≪ T/log T:**
+  - two-halves Theorem A; one-plane Theorem B; mirror values vanish;
+  - S ≤ max(G2(P), c) + 5, and S ≥ G2(P) on positive density.
+  - EMPIRICAL: Conjecture G, G2 ≤ c + 1 (so fixed shapes would be capped at (s+11)/2).
+- **L23.5 PROVED (referee; coordinator-checked). A split rational plane carries ≤ 2 classes.** So the plane bound
+  (L22.3) holds for all rational planes.
+  - PROVED: Lemma G1, Prop. G2 (avg_G s□ ≤ 4Σd₃/h(−8D); ≪ D^ε via Siegel, IMPORTED), Prop. G4 (second moment).
+  - OPEN: (PN) ⇒ max_G ≪ D^{1/4+o(1)}.
+  - EMPIRICAL: Poisson extreme-value fit. HEURISTIC: max_G = O(log D (log log D)^{O(1)}).
+- **L23.6 (Thomas).**
+  - CERTIFIED: (S1) for every a with pair data up to 48; N₂(K_a) ≤ 10 for good a ≤ 48 (via Lemma B).
+  - Lemmas W, Z0: PROVED, not refereed.
+  - (S1), (S2) in general: OPEN. Size inequalities alone cannot give an a₀ (HEURISTIC).
+
+## L24 R18 (docs/26_R18.md; proofs docs/26a–26e; every headline independently refereed)
+- **L24.1 PROVED (effective, unconditional). N₂(K) ≥ c·log d_K for infinitely many totally real cubic K** (line family,
+  Thm 4.1; no Hooley, GRH, (M)). Closes the L23.1 OPEN item. CERTIFIED: N₂ ≥ 16, 22, 28, 34 (m = 17, 23, 29, 35).
+  EMPIRICAL: N₂/log d_K ≈ 0.1 on this family.
+- **L24.2 PROVED given IMPORTED I1 (sail structure; Euler consequence CERTIFIED on 832 fields): N₂(K) ≤ 504·√d_K·(1 + ½ log d_K)²
+  for every totally real cubic K**; N_r ≤ 8(2^{3r} − 1)·√d_K(1 + ½ log d_K)²; N₂ < 4.7·10⁵·R_K; F ≤ 2V on the sail torus.
+  - PROVED: sail vertices have N(v) ≤ √d_K; pencil planes carry ≤ 2 values per planar edge.
+  - HEURISTIC: generic-plane bound; Thomas small-regulator remark. EMPIRICAL: V_{U⁺} ≤ 1.91 R (d ≤ 20000).
+  - OPEN: θ < 1/2; (log d)^k; facets ≪ vertices in degree ≥ 4.
+- **L24.3 Degree 4.** PROVED: quartic twisted run lattice (integrality, positivity, disc = v²tA²B²C). CERTIFIED: N₂ ≥ 61 for a
+  totally real quartic field. OPEN: sup N₂ = ∞ in degree 4 (layer lemma).
+- **L24.4 PROVED (r = 2: R15). S(K,r) = rs for infinitely many K with s = 4, every r ≥ 2**; S(K,3) = 12 = 2s + 4.
+  CERTIFIED: S(K,3) = 9 = 2s + 1 at D = 1393, 1705, 6285 (complete). OPEN: S(K,3) ≥ 2s + 2 for some s ≥ 6.
+- **L24.5 PROVED. Conjecture G (Thm G′).** Fixed shape P: S ≤ (s+11)/2 for t ∉ E_P (density one among admissible t),
+  S ≤ s + 5 for t ∉ E_P′ (≪ √T), every classical M. Fixed-shape ratio exactly 1/2. OPEN: beating 1/2 for odd s.
+- **L24.6 PROVED (unconditional). Genus maximum: s□ ≤ D^{1/4+O(1/log log D)}** for every lattice in the genus of ⟨1, ε⟩ and
+  every lattice with Clifford order O_{K(√−2)}; ≪ D^{3/8+o(1)} for rational det classes with maximal Clifford order.
+  - PROVED: PP* ≪ D^{5/6+o(1)}, ≪ h(K)D^{3/4+o(1)}; s□(⟨1, ε⟩) ≤ 2|Cl(K)[2]|.
+  - OPEN: (PN); infinitely many K with s ≥ D^{1/4+δ}; irrational det classes; non-maximal Clifford orders.
+
+## L25 R19 (docs/27_R19.md; proofs docs/27a–27e; every headline independently refereed)
+- **L25.1 PROVED (effective, unconditional). sup N₂ = ∞ over totally real quartic fields; N₂ ≥ (1/(46 log λ) − ε) log d_K
+  for infinitely many** (non-primitive). CERTIFIED: N₂ ≥ 197 (m = 199, t = 1). Closes L24.3 OPEN. EMPIRICAL: ratio ≈ 0.207 at t = 1.
+- **L25.2 PROVED. Regulator ceiling, every degree:** N_r ≤ (3^{nr} − 1)2^{n−2}(ln 2)^{1−n}·R_K for integral lattices (no I1);
+  R_K ≤ √d(1 + ½ log d)^{n−1}(½ log d)^{n−1}, so N_r ≪ √d log^{2n−2} d unconditionally. Supersedes the I1-dependent
+  N₂ < 4.7·10⁵R of L24.2. PROVED given I1: R/log²(6d) ≤ F_Γ < 7460R (degree 3). PROVED (KT IMPORTED): κ□ ≫ √d/log² d on
+  monogenic simplest cubics while N₂ ≪ log² d. Degree 2: S ≍ R on frame fields (s = 58 record CERTIFIED).
+- **L25.3 Rank 3, s = 6.** PROVED: Lemma W; R18 twists carry exactly 2s. PROVED + CERTIFIED: S(K,3) ≤ 2·max(6, m) on s = 6
+  fixed shapes (all but finitely many members); m ≤ 7 on 232 scanned shapes (7 only split). CERTIFIED: S(K,3) ≤ 12 at
+  D = 4129882, 4314806. OPEN: 2s + 2 at s ≥ 6.
+- **L25.4 PROVED (Siegel IMPORTED). Odd s, fixed shape:** S ≤ (s+17)/2 off ≪ log T; S ≤ (s+11)/2 off ≪ √T; values on both
+  halves need Pell-sparse t.
+- **L25.5 PROVED. Any Clifford order:** rational det class ⇒ s□ ≪ D^{3/8+o(1)}; det class 1 (free) ⇒ D^{1/4+o(1)}; all
+  classes ⇒ D^{1/2+o(1)}N(det)^{−1/8}. OPEN: irrational classes with small N(det); Conjecture L (⇒ S(K,2) ≪ D^{1/3+o(1)}).
+
+## L26 R20 (docs/28_R20.md; proofs docs/28a–28e; every headline independently refereed)
+- **L26.1 Degree 5.** PROVED: quintic twisted run lattice (Lemma 1), odd-degree normalisation (Lemma 2). CERTIFIED (two independent
+  exact certificates): N₂ ≥ 13 for a totally real quintic field (m = 13), N₂ ≥ 10 (m = 11). OPEN: sup N₂ = ∞ in degree 5.
+- **L26.2 PROVED (unconditional, no I1). Monogenic simplest cubics x³ − ax² − (a+3)x − 1: N_r ≤ 3r + 1 for classical M (N₂ ≤ 7),
+  non-classical N₂ ≤ 37**, via an explicit unit tiling of the totally positive cone and a trace form with T1 = 1 on all
+  indecomposables off [1], [h]. So N₂ = o(R) on this family (Cusick IMPORTED). CERTIFIED: N₂ ≥ 3 at a = 4, 6. Not the Thomas
+  fields (C42). OPEN: limsup N₂/R > 0 over cubic fields.
+- **L26.3 Rank 3, s = 6.** PROVED: m ≤ 7 on every s = 6 shape (Thm X), so S(K,3) ≤ 2s + 2 on every s = 6 shape; two split windows
+  share a square class (Thm G). PROVED + CERTIFIED: S(K,3) ≤ 2s + 1 on all 232 scanned s = 6 shapes (all but finitely many members,
+  D ≡ 2, 3 mod 4). Conditional on three split types: ≤ 2s + 1 on every s = 6 shape. Supersedes L25.3's OPEN gluing case (C83).
+- **L26.4 Odd s.** PROVED: Lemma P1 (Pell conic of every run shape has a rational point; disc independent of r): no Q- or Q_v-level
+  uniform obstruction. limsup_{s odd} S/s > 1/2 OPEN.
+- **L26.5 PROVED given GRH (Perron IMPORTED): s□(M) ≪ D^{1/3+ε} for every binary M over Q(√D), D squarefree ≡ 2, 3 mod 4.**
+  PROVED: Lemma N (defect forced: m_id/N(det) ≤ ν ≤ m_id), Lemma I (lines ↔ ideals in one class of K(√−δ), fibres ≤ 12),
+  Lemma P (periodic stretches ≤ 4.7 ln D + 13; generalises R15 Lemma B′). Unconditional θ < 1/2 OPEN.
+
+## L27 R21 (docs/29_R21.md; proofs docs/29a–29e; every headline independently refereed)
+- **L27.1 Degree 5.** PROVED: explicit family with root pattern for all odd m ≥ 11 (exact intervals), index lemma, layer lemma:
+  N₂ ≥ m − 4 when R_F = O_K and the norm test passes; (H5) ⇒ sup N₂ = ∞ in degree 5 (N₂ ≫ log d_K). (H5) OPEN.
+  CERTIFIED: N₂ ≥ 67 (m = 71), two independent certificates. Supersedes L26.1's 13.
+- **L27.2 Cubic.** PROVED: R ≥ log²(d/64)/48 (every totally real cubic); one relative-unit orbit gives O(log d) indecomposables
+  (N(vol) ≤ d^{O(1)}); ≤ 4 unimodular facet forms (given I1). limsup N₂/R OPEN; needs ≫ log d orbits.
+- **L27.3 Rank 3, s = 6.** CERTIFIED: non-split 7-point windows (3,2,2) at D = 7431443, (3,3,1) at D = 78642363. S(K,3) ≤ 2s + 1 on
+  every s = 6 shape OPEN again (C86); ≤ 2s + 2 (every shape) and ≤ 2s + 1 (232 scanned) stand. PROVED: split criterion, Lemma T.
+- **L27.4 Odd s.** PROVED: Lemma R (Pell points = primitive representations by Q_P, finitely many orbits), 2-adic Lemma L2.
+  CERTIFIED: R16 pellsolve incomplete (C88); s = 5 Prop 4.1 overlattice with 8 classes. limsup_{s odd} S/s > 1/2 OPEN.
+- **L27.5 PROVED (unconditional): S(K,2) ≪ D^{3/8+o(1)}** for D squarefree ≡ 2, 3 mod 4, all det classes and orders; refined
+  D^{o(1)}(D^{1/3} + D^{3/8}N(𝔡_{E/K})^{−1/8}); D^{1/3+o(1)} for extended Clifford classes. Supersedes L25.5/L26.5's "θ < 1/2
+  OPEN" (C87). OPEN: θ < 3/8; S(K,2) ≥ D^δ infinitely often.

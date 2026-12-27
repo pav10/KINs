@@ -1,0 +1,219 @@
+R16/OD — odd periods (N(eps0) = -1): structure of unimodular lattices, a Pell obstruction for fixed shapes,
+and why the chain method stops at 1/2 (unconditionally) resp. 1 (conditionally).
+=====================================================================================================================
+Work dir: scripts/r16/odd.  Repo read-only.  Notation of docs/23b_odd_c_proofs.txt Part C:
+y = [t; P, y], P an even palindrome of length n = s - 1, M_P = [[h, g], [g, h2]] (the product of [[p,1],[1,0]]),
+h*h2 - g^2 = (-1)^n = +1, admissible t = t0 + k h (n0 = (t g + h2)/h in Z), D h^2 = (h t + 2g)^2 + 4, eps0 = h y + g = beta_n,
+N(eps0) = -1, eta = eps0^2.  beta_{-1} = 1, beta_0 = y, beta_i = beta_{i-2} + Pt_i beta_{i-1}, Pt = (t, P, t, P, ...) indexed from 0.
+Edges mod (O^x)^2: E_0, ..., E_n, E_j = [alpha_j, alpha_j + u_j mu_j], alpha_j = beta_{2j-1}, mu_j = beta_{2j}; c := n/2,
+E_c = unit edge (u_c = t, mu_c = eps0); sigma E_j = E_{n-j}.  k_E = number of +-pairs of T_E-norm-1 vectors.
+Imported from the repo (all PROVED there): Thm 15.1, Cor 16.2, Thm 19.1(a) (conjugate-edge duality, s□ <= 3(s+1)/2 for
+non-unimodular M), Thm 20.1 = 20b Theorem U (unimodular M <-> quaternion pairs (A,B)), Thm 20.7 (N(d_E) = n N(f_E)^2),
+Thm 20.8(b) (d_E = alpha_E^2 mod mu_E), 23b C1-C5, C4.
+
+---------------------------------------------------------------------------------------------------------------------
+PART 1.  CM structure of unimodular lattices when N(eps) = -1
+---------------------------------------------------------------------------------------------------------------------
+Theorem 1 (PROVED).  Let N(eps) = -1 and let M be a unimodular classical binary O-lattice, of type (A, B) in Theorem U
+(M = Z^4 = Lipschitz order, sqrt(Delta) acting as Yh = L_A R_B resp. 2 L_A R_B, d1 := |A|^2, d2 := |B|^2, d1 d2 = D).
+ (i)  L_A and R_B are O-linear endomorphisms of M with B(Ax, Ay) = d1 B(x, y), B(xB, yB) = d2 B(x, y), L_A^2 = -d1.
+      So M is a module over Z[L_A, R_B], an order in the biquadratic CM field F = Q(sqrt(-d1), sqrt(-d2)) ⊇ K, and
+      Q(x) = gamma N_{F/K}(x) on M ⊗ Q ≅ F (rank-one hermitian lattice over F/K).
+ (ii) det(M ⊗ Q) ≡ d1 ≡ d2 (mod K^{x2}).  If 1 < d1 < D this class is not trivial.
+ (iii) The Steinitz class of M is [d1_ram], d1_ram = prod_{p | d1} p_p (p_p the ramified prime over p); M is free iff
+      d1_ram is principal.  (For the four R12 fields with S = 8 at s = 3, d1 = 17, 37, 109, 145 and det ∉ K^{x2}.)
+Proof.  (i) L_A commutes with L_A and with R_B, hence with Yh: it is K-linear (K acts through Yh).  It maps Z^4 to Z^4.
+|Ax|^2 = |A|^2 |x|^2 (multiplicativity of the quaternion norm), so <Au, Av> = d1 <u, v>, and <Yh Ax, Ay> = <A Yh x, Ay>
+= d1 <Yh x, y>.  By Theorem U(c) (polarised) eps0 B(x, y) = (<Yh x, y> + <x, y> sqrt(Delta))/2, so B(Ax, Ay) = d1 B(x, y).
+A^2 = -|A|^2 for pure A.  Same for R_B.  L_A and R_B commute, generate Q(L_A, R_B) ≅ Q(sqrt -d1) ⊗ Q(sqrt -d2) = F
+(a field: d1, d2, D are not squares when 1 < d1 < D; if d1 = 1 or d2 = 1, F = K(i)), and F acts K-linearly on the
+2-dimensional K-space V = M ⊗ Q, so V is free of rank one over F.  A K-bilinear form on F with B(fx, fy) = N_{F/K}(f) B(x,y)
+for all f in F is gamma·Tr-type: Q(x) = gamma N_{F/K}(x) with gamma = Q(1)  (standard; only (i) as stated is used below).
+(ii) Elementary lemma on binary spaces.  Let V have an orthogonal basis with Q(u e1 + v e2) = a(u^2 + delta v^2).  The
+K-linear similitudes C of V (C^T diag(1,delta) C = mu diag(1,delta)) are C = [[x, -delta y],[y, x]] (proper, mu = x^2 +
+delta y^2) or C = [[x, delta y],[y, -x]] (improper, C^2 = mu I).  J := L_A has multiplier d1 and J^2 = -d1 I; an improper
+J would give J^2 = d1 I.  So J = [[x, -delta y],[y, x]] with J^2 = -d1 I: x y = 0 and x^2 - delta y^2 = -d1.  y = 0 is
+impossible (d1 > 0), so x = 0 and delta y^2 = d1: delta ≡ d1.  det V ≡ a^2 delta ≡ d1, and d1 d2 = D ∈ K^{x2}.
+If 1 < d1 < D then d1 ∉ Q^{x2} ∪ D Q^{x2} (D squarefree), i.e. d1 ∉ K^{x2}.
+(iii) Write M = O e1 ⊕ a e2; unimodularity gives det G(e1, e2) · a^2 = O, and det G ∈ d1 K^{x2}, (d1) = d1_ram^2, so
+a^{-1} = d1_ram (x) for some x ∈ K^x.  ∎
+CERTIFIED (cmchk.py): on 8 lattices (the 4 R12 S = 8 fields, records at s = 5, 7, 9) every 2x2 Gram determinant of basis
+vectors lies in d1 K^{x2} and none lies in K^{x2}.
+
+Corollary 1.1 (PROVED).  If M is unimodular of type (A, B) and a non-unit edge E carries two values, the frame determinant
+d_E lies in d1 K^{x2}; and every odd prime p | Q_E with p ∤ D satisfies (d1/p) = 1.
+Proof.  d_E is the determinant of a Gram matrix of two independent vectors: d_E ∈ d1 K^{x2} by Theorem 1(ii).  By Thm 20.8(b)
+d_E ≡ alpha_E^2 (mod mu_E O) with alpha_E a unit mod mu_E.  p | Q_E = |N(mu_E)|, p ∤ D, mu_E primitive: p splits and a prime
+P | p divides mu_E, O/P = F_p.  Write d_E = d1 w^2; v_P(d_E) = 0 (20.8(b)) and v_P(d1) = 0 (p ∤ D), so v_P(w) = 0 and d1 is
+a nonzero square mod P.  ∎
+CERTIFIED (genchk.py): 64 prime checks on 89 unimodular lattices (two-valued non-unit edges), 0 violations.
+Remark.  Hence S(K,2) = 2s + 2 at odd s forces a factorisation D = d1 d2 into primitive sums of three squares
+(A ≡ B mod 2 if D ≡ 1 mod 4) with (d1/p) = 1 for every odd p ∤ D dividing some Q_E.  This replaces C6's "N(det) is a
+square" by the sharper "det ∈ d K^{x2} for a divisor d of D" (ideal-square is the norm shadow of it).
+Also: there is no similitude with unit multiplier other than squares (every totally positive unit is a square), so the
+R14/R15 eps-doubling has no odd analogue; the CM similitudes L_A have rational multiplier d1 and send values to d1·values
+(decomposable for d1 > 1).  What replaces eps-doubling is conjugate-edge duality (k_E = k_{sigma E} for unimodular M).
+
+---------------------------------------------------------------------------------------------------------------------
+PART 2.  Pell obstruction: along a fixed shape P, unimodularity with a two-valued non-unit edge is Pell-sparse
+---------------------------------------------------------------------------------------------------------------------
+Lemma 2.1 (PROVED).  (a) For 0 <= j <= c, alpha_j, mu_j ∈ Z + Z y with integer coefficients depending only on (P, j), not on t.
+(b) For j < c, Q_{E_j} = kappa_j t + O_P(1) with kappa_j > 0; hence the positivity interval of E_j (real lambda with
+alpha_j + lambda mu_j ≻ 0), of length sqrt(Delta)/Q_E, has length O_P(1), and only finitely many non-scalar X ∈ Sym_2(Z)
+give a totally positive frame alpha_j I + mu_j X on E_j, uniformly in t.
+Proof.  (a) beta_i for i <= n uses only Pt_1..Pt_n = P.  (b) mu_j = p + q y: Q = -N(mu_j) = -(p^2 - q^2 h2/h) + t q(qg/h - p)
+(n0 = (tg + h2)/h).  q(qg/h - p) = 0 iff q = 0 (mu_j ∈ Z: only beta_{-1}) or p/q = g/h (mu_j ∈ Q eps0: only j = c).  The sign
+is forced by Q > 0 for large t.  The eigenvalues of X lie in the interval, which contains [0, u_j] and has bounded length.  ∎
+
+Theorem 2.2 (PROVED).  Fix P, 0 <= j < c, a non-scalar X ∈ Sym_2(Z), and suppose G = alpha_j I + mu_j X is totally positive
+definite for at least one admissible t.  Put F(k) := N(det G) at t = t0 + k h.  Then exactly one of:
+ (a) j = 0 and det X = 0 (X has eigenvalue 0 and the frame contains the vertex 1 as an "eigenpoint"); F is linear in k;
+ (b) F is a quadratic polynomial in k with nonzero discriminant; if its leading coefficient is < 0, F(k) ∈ Z^2 for finitely
+     many k; if > 0, {k <= K : F(k) ∈ Z^2} has O_{P,X}(log K) elements (points of X^2 - 4 lc Y^2 = disc ≠ 0).
+In even periods (h h2 - g^2 = -1) the same computation gives F = (A/h)^2 (t - t*)^2 when the pole condition below holds:
+this is R15's det G_X = J eps.  The sign of det M_P, i.e. the parity of s, is exactly what separates the two cases.
+Proof.  det G = alpha^2 + tau alpha mu + delta mu^2 (tau = tr X, delta = det X) = (alpha + l1 mu)(alpha + l2 mu), l_i the
+eigenvalues.  By Lemma 2.1(a), det G = A y^2 + B y + C =: Gd(y) with A, B, C ∈ Z independent of t, and
+F = Res_y(y^2 - t y - n0, Gd) is a polynomial of degree <= 2 in t (the t^3 terms cancel).  Write alpha = a0 + a1 y,
+mu = m0 + m1 y; a0 m1 - a1 m0 = ±1 (consecutive sail elements are a Z-basis of Z[y]).
+Case A = 0.  A = a1^2 + tau a1 m1 + delta m1^2 = 0 means l1 = -a1/m1 is a rational, hence integral, eigenvalue, and
+alpha + l1 mu = a0 + l1 m0 ∈ Z.  G ≻ 0 forces alpha + l1 mu ≻ 0; a totally positive element of O on the line of E_j is a
+lattice point of the edge segment (the edge is the totally positive part of its line), i.e. a vertex or an indecomposable;
+the only rational integer on the sail is 1.  So 1 ∈ E_j, j = 0 (E_0 = [1, alpha_1]; in the left half only E_0 contains 1),
+alpha_0 = 1, l1 = 0, det X = 0.  Then det G = 1 + l2 y and F = N(1 + l2 y) is linear in t.  This is (a).
+Case A ≠ 0.  Gd = A (y - r1)(y - r2), r1 ≠ r2: r1 = r2 would force (l2 - l1)(a0 m1 - a1 m0) = 0, i.e. X scalar.
+Put f_t(z) := z^2 - t z - n0 = (z^2 - h2/h) - t (z + g/h) (the minimal polynomial of y), so F = A^2 f_t(r1) f_t(r2).
+ Key identity: for z with f_t(z) independent of t... more precisely, if z is a root of z^2 - T z - (h2 + T g)/h for a
+ rational T (equivalently f_t(z) = -(z + g/h)(t - T)), then N(h z + g) := (h z + g)(h z' + g) = h^2 N_z + h g T_z + g^2
+ = -h (h2 + T g) + h g T + g^2 = -(h h2 - g^2) = -1.   (*)
+ (b1) r1, r2 irrational conjugate (in Q(sqrt(tau^2 - 4 delta))).  F = A^2 N(P_r - t Q_r), P_r = r^2 - h2/h, Q_r = r + g/h ≠ 0.
+     lc(F) = A^2 N(Q_r), disc_t(F) = A^4 (P_r Q_r' - P_r' Q_r)^2.  If disc = 0 then P_r/Q_r = T ∈ Q and by (*) lc(F) =
+     A^2 N(r + g/h) = -A^2/h^2 < 0: F = -(A/h)^2 (t - T)^2 <= 0, contradicting F = N(det G) > 0 at the positive t.  So disc ≠ 0;
+     lc ≠ 0 since Q_r ≠ 0.
+ (b2) r1, r2 rational (integral eigenvalues l1, l2, A ≠ 0).  alpha + l_i mu = (a1 + l_i m1)(y - r_i).  If r_i = -g/h then
+     alpha + l_i mu ∈ Q eps0 is not totally positive (N eps0 = -1), contradicting G ≻ 0.  So both factors f_t(r_i) are
+     non-constant linear in t; F is a square of a linear polynomial only if their roots coincide, i.e. r1, r2 are the two
+     roots of z^2 - T z - (h2 + T g)/h for one rational T, and then by (*) (h r1 + g)(h r2 + g) = -1, so
+     lc(F) = A^2 (r1 + g/h)(r2 + g/h) = -A^2/h^2 < 0 and again F <= 0: contradiction.
+ In both subcases F is quadratic in t (hence in k) with nonzero discriminant.  If lc(F) < 0 then F(k) > 0 for finitely many
+ k.  If lc(F) > 0: 4 lc F = (2 lc k + b)^2 - disc, so F(k) = Y^2 gives integer points on X^2 - 4 lc Y^2 = disc ≠ 0 with X in
+ a fixed residue class: finitely many if 4 lc is a square, otherwise finitely many orbits of the unit group of Z[sqrt(4 lc)],
+ each of exponential growth: O(log K) points with k <= K.  ∎
+CERTIFIED (pellchk.py): 40 random even palindromes, every left non-unit edge, every non-scalar X positive at t0 + 60h:
+8863 frames; F linear exactly in the 548 cases j = 0, det X = 0; otherwise lc > 0 and disc ≠ 0; 0 violations.
+
+Corollary 2.3 (PROVED).  Fix an even palindrome P (s = |P| + 1 odd).  There is an exceptional set Z_P of admissible t with
+#{t ∈ Z_P : t <= T} = O_P(log T) such that for every admissible t ∉ Z_P with D squarefree:
+ (i) every unimodular classical binary lattice M over O_K carries at most one value on every non-unit edge other than
+     E_0, E_n;
+ (ii) S(K_t, 2) <= max( floor(3(s+1)/2), s + 5 ); for s >= 7 this is S <= floor(3(s+1)/2).
+In particular 2s + 2 (and anything above (3/2)s + O(1)) is attained, within any fixed shape, at most on a Pell-sparse set of t.
+Proof.  (i) If a non-unit edge E_j, 1 <= j <= c - 1, carries two values, the two T_E-orthonormal vectors form a frame
+alpha_j I + mu_j X (Thm 15.1/17.2) with X non-scalar (distinct values), and N(det) = n N(f_E)^2 = N(f_E)^2 (Thm 20.7, n = 1): F_{j,X}(k) ∈ Z^2.  Same for E_0
+unless det X = 0.  For j > c use the conjugate lattice M^sigma (unimodular, T_{E_j}(M) = T_{E_{n-j}}(M^sigma)), or duality.
+By Lemma 2.1(b) only finitely many (j, X) occur for all t; take Z_P = union of their Pell sets (Thm 2.2(b)); a scalar X gives
+one value only.  (ii) Unimodular M: s□ <= 4 (unit edge, Cor 16.2) + 2 + 2 (E_0, E_n) + (s - 3)·1 = s + 5.  Non-unimodular M:
+s□ <= 3(s+1)/2 (Thm 19.1(a)).  ∎
+Remarks.  (1) Every R15 lower-bound family (fixed P, t in a CRT progression, squarefree sieve) is of this type, so no such
+family can exceed (3/2)s + O(1) at odd s, and the "unimodular" regime needed for ratios > 3/2 (in particular the overlattice
+of C6/C7) lives on Pell-sparse t, where squarefree-ness of D(t) is not accessible to the sieve used in R15 (D(t_m) is a
+term of a linear recurrence of exponential growth; we know of no unconditional result giving squarefree terms of such
+sequences — HEURISTIC assessment, not a theorem).  This generalises C5-C7 from the t-flanked
+run frame to all frames of all edges.  (2) For s = 3, 5 the bound s + 5 is >= 2s + 2 resp. close to it, so
+the corollary says nothing new at s = 3 and gives S <= 10 < 12 generically at s = 5.  Data: no s□ > 8 at s = 5, 7 (Part 5).
+
+---------------------------------------------------------------------------------------------------------------------
+PART 3.  Chain coverage: why the chain method gives exactly 1/2 unconditionally (and at most 1 with overlattices)
+---------------------------------------------------------------------------------------------------------------------
+A positive constant-run chain is a frame chain alpha_j I + c mu_j S (23b Thm B1) along a block (b, (a,b)^r), a = bc^2, whose
+two flanks are u-entries > a (or one flank is the unit edge; mixed flanks are excluded at the centre by C1).  Its chain edges
+are the r + 2 edges whose u-entry is a flank or an a of the block.
+Lemma 3.1 (PROVED; the flank-overlap count 2m is crude).  Let B_1, ..., B_m be the positive blocks of copy 1 (left half), with run lengths r_1, ..., r_m.  The
+P-reflection k -> n + 1 - k maps B_i to a block B_i* of copy 1 whose u-entries are its r_i + 1 b's; B_i* is b-flanked, carries
+no positive chain (C1(a)/(c)), and its r_i + 1 edges are not chain edges of any B_l (a chain edge has u-entry a_l or a flank
+> a_l >= b-entries of B_l*... see proof).  Hence #(chain edges among E_0..E_{c-1}) <= c/2 + 2m.
+Proof.  Parity: n is even, so k and n + 1 - k have opposite parity; u-entries of copy 1 sit at odd positions, so the
+u-entries of B_i* are the reflected b-entries of B_i.  B_i* is b-flanked with flank values > a_i, not positive (23b C1).  An
+edge with u-entry b_i (a u-entry of B_i*) is a chain edge of B_l only if b_i = a_l (interior) or b_i > a_l (flank); the blocks
+are maximal and pairwise disjoint as position sets, so an edge can be counted for B_i* and as a flank of B_l at most at the
+two ends of B_i*.  Summing: sum_i (r_i + 2) chain edges at most, at least sum_i (r_i + 1) - 2m non-chain edges, total c.  ∎
+Corollary 3.2 (PROVED, about the method).  If every two-valued edge of M is a chain edge and every other edge carries no
+value, then s□(M) <= 2·#chain edges + (values on E_c) <= c + O(m) + 4 = s/2 + O(m) when M is not unimodular (mirror edges
+of chain edges then carry no value — see Remark), and <= s + O(m) when M is unimodular (duality doubles).  The C4 family
+(23b) attains (s+3)/2: it is optimal among non-unimodular chain constructions on a single block.
+Remark (EMPIRICAL).  For non-unimodular M ⊇ M_S a value on sigma E needs the binary form G_0(E) (Thm 19.1(a):
+(M, T_{sigma E}) ≅ q I_2 ⊥ G_0) to represent 1.  For M_S itself G_0 = H_E(t) = t H_1 + H_0 with H_1 positive definite (lc(F) > 0),
+so its minimum grows like t: no mirror values for large t (PROVED for M_S).  For the maximal overlattice M_max of M_S
+(unique: M_S^#/M_S ≅ O/(det) is cyclic) no mirror value occurred for P = (9^3,10,10,9^3), k <= 29 (maxov2.py: 14 fields,
+6 classes each = 2r + 4).  A proof that overlattices never add mirror values generically is OPEN.
+
+---------------------------------------------------------------------------------------------------------------------
+PART 4.  The conditional route to limsup >= 1 (status)
+---------------------------------------------------------------------------------------------------------------------
+Proposition 4.1 (PROVED).  In 23b Thm C2 (t-flanked run, any c, interior S), suppose D is squarefree and the ideal (det G_S)
+is the square of an ideal b.  Choose v = e1 + lambda e2 with Q(v) prime to b and w := J G v (J = [[0,-1],[1,0]], so B(w,v) = 0).
+Then M := M_S + b^{-1} w is a unimodular classical overlattice with M/M_S ≅ O/b.  Consequently k_E = 2 on the r + 1
+non-unit run edges and on their r + 1 conjugates, k_{E_c} = 4, and s□(M) <= 4r + 8 = s + 3 (s = 4r + 5, W empty), with
+equality iff these 4r + 8 values are in distinct classes.
+Proof.  Locally at P | b (Q(v) a P-unit) the R15.3 computation applies verbatim with m replaced by a local generator of b:
+M_P = O_P v ⊕ O_P w/pi^e, Gram diag(Q(v), Q(v) det/pi^{2e}), unimodular.  Away from b, b^{-1} w ⊆ (M_S)_P.  Classical:
+B(xw, e) ∈ b^{-1} det ⊆ b, Q(xw) ∈ b^{-2} Q(v) det ⊆ O for x ∈ b^{-1}.  Duality: Thm 19.1(a); unit edge: Theorem U(a).  ∎
+Necessary and sufficient for the hypothesis: (det G_S) ideal square.  This implies N(det G_S) = x^2 + a x z - c^2 z^2 = j^2
+(the C6 conic) and is strictly stronger: in the a = 9 family (P = (9^3, V, V, 9^3)) the inert prime 2 divides det G_S to the
+first power whenever D ≡ 5 (mod 8) (y^2 - a y - c^2 ≡ y^2 + y + 1 has a root in F_4), and a further obstruction is
+gcd(x, z) not a square (split primes dividing det on both sides).
+Proposition 4.3 (PROVED: a local obstruction).  If a ≡ 2 (mod 4), c is odd and t is odd, then N(det G_S) = x^2 + a x z
+- c^2 z^2 (x = n0 - c^2, z = t - a odd) is never a square: it is ≡ 7 (mod 8) if x is even and ≡ 2, 6 (mod 8) if x is odd
+(finite check of F mod 8 over x mod 8, z odd mod 8, a ∈ {2, 6} mod 8, c^2 ≡ 1; verified inline).  So for such shapes no
+unimodular lattice contains the t-flanked frame, for any t.  CERTIFIED (exist.py): for (a,b,c) = (4,4,1), V <= 12,
+(8,2,2), V <= 16, (6,6,1), V <= 14 (r = 1, W empty) F(k) is not a square mod 16 for any k with t odd; for (9,9,1) there is no
+local obstruction mod 3, 5, 7, 8, 9, 16 and bnfisintnorm finds solutions of X^2 - 4 lc Y^2 = disc for 6 of 8 values of V.
+Status of "infinitely many": by Theorem 2.2 the admissible t lie on a Pell set; in the tested shapes the regulator of
+Q(sqrt(4 lc)) is 10^2 - 10^7 (pell4.py), so unless a reduced solution happens to lie in the admissible residue class the
+smallest admissible t has 10^2 - 10^6 digits; squarefree values of D along a Pell orbit are out of reach.  Searches
+(pell3.py, pell5.py, pell6.py brute force k <= 2·10^4; pscan.py / pscan2.py PARI norm equations, t <= 10^40; r = 1, 2) found
+admissible Pell points only for non-interior shapes ((4,1,2), (9,1,3), (3,3,1), (1,1,1): no interior S, values only at
+vertices) and one interior one, (a,b,c) = (4,4,1), P = (4,4,4,5,1,1,5,4,4,4), t = 7215422449, D = 52062321124346759969
+(squarefree, s = 11), where (det G_S) is NOT an ideal square (ovodd.py).  No certificate of a unimodular overlattice at
+odd s > 5 was obtained.  So limsup_{s odd} S/s >= 1 remains HEURISTIC (it needs infinitely many shapes with a Pell point
+satisfying the ideal-square condition, D squarefree and class separation): OPEN.
+Lemma 4.2 (PROVED; negative).  Polynomial parametrisations of the conic do not help: with pi := x + z rho_c = rho'^{2r+2}
+psi^2 (N(pi) a square automatically), D = t^2 + 4 n0 is a binary quartic form in psi, but the CF period of y is then
+uncontrolled (fam1.py: periods 2 - 2418 for |psi| <= 6, a = 9, r = 1); and every family with fixed P meets the conic in a
+Pell set (Thm 2.2).  Varying-P families with N(det) identically a square would have to escape (*): within the t-flanked run
+family 4 lc(V) F = X^2 - (a^2 + 4c^2) e(V)^2 with e(V) = V (V - a) (a2.py, W empty), so polynomial solutions would need
+X + e sqrt(a^2+4c^2) = 2 theta(V) psi^2 u (theta = g + h rho_c of degree 2 in V, u a unit) with integral k = (X - A1)/(2 lc);
+since lc(V) has degree 4 and X degree 2, only k = 0 can occur for large V (HEURISTIC; not pursued further).  The k = 0 Pell
+points found for (4,1,2), W = (w,w): (V,w) = (19,5), (24,11), (52,25), (68,57) (k0.py) show no polynomial pattern.
+
+---------------------------------------------------------------------------------------------------------------------
+PART 5.  Data (exact; EMPIRICAL as statements about all fields)
+---------------------------------------------------------------------------------------------------------------------
+* scan.py: exact S_uni (maximum over ALL unimodular lattices, Thm 20.1; equals S whenever S_uni > 3(s+1)/2) for all
+  odd-period squarefree D in [1000, ~10^4]: maxima s = 5: 8 (D = 1378, 3706, 7045, 8245), s = 7: 8, s = 9: 10 (D = 1865).
+* s5scan.py: periods (p1,p2,p2,p1,t), 3 <= p_i <= 18, first squarefree members (46 fields reached in the time cap):
+  S_uni distribution {4: 9, 6: 35, 7: 1, 8: 1}, max 8 (D = 74885, P = (3,14,14,3)).
+* qsamp.py: random quaternion pairs (D <= 1.4·10^7, odd s in [5, 25]), 403 record lattices: max s□ = 8 (s = 5: D = 7045;
+  s = 7: D = 24973), 10 (s = 9: D = 1865).
+No s□ > s + 5 at odd s >= 5 seen; 2s + 2 remains attained only at s = 3.  Consistent with Cor 2.3.
+
+Reproduction: python3 cmchk.py; python3 genchk.py; python3 pellchk.py; python3 maxov2.py "[9,9,9,10,10,9,9,9]" 9 9 1 1 1 30;
+python3 ovodd.py allps.jsonl; python3 a2.py; python3 pell4.py; python3 fam1.py 9 1; scan.py/s5scan.py/qsamp.py as in headers.
+
+-------------------------------------------------------------------------------------------------
+Referee corrections (independent referee, R16; scripts/r16/referee/odd; these take precedence)
+-------------------------------------------------------------------------------------------------
+- Thm 1, Cor 1.1, Lemma 2.1, Thm 2.2, Prop 4.3: CORRECT. Addition to Thm 1(iii): for 1 < d1 < D the ramified ideal
+  over d1 is never principal, so such unimodular M are never free.
+- Cor 2.3: CORRECT WITH FIX. Assume Z[y] = O_K, not "D squarefree": the latter forces t odd and leaves out Delta = 4m.
+  It covers classical lattices only. The O_P(log T) constant depends on P, so this gives no bound on
+  limsup_{s odd} S/s.
+- Prop 4.1: one needs a v with Q(v) prime to b. Such a v may fail to exist at odd P | c with P | alpha, or at dyadic
+  P where M_S is P-even. Replace "s_sq(M) <= 4r + 8, equality iff distinct" by "s_sq(M) >= #distinct classes among
+  the 4r + 8 values".
+- Lemma 3.1: the proof gap is completed (interior positions force a = b; flank positions occur only at block ends).
+  A sharper bound, chain <= (c + m)/2, holds. "Exactly 1/2" is proved only when the number of blocks is O(1).
+- Cor 3.2: the unimodular clause contradicts its hypothesis; reword. Lemma 4.2: only its restatement of Thm 2.2 is
+  PROVED; the rest is EMPIRICAL/HEURISTIC.
+- Referee data: Thm 2.2 holds on 41950 frames from 80 random palindromes. Thm 1 / Cor 1.1 hold on the R12 fields
+  24701, 35113, 44581, 58145 and on 4367 random unimodular lattices. All with 0 violations.

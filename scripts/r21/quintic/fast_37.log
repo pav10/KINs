@@ -1,0 +1,13 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+candidate t 11837329
+PARI stack size set to 4000000000 bytes, maximum size set to 4000002048
+m 37 t 11837329 v 24157817  F(-u,v)==v: True
+irreducible: True  real roots: 5
+disc f digits 117  proven factorisation: True  squarefree: True  factors: [(3, 1), (9689, 1), (282977, 1)]
+J* integral: True  HNF diagonal: [1, 1, 24157817, 583600122205489, 583600122205489] == (1,1,v,v^2,v^2): True
+K = 16  run |k|<=K, 2K+1 = 33  (m-4 = 33 )
+R_F = O_K (nfdisc == disc f): True
+pairs failing norm test: []
+CERTIFICATE (Thms 5.1-5.3 apply): True  => N_2(K) >= 33  log d_K = 268.2
+

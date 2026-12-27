@@ -1,0 +1,159 @@
+R18 / CG — cubic N_2 >> log d_K unconditionally (line family); degree 4 twisted run lattice.     (scratch, plain text)
+Notation of docs/24e and docs/25d: lam = (1+sqrt5)/2, lam' = -1/lam, F_j Fibonacci (all j), p_k = F_{2k-1} + F_{2k} psi,
+X = [[0,1],[1,1]], P(x,y) = (x^2-xy-y^2)(x-y).  m odd, v = F_m, u = F_{m-1}; Cassini v^2 - uv - u^2 = 1.
+Scripts in this directory (pure Python + cypari2; aud17.py of the R17 referee imported read-only).
+
+=====================================================================================================================
+PART I.  DEGREE 3.  N_2(K) >= c log d_K for infinitely many totally real cubic K, c > 0 absolute and EFFECTIVE.
+=====================================================================================================================
+0. Why a new family.  In the R17 family F = nP + y^2 L (L linear in c1), disc F = n*C(c1) with C an irreducible cubic in
+c1, so any effective choice of c1 needs uniform Hooley.  Generalise L y^2 to y*Q(x,y), Q quadratic with Q(1,1) = 1:
+ (0.1) F = nP + yQ,  Q = q2 x^2 + q1 xy + q0 y^2, q0 = 1 - q2 - q1,  n = v n1,  n1 = q1 v + q2 (v-u) - u.
+Then F(1,1) = 1 and F(-u,v) = v (Cassini), so Theorem A of R17 goes through verbatim (zeta = u + v psi, N zeta = -1/n1,
+gamma = 1/(zeta(psi-1)) = -g/zeta, g = -1/(psi-1) a root of the MONIC h(y) = F(y-1,y); 1/zeta is integral because
+F(1-uX, vX)/v is monic integral).  disc F is an irreducible quartic in (q2,q1); its zero set is the rational curve
+P(r) = {forms with a double root at r} (two linear equations).  P(oo) = (0, u/v) is the point n1 = 0.  A line through
+P(oo) and P(r) gives disc = n1 * (linear) * (quadratic).  For the run one needs the line direction in the "good cone"
+(n ~ v^2 |Q|); all P(r) with r of small height are outside it (they have n = O(1)), but r = (u+2v)/(2v) works
+(direction ratio q2/q1 = 0.0423 for every m).  Exploration: crit.py, fam2.py, line*.py, scanr*.py, symline*.py, fit*.py.
+
+1. The family (family.py).  m = 5 mod 6 (so u, v odd).  W = 3u + 2v (W^2 = 13u^2 + 16uv + 4 by Cassini),
+   E = 14u^3 + 15u^2 v + 12u + 4v,  kappa = 13u^3 + 16u^2 v + 12u + 4v,
+   j >= 1 with 2j = 1 mod v;  q2 = u^2 j,  q1 = (u + jE)/v,  q0 = 1 - q2 - q1,  n1 = kappa j,  n = v kappa j.
+ (q1 is an integer: E = -2u mod v since u^2 = -1 mod v; so u + jE = u(1 - 2j) = 0 mod v.)
+ Lemma 1.1 (PROVED; symbolic identity mod Cassini, family.py).  F(-u,v) = v, F(1,1) = 1 and
+     disc F = D(j) = j (u^2 W^2 j - 4) Quad(j) / v^2,   Quad = a j^2 + b j + c,
+   a = 1458445u^14 + 2359800u^13 v + ... + 64,  b = 2(3963u^10 + ... + 54),  c = u^3 kappa  (full a, b in family.py);
+   all monomials of a, b, c have positive coefficients.  gcd(j(u^2W^2j-4), v) = 1 (j = 1/2, u^2W^2 = 9 mod p | v), so
+   v^2 | Quad(j).
+ Lemma 1.2 (roots; PROVED).  For m >= 11 and every j >= 1: psi1 in (lam', lam' + 1/v^2), psi2 in (1, 1 + 1/v^2),
+   psi3 in (lam - 1/v^2, lam).  Proof.  f(x) = F(x,1) = j A(x) + B(x) with
+   A(x) = v kappa (x^3 - 2x^2 + 1) + (x-1)(u^2(x+1) + E/v),  B(x) = (u/v)(x-1) + 1.  With rho = u/v in [0.6, 0.6181)
+   (m odd >= 5): kappa >= 8.568 v^3, E/v <= 9.03 v^2 + 12, u^2 <= 0.3821 v^2.  Signs, with eta = 1/v^2:
+   A(lam) = (lam-1)(u^2 lam^2 + E/v) > 0, B(lam) > 0;  A(lam - eta) <= -8.568 v^2 (1.3819 - 2.86 eta) + 0.6181(10.03 v^2 + 12) < 0,
+   B(lam - eta) < 1.4;  A(lam') = -lam (u^2/lam^2 + E/v) < -9 v^2/lam... < -1 (B(lam') = 1 - rho lam in (0, 1));
+   A(lam' + eta) >= 8.568 v^2 (3.618 - 3.4 eta) - 1.618(9.18 v^2 + 12) > 0, B(lam' + eta) > 0;
+   A(1) = 0, B(1) = 1;  A(1 + eta) <= eta(-8.568 v^4 (1 - 2 eta) + 9.8 v^2 + 12) < -1.1, B(1 + eta) < 1.001.
+   Since f = (j-1)A + (A+B), f has the sign of A at each test point, for all j >= 1.  Three sign changes in three disjoint
+   intervals, deg f = 3.  QED  (Numerically v^2(psi1 - lam') = 0.4472, v^2(lam - psi3) = 0.4888 for all m, j: eta.py.)
+ Lemma 1.3 (irreducible; PROVED).  A rational root of the monic h is an integer r = g_i.  g1 = -1/(psi1 - 1) and
+   g3 = -1/(psi3 - 1) lie within 2/v^2 of 1/lam and -lam (not integers), so r = g2 and h = (y - r)(y^2 + al y + be) with
+   al, be in Z within 5/v^2 of 1, -1: al = 1, be = -1, so {g1, g3} = {1/lam, -lam}, psi1 = lam', f(lam') = 0; but
+   f(lam') = Q(lam',1) = 1 - lam(q2/lam^2 + q1) < 0.  QED
+ Theorem A' (PROVED; = R17 Thm A).  gamma >> 0, gamma, gamma psi in Z[g], G = gamma(I + psi X) classical, totally positive
+   definite, Q(X^k e1) = gamma p_k;  gamma p_k indecomposable in O_K iff p_k indecomposable in J = gamma^{-1} O_K.
+
+2. Saturation and index without any hypothesis beyond D(j) squarefree.
+ Lemma 2.1 (PROVED).  If D(j) is squarefree then Z[g] = O_K and J cap (Q + Q psi) = Z + Z psi.
+ Proof.  Z[g] = O_K since [O_K:Z[g]]^2 | D.  As in R17 Lemma S, (x + y psi)/p in J iff (X'g - Y) sigma in p O_K with
+ X' = x+y, Y = y, sigma = -1/zeta in O_K, |N sigma| = n1, rho := v - (u+v)g, zeta = -rho/g, |N rho| = v.  Put
+ a := sigma O_K.  Since X'g - Y is integral, the condition is X'g - Y in prod{P | p : v_P(a) = 0} P^{e_P}  (*), the
+ product over primes above p not dividing a (with the full exponent of p).  Primes of a above p: if p does not divide v,
+ rho is prime to p, so v_P(a) = v_P(g), i.e. a is supported on the primes P with g in P (roots 0 of h mod p).  If p | v,
+ rho = -(u+v) g mod p and u+v is prime to v, so again a is supported on primes containing g.
+  (i) p does not divide D: unramified; 0 is a simple root of h mod p (if at all), so a has at most one prime P0 above p,
+      of degree 1.  If P0 does not exist, (*) is X'g - Y in pO_K: impossible unless p | X', Y (1, g, g^2 is a p-basis).
+      Otherwise the remaining primes are two of degree 1 with distinct residues r2 != r3 of g, or one of degree 2; (*)
+      gives X' r2 = Y = X' r3 (forcing p | X', Y) resp. g mod P in F_p (impossible unless p | X').
+  (ii) p || D: p = P^2 Q, h = (y - r_d)^2 (y - r_s) mod p, r_d != r_s, Z[g] p-maximal, so v_p(h(r)) = 1 for every lift r
+      of r_d and v_P(g - r) = 1.  If p does not divide n, a is prime to p and (*) is X'g - Y in pO_K: impossible.  If p | n
+      and r_s = 0: a = Q^k, (*) is X'g - Y in P^2; since g - r is not in P^2 for any r in Z, 1 and g are independent in
+      O/P^2, so p | X', Y.  If p | n and r_d = 0: then p | q2 = u^2 j (h = y(y^2 - (2q2+q1)y + q2) mod p), so p | j
+      (p | u would give p | kappa only through p | 4v, impossible), p does not divide v (j = 1/2 mod v), p || j, and
+      p does not divide Quad(j) = c = u^3 kappa mod p (else p^2 | D), so v_p(n) = 1, v_P(g) = 1 = v_P(a), and (*) is
+      X'g - Y in PQ: Y = 0, X' r_s = 0, r_s != 0.   (Triple roots need p^2 | D.)                                     QED
+ Corollary 2.2 (PROVED; R17 Lemma V + Thm B with i = 1 and Lemma 1.2).  If D(j) is squarefree and m >= m0, gamma p_k is
+   indecomposable in O_K for every k with lam^{2|k|} <= v/7:  (R1) (psi3-psi1)Tr p_k < v V holds as V >= 2.23,
+   psi3 - psi1 < sqrt5, Tr p_k <= 6 lam^{2|k|};  (R2) lam^{4|k|} < 1/(8 eta) = v^2/8.
+
+3. Square classes (Prop C').
+ Lemma 3.1 (PROVED; formula re-checked exactly in checks.py).  N(gamma p_k) = n1 L_k(j), L_k = a_k j + b_k with
+   v a_k = F_{2k+1}[v^2 kappa + F_{2k}(v u^2 F_{2k-2} + E F_{2k})],   v b_k = F_{2k}^2 F_{m-1-2k}
+   (d'Ocagne: F_{m-2}F_{2k} - F_{m-1}F_{2k-1} = -F_{m-1-2k}).
+ Lemma 3.2 (PROVED).  rho_k := b_k/a_k is strictly increasing on 0 <= k <= K := floor((1/4) log_lam v), m >= m0.
+   Proof. rho_0 = 0 < rho_1.  For k >= 1, Binet: F_{2k}^2 F_N / F_{2k+1} = (lam^{m-2}/5) phi(k)(1 - lam^{-2N}), N = m-1-2k,
+   phi(k) = (1-x)^2/(1+x lam^-2), x = lam^{-4k};  phi(k+1)/phi(k) >= 1 + 1.7x.  a_k = F_{2k+1} v kappa (1 + eps_k),
+   0 < eps_k <= 1.1 F_{2k}^2/v^2 (bounds of Lemma 1.2).  So rho_{k+1}/rho_k >= (1 + 1.7 lam^{-4k})(1 - lam^{-2(m-3-2K)})
+   (1 - eps_{k+1}) > 1 as long as lam^{8k} < v^2 and v large (eps_{k+1} <= 1.6 lam^{4k}/v^2, lam^{-2(m-3-2K)} <= 20/v).
+   (CERTIFIED for m = 11..395, m = 5 mod 6: checks.py.)  QED
+ Hence L_0, ..., L_K are pairwise non-proportional; for each pair P_kl := v^2(a_k b_l - a_l b_k) != 0 and
+   #{j <= Y : L_k L_l in Q^2} <= tau(|P_kl|)(sqrt((v a_k + v b_k)Y) + 1)  (A j + B = g y^2 with g | P_kl).
+
+4. The sieve (elementary, effective).
+ Local densities.  Write j = (v+1)/2 + v s.  delta_p := density of s mod p^2 with p^2 not dividing D.
+  - p >= 5, p not dividing v, p != 11: j(u^2W^2j-4)Quad(j) is a non-zero polynomial mod p of degree 4 (gcd(a,b,c) has
+    no prime factor other than 2, 11: p | a,b,c forces p | c = u^3 kappa; a = 64 mod u; Res(a,kappa), Res(b,kappa)
+    taken through Res_v(.,Cassini) have gcd 2^24 11^8 (res.py)), so delta_p >= 1 - 4/p.
+  - p | v (p >= 5): j, u^2W^2j - 4 are units; Quad(j)/v^2 is a quadratic in s with leading coefficient a, and
+    gcd(a, v) | Res_u(a(u,0), u^2+1) = 2^4 (res.py); so delta_p >= 1 - 2/p.
+  - p = 2, 3, 11 (never divide v when m = 5 mod 6): delta_2 >= 1/2, delta_3 >= 5/9, delta_11 >= 0.89 for EVERY m = 5 mod 6
+    (CERTIFIED: (u,v) mod p^2 is periodic in m; checks.py runs a full period).
+  - Quad is not a square: Delta := b^2 - 4ac != 0 mod 7 for every m = 5 mod 6 (CERTIFIED, checks.py, full period).
+ Bad primes: N_m := 4 c a Delta Res(u^2W^2j-4, Quad) (all <= v^{C}); for p > 5, p not dividing N_m, the three factors have
+  no common root mod p and #{j mod p^2: p^2 | D} <= 4.
+ Count, Y = v^A: sieve exactly (CRT) at all p <= z = (log Y)/10 and all p | N_m (modulus <= v Y^{0.21} N_m^2); main term
+  >= (Y/v) prod delta_p >= (Y/v) c0 (log log v)^{-10}.  Remaining p > z, p not dividing N_m: p^2 | j or p^2 | u^2W^2j-4:
+  <= 2Y/(vz) + O(v^C Y^{1/2});  p^2 | Quad(j), z < p <= Y^{3/4}: <= 4Y/(vz) + 2Y^{3/4};  p > P := Y^{3/4}: with
+  X = 2aj + b, 4a Quad(j) = X^2 - Delta, p^2 | Quad(j) gives X^2 - (4aw) p^2 = Delta, 1 <= w <= (a+b+c) Y^{1/2}.
+  For fixed w, D' = 4aw > 0: if D' is a square, <= 2 tau(|Delta|) solutions; otherwise solutions with X = Z mod |Delta|
+  classes (<= Delta^2 classes) differ by norm-1 units of Z[sqrt D'] (>= 2 + sqrt5), and |X| <= R := 2aY + b bounds
+  log|X + Z sqrt D'| to an interval of length 2 log(2R + |Delta|): <= 2 Delta^2 (1 + 2 log(2R+|Delta|)/log 4.2) solutions.
+  Total <= v^{C'} Y^{1/2} log Y.  Prop C' exceptions: <= K^2 max tau(P_kl) v^{C} Y^{1/2}.
+ Theorem 4.1 (PROVED; effective; no Hooley, no GRH).  There are absolute effective A, m0 such that for every m = 5 mod 6,
+  m >= m0, some j = (v+1)/2 mod v with 1 <= j <= v^A has D(j) squarefree and lies outside the exceptions of Prop C'.
+  For this j, K = Q(psi) is a totally real cubic field with d_K = D(j) <= v^{18+4A} and
+     N_2(K) >= floor((1/4) log_lam v) + 1 = m/4 - O(1) >= c log d_K,     c = 1/(4 (18 + 4A) log lam) - o(1).
+  (The crude constants give A ~ 250, c ~ 5*10^-4; not optimised.  The run itself has length >= log_lam(v/7) ~ m.)
+ Corollary 4.2.  N_2(K) >> log d_K for infinitely many totally real cubic fields, unconditionally and effectively.
+  This closes the R17 OPEN item "N_2 >> log d_K infinitely often" (it needed (M) at c1 = 1 or uniform Hooley).
+ Certificates (cert18.py: complete enumeration (aud17 engine), proven factorisation of D = j * l * Quad/v^2, Dedekind):
+   m   s   j            log d_K   run (all k with gamma p_k indec, complete)   distinct classes
+   17  4   7187         164.0     [-8,7]   16                                  16
+   23  4   128957       221.8     [-11,10] 22                                  22
+   29  2   1285573      277.2     [-14,13] 28                                  28
+   35  4   41523593     337.2     [-17,16] 34                                  34
+  In all four D(j) is squarefree, J cap plane = Z + Z psi, H = v.  N_2 = m - 1 with log d_K ~ 9.6 m (EMPIRICAL ratio
+  N_2/log d_K ~ 0.1; R17's c1 = 1 records are better per log d_K but conditional for the family).
+
+=====================================================================================================================
+PART II.  DEGREE 4: the twisted run lattice.
+=====================================================================================================================
+ Family (deg4.py).  m odd, c >= 2, t := c - 1, n = v^2 t,
+   F = n x(x-y)(x^2-xy-y^2) + y^2 (c x^2 - c x y - y^2),   f(x) = F(x,1) = g(x^2 - x),  g(z) = n z^2 + (c-n) z - 1.
+ Facts (PROVED, elementary).  (a) F(-u,v) = -v^2 (Cassini), F(0,1) = -1, F(1,1) = -1.
+  (b) Roots: f(lam) = f(lam') = c - 1 > 0, f(0) = f(1) = -1; P'(lam') = -sqrt5, P'(0) = 1, P'(1) = -1, P'(lam) = sqrt5 give
+      psi1 in (lam', lam'+O(1/v^2)), psi2 in (0, O(1/n)), psi3 in (1 - O(1/n), 1), psi4 in (lam - O(1/v^2), lam).
+  (c) zeta = u + v psi: N zeta = F(-u,v)/n = -1/t; signs (-,+,+,+); psi: (-,+,+,+); so omega := zeta psi >> 0.
+      1/zeta in O_K (F(1-uX, vX)/(-v^2) monic integral), 1/psi in O_K (constant term -1).  gamma := 1/(zeta psi) >> 0,
+      gamma, gamma psi = 1/zeta in O_K, G = gamma(I + psi X) classical totally positive definite, Q(X^k e1) = gamma p_k.
+      [J : <1,psi>O_K] = t  (J = zeta psi O_K), the degree-3 twist with the root-0 factor psi in place of psi - 1.
+  (d) K contains the real quadratic field k = Q(sqrt(AB)), disc g = A B, A = (v-1)^2 t + 1, B = (v+1)^2 t + 1, and
+      disc f = v^2 t A^2 B^2 C,  C = L_m^2 t - 20  (L_m = 2u + v Lucas)  — all LINEAR in t (PROVED: symbolic identity mod Cassini, d4sym.py).  So the arithmetic input (squarefree values) is elementary in degree 4 too.
+ Planar lemma (R16 Lemma 4) applies verbatim (all psi_i in (lam', lam); eta = O(1/v^2)): run |k| <= (1/2) log_lam v - O(1).
+ OPEN (the one missing step for sup N_2 = oo in degree 4, unconditionally and effectively): a 2-dimensional layer lemma —
+  the projection of J to R^4/(R + R psi) has minimum >> v^2 (true for proj(psi R_F) = n Lambda_0 with Lambda_0 fixed; the
+  forced index from k (A^2 B^2 in disc) must be shown not to shorten it), plus saturation (as in Lemma 2.1).
+ CERTIFIED (deg4.py + mirror.py; O_K from nfbasis with all prime divisors of disc proven; complete 4-D enumeration;
+  classes by norms, and nfroots of T^2 - p_k p_{-k} for the mirror pairs, whose norms coincide):
+   m   c  log d_K  run       distinct classes
+   11  2   46.5    [-5,5]    11
+   15  2   64.4    [-7,7]    15
+   21  2   93.2    [-10,10]  21
+   31  2  136.3    [-14,14]  29
+   41  2  190.9    [-20,20]  41
+   61  2  287.1    [-30,30]  61       => N_2(K) >= 61 for a totally real quartic K (non-primitive: K > Q(sqrt(AB))).
+  J cap plane = Z + Z psi in all cases.  EMPIRICAL: run = m (m - 2 at m = 31), ratio N_2/log d_K ~ 0.21.
+
+==== Referee corrections (R18 referee, independent; scripts/r18/referee/cubic/) ====
+- Verdict: Thm 4.1 / Cor 4.2 PROVED (effective, unconditional) with the three fixes below. All Part A steps CORRECT.
+- Lemma 3.2: replace "lambda^{-2(m-3-2K)} <= 20/v" by "lambda^{-2 N_{k+1}} <= lambda^{2-2m} v < 0.6/v (N_{k+1} >= m-1-2K)";
+  then the chain closes since 1.7 lambda^{-4k} >= 11.6/v for k <= K-1. Monotonicity certified m = 11..395 (checks.py).
+- Lemma 2.1: "(*) is the condition" -> "(*) is necessary" (only necessity is used).
+- Sieve (Pell step): justify the unit bound by D' = 4aw >= 8, so eps_0 >= 3 + sqrt 8 (not "2 + sqrt 5 for every D'").
+  The main-term density is in fact >> (log log v)^{-4}. Constants: A ~ 250, c ~ 5e-4 (crude; do not quote as sharp).
+- Lemma 1.1 re-derived independently (rational Cassini parametrisation, disc_ind.py); Lemma 1.2 sign checks for all
+  m = 5 mod 6, 11 <= m <= 1199 (roots.py); Lemma 3.1 norm formula checked on 11 319 cases (propc.py); saturation test
+  discriminates (sat.py).
+- Certificates m = 17, 23 reproduced independently (indep.py: own PARI enumeration, nfroots on all pairs). Quartic
+  N_2 >= 61 at m = 61 (and m = 11, 21) re-certified independently (indep4.py). Quartic unboundedness: OPEN (layer lemma).
+- R17 Theorem D stands (it is the statement for c_1 = 1 families); only the OPEN item "N_2 >> log d_K" is closed.

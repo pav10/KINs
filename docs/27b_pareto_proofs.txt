@@ -1,0 +1,199 @@
+R19 / CB — Cubic (and degree-n) upper bounds without the sail: the Pareto ceiling
+==================================================================================
+
+Notation as in docs/26b.  K totally real of degree n, O = O_K, d = d_K, R = R_K, Γ = O^{x2} ⊆ U+.
+L(x) = (log σ_1 x, …, log σ_n x) on O+;  H = {y ∈ R^n : Σ y_i = 0};  π: R^n → H orthogonal projection;
+osc(w) = max_i w_i − min_i w_i (a norm on H).  Λ = L(Γ) = 2L(O^x), a lattice in H with
+covol_H(L(O^x)) = √n·R, covol_H(Λ) = 2^{n−1}√n·R.
+M = totally positive definite O-lattice of rank r that is INTEGRAL: Q(M) ⊆ O (classical or not).
+q_i = σ_i∘Q, positive definite real forms on M⊗_{σ_i}R ≅ R^r.  M ≅ Z^{nr}.
+val(M) := Q(M) ∩ I(K) (indecomposable values, as elements).  s□(M) ≤ #(val(M)/Γ).
+Counts mod (K^x)^2 unless said otherwise; "mod Γ" counts are explicitly marked.
+
+-------------------------------------------------------------------------------------------
+Lemma 0 (volume of the osc-ball; PROVED).  vol_{n−1}{w ∈ H : osc(w) ≤ ρ} = √n·ρ^{n−1}.
+Proof.  The cylinder {x ∈ R^n : osc(x) ≤ ρ} = B_H(ρ) × R·1.  Its slice {x_1 = 0} projects onto H along 1
+with Jacobian |e_1·1/√n| = 1/√n, so vol_H = vol_{n−1}(S)/√n, S = {y ∈ R^{n−1} : max(0,y) − min(0,y) ≤ ρ}.
+Split S by the set of k positive coordinates (m = n−1−k negative):
+vol = ρ^{n−1} ∫_0^1 d(s^k)(1−s)^m = ρ^{n−1} k!m!/(n−1)!  (= ρ^{n−1} for k = 0), and Σ_k C(n−1,k)k!m!/(n−1)! = n.
+So vol(S) = nρ^{n−1}.  (n = 2: √2ρ; n = 3: √3ρ², the hexagon of docs/26b.) ∎
+
+Lemma 1 (antichain; PROVED; any n).  I(K) is an antichain for strict domination: for α ≠ α' in I(K)
+it is impossible that σ_i α' < σ_i α for all i.  Consequently, for y = L(α), y' = L(α'):
+      |y_i − y'_i| ≤ osc(π y − π y')   for every i.
+Proof.  If α' ≺ α strictly then α = α' + (α − α') with α', α − α' ∈ O+.  For the inequality copy
+docs/26b Lemma 4: y' − y = w + t·1, w = π(y' − y); t > −min w forces strict domination of α by α',
+t < −max w the reverse; so |w_i + t| ≤ max w − min w. ∎
+(The lemma is about I(K) itself; M enters only through the cluster count below.)
+
+Lemma 2 (cluster; PROVED; any n, any integral M).  Let α_1, …, α_k ∈ val(M) be distinct with
+σ_i α_j < 4 σ_i α_l for all i and all j, l.  Then k ≤ (3^{nr} − 1)/2.
+Proof.  Choose v_j ∈ M with Q(v_j) = α_j.  If v_j ∈ 3M then x = v_j/3 ∈ M∖0 has Q(x) = α_j/9 ≺ α_j, and
+α_j = Q(x) + (α_j − Q(x)) with both summands in O (Q(M) ⊆ O) and ≫ 0 (Q positive definite): contradiction.
+If v_j ≡ ±v_l mod 3M (j ≠ l; v_j ≠ ±v_l since the values differ), put x = (v_j ∓ v_l)/3 ∈ M∖0.  By the
+triangle inequality for the Euclidean norms √q_i,
+      q_i(x) ≤ (√q_i(v_j) + √q_i(v_l))²/9 < (1 + 2)²/9 · q_i(v_j) = σ_i α_j,
+using σ_i α_l < 4σ_i α_j.  So Q(x) ≺ α_j strictly and α_j is decomposable as before: contradiction.
+Hence the v_j lie in distinct classes of (M/3M ∖ {0})/±1, a set of (3^{nr} − 1)/2 elements. ∎
+
+Theorem P (Pareto ceiling; PROVED; no sail input, any degree, any integral lattice).
+      #(val(M)/Γ) ≤ C(n,r)·R_K,    C(n,r) = (3^{nr} − 1)·2^{n−2}/(ln 2)^{n−1}.
+In particular s□(M) ≤ C(n,r)R_K and N_r(K) ≤ C(n,r)R_K, also for non-classical integral lattices:
+   n = 3, r = 2:  N_2(K) ≤ 1456 R/(ln 2)² < 3031·R_K   (docs/26b Thm C: 4.70·10^5·R, given I1);
+   n = 3, any r:  N_r(K) ≤ 2(27^r − 1)R/(ln 2)²;
+   n = 4, r = 2:  N_2(K) ≤ 4·6560 R/(ln 2)^3 < 78 800·R_K;
+   n = 2, r = 2:  S(K,2) ≤ 80R/ln 2 (weaker than L1.6/L13.2; stated only as a consistency check).
+Proof.  Let 𝓨 = L(val(M)) ⊂ R^n.  Q(uv) = u²Q(v) and uM = M for u ∈ O^x, so 𝓨 + Λ = 𝓨 (L(u²) ∈ H), and
+L induces an injection val(M)/Γ → 𝓨/Λ (L(α') = L(α) + L(u²) with α, α' ≫ 0 forces α' = u²α).
+Fix ρ < ln 2 and A = {w ∈ H : osc(w) ≤ ρ} (osc-diameter 2ρ < ln 4).  For z ∈ H put
+𝓨_z = {y ∈ 𝓨 : π(y) ∈ z + A}.  For y, y' ∈ 𝓨_z Lemma 1 gives |y_i − y'_i| ≤ osc(πy − πy') ≤ 2ρ < ln 4,
+so the corresponding values satisfy the hypothesis of Lemma 2 and #𝓨_z ≤ (3^{nr} − 1)/2.  Unfolding
+(Λ acts freely on 𝓨 by translations along H):
+      #(𝓨/Λ)·vol(A) = ∫_{H/Λ} #𝓨_z dz ≤ ((3^{nr} − 1)/2)·covol_H(Λ) = ((3^{nr} − 1)/2)·2^{n−1}√n R.
+(Applied to any finite Λ-stable sub-union of orbits, this also shows 𝓨/Λ is finite.)  With
+vol(A) = √nρ^{n−1} (Lemma 0) and ρ → ln 2: #(val(M)/Γ) ≤ (3^{nr} − 1)2^{n−2}R/(ln 2)^{n−1}. ∎
+
+Remarks.
+ - Theorem P removes I1 (the imported sail structure) from the regulator bound and improves the constant
+   by a factor ≈ 155 in the cubic binary case.  In degree n ≥ 4 it is the first upper bound: it does not
+   need "facets ≪ vertices" (OPEN in L24.2 / docs/26b §5).
+ - Mechanism: the indecomposable values of M are an antichain (Lemma 1) — so their logarithms are a graph
+   over H of bounded thickness — and locally (log-ratio < ln 4) M can only supply ≤ (3^{nr}−1)/2 of them
+   (mod-3 Pareto argument, Lemma 2).  It is the mod-2 argument of the per-facet lemma (I2) with the facet
+   replaced by a log-cluster; the price is mod 3 instead of mod 2, the gain is that no facet is needed.
+ - Theorem P with r = 1 and M = (𝔟, αx²) (𝔟 = {β ∈ K : αβ² ∈ O}) bounds the number of indecomposables,
+   mod Γ, in ONE square class α(K^x)^2: at most C(n,1)R = (3^n − 1)2^{n−2}R/(ln 2)^{n−1} (cubic: < 108.3 R).
+   This is used in Theorem K.
+
+-------------------------------------------------------------------------------------------
+Lemma R (elementary regulator bound; PROVED; any n).
+      R_K ≤ P(√d)·(½ log d)^{n−1} ≤ √d·(1 + ½ log d)^{n−1}·(½ log d)^{n−1},
+P(X) = #{principal integral ideals of norm ≤ X}.
+Proof.  Fix z ∈ H.  The closed box {|y_i| ≤ d^{1/(2n)}e^{z_i}} has volume 2^n√d = 2^n covol(O), so by
+Minkowski it contains β ∈ O∖0; 1 ≤ |Nβ| ≤ √d.  Let b = (log|σ_iβ|)_i.  Then b_i − z_i ≤ (log d)/(2n) and
+Σb_i ≥ 0, so w := π(b) − z = (b − z) − (Σb_i/n)·1 ∈ H has all coordinates ≤ (log d)/(2n), hence (sum 0)
+min_i w_i ≥ −(n−1)(log d)/(2n) and osc(w) ≤ ½ log d.  Thus the osc-balls of radius ½ log d centred at
+C = {π(b(β)) : β ∈ O, 1 ≤ |Nβ| ≤ √d} cover H.  C is L(O^x)-stable, and #(C/L(O^x)) ≤ P(√d) (β ↦ (β);
+generators of one ideal differ by a unit, π(b(uβ)) = π(b(β)) + L(u)).  Covering a fundamental domain:
+√n R = covol_H(L(O^x)) ≤ P(√d)·√n(½ log d)^{n−1} (Lemma 0).  Finally P(X) ≤ #{𝔞 : N𝔞 ≤ X} ≤ Σ_{m≤X} τ_n(m)
+≤ X(1 + log X)^{n−1} (as in docs/26b Cor 0). ∎
+
+Corollary R (PROVED, unconditional — no I1, no Louboutin).  For every totally real K of degree n and every
+integral totally positive definite rank-r lattice:
+      N_r(K) ≤ C(n,r)·√d (1 + ½ log d)^{n−1} (½ log d)^{n−1} ≪_{n,r} √d_K (log d_K)^{2n−2}.
+Cubic: N_2(K) < 3031·√d(1 + ½ log d)²(½ log d)², i.e. ≪ √d log⁴ d without I1 (Thm B: √d log² d given I1).
+With the IMPORTED residue bound (Louboutin; Res_{s=1}ζ_K = 2^{n−1}hR/√d ≤ (e log d/(2(n−1)))^{n−1}, not
+re-verified) one gets N_r(K) ≪_{n,r} √d (log d)^{n−1} in every degree; that version is PROVED modulo the
+import.
+Check (CERTIFIED data, EMPIRICAL R from PARI): on the 832 cubic fields d ≤ 20000, R/[√d(1+½log d)²(½log d)²]
+≤ 0.0023.
+
+-------------------------------------------------------------------------------------------
+Lemma F (facets and vertices cover the log-plane; PROVED given I1; any n for which I1 holds).
+Let ℓ_n = log(n γ_n^n d) (γ_n Hermite's constant; γ_3^3 = 2, so ℓ_3 = log(6d)).  Then
+      V_Γ ≥ R/ℓ_n^{n−1}   and   F_Γ ≥ R/ℓ_n^{n−1}.
+Proof.  Let F be a facet, φ(y) = Σ δ_i y_i its supporting functional with φ = 1 on F, φ ≥ 1 on K_K.
+F is compact in the open orthant and K_K + R^n_{≥0} = K_K, so all δ_i > 0; δ ∈ K since φ = 1 at n affinely
+independent vertices in O.
+ (a) N(δ) ≥ 1/(γ_n^n d).  For β ∈ O∖0, β² ∈ O+ ⊆ K_K, so T(β) := Tr(δβ²) = φ(β²) ≥ 1.  T is a positive
+     definite quadratic form on O ≅ Z^n with det = N(δ)·d (Gram = Aᵗ diag(δ) A, A = (σ_kω_j), det A² = d).
+     Hermite: 1 ≤ min T ≤ γ_n (N(δ)d)^{1/n}.
+ (b) Every y ∈ F satisfies y_i < 1/δ_i (Σ δ_k y_k = 1, all terms > 0).  Every vertex v satisfies
+     σ_i v = N(v)/Π_{k≠i}σ_k v > Π_{k≠i}δ_k (N(v) ≥ 1).  A point x ∈ F is a convex combination of ≤ n vertices
+     (Carathéodory in the (n−1)-dimensional facet), one with weight ≥ 1/n, so x_i ≥ (1/n)Π_{k≠i}δ_k.
+     Hence L(x) and L(v) (v any vertex of F) lie in a box Π_i[log Π_{k≠i}δ_k − log n, −log δ_i] of side
+     log n − log N(δ) ≤ ℓ_n, and osc(π L(x) − π L(v)) = osc(L(x) − L(v)) ≤ 2ℓ_n.
+ By I1 every ray R_{>0}e^z (z ∈ H) meets S_K in a point x of some facet F, and π L(x) = z.  So the region
+ Z_F = {z : the ray meets F} lies in the osc-ball of radius 2ℓ_n about π L(v_F) for a vertex v_F of F, and
+ the facets mod Γ (resp. the vertices mod Γ, using all vertices of the hit facet) give a covering of H/Λ:
+ covol_H(Λ) = 2^{n−1}√n R ≤ F_Γ·√n(2ℓ_n)^{n−1}, and the same with V_Γ. ∎
+Check (CERTIFIED with sails, read-only; ftest.py → ftest_all.jsonl): min over all facets of the 832 cubic
+fields d ≤ 20000 of N(δ)·d = k/r_F³ is 0.875 ≥ 1/2 (integer distances r_F up to 17 occur, so (a) is not
+the trivial bound N(γ_F)d ≥ 1 for γ_F ∈ O^∨).
+
+Corollary F (cubic; PROVED given I1).  R/log²(6d) ≤ F_Γ ≤ 2V_Γ < 7460·R  (upper: docs/26b Lemma 1, Thm C).
+Hence for cubic fields the facet count, the vertex count and the regulator agree up to a factor
+O(log² d), and Theorem A (63F_Γ) and Theorem P (3031R) are equivalent up to O(log² d).
+Consequence (PROVED as implications): N_2 ≤ εF_Γ ⇒ N_2 < 7460εR, and N_2 ≤ εR ⇒ N_2 ≤ ε log²(6d)F_Γ.
+So beating the facet count by more than a factor log²(6d) is the same as beating the regulator, and on
+fields with R ≥ d^{1/2−o(1)} (EMPIRICAL: typical for h small; F_{U+}/√d reaches 1.25 at d = 18201) any
+θ < 1/2 statement must beat R by a power of d, i.e. exploit that most log-clusters of H/Λ carry no
+indecomposable value of M although each carries a Pareto minimum of M (§4).
+
+-------------------------------------------------------------------------------------------
+Theorem K (square classes of indecomposables vs regulator; PROVED).
+      κ□(K) ≥ #(I(K)/Γ)/(C(n,1)R_K) ≥ ι(K)/(C(n,1)R_K),   C(3,1) = 52/(ln 2)² < 108.3.
+Proof.  Each class α(K^x)^2 meets I(K) in val(M_α), M_α = (𝔟, αx²) as in the remark to Theorem P (rank 1,
+integral, totally positive definite); Theorem P bounds #(val(M_α)/Γ) by C(n,1)R.  ι counts mod U+ ⊇ Γ. ∎
+
+Corollary K (simplest cubic fields; PROVED modulo the IMPORTED Kala–Tinková list).
+K_a = Q(ρ), ρ³ − aρ² − (a+3)ρ − 1 = 0, a ≥ 1, with O_K = Z[ρ] (then d = (a² + 3a + 9)²).
+ (i) ι(K_a) = (a+1)(a+2)/2 + 2 (Kala–Tinková 2005.12312, Thm 1.2: 1, 1 + ρ + ρ², −v − wρ + (v+1)ρ²,
+     0 ≤ v ≤ a, v(a+2)+1 ≤ w ≤ (v+1)(a+1), mod U+; IMPORTED; matches the sails count for all 52 monogenic
+     a ∈ [−1, 60] (d = (a²+3a+9)²), CERTIFIED by kappa_simplest.jsonl).
+ (ii) R_K ≤ log²(a+2) + 1.  Proof: f(a+1) = −2a−3 < 0 < f(a+2), f(−2) < 0 < f(−1), f(0) < 0, so the roots
+     are ρ_1 ∈ (a+1, a+2), ρ_3 = −1/(1+ρ_1), ρ_2 = −1/(1+ρ_3) = −(1+ρ_1)/ρ_1 ∈ (−1−1/(a+1), −1).
+     For G = <−1, ρ, ρ+1> (ρ+1 a unit: N(ρ+1) = −f(−1) = −1), using embeddings 1, 2:
+     |ρ_2+1| = 1/ρ_1, so Reg(G) = |log ρ_1·(−log ρ_1) − log|ρ_2|·log(ρ_1+1)| ≤ log²(a+2) + log(a+3)/(a+1)
+     ≤ log²(a+2) + 1, and R_K = Reg(G)/[O^x : G] ≤ Reg(G).
+ (iii) Hence κ□(K_a) ≥ ((a+1)(a+2)/2 + 2)/(108.3(log²(a+2) + 1)) ≫ √d/log² d, while
+     N_2(K_a) ≤ 3031(log²(a+2) + 1) ≪ log² d (Theorem P; no I1).
+So on an explicit infinite family (O_K = Z[ρ] for a² + 3a + 9 squarefree, a positive-density set of a,
+IMPORTED standard), κ□/N_2 ≫ √d/log⁴ d: the trivial bound N_2 ≤ κ□ ≤ 4ι is of the order of Theorem B
+(up to logs), so every improvement of Theorem B must use the lattice.  "κ□ ≍ √d log² d" is NOT shown:
+κ□ ≤ 4ι, and ι ≪ √d log² d is not known.
+Data (CERTIFIED per field, exact square-class test; kappa.py): simplest a ≤ 60 monogenic: κ□ ∈ [0.925ι, ι],
+κ□/√d → 0.499 (κ□ = ι for most a; ι − 6 for a = 11, 17, 23, …).  All 832 cubic fields d ≤ 20000:
+κ□/√d ≤ 1.72 (d = 18201), means 0.56, 0.78, 0.89, 1.01 on d < 2000, < 5000, < 10^4, ≤ 2·10^4;
+κ□/(√d(1+½log d)²) ≤ 0.049; κ□ ≈ 0.93ι on average; κ□ ≤ 34·F_{U+} always (so the facet bound 63F_Γ is
+numerically weaker than κ□ on all these fields).  EMPIRICAL: κ□ ≍ √d for h small.
+
+-------------------------------------------------------------------------------------------
+§4. What a sub-regulator bound needs (HEURISTIC; gap named)
+ - Every log-cluster (osc-diameter < ln 4) of H/Λ contains a Pareto minimum of M (Minkowski in M ≅ Z^{nr},
+   box shape e^z), and by Minkowski in the 2n-dimensional body {q_i < X_i} these have
+   N(Q(v)) ≤ c_n·d·N(det M)^{1/2}-type norms (constant not written out): for unimodular M right at the
+   threshold N ≤ d of the Kala–Yatsyna bound.  The O-indecomposables of norm ≤ d are ≍ 1 per cluster on
+   average (Theorem K data: κ□ ≍ ι ≍ R ≍ #clusters for h small) among ≍ √d elements of O+ of norm ≤ d per
+   cluster.  So for "random" M one expects N_2 = O(1); the R17/R18 constructions reach ≍ log d by
+   arranging values along a pencil plane (P2: a planar Klein sail, one direction in H).
+ - Gap: a rigidity statement — "indecomposable values of M in m log-clusters that are pairwise far apart
+   force m ≪ (log d)^k" — is not available.  In degree 2 the analogous statement is false in terms of the
+   period (frames: S = 2s, every edge hit), but there s ≪ R and the frame fields have s fixed while
+   R ≍ log D; whether S(K,2) ≪ R^θ (θ < 1) is equally OPEN.  So the cubic θ < 1/2 problem contains the
+   degree-2 problem "S(K,2) ≪ D^{θ'}" in spirit (no formal implication).
+ - Per-plane routes (P2) give ≪ log d + log H(W) per pencil plane (docs/26b §4); summing over planes needs
+   the number of planes, which Theorem P does not control.
+
+-------------------------------------------------------------------------------------------
+§5. Status summary
+ PROVED: Lemma 0, 1, 2; Theorem P (all n, r; integral lattices, classical or not; no I1);
+         Lemma R and Corollary R (N_r ≪ √d log^{2n−2} d unconditionally); Theorem K;
+         Corollary K(ii),(iii) given K(i).
+ PROVED given I1: Lemma F, Corollary F (R/log²(6d) ≤ F_Γ < 7460R in degree 3).
+ PROVED modulo IMPORTED: N_r ≪ √d log^{n−1} d all n (Louboutin); Corollary K (Kala–Tinková list, and
+         squarefree values of a² + 3a + 9 for infinitude).
+ CERTIFIED: Lemma F(a) on 832 fields; κ□ for 832 fields d ≤ 20000 and simplest a ≤ 60.
+ EMPIRICAL: κ□ ≍ √d (h small); κ□ ≈ 0.93ι.
+ HEURISTIC: §4.
+ OPEN: N_2 ≪ d^θ (θ < 1/2) or (log d)^k; any bound o(R) for general M; whether κ□ ≍ √d log² d ever.
+
+Scripts (scripts/r19/cbound/, sails read-only, cypari2):
+  kappa.py FIELDS.jsonl START COUNT   exact κ□ (signatures at degree-1 primes + nfroots square test)
+     → kappa_all.jsonl (data/r7_cubic_fields.jsonl, 832 fields), kappa_simplest.jsonl (simplest.jsonl, a ≤ 60)
+  ftest.py FIELDS.jsonl START COUNT   Lemma F(a): min N(δ_F)·d over facets → ftest_all.jsonl
+
+==== Referee corrections (R19 referee, independent; scripts/r19/referee/cbound/) ====
+- Verdict: Lemmas 0-2, Theorem P, Lemma R, Cor R, Theorem K, Cor K(ii),(iii) PROVED; Lemma F, Cor F PROVED given I1;
+  Louboutin variant and Cor K(i) PROVED modulo IMPORTED (KT list re-checked against sails, monogenic a <= 60).
+  All constants recomputed: C(3,2) = 3030.47, C(4,2) = 78793, C(3,1) = 108.23.
+- Lemma 2: strictness comes from the strict hypothesis "ratios < 4" (sqrt q_i(v_l) < 2 sqrt q_i(v_j)); only Q(M) ⊆ O is used.
+- WRONG (§4): "whether S(K,2) << R^theta (theta < 1) is OPEN" is false: on the R14/R15 bounded-quotient frame/run fields
+  S >> R (s = 58 record: S = 116, R = 236.6, S/R = 0.49, CERTIFIED). So Theorem P is sharp up to the constant in degree 2;
+  a cubic sub-regulator bound must use cubic structure. "S ~ R infinitely often" as a family statement needs a one-line
+  proof of R << log D on the Thm 23.7 family before it is PROVED.
+- Cor K(iii): "N_2 << log^2 d" is for the monogenic simplest-cubic family (d = (a^2+3a+9)^2).
+- Data wording: kappa/iota in [0.925, 1] holds for 1 <= a <= 60 (fails at a = 0: 2/3); the means 0.56, 0.78, 0.89, 1.01 are bin
+  means; cumulative means are 0.555, 0.703, 0.807, 0.918.
+- Independent: kap2.py (kappa via bnf units + all-pairs nfroots on 6 fields; KT list built independently for 6 values of a);
+  deg2.py (Lemma 2 / Thm P in degree 2: max cluster 2 vs bound 4); checks.py (volume Monte Carlo, covolume, constants).

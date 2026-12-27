@@ -1,0 +1,154 @@
+R16/T3 — odd rank: Q-structures of frames, Thue, and a near-block bound
+=========================================================================
+Notation as in docs/23d_rank_proofs.txt (K = Q(sqrt D), O = Z + Z omega, edges E with basis (alpha_E, mu_E) of O,
+Q_E = |N(mu_E)|, delta_E dual to alpha_E, T_E(x,y) = Tr(delta_E B(x,y)), c_E(x) := Tr(delta_E x) = the alpha_E-coordinate
+of x in the basis (alpha_E, mu_E)).  M classical (B(M,M) ⊆ O), totally positive definite, rank r.  s even throughout
+(all edges non-unit); s odd: same statements with the unit edge excluded.
+An r-frame on E is a family e_1..e_r of T_E-orthonormal vectors (of M, or more generally of KM with B(e_a,e_b) ∈ O);
+then B(e_a,e_b) = delta_ab alpha_E + Y_ab mu_E with Y = Y_E ∈ Sym_r(Z) (the shape).  "E has r values" means r distinct
+values on E; it implies k_E = r and Y_E has pairwise distinct diagonal.
+
+-------------------------------------------------------------------------------------------------
+1. Orthogonal splittings (PROVED)
+-------------------------------------------------------------------------------------------------
+Lemma 1.1.  If M = N ⊥ L with rank L = 1, then s_sq(M) <= s_sq(N) + 1 <= S(K, r-1) + 1.
+Proof.  L = a v (a a fractional ideal), Q(xv) = x^2 Q(v): every value of L lies in the class of Q(v).  By Lemma D1
+(docs/23d) every indecomposable of M is represented by N or by L.  ∎
+Lemma 1.2 (standard, cf. O'Meara 82:15).  If N ⊆ M is a unimodular sublattice (N^# = N in KN), then
+M = N ⊥ (M ∩ N^⊥).  Proof: for x ∈ M, B(x,.)|N ∈ Hom_O(N,O) = B(N^#,.) = B(N,.), so x = n + (x - n), n ∈ N. ∎
+Corollary 1.3.  (a) Every orthogonally decomposable ternary M has s_sq(M) <= S(K,2) + 1 <= 2s + 1 (s even),
+2s + 3 (s odd).  The R15 bound S(K,3) >= 2s + 1 (D3, D4, F1) is therefore the maximum over decomposable lattices;
+s_sq(M) >= 2s + 2 forces M orthogonally indecomposable, in particular M contains no unimodular binary sublattice
+(e.g. no R15 overlattice M_X + O w1/m + O w2/m, and not the run-edge and eps-edge frame sets of one).
+(b) Odd r: a rank-r lattice with a rank-1 orthogonal summand has s_sq <= S(K,r-1) + 1 <= (r-1)s + 1: the F1 bound
+(r-1)s + 1 is the maximum over such lattices.
+
+-------------------------------------------------------------------------------------------------
+2. Frames in a fixed Q-structure: a Thue equation (PROVED; uniform counts IMPORTED)
+-------------------------------------------------------------------------------------------------
+A Q-structure is a Q-subspace V ⊂ KM with V ⊗_Q K = KM.  On V, B = A + A* omega with A, A* rational symmetric
+forms.  Let Phi_V be the primitive integral binary form of degree r proportional to det(xA + yA*) (computed in any
+Q-basis of V; a change of basis multiplies it by a rational square), defined up to sign.  For an edge E write
+alpha_E = a_al + b_al omega, mu_E = a_mu + b_mu omega, Gamma_E = [[a_al, a_mu],[b_al, b_mu]] ∈ GL_2(Z),
+v_E := (1,0) Gamma_E^{-1} = ±(b_mu, -a_mu), and H_Y(p,q) := det(pI + qY).
+
+Theorem 2.1.  Let V be a Q-structure and E an edge carrying an r-frame e inside V, shape Y = Y_E.  Then
+      H_Y = ± Phi_V o Gamma_E^{-1}     and     Phi_V(v_E) = ±1.
+Proof.  The frame vectors are Z-independent, hence Q-independent in V, hence a K-basis of KM.  In the basis e,
+A = a_al I + a_mu Y and A* = b_al I + b_mu Y, so det_e(xA + yA*) = H_Y((x,y) Gamma_E).  Hence
+H_Y(p,q) = c Phi_V((p,q) Gamma_E^{-1}) with c ∈ Q^x.  Phi_V o Gamma_E^{-1} is primitive (Gamma_E ∈ GL_2(Z)); H_Y is
+integral with p^r-coefficient 1, so primitive; Gauss' lemma gives |c| = 1.  Evaluate at (p,q) = (1,0). ∎
+Remarks.  (i) Classicality is used only for Y ∈ Sym_r(Z).  No lattice is needed: e may be any frame in KM (e.g. eps^k
+times a frame of M), and E ranges over all edges of the sail, not only mod units.
+(ii) Distinct edges have non-parallel directions (the sail is strictly convex), so E -> ±v_E is injective.
+(iii) All shapes of frames in one V have GL_2(Z)-equivalent characteristic forms (same discriminant, same splitting).
+
+Corollary 2.2 (number of edges per Q-structure).  Let e(V) = #{edges E of the sail carrying an r-frame in V whose
+shape is not scalar}.  Factor Phi_V = ±∏ F_i^{m_i} into primitive irreducibles; Phi_V(v) = ±1 forces F_i(v) = ±1.
+ (a) Y scalar <=> H_Y = (p + lambda q)^r <=> Phi_V = ±l^r; then B|V = gamma A (A* = tA by simultaneous
+     diagonalisation with the definite form A + omega^(1) A*), all values of V lie on the ray Q^+ gamma, which meets
+     the sail at most once: such V contribute at most one indecomposable and frames with ONE value.
+ (b) If some F_i has degree >= 3: e(V) <= T(deg F_i), the number of ±pairs of solutions of a Thue equation
+     F(x,y) = ±1 (finite: Thue 1909; uniform in F for fixed degree: Evertse 1983, Bombieri-Schmidt 1987, IMPORTED, not
+     re-verified).  For r = 3 directly: Bennett 2001 (Trans. AMS 353), F(x,y) = 1 has <= 10 integer solutions when F(x,1)
+     has >= 2 distinct roots (IMPORTED, not re-verified); since Phi_V(-v) = -Phi_V(v), e(V) <= 10.
+ (c) If all F_i have degree <= 2 and two of them are non-proportional: e(V) <= 2 (two linear), <= 4 (linear and
+     quadratic: a line meets a non-degenerate conic in <= 2 points), <= 8 (two quadratics: Bezout) (PROVED).
+ (d) Otherwise Phi_V = ±q^{r/2} (q irreducible quadratic, r even) — the only case with infinitely many edges
+     (Pell); the R14/R15 frame lattices are of this type (CERTIFIED below).
+So for ODD r every Q-structure carries frames with >= 2 values on at most c(r) edges, c(r) := max(8, T(3..r));
+c(3) = 10 (Bennett; reducible Phi_V: <= 4 elementary).  This strengthens C2/C3 (docs/23d): there the bound for
+rational frames along one run was N(r, E_j), growing with a; now it is absolute and holds for any set of edges.
+
+-------------------------------------------------------------------------------------------------
+3. Near edges share the frame lattice (PROVED)
+-------------------------------------------------------------------------------------------------
+Lemma 3.1.  Let E carry an r-frame of M with Z-span U (so k_E = r) and Q_E > 1.  If e' ∈ M has c_E(Q(e')) < Q_E,
+then e' ∈ U.
+Proof.  B1 (docs/23d, PROVED there; no unimodularity needed): (M,T_E) = U ⊥ M' with T_E(M',M') ⊆ Q_E Z, so every
+nonzero m ∈ M' has T_E(m) >= Q_E.  Write e' = u + m; T_E(e') = c_E(Q(e')) = T_E(u) + T_E(m) < Q_E forces m = 0. ∎
+Lemma 3.2 (sail geometry).  (a) u_E < sqrt(Delta)/Q_E < u_E + 2.  (b) Going forward from E (end vertex beta, then
+angle v_0, edge E_1 of length u_1, angle v_1, ...), the far end vertex of E_m has c_E = K(v_0, u_1, v_1, ..., u_m)
+(continuant); c_E is linear and increasing along each E_m.  Backwards symmetrically.
+Proof.  (a) f(t) = N(alpha_E + t mu_E) has leading coefficient -Q_E and discriminant Delta; alpha + t mu >> 0 exactly
+between its roots t_1 < t_2; t = 0..u_E are totally positive, t = -1, u_E + 1 are not (they lie on the supporting
+line beyond the vertices, and the face of conv(O^+) on that line is the edge), and N ≠ 0 on O \ 0; so
+t_1 ∈ (-1,0), t_2 ∈ (u_E, u_E+1), t_2 - t_1 = sqrt(Delta)/Q_E.  (b) The sail recursion mu_{k+1} = mu_k + v_k beta_k,
+beta_{k+1} = beta_k + u_{k+1} mu_{k+1} with c(beta_0) = 1, c(mu_0) = 0 is the continuant recursion. ∎
+Corollary 3.3.  If E, E' both carry r-frames (spans U, U') and c_E(far vertex of E') < Q_E, then U' ⊆ U, so
+QU' = QU.  If moreover c_{E'}(far vertex of E) < Q_{E'}, then U' = U.
+
+-------------------------------------------------------------------------------------------------
+4. The block bound (PROVED, modulo the IMPORTED Thue counts of 2.2(b))
+-------------------------------------------------------------------------------------------------
+Let s be even, CF period of omega (u_1, ..., u_{s-1}, u_s), edges = odd positions (Blomer-Kala), angles = even positions.
+A window W = the s/2 edges of one eps-period between two consecutive u_s-angles; the s edges mod (O^x)^2 are W ∪ eps W.
+q := K(u_1, ..., u_{s-1}) (so eps = q sqrt(Delta)(1 + o(1))), u_max := max edge length,
+L := sqrt(Delta) / ((u_max + 1)(u_max + 2)).
+
+Theorem 4.1.  Let r be odd and M classical totally positive of rank r.  If L > 1, the r-value edges of a window are
+covered by N <= 1 + log q / log L blocks, each consisting of edges whose frames lie in one Q-structure; hence
+     s_sq(M) <= (r-1) s + 2 c(r) (1 + floor(log q / log L)),       r = 3:  s_sq(M) <= 2s + 20 (1 + floor(log q / log L)).
+Proof.  Order the r-value edges of W: E_1 < E_2 < ... .  Greedy: i_1 = 1; i_{k+1} = the first j > i_k with
+c_{E_{i_k}}(far vertex of E_j) >= Q_{E_{i_k}}.  By 3.3 all E_j, i_k <= j < i_{k+1}, have frames in QU_{E_{i_k}}; by 2.2
+there are <= c(r) of them.  Let B_k be the block of partial quotients from the angle after E_{i_k} to the length of
+E_{i_{k+1}}; by 3.2(b), K(B_k) >= Q_{E_{i_k}} > sqrt(Delta)/(u_max + 2).  Dropping the last entry x <= u_max of B_k
+gives B'_k with K(B'_k) >= K(B_k)/(x+1) >= L (K(A,x) <= (x+1)K(A)).  The B'_k are disjoint contiguous sub-blocks of
+(u_2, ..., u_{s-1}) in order, so by super-multiplicativity of continuants prod_k K(B'_k) <= q: N - 1 <= log q/log L.
+Edges with < r values carry <= r - 1 values (Cor. 16.2).  Two windows mod (O^x)^2. ∎
+Corollary 4.2 (r = 3).
+ (a) If q < L (equivalently, roughly, eps (u_max+1)(u_max+2) < Delta), then S(K,3) <= 2s + 20, and in each window
+     all 3-value edges have frames that are bases of ONE Z-lattice U_W ⊂ M (3.3, both directions: every sub-block has
+     continuant <= q < Q_E); they are the edges E with Phi_{U_W}(Tr delta_E, Tr delta_E omega) = 1 (det of T_E|U_W).
+ (b) Fixed-shape families (interior u_1..u_{s-1} fixed, last quotient t -> infinity; the even-s families of
+     Thm 23.3, Thm 22.5, D3, F1): q and u_max are fixed and Delta -> infinity, so all but finitely
+     many members satisfy (a).  With F1/D3: 2s + 1 <= S(K,3) <= 2s + 20 on all but finitely many members of each
+     CRT-generic shape family.  The same for odd r: (r-1)s + 1 <= S(K,r) <= (r-1)s + 2c(r).
+ (c) s_sq(M) >= (2 + theta) s forces log q >= (theta s/20 - 1) log L, i.e. Reg(K) >= (theta/40) s log Delta (1 - o(1))
+     when u_max = Delta^{o(1)}.  Hence limsup S(K,3)/s > 2, if true, needs fields whose regulator is of order
+     s log Delta (average log partial quotient >> log Delta), with many angles much larger than edges; along any
+     sequence with Reg = o(s log Delta) and u_max = Delta^{o(1)}: limsup S(K,3)/s <= 2.
+Corollary 4.3 (even r, structure).  If q < L, then in each window either at most c(r) edges carry r values, or all
+r-value frames of the window lie in one Q-structure V with Phi_V = ±q^{r/2} (Pell type), and all shapes have
+characteristic forms GL_2(Z)-equivalent to q^{r/2}.  For r = 2: a binary lattice with >= 3 two-value edges in a
+window (q < L) is a rational frame chain of Pell type — the R14 mechanism is forced, not just sufficient.
+
+-------------------------------------------------------------------------------------------------
+5. Certificates and probes
+-------------------------------------------------------------------------------------------------
+CERTIFIED (t2check.py; exact, tern.py enumeration + sympy): Theorem 2.1 identities on the D4 field
+D = 1735874858046 (s = 8, a = 16, X1 = (1,4), X2 = (4,7)):
+  python3 t2check.py X1      binary M_X: two Q-structures, edges 0-3 and 4-7 (one per window), Phi = 513818979226085 x^2
+                             ± 779975430 xy + 296 y^2 (irreducible, Pell type 2.2(d)), Phi(v_E) = +1 on all 8 edges.
+  python3 t2check.py X1+1    ternary M_X ⊥ <1>: the two 3-value edges (0, 7; adjacent across the u_s-angle, different
+                             windows) lie in different Q-structures, Phi = x · q (case 2.2(c)), Phi(v_E) = -1.
+  python3 t2check.py X1+X2   rank 4: Phi = q^2 on both structures (2.2(d), r even).
+blocks.py D: the block count of 4.1 for the certificate fields (small D: 2-5 blocks; the bound is asymptotic and weaker
+than 3s at these sizes; e.g. D = 433691695768285383717: q = 19849081469, L = 1.97e7, N = 2).
+EMPIRICAL (cubtr.py D [f]; question 1, irrational C via cubic extensions): Z[g]-stable unimodular ternary lattices
+(O_K[g], Tr_{F/K}(w x y / f'(g))), F = K(g), w ∈ O_F^x with w/f'(g) >> 0, f = x^3-x^2-2x+1 or x^3-3x-1, D ∈ {22, 23, 31,
+34, 57, 59, 71, 158} (s = 4..8): every such lattice has s_sq <= 1.  Dead end; not pursued.
+
+-------------------------------------------------------------------------------------------------
+6. Status / open
+-------------------------------------------------------------------------------------------------
+OPEN: limsup S(K,3)/s ∈ [2, 3] in general; by 4.2(c) only large-regulator fields (Reg ≍ s log Delta) remain.
+OPEN: a construction with > 2s + 20 values (must be orthogonally indecomposable, 1.3, and over a field with q >= L).
+OPEN: unconditional limsup S(K,r)/s = r - 1 for odd r (proved above only along Reg = o(s log Delta)).
+Note: Sections 3-4 never use unimodularity (only B1, valid for every n), so they also cap the non-unimodular
+regime (B3's 5s/2) by 2s + O(1 + log q/log L).
+
+-------------------------------------------------------------------------------------------------
+Referee corrections (independent referee, R16; these take precedence over the text above)
+-------------------------------------------------------------------------------------------------
+- Everything above is CONFIRMED for s even. The claim "the same holds for s odd" has no proof: GAP, s odd OPEN (C63).
+- Cor 1.3(a): the lower bound 2s + 1 comes from the F1/D4 families only, not D3 or Thm 22.5. "s_sq >= 2s + 2 forces
+  orthogonally indecomposable" is right for s even; for s odd the threshold is 2s + 4. Delete the undefined phrase
+  "the run-edge and eps-edge frame sets of one".
+- Theorem 4.1 / Cor 4.2: L may be improved to sqrt(Delta)/(u_max + 2). The hypothesis u_max = Delta^{o(1)} in 4.2(c)
+  is unnecessary: edges with u_E >= Delta^c are at most log q / (c log Delta) in number and are counted separately.
+  So limsup S(K,r)/s <= r - 1 (odd r) along any sequence with Reg = o(s log Delta).
+- c(3) = 10 (Bennett) is IMPORTED and was not re-verified (the AMS site is unreachable from this environment). Odd
+  r >= 5 rests on Evertse / Bombieri-Schmidt.
+- Referee checks (scripts/r16/referee/ternary): the rank-r edge duality of R15 holds for non-free M and any N(det)
+  (checked at N(det) = 2758623232); Lemma 3.2 holds on 21876 edges with 0 failures.

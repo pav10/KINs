@@ -1,0 +1,102 @@
+R21 / CF — limsup N_2/R over totally real cubic fields: what decides it.          (scratch, plain text)
+K totally real cubic, O, d = d_K, R = R_K, U = O^x, Gamma = U^2.  M integral (Q(M) ⊆ O) totally positive definite binary.
+I(K) indecomposables.  H(x) := max_i |log|sigma_i x||.
+
+---------------------------------------------------------------------------------------------------------------
+Lemma C (PROVED, elementary).  R_K >= log^2(d/64)/48 for every totally real cubic K (d > 64).
+  [Sharper, IMPORTED, not re-proved: Cusick 1984 (LNM 1068, 63-73): R_K >= (1/16) log^2(d/4).]
+Proof.  u in U non-torsion generates K (no quadratic subfield), so d <= disc(Z[u]) = prod_{i<j}(u_i-u_j)^2 <= (2e^{H(u)})^6,
+H(u) >= log(d/64)/6.  With sum log|u_i| = 0, ||L(u)||_2^2 >= 1.5 H(u)^2 (minimise H^2 + x^2 + (H-x)^2).  So the unit lattice
+L(U) ⊂ H (covol sqrt3 R, 27b) has lambda_1^2 >= log^2(d/64)/24, and a planar lattice has covol >= (sqrt3/2) lambda_1^2.  ∎
+Check (CERTIFIED, lemc.py): on the 831 fields 64 < d <= 20000 and simplest a <= 60: min R/(LemmaC) = 5.37, min R/Cusick = 1.19.
+
+Corollary C1 (PROVED).  N_2(K) >= c R_K  ⇒  N_2(K) >= (c/48) log^2(d/64).  So limsup N_2/R > 0 needs N_2 >> log^2 d
+infinitely often.  Every PROVED/CERTIFIED cubic lower bound so far is O(log d) (R17 Thm D: m/5 with log d >> m; R18 line
+family: N_2 >= m - 1, log d ≈ 9.6 m; certificates N_2 >= 81, 34 with log d >= 300): their ratio (lower bound)/R -> 0.
+Computing R on the line family is therefore NOT decisive (Lemma C/Cusick already give R >= ~log^2 d/16; e.g. m = 35:
+R >= 6.9·10^3 vs N_2 >= 34).  The question is equivalent to: can one binary lattice carry >> log^2 d classes?
+
+---------------------------------------------------------------------------------------------------------------
+Setup (trace model; PROVED).  Diagonalise M ⊗ K ≅ <a, b> (e1, e2 ∈ M orthogonal, a = Q(e1), b = Q(e2)), t := b/a >> 0,
+E := K[T]/(T^2 - t) (a totally real quadratic field if t ∉ K^2, else E ≅ K × K).  x e1 + y e2 -> z = x + yT identifies
+(M ⊗ K, Q) with (E, Tr_{E/K}(Theta z^2)), Theta = a/2 >> 0 (check: Tr((a/2)(x+yT)^2) = ax^2 + by^2).
+Let Ord = {x ∈ E : xM ⊆ M} (an O-order of E), V = {u ∈ Ord^x : N_{E/K}u = ±1}, W = U·V ⊆ Ord^x (finite index).
+For z ∈ M, Orb(z) := {Q(uz) : u ∈ W} = U^2·{Tr(Theta z^2 u^2) : u ∈ V} ⊆ Q(M).  Each z lies in one W-orbit; values in one
+U-coset share a square class.  (z a zero divisor, split case only: Orb(z) ⊆ one square class.)
+For an embedding sigma_i of K write u_i, u'_i for the two components of u at sigma_i; u ∈ V ⇒ u'_i = ±1/u_i.
+ell(u) := (2 log|u_i|)_{i=1..3} ∈ R^3; ell: V/±1 -> R^3 injective (ell(u) = 0 ⇒ all six |conjugates| = 1 ⇒ u = ±1).
+
+Lemma V0 (short relative units; PROVED).  If u ∈ V is not ±1 and T_u := Tr_{E/K}(u) ∉ Z, then
+     ||ell(u)||_inf = 2H(u) >= mu := (1/3) log d - 4 log 2.
+If T_u ∈ Z then u lies in a real quadratic field k ⊂ E (E a field; impossible if E split), and V ∩ k = <±1, eps_0>.
+Proof.  T_u = u ± u^{-1} ∈ O_K.  If T_u ∉ Z it generates K, so (as in Lemma C) H(T_u) >= log d/6 - log 2, and
+|sigma_i T_u| <= 2 e^{H(u)}.  If T_u ∈ Z, u is a root of x^2 - T_u x ± 1: a unit of a quadratic field k ⊂ E (at most one,
+4 ∤ 6; in K × K this forces u = ±(1,1)... v ∈ K quadratic over Q, so v ∈ Q).  V ∩ k ⊆ O_k^x, rank <= 1.  ∎
+(Sanity, EMPIRICAL, vcheck.py: simplest a = 10, 20, 41 with t = 5, 13: shortest non-k relative units found have H = 6.3, 15.2,
+15.8 vs bound 0.26-0.66; the k-unit lambda has H = 0.48.)
+
+Theorem V (one orbit carries O(log d) indecomposables; PROVED modulo IMPORTED Kala–Yatsyna N(alpha) <= d for alpha ∈ I(K)).
+For every integral M, every orthogonal pair (e1, e2) as above, every z ∈ M that is not a zero divisor, and d > 4096:
+   #(Orb(z) ∩ I(K)) / U^2  <=  ceil(2 rho/mu)^3 · (1 + mu/s'),
+   rho = log(64 d N(b)) (b = Q(e2)),  s' = 2 log eps_0 >= 0.962 (s' = ∞ if E has no quadratic subfield or is split).
+Proof.  Put A_i = sigma_i-component of Theta z^2 at u_i, B_i at u'_i, P := N_{E/K}(Theta z^2) >> 0 in K.
+alpha(u) := Tr(Theta z^2 u^2) has sigma_i alpha = A_i u_i^2 + B_i u_i^{-2} = 2 sqrt(P_i) cosh(ell_i - c_i), c_i = ½ log(B_i/A_i).
+2cosh x >= e^{|x|} gives N(alpha) >= sqrt(N P)·exp(sum|ell_i - c_i|).  KY: alpha ∈ I(K) ⇒ N(alpha) <= d, so ell(u) lies in the
+L1-ball of radius rho_z := log d - ½ log N(P) about c.  Lower bound for N(P): with Theta = a/2 and z ↔ v = x e1 + y e2,
+sqrt(P) = |a x^2 - b y^2|/2 = |B(v, tau v)|/2, tau the reflection e2 -> -e2.  b·tau(w) = b w - 2B(w,e2) e2 ∈ M and
+2B(M,M) ⊆ O, so B(v,tau v) ∈ (1/2b)O, nonzero (z not a zero divisor), |N B(v,tau v)| >= 1/(8 N b); hence
+sqrt(N P) >= 1/(64 N b) and rho_z <= rho.  Cover the sup-cube of half-side rho by ceil(2rho/mu)^3 half-open cubes of side mu.
+Two points ell(u), ell(u') in one cube have ||ell(u/u')||_inf < mu, so u/u' = ±eps_0^j (Lemma V0) with |j| s' < mu: the points
+of one cube lie on one line with spacing s' inside a window of length < mu, at most 1 + mu/s' of them.  ∎
+Remarks.  (i) b may be taken as min N(Q(e)) over e ∈ M∖0 (e1 := any vector of e^⊥ ∩ M); Hermite on the rank-6 trace form
+(det d^2 N(vol M)) gives N b <= (gamma_6/3)^3 d N(vol)^{1/2} = 0.171 d N(vol)^{1/2}.  So for N(vol M) <= d^{O(1)}:
+#(Orb ∩ I)/U^2 <= C·(1 + log d / log eps_0) with C absolute (≈ 13^3 for bounded vol), i.e. O(log d) per orbit.
+(ii) The R17/R18 run lattices G = gamma(I + psi X) are single orbits: X ↔ multiplication by lambda ∈ k = Q(sqrt5) ⊂ E,
+Q(X^k e1) = gamma p_k = Tr(Theta lambda^{2k}) (Theta = gamma(a + b lambda), a = (3 - psi)/5, b = (2psi - 1)/5; N_{E/K}(Theta)
+= -gamma^2(psi^2 - psi - 1)/5).  Theorem V gives <= C(1 + 0.35 log d) for them, consistent with run ≈ m, log d ≈ 9.6 m.
+So Theorem V proves the "<< log d per pencil plane" bound of 26b §4 (OPEN there) for every k-orbit plane.
+(iii) Degree 2 (same proof, K real quadratic, E quartic): one orbit carries O(log D) values and R can be ≍ log D (frame
+fields), so a single orbit can reach S ≍ R.  Degree 3: one orbit O(log d) but R >= log^2(d/64)/48 (Lemma C).  This is the
+precise sense in which "degree 2 can and the cubic transfer mechanism cannot" reach the regulator ceiling.
+
+Corollary V1 (PROVED mod KY).  s□(M) <= C(M)(1 + mu/s')·Orb_I(M), Orb_I(M) := #{W-orbits in M meeting val(M), not zero
+divisors} + #{zero-divisor orbits} (each zero-divisor orbit: one class).  Hence, for lattices with N(vol M) <= d^{O(1)}:
+   N_2(K) >= c R_K  ⇒  some M has Orb_I(M) >= cR/(C'(1 + log d)) >= (c/C'')·log d   (Lemma C).
+Any construction whose values lie in O(1) relative-unit orbits (all existing cubic constructions) has s□ << log d = o(R).
+
+---------------------------------------------------------------------------------------------------------------
+Lemma U (unimodular forcing hits <= 4 facets; PROVED, given I1 for "facet").  For a facet F with functional delta_F
+(Tr(delta_F ·) = 1 on F, >= 1 on O+), put b_F = Tr(delta_F B) on M ≅ Z^6.  If b_F is Z-valued with det 1 then b_F ≅ I_6
+(positive unimodular, rank <= 7), so M has 6 orthonormal vectors e_j and every Q(e_j) ∈ O+ ∩ {Tr(delta_F·) = 1} ⊆ F is
+indecomposable (phi_F >= 1 on O+ ⇒ phi_F(beta' + beta'') >= 2).  But b_F Z-valued ⇔ delta_F ∈ (D s)^{-1} (D the different,
+s = B(M,M)), and det b_F = d^2 N(delta_F)^2 N(vol) = N(delta_F D s)^2 N(vol s^{-2}) with both factors >= 1, so det 1 forces
+delta_F D s = O: delta_F is a fixed generator up to U+, and delta_{gF} = g^{-1} delta_F.  So at most [U+ : Gamma] <= 4 facets
+mod Gamma have unimodular facet forms, for any fixed M.  ∎  (The naive cubic frame — "make b_F unimodular on many facets" —
+cannot give growth; in degree 2 the same is true, so frames do not work by forcing either.)
+
+---------------------------------------------------------------------------------------------------------------
+Status of the R21/CF question.
+ PROVED: Lemma C; Cor C1; Lemma V0; Lemma U.  PROVED mod IMPORTED KY: Theorem V, Cor V1 (also mod Cusick for the sharper constant).
+ OPEN: limsup N_2/R > 0 (equivalently-in-strength: N_2 >> log^2 d i.o.); by Cor V1 it needs >> log d distinct W-orbits with
+ indecomposable values in one lattice (orbits ↔ principal Ord-ideals zOrd with |N(a x^2 - b y^2)| <= 8d N(b)·... bounded;
+ their number is ≍ d^{1+o(1)} a priori, so no upper bound o(R) follows; Theorem P's cluster count remains the only ceiling).
+ HEURISTIC (gap: no rigidity for many orbits): a second independent "transfer" unit with step O(1) would give ≍ log^2 d values
+ from one orbit, but Lemma V0 shows every relative unit outside the quadratic subfield has step >= (1/3) log d, so a single
+ orbit is at most one-dimensional at scale O(1).  A positive answer must glue >> log d orbits (cubic analogue of gluing runs).
+
+==== Referee corrections (R21 referee, independent; scripts/r21/referee/cubic/) ====
+  - Lemma C, Cor C1, trace model, Lemma V0, Theorem V, Remark (i), Lemma U CORRECT. Lemma C data: kappa_all 831 fields min R/LemmaC = 8.89,
+    min R/Cusick = 1.343 (d = 19321); simplest 59 fields 5.366, 1.192.
+  - KY import (indecomposable alpha => N(alpha) <= d_K, every totally real field) is re-proved in docs/26b Lemma 0 (Minkowski box):
+    Theorem V and Cor V1 are PROVED (cite 26b Lemma 0), not "mod IMPORTED". (26b's citation year for KY looks off: Adv. Math. 2021.)
+  - Cor C1: cite R17 Theorem D as "ineffective, no bound in d" (25d), not "log d >> m".
+  - Trace model: in the split case u = (1,-1) has l(u) = 0; say "l injective modulo torsion".
+  - Theorem V: "C absolute" needs d >= d0 (e.g. d >= 2^24 gives mu >= (1/6) log d); "~13^3" asymptotic only (~47 at d = 1e5). Remark (i)
+    covers N(vol) <= d^{O(1)}; larger volumes cost (1 + log N(vol)/log d)^3.
+  - Remark (ii) WRONG as stated: the R17/R18 run-lattice orbits use Theta in E = K(sqrt 5), not Theorem V's E = K(sqrt det G). Fix (checked):
+    generalised Theorem V for any quadratic K-algebra E acting self-adjointly (B = Tr(Theta x y), Theta in E, Ord ⊇ O[omega]):
+    N(P) >= 1/(64 N((omega - omega-bar)^2)); for runs omega = lambda, (lambda - lambda-bar)^2 = 5. "Proves 26b §4 per pencil plane" is an
+    OVERCLAIM: holds per relative-unit orbit, not per plane.
+  - Remark (iii) "a single orbit can reach S ~ R in degree 2" HEURISTIC. Cor V1 last sentence ("all existing cubic constructions lie in O(1)
+    orbits => s_sq << log d") HEURISTIC until the generalised (Theta in E) Theorem V is written and N(vol) <= d^{O(1)} checked.
+  - vcheck search is a coefficient box (not certified minima): EMPIRICAL tag right.

@@ -1,0 +1,89 @@
+R21/UB — unconditional theta = 3/8 for every binary lattice (all det classes, all Clifford orders).
+K = Q(sqrt D), D squarefree = 2,3 mod 4, O = O_K, Delta_K = 4D.  E = K(sqrt(-delta)) quartic CM, delta >> 0 in O.
+A_C(X) := #{B ⊆ O_E integral, [B] = C, N B < X}.  iota: Cl(K) -> Cl(E) extension, Nm: Cl(E) -> Cl(K) relative norm.
+Inputs (PROVED, refereed): 27e transfer identity, Lemma C.1, Thm C (Case A/B split); 28e Lemma I, Cor I1.
+
+LEMMA E (extended classes; PROVED).  For every quartic CM E ⊃ K and every c in Cl(K), every Y >= 1:
+   A_{iota(c)}(Y) <= (DY)^{O(1/loglog(DY))} ( Y/sqrt(D N(d_{E/K})) + sqrt(Y) + 1 ).
+Proof.  Fix an integral O-ideal a in c^{-1}.  B in iota(c) integral  <=>  B·aO_E = (w), w in aO_E \ 0, and
+N_E(w) = N(B) N(a)^2; B determines w up to O_E^x ⊇ O^x.  So A_{iota(c)}(Y) <= #{w in M \ 0 : N_E(w) < Z}/O^x,
+M := aO_E with Q := N_{E/K}, Z := Y N(a)^2.  Basis of KM = E: e1 = 1, f = sqrt(-delta) (orthogonal; A = Q(1) = 1,
+F = Q(f) = delta).  Coefficient ideals: x := {xi(z)} = a·t, t := (1/2)Tr_{E/K}(O_E), O ⊆ t ⊆ (1/2)O; y := {eta(z)}.
+P := x·1 ⊕ y·f ⊇ M, and P/M ≅ x/(M ∩ K) = at/a ≅ t/O, so nu := N[P:M] <= N(2) = 4.  Pi := N(det P) = N(det M)/nu^2,
+det M = a^2·(1/4)d_{E/K} (B = (1/2)Tr(x ybar); conjugation is an O-automorphism of O_E), so
+   Pi >= N(a)^4 N(d_{E/K})/256.
+ (i) z with xi eta ≠ 0.  Transfer identity (27e §2): N_E(z) = (N xi)^2 + N(delta)(N eta)^2 + delta_2 beta_1^2 + delta_1 beta_2^2,
+ beta = xi eta' in L := x sigma(y); all terms >= 0, so beta lies in L ∩ E_Z (ellipse).  phi(uz) = N(u)phi(z), u in O^x:
+ beta(z) is a unit-invariant (up to sign).  Lemma C.1 (27e): #(L ∩ E_Z) <= pi Z/(2 sqrt(D Pi)) + 3.05 sqrt(Z) Pi^{-1/4} + 1
+ <= 8 pi Y/sqrt(D N d_{E/K}) + 13 sqrt(Y) N(d_{E/K})^{-1/4} + 1.  Given beta: a' := N xi/N x, c' := N eta/N y are integers
+ with a'c' = k_beta := N beta/N L, |k_beta| < Z/(2 sqrt Pi) <= 8Y; (beta, c') fixes the slope xi/eta = beta/(c' N y), i.e. the
+ line l; (beta, a') fixes |N kappa| for z = kappa z_l (kappa in the coefficient ideal c_l of l ∩ M), and kappa mod O^x is then
+ one of <= tau(n)^2 elements (kappa c_l^{-1} integral of fixed norm n, n <= Z^{O(1)}).  So (i) contributes
+ <= 2 max_{k<=8Y} d(k) · max tau^2 · #(L ∩ E_Z).
+ (ii) eta = 0: z = xi in M ∩ K = a, N(xi a^{-1})^2 < Y: <= sum_{n < sqrt Y} tau(n) << sqrt(Y) log Y.  xi = 0: z = eta f in
+ M ∩ Kf = y1 f; the sublattice a ⊕ y1 f has index nu in M, so N(y1)^2 N(delta) N(a)^2 = nu^2 N(det M) >= N(a)^4/16, and the
+ count is <= sum_{n < 4 sqrt Y} tau(n).  Divisor bounds: d(k), tau(n) <= (DY)^{O(1/loglog)}.  ∎
+Remark.  No defect enters: the canonical lattice aO_E of an extended class has nu <= 4, whatever the lattice M one started from.
+
+LEMMA CS (PROVED).  For every class C of E: C·conj(C) = iota(Nm C), and
+   A_C(X)^2 <= max_{N D < X^2} tau_E(D) · A_{iota(Nm C)}(X^2),   tau_E(D) <= tau(N D)^4.
+Proof.  B·conj(B) = N_{E/K}(B)O_E for every fractional ideal (E/K quadratic Galois), so [conj B] = [B]^{-1} iota[N B] and
+[B1 conj(B2)] = C C^{-1} iota(Nm C) for B1, B2 in C.  N(B1 conj B2) = N B1 N B2 < X^2.  Given D = B1 conj(B2), B1 | D and then
+B2 = conj(D B1^{-1}) is determined: fibres <= tau_E(D) := #integral divisors.  For D = prod P^{e_P}, group the P | p:
+prod_{P|p}(e_P + 1) <= (1 + sum_P f_P e_P)^4 = (v_p(N D) + 1)^4.  ∎
+
+COROLLARY CS1 (PROVED).  A_C(X) <= (DX)^{O(1/loglog(DX))} ( X (D N d_{E/K})^{-1/4} + X^{1/2} + 1 ) for every class C of every
+quartic CM E ⊃ K, uniformly.  (Compare GRH, Thm G: X R_E/sqrt(d_E) + X^{1/2+eps}; convexity: useless for X <= D.)
+
+THEOREM U (PROVED, unconditional).  For every classical binary M over K (any det class, any Clifford order):
+   s□(M) <= D^{3/8 + O(1/loglog D)} ,   more precisely  s□(M) << D^{o(1)} ( D^{1/3} + D^{3/8} N(d_{E/K})^{-1/8} ),
+E = K(sqrt(-delta)), delta the det class.  Integral non-classical M: same (Case A constant 6 -> 24).  Hence
+   S(K,2) << D^{3/8+o(1)}  for all D squarefree = 2,3 mod 4.
+Proof.  Thm C / Cor I1 (28e): s□(M) <= 6 sum_{Q<=Y} rho_D(Q) + 2 + 12 A_C(D/(rY)), r >= 1, C = [J]^{-1}; the first term is
+<< Y D^{o(1)}.  Cor CS1 with X = D/Y: s□ << D^{o(1)}( Y + D^{3/4}(N d)^{-1/4}/Y + (D/Y)^{1/2} ).  Take
+Y = max(D^{1/3}, D^{3/8}(N d)^{-1/8}).  (X <= D, so all divisor factors are D^{o(1)}.)  ∎
+Status of earlier items.  Supersedes as a uniform exponent: Cor C2 (1/2 - b/8), Cor C3's uncovered regime (now <= 3/8 too).
+Not superseded: det class 1 (free) <= D^{1/4+o(1)} (Cor B'1); Thm B'/Cor B'2 for rational classes (D^{1/4} when Delta(delta)
+>= D^{1-o(1)}); GRH => D^{1/3+eps} (Thm G).  The gap 3/8 vs 1/3 is exactly the main-term loss of Cauchy–Schwarz
+(A_{iota}(X^2) ~ X^2/sqrt D is the true size; A_C(X) ~ X/sqrt D under GRH, so Cauchy–Schwarz loses D^{1/4}).
+Unconditional 1/3 holds whenever N(d_{E/K}) >= D^{1/3}; OPEN: theta < 3/8 when N(d_{E/K}) = D^{o(1)}.
+Higher moments do not help: B1 B2 conj(B3 B4) gives A_C^4 <= A_ext(X^4) ~ X^4/sqrt D, i.e. X D^{-1/8} (worse).
+Numerics: all constants are D^{O(1/loglog D)} divisor factors; at computable D the bound is far above the 2s + 2 ceiling
+(e.g. D ~ 10^6: D^{3/8} ~ 178 before divisor factors, while records are S <= 116 with 2s+2 the true local limit), so
+Theorem U is asymptotic information only and changes no table.
+
+CERTIFIED (vacuous consistency check; cs.py, PARI bnfinit flag 1, class groups GRH-conditional in PARI):
+ python3 cs.py   on E = K(sqrt(-(x0 + sqrt D))), N(delta) = 2 (irrational class), D in {14,23,47,79,167,223,359,1087},
+ X = 30..40: (1) C·conj(C) in iota(Cl K) for every class (exactly the identity used); (2) A_C(X)^2 <= sum_{D in C conj C,
+ N < X^2} tau_E: max ratio 0.164; (3) max_c A_{iota(c)}(X^2) vs X^2/sqrt D + X: 39..666 vs 57..468 (constant ~1.4, as Lemma E
+ allows).  A failure of (1)/(2) would have refuted Lemma CS.
+
+----------------------------------------------------------------------------------------------------------------------
+(b) Lower side: D^delta?
+ - R2/R3 lattices are det class 2 (10_R2 (a)), a rational class with Delta(2) = 8D: Cor B'2 gives s□ <= D^{1/4+o(1)} on that
+   mechanism (PROVED, already implicit in 27e Cor (d)); Thm U adds nothing there.
+ - HEURISTIC (gap: per-class equidistribution of small ideals): the mechanism counts indecomposable square classes whose
+   ideals B_z fall in one class of Cl(E), E = K(sqrt -2), h_E ≍ sqrt(d_E)/R_E ≍ D^{1±o(1)}/R_K.  Number of indecomposable
+   classes ≍ sum of odd partial quotients =: U.  Mean per class U R_K/D^{1+o(1)} = D^{o(1)} (U, R_K <= sqrt D log D), and a
+   Poisson-type maximum over h_E classes is O(log D·(mean + 1)).  So the mechanism heuristically gives (log D)^{O(1)},
+   matching EMPIRICAL (log X)^{1.5}; S >= D^delta would need a class with D^delta times the mean, excluded by any
+   per-class equidistribution with power saving at X <= D — which is exactly what is not known (even GRH gives only
+   X^{1/2} error, i.e. the D^{1/3}-type bound).  A proof of S << (log D)^{O(1)} for the mechanism is OPEN and needs input
+   beyond GRH (equidistribution at X ≍ d_E^{1/2}/R with polylog error).
+ - OPEN: infinitely many K with S(K,2) >= D^delta.  No mechanism known; all PROVED mechanisms are O(log D) per stretch (28e P).
+
+==== Referee corrections (R21 referee, independent; scripts/r21/referee/genus/) ====
+  <= D^{3/8+o(1)} for every classical binary M over Q(sqrt D), D squarefree = 2,3 mod 4, any det class, any order (non-classical: 6 -> 24).
+  - Lemma E CORRECT: injective B -> w mod O_E^x (orbit count mod O^x over-counts, valid upper bound); det = a^4 d_{E/K}/4; defect nu <= 4;
+    Lemma C.1 valid for every T (no restricted range), so sqrt Y error holds for all Y; no dependence on R_E, h_E, unit group.
+  - Lemma CS, Cor CS1, Thm U assembly CORRECT (any order: C = [Lambda O_E]^{-1} arbitrary class).
+  - F1: the D^{o(1)} factor in Lemma E is load-bearing: an absolute constant is FALSE as Y -> inf when R_K/sqrt D is large (limit ratio
+    pi^2 R_E/(w sqrt D), e.g. 9.86 at D = 7); "constant ~1.4" from small-Y data needs this caveat.
+  - F2: "A_iota(X^2) ~ X^2/sqrt D true size / C-S loses exactly D^{1/4}" -> "<< X^2 log D/sqrt D (true size ~ R_E X^2/(D sqrt N d))";
+    loss is relative to the Lemma E bound.
+  - F3: cs.py class groups GRH-conditional (bnfinit without bnfcertify): consistency check only, not proof input.
+  - F4 (free strengthening): if C = [Lambda O_E]^{-1} lies in iota(Cl K), Lemma E applies directly: s_sq(M) << D^{1/3+o(1)} (e.g. whenever
+    Cl(E) = iota(Cl K)); proves Conjecture L's consequence for extended classes.
+  - (b) CORRECT: R2/R3 lattices det class 2 (rational) => D^{1/4+o(1)} by Cor B'2 (Delta(2) = 8D for D = 3 mod 4, >= D/2 for D = 2 mod 4).
+  - le.py: Lemma E tested to Y = 2e5-4e5 (>= D^2 where feasible) on 10 fields incl. large N d: ratio <= 9.9, tracks pi^2 R_E/(w sqrt D);
+    Lemma CS ratio <= 0.69.

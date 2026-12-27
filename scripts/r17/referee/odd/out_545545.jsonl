@@ -1,0 +1,17 @@
+{"t": 15532, "D": 241254884, "skip": true, "sec": 0.0}
+{"P": [5, 4, 5, 5, 4, 5], "t": 28073, "D": 788114765, "s": 7, "u": [5, 5, 4, 28073, 4, 5, 5], "uc": 3, "nlat": 149, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 4, "max_s": 4, "ex": [], "sec": 3.0}
+{"t": 40614, "D": 1649528008, "skip": true, "sec": 0.0}
+{"P": [5, 4, 5, 5, 4, 5], "t": 53155, "D": 2825494613, "s": 7, "u": [5, 5, 4, 53155, 4, 5, 5], "uc": 3, "nlat": 156, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 4, "max_s": 4, "ex": [], "sec": 5.5}
+{"t": 65696, "D": 4316014580, "skip": true, "sec": 0.0}
+{"P": [5, 4, 5, 5, 4, 5], "t": 78237, "D": 6121087909, "s": 7, "u": [5, 5, 4, 78237, 4, 5, 5], "uc": 3, "nlat": 288, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 4, "max_s": 4, "ex": [], "sec": 11.5}
+{"t": 90778, "D": 8240714600, "skip": true, "sec": 0.0}
+{"P": [5, 4, 5, 5, 4, 5], "t": 103319, "D": 10674894653, "s": 7, "u": [5, 5, 4, 103319, 4, 5, 5], "uc": 3, "nlat": 158, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 4, "max_s": 4, "ex": [], "sec": 12.5}
+{"t": 115860, "D": 13423628068, "skip": true, "sec": 0.0}
+{"P": [5, 4, 5, 5, 4, 5], "t": 128401, "D": 16486914845, "s": 7, "u": [5, 5, 4, 128401, 4, 5, 5], "uc": 3, "nlat": 141, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 4, "max_s": 4, "ex": [], "sec": 17.8}
+{"t": 140942, "D": 19864754984, "skip": true, "sec": 0.0}
+{"P": [5, 4, 5, 5, 4, 5], "t": 153483, "D": 23557148485, "s": 7, "u": [5, 5, 4, 153483, 4, 5, 5], "uc": 3, "nlat": 461, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 4, "max_s": 4, "ex": [], "sec": 24.7}
+{"t": 166024, "D": 27564095348, "skip": true, "sec": 0.0}
+{"P": [5, 4, 5, 5, 4, 5], "t": 178565, "D": 31885595573, "s": 7, "u": [5, 5, 4, 178565, 4, 5, 5], "uc": 3, "nlat": 144, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 4, "max_s": 4, "ex": [], "sec": 16.7}
+{"t": 191106, "D": 36521649160, "skip": true, "sec": 0.0}
+{"P": [5, 4, 5, 5, 4, 5], "t": 203647, "D": 41472256109, "s": 7, "u": [5, 5, 4, 203647, 4, 5, 5], "uc": 3, "nlat": 294, "nondeg_with_right": 0, "deg_right_classes_max": 1, "thmB_viol": 0, "max_left_cls": 4, "max_s": 4, "ex": [], "sec": 22.4}
+{"t": 216188, "D": 46737416420, "skip": true, "sec": 0.0}

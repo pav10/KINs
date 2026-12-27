@@ -1,0 +1,184 @@
+R19/T3 — rank 3, s >= 6: frame-span congruences, window reduction, and the s = 6 picture
+==========================================================================================
+Notation as docs/23d, docs/24a, docs/25c, docs/26c.  K = Q(sqrt D) (D = 2,3 mod 4 in all computations), O, edges E
+with basis (alpha_E, mu_E) of O, dual basis (delta_E, nu_E) of O^vee (Tr(delta_E alpha_E) = 1, Tr(delta_E mu_E) = 0,
+Tr(nu_E alpha_E) = 0, Tr(nu_E mu_E) = 1), T_E(x,y) = Tr(delta_E B(x,y)), c_E(z) = Tr(delta_E z), Q_E = |N(mu_E)|.
+N classical (B(N,N) ⊆ O), totally positive definite, rank 3.  A "3-frame of E" is a T_E-orthonormal triple in N;
+its Z-span U is the "frame span"; for every edge F, T_F|U is an integral form (delta_F ∈ O^vee).
+Sail recursion (24a Lemma 3.2): consecutive edges E_{k-1} -> E_k with angle a: alpha_{E_k} = alpha_{E_{k-1}} +
+u_{E_{k-1}} mu_{E_{k-1}}, mu_{E_k} = mu_{E_{k-1}} + a alpha_{E_k}.
+s = 6: sqrt D = [a0; u1,u2,u3,u2,u1,2a0]; half-open window W = [1, eps) with edges E0 (length u1), E1 (u3), E2 (u1),
+angles u2 between E0,E1 and between E1,E2; edges mod (O^x)^2: E0,E1,E2 and eps E0, eps E1, eps E2 (= sigma-side).
+
+STATUS
+  Lemma R  (PROVED): dual recursion; u delta_{E_{k+1}} + u' delta_{E_{k-1}} = (u + u' + u u' b) delta_{E_k}.
+  Lemma W  (PROVED): frame-span congruence lambda^r = 1 (mod w).
+  Cor W1   (PROVED): two edges flanking an edge with equal angles never have the same 3-frame span; for s = 6, E0 and
+           E2 never do.  Cor W2: three consecutive edges with one span need W | u^3 + u'^3 and the cubic relation (*).
+  Prop M   (PROVED): the R18 s = 6 rank-one twists (x_q ∈ E0, tau-symmetric) represent nothing on E1, sigma E1 when
+           2 + u2 u3 < 2 Q_{E0}: s_sq = 12 = 2s exactly (upgrades 26c's HEURISTIC for s = 6).
+  Prop S   (PROVED): s = 6 small-block regime (SB): all values on a window with a 3-valued edge lie in ONE frame span
+           U; the window count is the number of norm-1 points of an explicit integral pencil (P0, P1, P2), P0+P2 = wP1.
+  Thm F    (PROVED reduction + CERTIFIED finite computation, wcount.py/wall.py): for the scanned shapes (u1,u2,u3)
+           (list in §4) and all but finitely many members of each fixed-shape s = 6 family, every window carries
+           <= 7 classes and 7 only when the frame span splits U = Zx ⊥ U' (orthogonally, for B); hence
+           S(K,3) <= 14 = 2s + 2 there, and 2s + 2 needs two split windows.
+  CERTIFIED (chunk.py; complete run3 enumeration, see §5): S(Q(sqrt 9422),3) — result in §5.
+  EMPIRICAL: no single Z-lattice carries 3-frames on >= 3 edges in 44 s = 8 fields with W | u^3+u'^3 (pbatch.py);
+           the consecutive-triple system (*) has solutions only with extreme neighbour lengths, none compatible with
+           an s = 8 palindromic window for a, a' <= 7, b <= 9 (triple8.py).
+  OPEN: S(K,3) >= 2s + 2 for some s >= 6; the equality case of Thm F (two split windows).
+
+-------------------------------------------------------------------------------------------------
+1. Dual recursion and the frame-span congruence
+-------------------------------------------------------------------------------------------------
+Lemma R.  Let E -> E' be consecutive edges with angle a and let u_E be the length of E.  Then
+      nu_{E'} = nu_E - u_E delta_E,      delta_{E'} = delta_E - a nu_{E'}.
+For three consecutive edges E_{k-1}, E_k, E_{k+1} with angles u (before E_k), u' (after), length b = u_{E_k}:
+      u delta_{E_{k+1}} + u' delta_{E_{k-1}} = W delta_{E_k},      W := u + u' + u u' b.
+Proof.  (alpha_{E'}, mu_{E'}) = (alpha_E, mu_E) [[1, a],[u_E, 1 + a u_E]] (det 1).  The dual basis transforms by the
+inverse transpose [[1 + a u_E, -u_E],[-a, 1]]: delta_{E'} = (1 + a u_E) delta_E - a nu_E, nu_{E'} = nu_E - u_E delta_E,
+which is the claim.  For the triple: delta_k = delta_{k-1} - u nu_k, nu_{k+1} = nu_k - b delta_k, delta_{k+1} =
+delta_k - u' nu_{k+1}; eliminate nu_k = (delta_{k-1} - delta_k)/u.  ∎
+(Checked numerically: D = 9422, p_E := (Tr delta_E, Tr delta_E sqrt D) = (1,-97), (15,-1456), (209,-20287), w = 14.)
+Remark.  If z lies on E_k (c_{E_k}(z) = 1), then u c_{E_{k+1}}(z) + u' c_{E_{k-1}}(z) = W.
+
+Lemma W (frame-span congruence, any rank r).  Let U ⊂ N be the Z-span of an r-frame of E and also of an r-frame of
+E'.  If delta_{E'} - lambda delta_E ∈ w O^vee (w >= 1, lambda ∈ Z), then lambda^r = 1 (mod w).
+Proof.  For x, y ∈ U: T_{E'}(x,y) - lambda T_E(x,y) = w Tr(((delta_{E'} - lambda delta_E)/w) B(x,y)) ∈ wZ.  In the
+E-frame basis T_E|U = I, so T_{E'}|U ≡ lambda I (mod w) and det T_{E'}|U ≡ lambda^r.  But U is spanned by an
+E'-frame: det T_{E'}|U = 1.  ∎
+
+Cor W1.  (a) If the angles on both sides of E_k are equal (u = u'), then E_{k-1} and E_{k+1} never have the same
+3-frame span (any odd r; for even r only if w ∤ 2).  Indeed delta_{E_{k+1}} + delta_{E_{k-1}} = w delta_{E_k},
+w = 2 + u b >= 3, so lambda = -1 and (-1)^3 = 1 (mod w) forces w | 2.
+(b) s = 6: u4 = u2 by palindromy, so E0 and E2 (and eps E0, eps E2) never share a 3-frame span.
+(c) General angles: E_{k-1}, E_{k+1} share a span only if u^3 + u'^3 ≡ 0 (mod W) (determinants of
+u T_{E_{k+1}}|U ≡ -u' T_{E_{k-1}}|U mod W).
+Cor W2 (three consecutive edges, one span U).  In the E_k-frame basis T_{E_k}|U = I write T_{E_{k-1}}|U = I + u Z,
+T_{E_{k+1}}|U = (1 + u' b) I - u' Z with Z integral symmetric (Lemma R).  Necessary: det(I + uZ) = 1 =
+det((1+u'b)I - u'Z), and (positivity at the two asymptotic directions, as in 24a 3.2(a)) spec Z ⊂ (-1/xi_-, b + 1/xi_+),
+xi_- = [u; previous partial quotients], xi_+ = [u'; next partial quotients].  Equivalently, in the E_{k-1}-basis,
+det(WM - u'I) = u^3 with M = T_{E_k}|U unimodular:  W^3 - u'W^2 tr(M^{-1}) + u'^2 W tr M = u^3 + u'^3   (*).
+Exhaustive search (triple.py, a, a' <= 6, b <= 9, bounds with xi = a, a' — the loosest): solutions exist, e.g.
+(a,a',b) = (1,4,2), (1,3,8), (4,5,9), always with spec Z within 0.003 of the bounds, hence needing very long
+neighbouring edges (e.g. (1,3,8): u_{E_{k-1}} >= 80, u_{E_{k+1}} >= 19).  For an s = 8 palindromic window
+(the neighbour E2 of E1 has length b), triple8.py finds none for a, a' <= 7, b <= 9 (EMPIRICAL).
+
+-------------------------------------------------------------------------------------------------
+2. The R18 rank-one twist at s = 6: E1 is empty (PROVED)
+-------------------------------------------------------------------------------------------------
+Setting: s = 6, v ∈ Z^3 primitive, v_i^2 distinct > 0, q = |v|^2 <= u1, mu0 = a0 + sqrt D, mu0' = a0 - sqrt D,
+c0 = D - a0^2 = -N(mu0) = Q_{E0}, and assume x_q := 1 + q mu0 = eps mu0'^2 and c0 ≡ -1 (mod q) (the R18 s = 6 family:
+D = 9422, 426478, 1030322 with v = (1,2,3); D = 1243302 with v = (1,3,4); srch6.py).  G = I + mu0 v v^T,
+N = O^3 + O v/mu0' (classical, unimodular, det eps: 26c Lemma 3 verbatim).  Explicit frames:
+  E0:  e_i, values x_{v_i^2} = 1 + v_i^2 mu0 ∈ [1, x_q] ⊂ E0  (span U0 = Z^3 ⊂ V = Q^3);
+  E2:  g_i := mu0 e_i + ((1 + c0)/q) v_i v/mu0',  values ((q - t) mu0^2 + t eps)/q (t = v_i^2), on the segment
+       [mu0^2, eps] = tau([1, x_q]) ⊂ E2, tau(z) := eps sigma(z) (tau maps E0 onto E2; mu0^2 = tau(x_q)).
+  (g_i ∈ N because B(g_i, N) ⊆ O and N is unimodular; values checked exactly by chkg.py for the four D above.)
+  Gram of the g_i: mu0^2 delta_ij + v_i v_j (eps - mu0^2)/q (checked exactly), so for c ∈ Z^3
+  Q(sum c_i g_i) = mu0^2 (|c|^2 - (v.c)^2/q) + eps (v.c)^2/q ∈ cone(mu0^2, eps)  (Cauchy-Schwarz).
+  sigma-side: f_i = phi(e_i), h_i = phi(w_i)/mu0 as in 26c Lemma 4, with value sets sigma([1,x_q]), sigma([mu0^2,eps]).
+Prop M.  If moreover 2 + u2 u3 < 2 c0, then N represents nothing in the interiors of E1 and sigma E1; hence
+s_sq(N) = 12 = 2s exactly when the 12 explicit values are pairwise inequivalent (they are, CERTIFIED, at the four D).
+Proof.  For z on E1, c_{E0}(z) + c_{E2}(z) = w = 2 + u2 u3 (Remark after Lemma R with u = u' = u2), and
+Q_{E2} = Q_{E0} = c0.  If Q(y) = z then c_{E0}(z) < c0 or c_{E2}(z) < c0, so y ∈ U0 or y ∈ U2 (24a Lemma 3.1; the
+3-frames are unique up to sign since k_E = 3).  Values of U0 lie in cone(1, x_q), values of U2 in cone(mu0^2, eps)
+(|c|^2 - (v.c)^2/q >= 0 and (v.c)^2/q >= 0).  The sail is strictly convex and 1, x_q ∈ E0, mu0^2, eps ∈ E2, so these
+cones meet the sail only in [1, x_q] ⊂ E0 and [mu0^2, eps] ⊂ E2: no interior point of E1.  sigma E1: same argument
+with the sigma-side frames (k = 3 on sigma E0, sigma E2; value cones sigma(cone(1,x_q)), sigma(cone(mu0^2, eps))),
+since c_{sigma E} = c_E o sigma and Q_{sigma E} = Q_E.  ∎
+(D = 9422: w = 14 < 26; 426478: 14 < 138; 1030322: 14 < 194; 1243302: w = 26 < 154.)  This turns the 26c HEURISTIC
+("no other vector of N reaches the middle edge") into a proof for s = 6.  For s >= 8 the middle edges can be far from
+both E0 and E_{h-1} (no covering), and the statement stays HEURISTIC there.
+
+-------------------------------------------------------------------------------------------------
+3. Window reduction at s = 6 (PROVED)
+-------------------------------------------------------------------------------------------------
+(SB)  K(u1,u2,u3,u2) < Q_{E0}  and  1 + u1 u2 < Q_{E1}.
+(On W, c_{E0} is maximal at eps: c_{E0}(eps) = K(u2,u3,u2,u1); c_{E1} is maximal at 1 and eps: 1 + u1u2;
+24a Lemma 3.2(b).  Q_E > sqrt(Delta)/(u_E + 2), so (SB) holds for all but finitely many members of every fixed-shape
+family u1,u2,u3 fixed, a0 -> infinity.)
+Prop S.  Assume (SB).  If W contains a 3-valued edge E, every y ∈ N with Q(y) ∈ W lies in its frame span U
+(24a Lemma 3.1, since c_E(Q(y)) <= max_W c_E < Q_E).  E0, E2 are not both 3-valued (Cor W1(b)); E2 is the image of E0
+under N -> (sigma N, eps Q) (tau), so WLOG E = E0 or E1.  In the E-frame basis:
+  E = E0:  G|U = I + mu0 Y,  P0 = I,  P1 = (1 + u1u2) I - u2 Y,  P2 = w P1 - I       (P_k := T_{E_k}|U, w = 2+u2u3);
+  E = E1:  G|U = beta1 I + mu1 Y1, P1 = I,  P0 = I + u2 Y1,  P2 = (1 + u2u3) I - u2 Y1.
+The window values are exactly Q(y) for the norm-1 vectors y of P0, P1, P2 (positions: E0: j = Y_ii resp. -y^T Y1 y;
+E1: j = (|y|^2 - 1)/u2 resp. Y1_ii; E2: j = (|y|^2 - 1 - u2u3)/(u2 w) resp. (|y|^2 - 1)/u2), and the vertex eps
+is assigned to eps W.  Positivity (G tp-definite): spec Y ⊂ (-1/[2a0; u1,...], u1 + 1/[u2;u3,u2,u1,2a0,...]),
+spec Y1 ⊂ (-1/[u2;u1,2a0,...], u3 + 1/[u2;u1,2a0,...]).
+Windows without a 3-valued edge carry <= 6 values (<= 2 per edge, 24a/A1).
+s_sq(N) <= cnt_W(N) + cnt_{eps W}(N), and cnt_{eps W}(N) = cnt_W(N, eps^{-1} Q).  ∎
+
+Thm F.  For a shape (u1,u2,u3) let m(u1,u2,u3) be the maximum number of distinct points of the CLOSED window [1, eps]
+reached by the pencils of Prop S, over all integral shapes Y (case A), Y1 (case B) satisfying the closed LIMIT
+bounds (a0 -> infinity): spec Y ⊂ [0, u1 + 1/[u2;u3,u2,u1]], spec Y1 ⊂ [-e, u3 + e], e = 1/[u2;u1].
+Then for all but finitely many members K of the fixed-shape family sqrt D = [a0; u1,u2,u3,u2,u1,2a0]
+(D = 2,3 mod 4 squarefree):      S(K,3) <= 2 max(6, m(u1,u2,u3)).
+Proof.  (SB) holds for a0 large.  For large a0 every integral shape admissible at a0 (entries <= u+1, finitely many)
+satisfies the closed limit bounds (t1(a0) -> 0^-, t2(a0) -> u1 + 1/[u2;u3,u2,u1]; similarly for E1).  By Prop S,
+cnt_{[1,eps)}(L) <= 6 if [1,eps) has no 3-valued edge; otherwise it is at most the half-open count of case A (E0),
+of case B (E1), or (E2) the count of tau L on (1, eps] <= closed count of case A.  Apply this to L = N and to
+L = (N, eps^{-1} Q) (which carries the values of N on [eps, eps^2) scaled into [1, eps)).  ∎
+CERTIFIED (wall4.py, wall5.py; exact norm-1 enumeration, LLL + Fincke-Pohst from src/lattice.py; position formulas
+validated against tern.classes on the member D = 5094710 of shape (6,1,4), 50 random shapes, 0 mismatches, valid.py):
+  all 192 shapes u1 <= 8, u2 <= 3, u3 <= 8, and the shapes u1 ∈ {9,10}, u2 <= 2 listed in w5_*.txt:
+  m <= 7; m = 7 only for (u1,u2,u3) = (6,1,5), (7,1,5), (8,1,5), (9,1,5), (10,1,5), (9,2,8)
+  [(7,1,5,1,7) is not realisable: 432 ∤ 110 a0 + 7],
+  and every 7-point maximiser is orthogonally split (Y or Y1 block diagonal 1 + 2: U = Zx ⊥ U', U' a binary
+  two-value chain on E0, E1, E2); m <= 6 for every other scanned shape.
+Corollary F1.  For every scanned shape other than the m = 7 ones: S(K,3) <= 12 = 2s for all but finitely many
+members.  In particular the reading "2s + 1 <= S(K,3) on all but finitely many members of EACH fixed-shape even-s
+family" (ledger L22.1, second bullet) is false; the lower bound 2s + 1 holds on the F1/D4 shape families (24a Cor 4.2(b)
+says "CRT-generic shape family" of those theorems).  CERTIFIED instance (complete run3/batch enumeration, 0 skipped):
+D = 4129882 and 4314806 (shape (4,1,2,1,4)): every ternary lattice with a 3-valued edge has s_sq <= 5, and lattices
+without one have <= 2 per edge, so S(K,3) <= 12 < 13 = 2s + 1.
+Corollary F2.  For the realisable m = 7 shapes: S(K,3) <= 14 = 2s + 2 for all but finitely many members, and s_sq(N) = 14
+forces BOTH half-open windows to be orthogonally split, U_W = Zx ⊥ U', U_{eps W} = Zz ⊥ V'.  The two binary chains lie in
+different planes P = KU', P'' = KV' (if P = P'' then z ∈ P^⊥ = Kx and Q(z) ~ Q(x), giving <= 13), each plane section
+non-unimodular (Lemma D(a)), hence with <= 1 value per edge of the other window (B3, r = 2).  Whether such a two-plane
+configuration exists is OPEN (it is the Lemma D(c) gluing problem of 25c).
+
+-------------------------------------------------------------------------------------------------
+4. Computations (scripts in this directory; repo code read-only)
+-------------------------------------------------------------------------------------------------
+srch6.py / srch1.py   x_t = 1 + t mu0 ∈ {1, eps} K^x2 on E0, t a sum of 3 distinct squares (s = 6 up to 3e8, s = 8 up to
+                      1e8): only pi = mu0' and pi = sigma(beta_1) types (pi's of norm c0 resp. N(beta_1)); the "x_q = eps rho1^2 rho2^2,
+                      several Q-structures rho^{-1}V" idea (middle-window cones) was not realised in range.
+sq6*.py, pot.py       squares / eps-squares on window edges (s = 6, D < 3e6) and the generalised rank-one frame test
+                      (segment [zeta^2, eps xi^2] on an edge, values S + m a_i^2 mu, m = sqf(d Q0)): E1 never admits
+                      a frame compatible with E0's (potential <= 12 everywhere, gcd of distances always 2).
+pencil.py, pev.py     single-span search: only adjacent pairs (E0,E1) occur at D = 9422; best overlattice 9 classes.
+triple.py, triple8.py Cor W2 system.     pbatch.py: 44 s = 8 fields, no span with >= 3 unimodular edges.
+wcount.py, wall.py    Thm F limit model.  chunk.py, runall.sh: complete enumeration at D = 9422.
+
+-------------------------------------------------------------------------------------------------
+5. Complete enumerations
+-------------------------------------------------------------------------------------------------
+D = 9422 (s = 6, [97; 14,1,12,1,14,194]): chunk.py run3 enumeration of all 3-valued-edge lattices on edge 0, chunks
+0..3 of 8 finished (logs c_9422_0_{0..3}.log, no DONE line printed because of the output design, best 12 =
+Thm E lattice and one other [3,0,3,3,0,3] lattice; 38 SKIPs); chunks 0_4..0_7 and edge 1 NOT run (stopped by me
+to stay within the 20-min budget).  So S(Q(sqrt 9422),3) is NOT certified; >= 12 CERTIFIED (evl.py).
+D = 3262163 (shape (6,1,5), an m = 7 shape): complete run3 enumeration, both window edges (c_3262163_{0,1}.txt): best 7,
+4 + 26 SKIPs (overlattice cap); a0 = 1806 is moderate, so this is a consistency check, not a proof of Cor F2's case.
+D = 4129882, 4314806 (shape (4,1,2)): r18 batch.py, 0 skipped: best 5 on every 3-valued edge.
+
+==== Referee corrections (R19 referee, independent; scripts/r19/referee/ternary/) ====
+- Verdict: Lemma R, Lemma W, Cor W2, Prop M, Prop S, Theorem F PROVED; Cor W1 CORRECT WITH FIX; wall4/wall5 data
+  reproduced independently on all 232 shapes (indep.py: exact Fraction enumeration, general sail change of basis, exact box
+  enumeration): m distribution 2 (3), 3 (55), 4 (61), 5 (86), 6 (20), 7 (7); every 7-point maximiser block-split.
+- ERROR in the m = 7 list: the m = 7 shapes are (6,1,5), (7,1,5), (8,1,5), (9,1,5), (10,1,5), (9,2,8) AND (10,2,8);
+  (10,2,8) belongs under Cor F2 (<= 14), not Cor F1. Unrealisable: (7,1,5) (p = 432) and (9,1,5) (p = 680 even, q' odd).
+  Realisable m = 7 shapes with D = 2, 3 mod 4: (6,1,5), (8,1,5), (10,1,5), (9,2,8), (10,2,8).
+- Cor W1(a): for even r Lemma W gives no obstruction at all (the parenthetical is garbled).
+- STATUS block: Thm F is certified by wall4.py/wall5.py; S(Q(sqrt 9422),3) is NOT certified (4 of 8 chunks, 38 skips,
+  edge 1 not run; only S >= 12 is CERTIFIED by evl.py).
+- CERTIFIED (referee re-run of scripts/r18/ternary/batch.py, logs b4129882.log, b4314806.log): S(K,3) <= 12 at
+  D = 4129882 and 4314806 (best 5, 0 skipped). Consequence: S(K,2) <= 11 < 2s at both D (else M ⊥ <gamma> gives 13).
+- Cor F1 infinitude: the (4,1,2,1,4) family is a0 = 7 or 52 mod 90, D = a0^2 + (38 a0 + 4)/90; D = 2 mod 4 on a subclass;
+  infinitely many squarefree D by squarefree values of quadratics (Estermann/Ricci, IMPORTED; no fixed square divisor since
+  D = 4129882 is squarefree). This is what refutes the broad L22.1 wording (C77).
+- Thm F "all but finitely many": proof complete ((SB) fails for finitely many a0; each matrix outside the closed limit set is
+  admissible for finitely many a0); effective in principle, no explicit a0 bound given.
+- Prop M: chkg.py re-run True at all 4 D; full Gram mu0^2 delta_ij + v_i v_j (eps - mu0^2)/q verified at D = 9422, 1243302.

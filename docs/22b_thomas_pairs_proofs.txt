@@ -1,0 +1,100 @@
+R14/TH — proofs (Thomas fields K_a, classical binary O-lattices, N_2)
+=====================================================================
+Notation and imported results as in docs/20a_thomas_proofs.txt (F1-F5, R1, R2, R2', Theorem R, X1-X9, Theorems S, T').
+a >= 5 good, O = Z[rho], Q = p + q phi + r theta, T = a p + q, S_1 = {v : p(v) = 1, T(v) <= 2a-1}.
+"Target vector" of cone 0: v with Q(v) = x in the list of Cor. 18.5 (x = (1,m,n)); cone 1: the same for (M, uQ).
+A "class" is a class of Theorem R (on S_1); class shapes below always refer to the target vectors in it.
+
+----------------------------------------------------------------------------------------------------
+Definition (domino pair).  A cone-0 domino pair is a 4-tuple of cone-0 target vectors v, v+d, w, w+d
+(d != 0) with p(v,w) = 0.  Then, automatically (Theorem R, R1, R2): p(d) = 0, p(v,d) = p(w,d) = 0,
+Q(d) = (0,mu,nu) with a nu <= mu <= 4a-1, nu in {1,2,3} (F4c), and v, w lie in different classes.
+Data: delta = Q(d), alpha = Q(v), alpha' = Q(v+d), beta = B(v,d) = (alpha'-alpha-delta)/2 in O, the same for w,
+gamma = B(v,w) in O with p(gamma) = 0, Delta_v = alpha delta - beta^2 (>> 0 or 0), and the rank-2 identity
+(gamma delta - beta_v beta_w)^2 = Delta_v Delta_w   (det of the Gram of v, w, d vanishes: K-rank 2).
+
+LEMMA P (PROVED, a >= 5).  If tau_0 + tau_1 >= 11 for a classical binary lattice (M,Q), then (M,Q) or (M,uQ)
+contains a cone-0 domino pair.
+Proof.  Swap the cones (Q -> uQ, docs/20a §0) so that tau_0 >= tau_1; tau_0 >= 6 (Theorem R: tau <= 8).
+By Theorem R (remark on shapes) the cone-0 target vectors (one per square class; normalised as in R11, so they lie
+in S_1) form classes with shapes (target counts):
+ r_0 = 1: three classes of 2 (k <= 3, size <= 2) -- (2,2,2);
+ r_0 = 2: two classes, sizes (4,4), (4,3), (4,2) or (3,3).
+(2,2,2): each class is {v_i, v_i + e_i g} with N_0 = Z g: Theorem R gives in-class differences in N_0 with T <= 4a-1;
+ a difference k g with |k| >= 2 has T = k^2 T(g) >= 4a (F4c), so e_i = +-1; relabelling v_i <-> v_i + e_i g we get
+ three dominoes with common d = g, and p(v_1,v_2) = 0.  Done.
+r_0 = 2: some class C has >= 3 targets, so X5 applies (symmetrically, to cone 0): N_0 = <n_1,n_2> with
+ H = nu|N_0 in {I, D12, hex, F5}.  H = I gives total <= 10 (Theorem S), excluded.  Let C' be the other class
+ (>= 2 targets) and x' = difference of two targets of C' (nu(x') <= 3 by R1, x' in N_0, x' not in 2N_0).
+ We show that +-x' is also a difference of two targets of C; then {v, v+x'} in C and {w, w+x'} in C' is a
+ domino pair (p(v,w) = 0 as the classes differ).
+ * D12 (x^2+2y^2): vectors with nu <= 3: +-n_1 (1), +-n_2 (2), +-n_1+-n_2 (3).  A 3-subset {0,x,y} of
+   differences with x, y, x-y all of norm <= 3 always contains +-n_1 and +-n_2 (check: (x,y) in {(n_1,n_2),
+   (n_1,n_1+n_2), (n_1,n_1-n_2), (n_2,n_1+n_2), (n_2,n_2-n_1)} up to signs; (n_1+n_2, n_1-n_2) has difference
+   2 n_2 of norm 8).  A 4-class v + {0, x, y, z} contains three such triples, hence all of +-n_1, +-n_2,
+   +-(n_1+n_2), +-(n_1-n_2).  Shapes: (4,*) -- the 4-class contains every admissible difference;
+   (3,3) -- both classes contain n_1 and n_2, and x' (a difference in C', which is a 3-class too) can be
+   chosen = +-n_1.
+ * hex: the vectors with nu <= 3 are the six minimal ones (norm 2); a 3-class v + {0,x,y} has x, y, x-y minimal,
+   i.e. it contains all three pairs +-n_1, +-n_2, +-(n_1-n_2) (X5 proof); x' is minimal.
+ * F5 (basis e_1, e_2, norms 2, 3): vectors with nu <= 3 are +-e_1, +-e_2, +-(e_1-e_2); the only admissible
+   triangle uses all three (X5 proof); x' is one of them.
+ In all cases the two dominoes have d = x' with nu(x') <= 3, T(x') <= 4a-1 (R1).                          qed
+
+Consequence (the computation of pairs_lat.py).  For fixed a, let P(a) be the (finite) set of cone-0 domino pairs
+(as data delta, alpha, alpha', beta, ...; dom.py enumerates them completely: d runs over nu in {1,2,3},
+a nu <= mu <= 4a-1, alpha, alpha' over the list, beta forced, gamma over O with the rank-2 identity).  Each pair
+spans L = O v + O w + O d (classical).  If M contains the pair then M is a classical overlattice of L, hence lies
+in a maximal classical overlattice M* of L, and tau(M*) >= tau(M).  So
+   N_2(K_a) >= 11  ==>  max over pairs, over maximal classical overlattices M* of L, of tau_0 + tau_1 >= 11.
+Equivalently: if that maximum is <= 10, then N_2(K_a) <= 10 (given N_2 >= 11 is impossible) -- CERTIFIED per a,
+provided the overlattice search is exhaustive (th.maximal_overlattices: every classical overlattice is reached
+by steps M -> M + O x, p x in M, p prime dividing the discriminant; no 'skip', limit not reached).
+
+----------------------------------------------------------------------------------------------------
+LEMMA Q (PROVED, a >= 5).  Let cone 0 have class shape (2,2,2) (so r_0 = 1, N_0 = Z d_0, S_1 = the six targets).
+Then M has no vector z with q(z) = 0 and p(z) = 1.
+Proof.  Suppose z exists.  T(z) = a <= 2a-1, so z in S_1, i.e. z is one of the six targets; relabel (replacing d_0
+by -d_0 and v_i by v_i + d_0 if needed) so that z = v_1.  For i = 2: p(v_2, z) = p(v_2, v_1) = 0.
+Cauchy-Schwarz for the positive definite form F_lam = p + lam q (rho_1 < lam < rho_2, F3), F_lam(z) = 1:
+   (lam q(x,z))^2 = F_lam(x,z)^2 <= F_lam(x) = 1 + lam q(x)     for x in {v_2, v_2 + d_0} (p(x,z) = 0, p(x) = 1).
+Let lam -> rho_2: q(x,z)^2 <= (1 + rho_2 m)/rho_2^2 with m = q(x) <= a-1, and (1 + rho_2(a-1))/rho_2^2 < 1 since
+rho_2 > a - 1/a^2 (F3) [ (a-1)/rho_2 + 1/rho_2^2 < 1  <=>  rho_2^2 - (a-1) rho_2 - 1 > 0, true for rho_2 > a - 1/a^2,
+a >= 5].  Hence q(v_2,z) = q(v_2+d_0,z) = 0, so q(d_0, z) = 0.  But then
+   q(v_1 + d_0) = q(z) + 2 q(z,d_0) + q(d_0) = q(d_0) = T(d_0) >= a          (F4c, p(d_0) = 0, d_0 != 0),
+while v_1 + d_0 is a cone-0 target, q(v_1+d_0) = m <= a-1.  Contradiction.                                 qed
+
+COROLLARY Q' (PROVED, a >= 5).  In the double-domino pattern (2,2,2)+(2,2,2) the isotropic generators satisfy
+nu(d_0), nu(d_1) in {2,3}.  [d_1 (generator of N_1, q-isotropic, p(d_1) = nu_1 by F5) would be a vector z of
+Lemma Q if nu_1 = 1; symmetrically (Q -> uQ) for d_0.]  Moreover neither cone contains an edge target
+(an edge target lies in the other cone's N (X1(a); the enlarged N is still of rank 1 because there are 3 classes)
+and has p = 1, impossible in Z d with p(d) = nu >= 2).
+
+LEMMA U (PROVED; structural, any a).  The forms p and q are integral on M and (M,p), (M,q) have determinant
++-N(disc M) (the trace forms x,y -> c-coordinate(xy) and m-coordinate(xy) are unimodular on O:
+Gram matrices [[1,0,0],[0,0,-1],[0,-1,b]] and [[0,1,0],[1,a,0],[0,0,-1]] in the basis 1, phi, theta).
+Hence in a (2,2,2) cone the p-orthonormal v_1, v_2, v_3 split off:  M = Z v_1 (+) Z v_2 (+) Z v_3 (+)_p M',
+M' of rank 3, p-signature (1,2), containing d_0; and q(x,y) = -p(ux,y)  (from rho*(c,m,n) = (ac+n,-c,bn-m)).
+[Not used in the bounds; recorded for further work.]
+
+----------------------------------------------------------------------------------------------------
+COMPUTATION (CERTIFIED per a; scripts in this directory).
+  python3 dom.py A...          complete list of cone-0 domino pairs and of (2,2,2) configurations (cfg_A.jsonl)
+  python3 pairs_lat.py A...    for every pair: L = O v + O w + O d, all maximal classical overlattices
+                               (th.maximal_overlattices, R11 toolkit), targets of both cones (vecs.cone_vectors),
+                               number of square classes (scan_ec.classes, exact nfroots); writes pl_A.json.
+Exactness: Delta >> 0 is decided numerically only with a relative margin 1e-12 * (sum of |terms|) (>> float error);
+borderline cases by exact char-poly signs; gamma candidates are rounded with tolerance 0.1 and then verified exactly
+(gamma in O, p(gamma) = 0, (gamma delta - beta beta')^2 = Delta Delta').  Square-class grouping by 40 Legendre
+characters at degree-1 primes > 2000 is a necessary condition only (entries with a vanishing character are compared
+with everything), so no pair is lost.
+Validation: (i) on the R11 certificate lattice at a = 34 (cone 1 = 8 type-I targets, seen as cone 0 of uQ) all 80
+domino pairs present in the lattice are found (val_cert.py); (ii) the pipeline recovers max = 10 at a = 34 (the
+certificate); (iii) the pair-lattice maxima never exceed the complete-enumeration values N_2(K_a) = 6,6,8,6,6 for
+a = 5..9 (docs/17_R9.md), and equal 8 at a = 7.
+
+RESULTS (CERTIFIED, logs pl_1.log ... pl_4.log, data pl_A.json, cfg_A.jsonl):
+ all 36 good a with 5 <= a <= 46: no (2,2,2) configuration ('configs': 0); every maximal classical overlattice of
+ every domino-pair lattice has tau_0 + tau_1 <= 10; no overlattice search was truncated ('skipped 0').
+ Maximum = 10 exactly at a = 34 and a = 43 (the R11 certificates, recovered); 9 at a = 14, 19, 26, 44; <= 8 otherwise.
+ With Lemma P:  N_2(K_a) <= 10 for every good a in [5, 46];  N_2(K_34) = N_2(K_43) = 10.

@@ -1,0 +1,4 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+D 7956859 s 7278 edges in eps^2-domain 7278 vectors 88 time 524.6
+square classes 76 (certificate lower bound 76 )
+vectors 88 float candidates 0 max #classes in one plane (all orbit reps, unit rescaling): 2 [] time 533.4

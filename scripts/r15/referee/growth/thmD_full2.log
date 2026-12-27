@@ -1,0 +1,4 @@
+m=2 k=5 D=182728733 s=12 pos=True values=4 classes=4 | complete(repo R1 evaluator): classes=7 per_edge=[1, 2, 1, 1, 2, 1, 0, 0, 0, 0, 0, 0] (0s)
+m=2 k=7 D=348483741 s=12 pos=True values=4 classes=4 | complete(repo R1 evaluator): classes=7 per_edge=[1, 2, 1, 1, 2, 1, 0, 0, 0, 0, 0, 0] (0s)
+m=4 k=1 D=45108543277 s=18 pos=True values=6 classes=6 | complete(repo R1 evaluator): classes=10 per_edge=[1, 2, 1, 1, 2, 1, 1, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0] (0s)
+m=4 k=5 D=795720588101 s=18 pos=True values=6 classes=6 | complete(repo R1 evaluator): classes=10 per_edge=[1, 2, 1, 1, 2, 1, 1, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0] (0s)

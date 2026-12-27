@@ -1,0 +1,243 @@
+R18/PN — the genus maximum: an unconditional D^{1/4+o(1)} bound (supersedes (PN) for the maximum),
+PP* << D^{3/4+o(1)}, scope beyond the genus, comparison with 2s+2.   Proofs.
+=====================================================================================================
+Scratch dir: scripts/r18/genus  (pp.py, chk.py, c0.py, cls.py, prin.py, an.py, *.jsonl)
+
+STATUS SUMMARY
+ PROVED  Thm B (pointwise): every classical binary M whose Clifford order is O_E, E = K(sqrt(-d)), d in Q (rational det
+         class, E biquadratic), K = Q(sqrt D), D squarefree = 2,3 mod 4, satisfies
+             s□(M) <= 6 Σ_{Q<=Y} rho_D(Q) + 2 rho* (4T/sqrt(Δ) + 1.52 sqrt(T) Δ^{-1/4}) + 2^{omega(a0)+1} |Cl(K)[2]|,
+         T = D/Y, any Y >= 1, Δ = |d_k| for an imaginary quadratic subfield k of E.
+         Cor B1: genus G of <1, eps> (D = 3 mod 4, (H)) and every lattice with Clifford order O_{K(sqrt -2)}:
+             max s□ <= D^{1/4} (6 + 1.5 ln D + 2.83·2^{omega*}) + O(2^{omega*} D^{1/8} + 2^{omega*+omega(4D)})
+                    = D^{1/4 + O(1/log log D)}.            [replaces the conditional consequence of (PN)]
+         Cor B2: rational det class, maximal Clifford order: s□(M) << D^{o(1)} sqrt(D) Δ^{-1/4} <= D^{3/8+o(1)}.
+ PROVED  Cor P: PP* := #{ordered (g, g'), g != g' in I2, sharing a class of A} <= Σ_c m(c)^2 << D^{5/6+o(1)} always,
+         << h(K) D^{3/4+o(1)} (so D^{3/4+o(1)} for D = p prime).  Nontrivial vs the trivial (2 iota)^2 = D^{1+o(1)}.
+ OPEN    (PN) itself (PP* << D^{1/2+o(1)}); EMPIRICAL: PP*/(sqrt p log^2 p) has mean 0.46–0.50 on every range
+         ln p in [7, 13.5] (§9); the exponent 1/2 is best possible (m(principal) ~ 2.5 p^{1/4}, EMPIRICAL).
+ OPEN    infinitely many K with s >= D^{1/4+δ} (needed for Cor B1 to beat 2s + 2 infinitely often); EMPIRICAL: 92% of
+         primes p = 3 mod 4 in (10^5, 10^6] have s > p^{0.35}.
+ OPEN    irrational det classes; non-maximal Clifford orders (in particular det class 1, where no classical lattice has
+         maximal Clifford order, R5 Prop 13.4); S(K,2) << D^{1/4+o(1)} in general.
+
+-----------------------------------------------------------------------------------------------------
+0. Inputs (all in the repo unless marked)
+-----------------------------------------------------------------------------------------------------
+ K = Q(sqrt D), D squarefree, D = 2 or 3 (mod 4), O = Z[sqrt D].  CF of sqrt D: x_k = (P_k + sqrt D)/Q_k, a_k, period s,
+ alpha_k = p_k + q_k sqrt D, N(alpha_k) = (-1)^{k+1} Q_{k+1}.  eta = eps (N eps = 1) or eps^2; s_eta = period of eta
+ (s or 2s).  Indecomposables = {beta_{j,t} eta^k}, beta_{j,t} = alpha_{j-1} + t alpha_j, j even mod s_eta, 0 <= t < a_{j+1}
+ (standard; used throughout the repo).
+ (I1) Lemma 11.0 (PROVED, docs/11): Q_{j+1} N(beta_{j,t}) = D - u^2, u = Q_{j+1} t - P_{j+1}.  (The proof uses only CF
+      identities; (H) and D = 3 mod 4 are not needed.)
+ (I2) Lemma G1 (PROVED, docs/25a): beta_{j,t} -> (u, N) is injective on eta-orbits.  (Same remark; for s odd, j+1 runs
+      over the odd residues mod 2s, which map bijectively to residues mod s.)
+ (I3) reduced complete quotients (classical, IMPORTED): for k >= 1, 0 < P_k < sqrt D and sqrt D - P_k < Q_k; the x_k
+      (1 <= k <= s) are pairwise distinct; P_k^2 + Q_{k-1} Q_k = D.
+ (I4) per-edge lemma, Cor 15.2(a) (PROVED, docs/15): a classical binary lattice represents at most 4 elements of a sail
+      edge, at most 3 if N(eps) = +1.  The edge E_j (j even) joins alpha_{j-1}, alpha_{j+1}; its intermediate convergent
+      is mu = alpha_j, |N(mu)| = Q_{j+1}; beta_{j,t} (0 <= t < a_{j+1}) lie on E_j; xi E_j is again an edge for xi
+      in O^{x,+}.
+ (I5) primitivity (docs/11 Lemma 11.2 proof): an indecomposable gamma is not divisible by an inert prime, by both primes
+      above a split q, or by the square of a ramified prime.
+ (I6) module structure (IMPORTED standard, docs/13 §1, L2.2): a binary M with Clifford order O_E is M ≅ (𝔄, c^{-1} N_{E/K})
+      for a fractional O_E-ideal 𝔄 and c >> 0 in K.  Genus G (docs/13 Thm 13.1, (H)): G = {(𝔄, N/n) : [𝔄] in A}.
+ (I7) classical (IMPORTED): for a fractional ideal 𝔞 of an imaginary quadratic field k with Z-basis w1, w2,
+      f_𝔞(x, y) = N(x w1 + y w2)/N𝔞 is a primitive integral positive binary form of discriminant d_k; equivalent to a
+      reduced form (a, b, c): |b| <= a <= c, 4ac - b^2 = |d_k|, so a <= sqrt(|d_k|/3).
+ Notation: rho_D(n) = #{u mod n : u^2 = D (mod n)}.  rho_D(n) <= 2^{omega(n)} <= d(n): for odd q not dividing D,
+ rho(q^e) = 1 + (D/q) <= 2; for q | D (D squarefree) rho(q) = 1, rho(q^e) = 0 (e >= 2); rho(2) = 1, rho(4) = 0 since
+ D = 2, 3 (mod 4).  omega* := max_{n <= D} omega(n), 2^{omega*} = D^{O(1/log log D)}.
+ Xi := representatives of O^{x,+}/O^{x2}: Xi = {1, eps} if N eps = 1, Xi = {1} if N eps = -1.  c_E := 3 resp. 4.
+ In both cases c_E |Xi| <= 6.
+
+-----------------------------------------------------------------------------------------------------
+1. The window lemma and per-norm multiplicity
+-----------------------------------------------------------------------------------------------------
+Lemma W (PROVED).  For every indecomposable beta_{j,t} (u, N as in (I1), Q = Q_{j+1}):
+   Q < sqrt D - u,   equivalently   -sqrt D < u < N - sqrt D.
+Proof.  a_{j+1} = floor((P + sqrt D)/Q) with P = P_{j+1}, and (P + sqrt D)/Q is irrational, so t + 1 <= a_{j+1} gives
+Q(t+1) < P + sqrt D, i.e. Q < sqrt D - (Qt - P) = sqrt D - u.  Then N = (D - u^2)/Q > (D - u^2)/(sqrt D - u) = sqrt D + u.
+Finally u = Qt - P >= -P > -sqrt D by (I3).  ∎
+Corollary R (PROVED).  For every n >= 1:  #{eta-orbits of indecomposables of norm n} <= rho_D(n), and
+#{gamma in I2 := indecomposables mod (O^x)^2 : N(gamma) = n} <= |Xi| rho_D(n) <= 2 rho_D(n).
+Proof.  By (I2) an orbit is determined by (u, n).  n | D - u^2, and by Lemma W, u lies in the open interval
+(-sqrt D, n - sqrt D) of length n with irrational endpoints, which contains exactly one integer of each residue class mod n.
+So u is determined by its class mod n, a root of u^2 = D.  An eta-orbit splits into |Xi| classes mod (O^x)^2.  ∎
+Lemma E (PROVED).  #{k mod s : Q_k = Q} <= rho_D(Q).  Hence #{(xi, j) : xi in Xi, j even mod s_eta, Q_{j+1} <= Y}
+<= |Xi| Σ_{Q <= Y} rho_D(Q) <= |Xi| Y (1 + ln Y).
+Proof.  By (I3), P_k^2 = D (mod Q_k) and P_k in (sqrt D - Q_k, sqrt D), an interval of length Q_k with irrational
+endpoints: P_k is determined by its residue.  Distinct k in a period have distinct (P_k, Q_k).  For s odd, j even mod 2s
+gives j + 1 running once over the residues mod s.  Σ_{Q<=Y} d(Q) <= Y(1 + ln Y).  ∎
+(CERTIFIED vacuous checks, chk.py: W, R, E hold for all 218 primes p = 3 mod 4 below 3000 and 351 sampled primes in
+[3000, 2·10^5]; no exception.)
+
+-----------------------------------------------------------------------------------------------------
+2. Norms of values lie in one binary form class
+-----------------------------------------------------------------------------------------------------
+Lemma F (PROVED; inputs (I6), (I7), multiplicativity of ideal norms).  Let E = K(sqrt(-d)) with d in Q_{>0}, let k be
+an imaginary quadratic subfield of E, Δ := |d_k|, and let M = (𝔄, c^{-1} N_{E/K}) be classical.  Then there are an
+integer r >= 1 and a reduced form f = (a, b, c') of discriminant -Δ such that
+   N_{K/Q}(Q(z)) in r · f(Z^2)   for every z in 𝔄.
+Proof.  Put 𝔞 := N_{E/k}(𝔄) (ideal norm).  For z in 𝔄, z O_E = 𝔄𝔅 with 𝔅 integral, so lambda := N_{E/k}(z) lies in 𝔞.
+N_{K/Q}(Q(z)) = N_{E/Q}(z)/N(c) = N_{k/Q}(lambda)/N(c) = (N𝔞/N(c)) f_𝔞(lambda), with f_𝔞 as in (I7).
+r := N𝔞/N(c) = N_{K/Q}(N_{E/K}(𝔄) c^{-1}) (transitivity of norms; c >> 0).  Locally 𝔄_v = z_v O_{E,v} with z_v in 𝔄_v and
+c^{-1}N(z_v) = Q(z_v) in O_v (M classical), so N_{E/K}(𝔄)c^{-1} is integral and r is a positive integer.  Replace f_𝔞
+by the reduced form of its class.  ∎
+Remarks.  (1) For G: E = K(sqrt -2), k = Q(sqrt(-2D)), Δ = 8D (D = 3 mod 4).  This is the elementary shadow of docs/11
+Thm 11.3 (f = Φ(c)), but Lemma F needs neither D prime nor (H).  (2) Both imaginary subfields Q(sqrt -d),
+Q(sqrt(-dD)) may be used; their discriminants have product >= D, so max Δ >= sqrt D always.
+
+Lemma L (PROVED, elementary).  For a reduced positive form f = (a, b, c') of discriminant -Δ and T > 0, the set
+V(f, T) := {m < T : m = f(x, y) with y ≠ 0} has |V| <= 4T/sqrt(Δ) + 2·3^{-1/4} sqrt(T) Δ^{-1/4}.
+Proof.  f = a(x + b y/2a)^2 + (Δ/4a) y^2.  f < T forces 0 < |y| < sqrt(4aT/Δ): at most 2 sqrt(4aT/Δ) values of y; for
+each, x lies in an interval of length 2 sqrt(T/a): at most 2 sqrt(T/a) + 1 values.  Total vectors
+<= 8T/sqrt(Δ) + 4 sqrt(aT/Δ) <= 8T/sqrt(Δ) + 4·3^{-1/4} sqrt(T) Δ^{-1/4} (a <= sqrt(Δ/3)).  (x,y), (-x,-y) give one value.  ∎
+
+Lemma Y0 (PROVED; inputs (I5) and genus theory |Cl(K)[2]| <= 2^{omega(4D)-1}, IMPORTED classical).  Let a0 >= 1 be
+squarefree.  The indecomposables gamma with N(gamma) in a0 · Q^{x2} lie in at most 2^{omega(a0)} |Cl(K)[2]| |Xi| square
+classes mod K^{x2}.
+Proof.  By (I5), for a split q only one prime 𝔮 | q divides gamma, with exponent v_q(N gamma), and a ramified prime 𝔯
+divides gamma at most once; inert primes do not divide gamma.  N(gamma) in a0 Q^{x2} fixes all these parities, so
+(gamma) = 𝔠 𝔟^2 with 𝔠 = Π_{q | a0 split} 𝔮_q · Π_{r | a0 ramified} 𝔯, where 𝔮_q is one of the two primes above q:
+<= 2^{omega(a0)} choices of 𝔠.  Given 𝔠, [𝔟]^2 = [𝔠]^{-1} in Cl(K), so [𝔟] lies in a coset of Cl(K)[2]: <= |Cl(K)[2]|
+choices.  If gamma1, gamma2 share 𝔠 and [𝔟], then 𝔟1𝔟2^{-1} = (beta) and gamma1 = v gamma2 beta^2 with v a unit, v >> 0
+since gamma_i, beta^2 >> 0; v in O^{x,+} has |Xi| classes mod O^{x2}.  ∎
+(CERTIFIED, c0.py: on all 554 squarefree D = 3 mod 4 with (H), D < 6000, every a0: the number of square classes is
+<= 2^{omega(a0)+omega(4D)} with max ratio 0.5, i.e. <= 2^{omega(a0)+1} for primes.  Example: for p prime the
+indecomposables of square norm (about 1.3 p^{1/4} orbits, EMPIRICAL, §9) all lie in [1] ∪ [eps]: s□(<1, eps>) = 2.)
+
+-----------------------------------------------------------------------------------------------------
+3. Theorem B
+-----------------------------------------------------------------------------------------------------
+Theorem B (PROVED).  Let M be a classical totally positive binary O-lattice whose Clifford order is O_E with
+E = K(sqrt(-d)), d in Q_{>0}; let k, Δ, r, f = (a, b, c') be as in Lemma F, a0 := squarefree kernel of r a.
+For every Y >= 1, with T := D/Y and rho* := max_{n < T} rho_D(n):
+   s□(M) <= 6 Σ_{Q <= Y} rho_D(Q) + 2 rho* (4T/(r sqrt Δ) + 1.52 sqrt(T/r) Δ^{-1/4}) + 2^{omega(a0)} |Cl(K)[2]| |Xi|.
+Proof.  For each represented square class choose a represented indecomposable gamma = Q(v).  Multiplying v by a unit
+(Q(uv) = u^2 Q(v)) we may take gamma = xi beta_{j,t}, xi in Xi, j even mod s_eta, 0 <= t < a_{j+1}.
+ Case A: Q_{j+1} <= Y.  gamma lies on the edge xi E_j.  By (I4) each edge carries at most c_E represented elements; by
+   Lemma E there are at most |Xi| Σ_{Q<=Y} rho_D(Q) such edges.  Contribution <= 6 Σ_{Q<=Y} rho_D(Q).
+ Case B: Q_{j+1} > Y.  Then n := N(gamma) = N(beta_{j,t}) = (D - u^2)/Q_{j+1} < T.  By Lemma F, n = r m, m = f(x, y).
+   B1: n in a0 Q^{x2}.  Lemma Y0: at most 2^{omega(a0)} |Cl(K)[2]| |Xi| square classes.
+   B2: otherwise every representation of m has y ≠ 0 (y = 0 gives n = r a x^2 in a0 Q^{x2}), so m in V(f, T/r), and by
+   Corollary R each such n carries at most 2 rho* elements gamma of I2.  Lemma L bounds |V(f, T/r)|.  ∎
+Corollary B1 (PROVED).  D = 3 (mod 4) squarefree with (H).  For every M in the genus G of <1, eps>, and more generally
+for every classical M with Clifford order O_{K(sqrt -2)} (all genera G_{𝔫0} of docs/13 §4), taking Y = D^{1/4}
+(Δ = 8D, N eps = 1, |Xi| = 2):
+   s□(M) <= 6 D^{1/4} (1 + ¼ ln D) + 2 rho* (1.415 D^{1/4} + 0.904 D^{1/8}) + 2^{omega(a0)+1} |Cl(K)[2]|
+         <= D^{1/4} (6 + 1.5 ln D + 2.83·2^{omega*}) + 1.81·2^{omega*} D^{1/8} + 2^{omega* + omega(4D)}.
+ (Case B1 only occurs if some indecomposable has norm in a0 Q^{x2}, so a0 < D and omega(a0) <= omega*.)  Hence
+   S_G(K) := max_G s□ <= D^{1/4 + O(1/log log D)};  optimising Y: S_G(K) << D^{1/4} (2^{omega*} log D)^{1/2}.
+ In particular the R2/R3 mechanism (all certified records ν* of docs/11 live in G) can never give more than
+ D^{1/4+o(1)} classes.  This is exactly what (PN) was meant to deliver (docs/25a §3), now unconditionally, and without
+ Siegel, GRH or Henriot.
+Corollary B2 (PROVED).  If the det class of M is rational and its Clifford order is maximal, choose k with
+Δ = max(|d_{Q(sqrt -d)}|, |d_{Q(sqrt(-dD))}|) >= sqrt D and Y = sqrt(D) Δ^{-1/4}:
+   s□(M) << 2^{omega*} log D · sqrt(D) Δ^{-1/4} <= D^{3/8 + o(1)}, and D^{1/4+o(1)} when Δ >= D^{1-o(1)}
+ (e.g. d with gcd(d, D) <= D^{o(1)}).
+Sharpness of the method.  Both main terms are genuine for elements: Case A is Y log Y edges; for elements (not square
+classes) the y = 0 part is about sqrt(T/a) — the principal class of G carries m(1) ≈ 2.5 p^{1/4} elements of I2
+(EMPIRICAL, cls.py: mean m(1)/p^{1/4} = 2.28, 2.42, 2.56 at p ≈ 10^4, 10^5, 10^6) but only 2 square classes.  Going
+below D^{1/4} needs (i) that only D^{o(1)} of the edges with |N mu_E| <= D^{1/4} carry values of M (equivalently: few
+Q <= D^{1/4} with D represented by the ternary u^2 + Q f(x, y) in the right progression), or (ii) equidistribution of the
+roots of u^2 = D (mod n), n in f(Z^2), n in (2 sqrt D, D^{3/4}), in windows of length 2 sqrt D — Hooley/DFI-type
+problems with the modulus range comparable to the discriminant (OPEN, no known method).
+
+-----------------------------------------------------------------------------------------------------
+4. The pair count PP (goal 1)
+-----------------------------------------------------------------------------------------------------
+Definitions.  m(c) := #{gamma in I2 : gamma |- c} (elements; n(c) <= m(c)).  PP* := #{(g, g') in I2 x I2, g ≠ g',
+some c in A with g |- c, g' |- c} <= Σ_c m(c)(m(c) - 1).  Prop G4 of docs/25a only uses PP* (its proof bounds the
+off-diagonal by class-sharing pairs), so (PN) should be stated for PP*.  The raw PP also contains pairs with N(gamma)
+not represented by x^2 + 2y^2 (no class at all), which never enter Σ n(c)^2.
+Lemma P1 (PROVED).  For c in A put g = Φ(c) (the class N_{E/k2}(c), k2 = Q(sqrt -2D)), a_c := min of f_g.  For Y >= 1,
+   m(c) <= 6 Σ_{Q<=Y} rho_D(Q) + 2 rho* (|V(f_g, D/Y)| + sqrt(D/(Y a_c)) + 1).
+Proof.  gamma |- c gives N(gamma) in f_g(Z^2) (𝔅 in c, 𝔅𝔅̄ = gamma O_E, N_{E/k2}(𝔅) in g has norm N gamma), and gamma is
+represented by M_{c^{-1}} (Thm 10.2(c)), so (I4) applies to Case A; Case B counts elements: y ≠ 0 as in Thm B, y = 0
+gives N gamma = a_c x^2 < D/Y.  ∎
+Hence m(c) << D^{o(1)} (Y + sqrt D / Y + sqrt(D/(Y a_c))) << D^{o(1)} max(D^{1/4}, (D/a_c)^{1/3}) (Y = max(D^{1/4},
+(D/a_c)^{1/3})), and m(c) << D^{1/3+o(1)} always.
+Corollary P (PROVED).  Σ_c m(c) <= Σ_{gamma in I2} d(N gamma) <= 2 Σ_{|u|<sqrt D} d_3(D - u^2) = D^{1/2+o(1)} (Lemma 11.2,
+G1, as in Prop G2; only d_3(n) = n^{o(1)}).  Therefore
+   PP* <= Σ_c m(c)^2 <= max_c m(c) Σ_c m(c) << D^{5/6+o(1)}   (all D = 3 mod 4 with (H));
+and, if |ker Φ| = h(K) (Φ: A -> Cl(-8D) has fibres of size <= h(K)):
+   Σ_c m(c)^2 << h(K) D^{3/4+o(1)},  in particular PP* << D^{3/4+o(1)} for D = p prime (Φ injective, docs/11 Thm 11.3).
+Proof of the second bound.  Classes with a_c >= D^{1/4}: m(c) << D^{1/4+o(1)}, contribution <= D^{1/4+o(1)} Σ_c m(c)
+= D^{3/4+o(1)}.  Classes with a_c in [A, 2A), A < D^{1/4}: g contains an ideal of norm < 2A, so there are
+<= h(K)·Σ_{a<2A} d(a) << h(K) A^{1+o(1)} of them, each with m(c)^2 << D^{o(1)} (D/A)^{2/3}; sum over dyadic A:
+<< h(K) D^{o(1)} A^{1/3} D^{2/3} <= h(K) D^{3/4+o(1)}.  ∎
+So goal (1) "PP << D^{1-δ}" holds for PP* with δ = 1/6 unconditionally, δ = 1/4 for primes.  (PN) (δ = 1/2) remains
+OPEN and is no longer needed for the maximum: Thm B gives the (PN) conclusion pointwise.  (PN) is best possible:
+PP* >= m(1)(m(1) - 1) ≈ 6 sqrt p (EMPIRICAL).
+
+-----------------------------------------------------------------------------------------------------
+5. Comparison with 2s + 2 (goal 3)
+-----------------------------------------------------------------------------------------------------
+ - Cor B1: S_G(K) <= D^{1/4 + O(1/log log D)}, against S(K,2) <= 2s + 2 (and 2s + 2 << sqrt D log D).  So for G the
+   exponent of D drops from 1/2 to 1/4 unconditionally.  Relative to s: S_G(K) = o(s) for every family with
+   s >= D^{1/4+δ}, D -> ∞.
+ - Which fields have s >= D^{1/4+δ}?  s >= R/ln(2 sqrt D) (each CF step contributes log x_k < log 2 sqrt D) and
+   h R = sqrt(Δ_K) L(1, chi)/2, so s >= D^{1/4+δ} as soon as h(K) <= D^{1/4-2δ} (Siegel: L(1, chi) >> D^{-δ}; under GRH
+   L >> 1/log log D).  E.g. every prime p with h(Q(sqrt p)) = 1 has s >> p^{1/2-o(1)}, and for those
+   S_G <= p^{1/4+o(1)} <= s^{1/2+o(1)}.  Infinitely many such fields: OPEN (contains Gauss's real class number
+   one problem; it would also follow from Σ_{D<=X} h(D) << X^{5/4-2δ}, which we do not know to be proved).  Fields with
+   s <= D^{1/4} (Richaud–Degert, n^2 + 1, fixed palindromes, all R13–R15 S = 2s records: e.g. s = 58 at D ≈ 4·10^100)
+   are better served by 2s + 2.
+ - EMPIRICAL (data/r3_scan_1e6.jsonl.gz, primes p = 3 mod 4 in (10^5, 10^6]): fraction with s > p^θ is 0.977, 0.958,
+   0.917, 0.850, 0.703 for θ = 0.25, 0.30, 0.35, 0.40, 0.45.  The explicit constants of Cor B1 (2^{omega*} up to 2^7 in
+   this range) make it weaker than 2s + 2 for every D in reach; the improvement is asymptotic.
+ - First precise improvement: for every D = 3 mod 4 with (H) and s(D) >= C D^{1/4} (ln D + 2^{omega*}),
+   S_G(K) < 2s + 2.  No unconditional infinite family satisfying the hypothesis is known to us.
+
+-----------------------------------------------------------------------------------------------------
+6. Beyond the genus (goal 2)
+-----------------------------------------------------------------------------------------------------
+ - Covered (Thm B): all classical binary M with maximal Clifford order and rational det class (E/Q biquadratic).  The
+   second-moment form (Prop G4) also extends verbatim to any fixed det class δ with maximal Clifford order O_E
+   (classes of A_δ = ker(Cl(E) -> Cl+(K)), pairs gamma gamma' in N_{E/K}(O_E)), but Thm B is stronger wherever it applies.
+ - Not covered:
+   (a) non-maximal Clifford orders O_K + 𝔣 O_E (M an invertible ideal of the order).  Lemma F then gives
+       N(Q(z)) in r f(Z^2) with r possibly a fraction with denominator dividing N(𝔣)^{O(1)}, so the counts lose powers of
+       N(𝔣).  Det class 1 (E = K(i), D = 3 mod 4) lies entirely here (docs/13 Prop 13.4).
+   (b) irrational det classes: E is a cyclic or non-Galois quartic CM field without imaginary quadratic subfield, so
+       N_{E/Q} does not factor through a binary Z-form.  The structural fact that survives: values on a K-line are one
+       square class (Q(kappa v) = kappa^2 Q(v)), so s□(M) <= #{K-lines through value vectors of norm < D/Y} + 6 Σ_{Q<=Y}
+       rho_D(Q); a Schanuel-type count of points of P^1(K) of bounded Q-height, uniform in M and K, with error
+       << T^{3/4} D^{-1/4} would give s□ << D^{2/7+o(1)} (HEURISTIC; the gap is that uniform count).
+ - The frame lattices with S = 2s (R14/R15) are compatible with Thm B whatever their Clifford order: they occur only
+   with s << D^{1/4}.  Whether S(K,2) << D^{1/4+o(1)} for all lattices is OPEN; no known example contradicts it.
+
+-----------------------------------------------------------------------------------------------------
+7. Numerics (EMPIRICAL / CERTIFIED as stated), p = 3 mod 4 prime, Theorem 11.3 model
+-----------------------------------------------------------------------------------------------------
+ pp.py: for each prime, C(beta) = classes of Cl(-8p) containing an ideal of norm N(beta), PP* (ordered I2 pairs sharing a
+ class), M2 = Σ_f m(f)^2, max m.  Files pp_2e4.jsonl (all 1136 primes < 2·10^4), pp_1e5.jsonl (323 primes in
+ [10^5, 1.3·10^5]), pp_1e6.jsonl (178 primes in [10^6, 1.1·10^6]).  an.py summarises:
+   PP*/(sqrt p ln^2 p): mean 0.47, 0.47, 0.50, 0.47, 0.49, 0.50, 0.48, 0.46 for ln p ≈ 7.0, 7.5, 8.0, 8.5, 9.0, 9.5,
+   11.5, 13.5 (max <= 2.2): consistent with PP* ≍ sqrt p log^2 p, i.e. (PN) for PP*.
+   PP*/((2 iota)^2/(h/2)) median ≈ 0.5 throughout (random-equidistribution scale).
+   M2/(Σm)^2·(h/2) median 1.11–1.20 (second moment ≈ square of the mean per class).
+ cls.py: m(principal)/p^{1/4} mean 2.28, 2.42, 2.56 (p ≈ 10^4, 10^5, 10^6); the principal class has the largest m in
+   about 91% of cases, yet nu(principal) = 2 (prin.py, p = 98179, 100003, 814531, 1000003).
+ chk.py, c0.py: lemma checks (§1, §2).
+ Commands: python3 pp.py 3 20000 > pp_2e4.jsonl; python3 pp.py 100000 130000 4; python3 pp.py 1000000 1100000 20;
+ python3 an.py pp_*.jsonl; python3 chk.py 3 3000 1; python3 chk.py 3000 200000 25; python3 c0.py 6000;
+ python3 cls.py 10000 14000 1; python3 prin.py 98179 814531.
+
+==== Referee corrections (R18 referee, independent; scripts/r18/referee/genus/) ====
+- Verdict: Thm B (as stated in §3, the authoritative form) and Cor B1 CONFIRMED: s□ <= D^{1/4+O(1/log log D)} for every
+  lattice in the genus G of <1, eps> and every classical M with Clifford order O_{K(sqrt-2)}; unconditional, effective.
+  Lemmas W, R, E, F, L, Y0, assembly, scope CORRECT; Cor B2 and Cor P(i) CORRECT; Cor P(ii) CORRECT WITH FIX (F1).
+- F1 (Cor P(ii)): the fibres of Phi are cosets of ker Phi in ker N_{E/k2}, of order h(E)/h(k2) = Q_E h(K)/2 <= h(K)
+  (R3 Thm 11.3 step 2, not specific to primes); then "<< h(K) D^{3/4+o(1)}" is PROVED; for p prime Phi is injective.
+  HEURISTIC strengthening (referee sketch): ker Phi consists of ambiguous classes for E/K, so |ker Phi| = D^{o(1)}
+  and Sum_c m(c)^2 << D^{3/4+o(1)} for all D = 3 mod 4 with (H).
+- F2 (Cor B2): take Y = max(1, sqrt(D) Delta^{-1/4}); for Delta > D^2 the bound is D^{o(1)}.
+- F3: "a0 < D" -> "a0 <= D". F4: Lemma F needs only Q(M) ⊆ O; classicality enters only through (I4).
+- F5 (PROVED): for f = (1, 0, 2D) every value with y != 0 exceeds D, so s□(<1, eps>) <= 2|Cl(K)[2]| for all D with (H)
+  (= 2 for p prime). F6: Lemma W uses j + 1 >= 1 (k = 0 is never used).
+- Numerics (independent, lem.py, thmb.py): all 8111 squarefree D = 2, 3 mod 4 below 20000 (709 with odd s) for (I1), W,
+  Cor R, E, G1; Y0 with the true |Cl(K)[2]| for D < 2500 (sharp, e.g. D = 67); the assembly in the Thm 11.3 model on
+  4389 classes: 0 violations, max nu/bound 0.20. Against all R3 records nu_max <= 0.26 x bound.
+- The bound beats 2s + 2 only asymptotically, and only on fields with s >= D^{1/4+delta} (infinitude OPEN).
