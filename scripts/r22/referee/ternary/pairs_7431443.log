@@ -1,0 +1,6 @@
+PARI stack size set to 2000000000 bytes, maximum size set to 2000003072
+primes [2, 3, 5, 7, 19, 37, 43, 61, 71, 107, 181, 233, 251, 389, 397, 509, 2543, 3169, 4397, 7573, 9043, 9161, 9437, 10091, 12577, 15937, 18719, 19501, 20129, 69745457] #ideals 54
+ISOMETRIC A [[2, 3, 0], [3, 5, 0], [0, 0, 15]] split | C [[2, 3, 0], [3, 5, 0], [0, 0, 15]] split classes 13
+ISOMETRIC C [[2, 3, 0], [3, 5, 0], [0, 0, 15]] split | A [[2, 3, 0], [3, 5, 0], [0, 0, 15]] split classes 13
+isometric pairs 2
+done

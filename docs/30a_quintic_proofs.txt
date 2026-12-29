@@ -1,0 +1,105 @@
+R22/H5 — degree 5: removing R_F = O_K and irreducibility from (H5); norm test for almost all t. (scratch)
+Notation of docs/29a. theta := 1/psi. W := Z ∩ [0.43v, 0.55v].
+
+Lemma R (PROVED). g(y) := y^5 f(1/y) = polrecip(f) is monic in Z[y] (f(0) = 1), theta = 1/psi is a root, disc g = disc f,
+ and R_F = Z[theta] (R_F is GL2(Z)-invariant; for a monic form it is Z[root]; IMPORTED standard, Nakagawa / Wood).
+ Put J* := zeta psi Z[theta], J := zeta psi O_K, f_idx := [O_K : Z[theta]] = [J : J*].  Lemma 3 gives HNF(J*) = (1,1,v,v^2,v^2).
+ Also zeta psi = (u theta + v)/theta^2, N(u theta + v) = N(zeta)/N(psi) = v, N(theta) = -v^2 (up to sign).
+
+Lemma D (degree lemma, PROVED). If h ∈ Q[y], deg h <= d, h(theta) ∈ O_K and h ∉ Z_(p)[y], then v_p(f_idx) >= 5 - d.
+ Proof. Scale: h0 = p^k h ∈ Z_(p)[y] primitive at p, h0(theta) ∈ p O_K. So the image of theta in A = O_K/pO_K has minimal
+ polynomial of degree <= d, so dim_Fp (Z[theta] + pO_K)/pO_K <= d, and O_K/(Z[theta]+pO_K), a quotient of the p-part of
+ O_K/Z[theta], has dimension >= 5 - d; hence the p-part has order >= p^{5-d}.  QED
+
+Lemma P (PROVED). If x, y, z ∈ Z and b = x + y psi + z psi^2 ∈ J, then v | z (so b ∈ J*).
+ Proof. 1, psi ∈ J*, so z psi^2 ∈ J, i.e. z psi/zeta = z/(u theta + v) ∈ O_K.  For p | v: g ≡ y·h(y) mod p with
+ h(0) = coefficient of x^4 in f = -(u^2+vt) - v^2 ≡ -u^2 ≢ 0, so y is a simple factor of ḡ; the prime P0 = (p, theta) is
+ regular (Dedekind–Kummer at a simple factor), unramified of degree 1, and it is the only prime of O_K containing theta
+ (any P ∋ theta, p lies over the maximal ideal (p,theta) of Z[theta], which has a unique prime above it).  u theta + v ∈ P0,
+ and u theta + v is a unit at every other P | p (theta unit there, u unit).  Hence (u theta + v) = prod_{p|v} P0^{v_p(v)}, and
+ for z ∈ Z: v_{P0}(z) = v_p(z) >= v_p(v) for all p | v, i.e. v | z.  QED
+
+Theorem 4' (layer lemma with index; PROVED).  Hypotheses of Theorem 4 with "R_F = O_K" replaced by
+   (I)  f_idx cube-free and  f_idx · S · L4 < v^2   (S <= 0.528v, L4 <= 69.6: f_idx <= v/37 suffices).
+ Then every b ∈ J with 0 << b << p (S = max sigma_i(p) <= 0.54v) lies in Z + Z psi; the run conclusion of Theorem 4 holds.
+ Proof. Let N | f_idx be the order of b in J/J*.  Nb ∈ J*: z4(Nb) ∈ v^2 Z, and |z4(b)| < S L4 < v^2/f_idx <= v^2/N, so z4 = 0.
+ Then z3(Nb) ∈ v^2 Z (HNF of J*), |z3(b)| < S L3 <= 2.5v < v^2/N (as N <= v/37): z3 = 0.  So b = x + y psi + z psi^2 with
+ x, y, z ∈ Q, and b theta^2 = (u theta + v)·b/(zeta psi) ∈ O_K equals x theta^2 + y theta + z.  If some coordinate is not
+ p-integral, Lemma D (d = 2) gives p^3 | f_idx, excluded by (I).  So x, y, z ∈ Z, Lemma P gives v | z, and |z| < S/sp < v
+ gives z = 0.  Rest = Theorem 4 (R16 Lemma 4).  QED
+ Remarks. (i) If f_idx is squarefree, Lemma D with d = 3 makes the z3 step automatic; the only size condition is z4.
+ (ii) The z4 threshold is sharp for this argument: for p || f_idx (p ∤ v) the extra generator is zeta psi T(theta)/p with
+ deg T = 4, and HNF(J) = (1,1,v,v^2,v^2/f_idx) (CERTIFIED examples below).  Volume heuristic: extra points appear only for
+ f_idx ≳ v^2 (HEURISTIC; gap: needs joint (z4,z3) residues of the extra generator).
+
+Lemma I (irreducibility; PROVED for odd m >= 31, all t ∈ W).  Write f = h k in Z[x] (Gauss; f primitive, f(0) = 1,
+ leading v^2), psi_2 a root of k.  Roots of h ⊆ {psi_1, psi_3, psi_4, psi_5}, all of modulus in [0.04, 1.62] (Lemma 2), so
+ lead(h) <= 1/(0.04^2·0.618) < 1012 and the coefficient sum of h is H < 1012·2.62^4 < 4.8·10^4.
+ (a) psi_1 (or psi_5) a root of h: h(lambda') = A + B lambda' (A, B ∈ Z, |A|,|B| <= 3H); if nonzero, |N(A+B lambda)| >= 1 gives
+   |h(lambda')| >= 1/(8H), while |h(lambda') - h(psi_1)| <= 17H·d_1 < 17H/v^2.  For v^2 > 136 H^2 (v > 5.6·10^5, m >= 31)
+   h(lambda') = 0, so x^2 - x - 1 | h | f, contradicting f(lambda) = lambda ≠ 0.  Same with psi_5, d_5 < 0.4/v^2.
+ (b) h linear: root 1/a, a >= 2 (root in (0.04, 0.9)); a^5 f(1/a) = (1-a-a^2)·(integer) + a^4 ≢ 0 mod (a^2+a-1) (gcd(a, a^2+a-1) = 1,
+   a^2+a-1 > 1).  Contradiction (any m).
+ (c) h = a x^2 + b x ± 1 with roots psi_3, psi_4: from f(psi) = 0, q(psi) = eps(psi^2-2psi-1)/(psi(psi^2-psi-1)), |q(psi_c)| <= 65 eps;
+   gap psi_4 - psi_3 >= 0.04 gives q - h/a = alpha x + beta with |alpha| <= 3250 eps, |beta| <= 3000 eps.  Comparing
+   coefficients and using phi^2 + phi^3 = phi(1 - eps) (Cassini): (a+b) phi ∓ 1 = O(5100 a eps), a <= 625; but
+   |k phi ∓ 1| >= 0.236 - 2/v^2 for every integer k.  Contradiction for v >= 3700.  QED
+ (Constants crude; small m are covered by polisirreducible in every certificate.)
+
+Lemma N (norm test for almost all t; PROVED given Delta_kl ≠ 0).  F_k = -(a_k + t b_k), b_k = ±XY(vX - uY) ≠ 0 for k ≠ 0
+ (X = F_{2k-1} ≠ 0, Y = F_{2k} = 0 iff k = 0, vX = uY iff 2k = m).  For k ≠ l nonzero with Delta := a_k b_l - a_l b_k ≠ 0:
+   #{t ∈ W : |F_k F_l| ∈ Q^2} <= 4 τ(Delta^2) (2 + log(2 T_max)/log lambda),  T_max := max_W |2 b_k b_l t + a_k b_l + a_l b_k|.
+ Proof. Q(t) = (a_k + t b_k)(a_l + t b_l) = ±y^2 gives T^2 ∓ 4 b_k b_l y^2 = Delta^2, T := 2 b_k b_l t + a_k b_l + a_l b_k, t ↦ T injective.
+ E := ±b_k b_l.  E < 0: |T| <= |Delta|, elements of norm Delta^2 in O_{Q(√E)} number <= 6·#ideals of norm Delta^2 <= 6 τ(Delta^2).
+ E = e^2: (T - 2ey)(T + 2ey) = Delta^2: <= 2 τ(Delta^2) sign-pairs.  E > 0 non-square: xi = |T| + 2y√E ∈ O_F, N(xi) = Delta^2,
+ xi ∈ [|T|, 2|T|] ⊆ [|Delta|, 2 T_max]; each of the <= τ(Delta^2) ideals of norm Delta^2 (sum_{d|n} chi(d) <= τ(n)) has generators
+ ±xi0 eps_F^j, eps_F >= lambda, of which <= 1 + log(2T_max/|Delta|)/log lambda lie in the range.  QED
+ Consequence: |a_k|, |b_k| <= v^{O(1)} in the run, so |Delta|, T_max <= v^{C}; τ(n) <= n^{1.5379 log 2/log log n} (Nicolas–Robin
+ 1983, IMPORTED).  So the exceptional set E(m) of t failing the norm test on {1 <= k <= K} (or on the whole run minus k = 0)
+ has #E(m) <= 2 m^2 v^{o(1)} log v = v^{o(1)} < 0.1v for m >= m1 (effective, astronomically large).
+ Delta_kl ≠ 0: CERTIFIED for all pairs of the run, every odd m in [11, 201] (pairs.py; also b_k ≠ 0 for k ≠ 0).
+ General m: HEURISTIC for k, l >= 1 (t*_k := -a_k/b_k = (phi v^2 Y^3(1 + O(lambda^{4k}/v^2)))/(v X Y (X - phi Y)) grows by ≈ lambda^4 per
+ step, so the t*_k are distinct; gap: explicit error constants for X - phi Y = lambda^{-2k}/√5 + O(lambda^{2k}/v^2) not written out).
+
+Cor 5' (PROVED reduction).  For odd m >= max(31, m1): every t ∈ W ∖ E(m) with (I) gives N_2(K_t) >= 2K >= m - 5
+ (classes k ∈ [-K,K]∖{0}; with k = 0 too if |F_l| ∉ Q^2 for all l).  Hence
+   (H5*)  for infinitely many odd m, #{t ∈ W : f_idx(t) cube-free and f_idx(t) <= v/37} > #E(m) = v^{o(1)}
+ implies sup N_2 = ∞ in degree 5 (and N_2 >> log d_K infinitely often), modulo Delta_kl ≠ 0 in general (HEURISTIC above;
+ certified m <= 201).  Irreducibility and R_F = O_K are no longer needed.  (H5*) itself: OPEN (large p | f_idx(t) means
+ p^2 | disc f_t with p up to v^8 on a window of length 0.12v; equivalently t ≡ critical value of t(r) = f_0(r)/(r(vr+u)(r^2-r-1))
+ mod p^2; no unconditional sieve covers this).
+
+==== Referee corrections (R22 referee, independent; scripts/r22/referee/quintic/) ====
+  R22 AUD_H5 — referee verdict on r22/H5/proofs.txt (degree 5: index, irreducibility, norm test)
+  OVERALL: Lemmas R, D, P, I, N CORRECT; Thm 4' CORRECT WITH FIX (constants); Cor 5'/(H5*) logic CORRECT as a reduction,
+   still conditional on Delta_kl != 0 for m > 201 (honestly tagged HEURISTIC). (H5*) OPEN. sup N_2 = oo in deg 5 NOT proved.
+  Lemma R  CORRECT. Self-contained proof given Lemma 3's import: a5=f(0)=1 gives theta = -(a0 psi^4+a1 psi^3+a2 psi^2+a3 psi+a4)
+   = -(omega_4 + a4) in R_F, so Z[theta] ⊆ R_F, both of disc = disc f  =>  equal. N(u theta+v)=v, N(theta)=-v^2, zeta psi=(u theta+v)/theta^2 checked.
+  Lemma D  CORRECT (stronger: p-rank of O_K/Z[theta] >= 5-d). (O_K/Z[theta]) ⊗ F_p = O_K/(Z[theta]+pO_K); F_p[theta-bar] has
+   dim <= d since h0 mod p != 0 kills theta-bar. Statement p^{5-d} | f_idx is right.
+  Lemma P  CORRECT. c4 = -(u^2+vt)-v^2 ≡ -u^2 ≢ 0 mod p; y simple factor of g-bar; P0 regular, deg 1, unique prime ∋ theta over p;
+   (u theta+v) = prod P0^{v_p(v)} (norm v); P0 unramified => v_p(z) >= v_p(v).
+  Thm 4'   CORRECT WITH FIX. Steps z4 (N | f_idx, N z4 ∈ v^2 Z), z3 (HNF of J*), integrality (b theta^2 = x theta^2+y theta+z, Lemma D d=2,
+   cube-free), z2 (Lemma P, |z|<0.495v) all verified. Fixes: (F1) (I) as written (f_idx S L4 < v^2) does not by itself give the
+   z3 step (uses N <= v/37; needs L3 <= L4, true numerically, L4 >= 23, not proved) -> state (I) as "f_idx cube-free, f_idx <= v/37".
+   (F2) v/37 suffices only for S < 0.528v (run: S < v/sqrt3.6); with the layer statement's S <= 0.54v: 0.54*69.6 = 37.6 -> use v/38.
+   (F3) Remark (i) ("squarefree => z3 step automatic") has a gap: Lemma D (d=3) gives z3 ∈ Z, not z3 ∈ v^2 Z; needs gcd(f_idx,v)=1
+   (then J ∩ Λ = J*) or a degree-3 Lemma P. Certificate m=15 t=280 has gcd(idx,v)=5. (F4) HNF(J)=(1,1,v,v^2,v^2/f_idx): NOT a
+   theorem in general; provable for f_idx squarefree and prime to v (locally J*_p = Z_p[psi], extra gen T(psi)/p has deg 4 by
+   Lemma D); fails in shape if a p-part is non-cyclic. Observed also at p | v (m=15). Not used by the proof: fine as CERTIFIED.
+  Lemma I  CORRECT. lead(h) <= 1/(0.04^2*0.618) <= 1012 (rootcert: a1 >= 0.0435, a3 <= 0.888); |h'| <= 4H*1.62^3 < 17H;
+   v^2 > 136H^2 needs v > 5.6e5 = F_31 range (F_29 = 514229 too small) OK; (b) mod a^2+a-1 OK; (c) q(psi)=eps(psi^2-2psi-1)/
+   (psi(psi^2-psi-1)), |alpha|<=3250eps, |beta|<=2990eps, phi^2+phi^3 = phi(1-eps) from Cassini, a <= 625, min|k phi ∓ 1| = |2phi-1|
+   >= 0.236-2eps; v >= 3677 OK. Case split complete (psi_2 ∈ k).
+  Lemma N  CORRECT. 4b_kb_l Q = T^2 - Delta^2 exact; t->T injective; ideal count sum chi(d) <= tau; eps_F >= lam for every real
+   quadratic field (min at Q(sqrt5)); xi determines |T| only -> factor 2, absorbed by the stated 4tau(2+...). |Delta| <= v^9
+   (observed log_v|Delta| <= 8.86), T_max <= v^{O(1)}, pairs <= m^2 => #E(m) = v^{o(1)} (Nicolas–Robin): right.
+   Delta_kl != 0 RERUN (pairs.py) at m = 11,13,31,61,101,151,201: no zero pair, b_k = 0 only at k = 0. Note: a Delta = 0 pair is
+   harmless if |a_k/a_l| ∉ Q^2 and fatal (E(m) = W) if ∈ Q^2 — the residual gap is exactly that.
+  Cor 5'   CORRECT (reduction). k = 0 dropped because F_0 = F(-1,0) = -v^2, b_0 = 0: Lemma N (injectivity) fails and |F_0 F_l| square
+   iff |F_l| square — a linear-in-t square condition with no v^{o(1)} bound; costs one class: 2K >= m-5. d_K <= disc f regardless of
+   index, so N_2 >> log d_K follows. Chain: Lemma 2 (m>=11) + Lemma I (m>=31) + Thm 4' (I) + t ∉ E(m) => N_2 >= m-5.
+  Certificates: certidx.py 17 689 (idx 3, HNF (1,1,v,v^2,v^2/3), N_2 >= 13) and 15 280 (idx 5 = gcd with v, HNF (..,v^2/5),
+   N_2 >= 11) RERUN, identical. Independent myidx.py (polredbest model, nfalgtobasis, J* := zeta psi Z[theta] directly): same
+   HNFs, [J:J*] = idx, J* diag (1,1,v,v^2,v^2). ind5.py complete enumeration: m=15 t=280: k=-7..7 indec, ±8 DEC, 15 classes;
+   m=17 t=689: k=-8..8 indec, ±9 DEC, 17 classes (run = m with idx > 1, incl. p | v). Both CONFIRMED.

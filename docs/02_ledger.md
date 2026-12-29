@@ -773,3 +773,16 @@ Setting: D ≡ 2, 3 (mod 4) squarefree, O = Z[√D].
 - **L27.5 PROVED (unconditional): S(K,2) ≪ D^{3/8+o(1)}** for D squarefree ≡ 2, 3 mod 4, all det classes and orders; refined
   D^{o(1)}(D^{1/3} + D^{3/8}N(𝔡_{E/K})^{−1/8}); D^{1/3+o(1)} for extended Clifford classes. Supersedes L25.5/L26.5's "θ < 1/2
   OPEN" (C87). OPEN: θ < 3/8; S(K,2) ≥ D^δ infinitely often.
+
+## L28 R22 (docs/30_R22.md; proofs docs/30a–30e; every result independently refereed)
+- **L28.1 Degree 5.** PROVED: layer lemma under index cube-free ≤ v/37 (Thm 4′), irreducibility for m ≥ 31 (Lemma I), norm test off a
+  v^{o(1)} set (Lemma N, given Δ_kl ≠ 0: CERTIFIED m ≤ 201, HEURISTIC in general). (H5*) ⇒ sup N₂ = ∞. (H5*) OPEN. CERTIFIED: three
+  members with index > 1. Record N₂ ≥ 67 unchanged.
+- **L28.2 Cubic / any degree.** PROVED: generalised Theorem V (any self-adjoint quadratic algebra); Prop R; all R17–R21 runs have
+  ≤ (log d + n(log 2 + ½ log 5))/log λ + 1 values. OPEN: s□ of the run lattices; limsup N₂/R.
+- **L28.3 Rank 3, s = 6.** PROVED: gluing criterion (G1)/(G2); Thm F/X for D ≡ 1 mod 4; 13 ≤ S(K,3) ≤ 14 on CRT-generic F1 members
+  (a.b.f.m.); Lemma T congruence supplement. CERTIFIED: S(K,3) ≤ 13 at 11 fields with non-split windows. OPEN: ≤ 13 on every shape.
+- **L28.4 Odd s.** PROVED: Lemma T (incl. closed form of A_r), Cor T1. CERTIFIED: c = 4 RD family has no admissible points (r ≤ 36).
+  limsup_{s odd} S/s > 1/2 OPEN.
+- **L28.5 PROVED: S(K,2) ≪ D^{3/8+o(1)} for every real quadratic K** (Thm U*; also Thm B′, Cor B′1/B′2, GRH Thm G for D ≡ 1 mod 4).
+  Lemma S: θ < 3/8 if the class meets an ideal of norm ≤ D^{1/8−ε}. OPEN: θ < 3/8 in general.

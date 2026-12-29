@@ -130,3 +130,9 @@
    - Cubic: one orbit gives O(log d).
    - Rank 3: non-split s = 6 windows exist (R20 conditional route fails).
    - Odd s: Pell points reduced to binary forms; R16 solver bug found.
+31. R22: five agents, five referees.
+   - S(K,2) ≪ D^{3/8+o(1)} for every real quadratic field.
+   - Degree 5: (H5) reduced to (H5*).
+   - Generalised Theorem V: all runs O(log d).
+   - Rank 3: gluing criterion, ≤ 13 at 11 non-split fields, D ≡ 1 mod 4.
+   - Odd s: Lemma T; the Richaud–Degert route closed.

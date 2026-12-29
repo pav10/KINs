@@ -198,3 +198,12 @@ odd s at Pell points; unconditional θ < 1/2.
 Next: (H5) via a family with factorable discriminant; gluing many orbits in degree 3; non-split windows at s = 6 (bound or a
 14-value lattice); small-regulator odd shapes; θ < 3/8.
 
+## R22 — DONE (docs/30_R22.md, ledger L28)
+- Degree 5: (H5) reduced to (H5*) (index control on a short window).
+- Generalised Theorem V; all runs O(log d) in every degree.
+- Rank 3, s = 6: gluing criterion; ≤ 13 certified at 11 non-split fields; D ≡ 1 mod 4 settled for Thm F/X.
+- Odd s: Lemma T; RD route closed in its uniform form.
+- S(K,2) ≪ D^{3/8+o(1)} for every real quadratic field.
+
+Next: (H5*); run lattices off the unit orbit; Hasse part of (G1) shape-uniformly; class of Q_P; R_K-sensitive extended count.
+

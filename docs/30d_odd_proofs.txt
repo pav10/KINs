@@ -1,0 +1,42 @@
+R22/OD — Richaud–Degert route for odd-s t-flanked run shapes (notation docs/24b, 28d, 29d). See final report for statuses.
+Lemma T (PROVED (i)-(iii); (iv) closed forms CERTIFIED): tau = 1 + b rho; T^T = I + bR = mult. by tau; M_L e1 <-> tau^{r+1};
+ g + h rho = tau^r psi(tau^{r+1}), psi = M_b M_X (det -1), psi(xi) = mu xi + nu xi'; A_r = m + Tr(kappa tau^{2r+2}),
+ m = -(2l^2+e)/e, N(kappa) = l^2(l^2+e)/e^2.
+Cor T1: r-uniform RD structure needs kappa = lambda^2 => l^2+e square => |l| <= (e-1)/2; then k = -(sqrt(l^2+e) ± l)^2/e.
+Family (c^2,1,c), X = (c^2+1,c^2+1): l = 2. c = 4: 4A_r = F_r^2 - 5, RD iff r ≡ 1 mod 5; no points (r = 1,...,26 in that class).
+Heuristic K: expected #points with log t <= L ≍ L tau*(el)/(sqrt A L(1,chi)) independent of R (hR ≍ sqrt A).
+Scripts: cfscan.py, rdexact.py, rdscan.py, fam2.py, cyc.py, idchk.py (first version wrong Y; corrected check inline in report), lsq.py.
+
+==== Referee corrections (R22 referee, independent; scripts/r22/referee/odd/) ====
+  R22/OD referee (independent; scripts in this dir). Verdicts:
+  1 Lemma T: (i)-(iii) CORRECT; (iv) closed forms now PROVED symbolically (symT.py, generic b,c and generic SYMMETRIC M_X=[[u,v],[v,w]]):
+    e*N(nu) = -l^2 identically, N(mu)-N(nu) = -det M_X; with det M_X = 1: m = -(2l^2+e)/e, N(kappa) = l^2(l^2+e)/e^2.
+    A_r = m + Tr(kappa tau^{2r+2}) checked symbolically r=0,1,2; (ii),(iii) on 2000 random cases (T23.py), 0 violations.
+    Upgrade (iv) from CERTIFIED to PROVED (proof: N(nu) = N(psi(rho) - rho psi(1))/N(rho'-rho) and the identity above).
+  2 Cor T1: CORRECT WITH FIX. Proof to write: if 4A_r - F_r^2 = k_r with F_r in Z, |k_r| = o(sqrt A_r) along an AP r = r0 + dj,
+    then G_j = F_{j+1} - Tr(tau^d) F_j + F_{j-1} -> 0, so = 0 eventually, F = alpha tau^{r+1} + alpha' tau^{-(r+1)};
+    comparing with A_r gives alpha^2 = 4kappa, k = 4m - 2N(alpha) constant; N(kappa) = N(lambda)^2 => l^2+e square => |l| <= (e-1)/2;
+    k_A = -(sqrt(l^2+e) ± l)^2/e (A-normalisation; 4A-normalisation has factor 4). FIX: state hypothesis (k const, or o(sqrt A),
+    along an AP; RD with |k| ≍ f covered only if 4f/k is fixed along the AP). N(kappa) square is necessary NOT sufficient:
+    (c^2,1,c), X=(c^2+1,c^2+1) has l^2+e = (c^2+2)^2 for every c, but k_r is constant only for c = 4 among c <= 8 (rd5.py).
+  3 c = 4 family: CORRECT, and stronger. 4A_r = F_r^2 - 5 for r <= 300, RD exactly at r ≡ 1 mod 5 (rd5.py). At every RD r <= 51
+    the Q_P cycle (both roots, full period 12..252 + preperiod) has no |Q_k| dividing 640; min|Q_k| = 72 (r=1), huge after (cyc2.py);
+    qfbsolve: Q_P represents NO divisor of el = 640 (either sign) for r ∈ {1,...,36} ≡ 1 mod 5 (cnt.py); r = 1 also by Nagell brute
+    force incl. n = 640 > sqrt A = 457 (val.py). So no admissible points of ANY parity; the r = 1, n = 640 hole is closed.
+    Lagrange constant: |n| < sqrt(disc)/2 = sqrt(A) (disc Q_P = 4A) — author's |n| < sqrt A is right. 600 convergents >= preperiod +
+    period for r <= 26, so the author's scan was complete here only because NO n is represented at all; in general "no point"
+    needs period x (order of M_eps mod 2ne) steps (congruence n | lX, lZ and t-parity are periodic along an orbit, not per cycle).
+  4 rdexact.py: divisor logic CORRECT (alpha V + beta | 4 alpha^2 F(V) - N0, N0 = 4 alpha^2 F(-beta/alpha)) but GAP in scope:
+    tests RD of den^2*A (sufficient for small regulator, not a classification of RD V); constant-k case returns None untested;
+    input list contains invalid triples (1,1,2),(2,2,2) (a != bc^2) -> AssertionError, so (16,4,2),(18,2,3),(27,3,3),(7,7,1),(12,12,1)
+    never ran in a plain run. W empty, r = 2,3 only.
+    cfscan s = 13: point (16,1,4), V = 633 CERTIFIED by me (ver633.py: admissible, F square, t odd 195 digits, n0 > c^2, CF of y has
+    period exactly [t,P], s = 13). Reran (16,1,4) V <= 700, (9,9,1), (8,2,2) V <= 300, N = 400: same single hit. Filters OK
+    (V > a, t > max P, n0 > c^2 [R21 FIX 1], t odd, admissibility asserted). At r = 2, e*l < sqrt A so Lagrange covers all n, BUT
+    cycle periods are ~1.4e5-2e5 (and > 3e6) >> 400 convergents: "exactly one point" is GAP -> say "one point found" (EMPIRICAL).
+    D squarefree / ideal-square / Prop 4.1 at V = 633 not checked (not claimed).
+  5 Heuristic K: tagged HEURISTIC, CORRECT WITH FIX: name the gaps (equidistribution of the class of Q_P among norm-n classes,
+    independence of the admissible congruences; factor 1/m_i from the orbit congruence period and genus factors omitted).
+  6 "small regulator => large class number, RD shapes do not help": FAIR as an expected-count statement (hR ≍ sqrt A L(1,chi)),
+    must stay HEURISTIC; caveat: RD shapes still give the only certifiable points (t_min ≤ eps^{O(1)}, poly in A) if a point exists,
+    and Q_P's class is shape-determined, not random (c = 4: cycle of Q_P avoids all small norms).

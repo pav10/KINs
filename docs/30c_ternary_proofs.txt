@@ -1,0 +1,108 @@
+R22/T3 — s = 6 rank 3: gluing with non-split windows, Lemma T, D = 1 mod 4
+Notation docs/27c §3, 28c, 29c.  Scripts in this directory: cfg.py, pairs.py, batch.sh, siegel.py, sb.py.
+
+1. Gluing criterion (PROVED).  Let K be in (SB) (s = 6) and N classical tp ternary with s_sq(N) = 14.  Then both
+   half-open windows carry 7 values, each through a 3-valued edge (Prop S; windows without one carry <= 6).  Let U
+   (resp. V) be the frame span for W (resp. for W of N' = (N, eps^{-1}Q)), with Gram G_c = Gram_Q(U) (resp.
+   G_{c'} = Gram_{eps^{-1}Q}(V)) — each G is one of the finitely many window configurations c (case A: E0 frame,
+   G = I + mu0 Y; case B: E1 frame, G = beta1 I + mu1 Y1; case C: E2 frame, G = eps sigma(G_A), tau-image of case A).
+   Necessary:  (G1) (K^3, G_c) ≅ (K^3, eps G_{c'}) as K-quadratic spaces (U, V both span KN); in particular
+               det G_c ≡ eps det G_{c'} mod K^x2 (eps^3 ≡ eps), and equal Hasse invariants at every finite prime;
+               (G2) the 7 classes of c and the 7 classes eps·(classes of c') are pairwise distinct.
+   Sufficient (PROVED): (G1)+(G2) together with a classical O-lattice N ⊇ OU + Oφ(V) (φ an isometry from (G1)).
+   Indeed under (SB) every y ∈ N with Q(y) ∈ W lies in U (24a Lemma 3.1, U is still the 3-frame span in N), so
+   the W-values of N are those of U, the eps W-values those of V; nothing else is added.
+   Remark.  Theorem G is the split–split case of (G1): det = Q(x) Dch and det = Q(z) Dch force Q(x) ≡ Q(z) (G2 fails).
+
+2. CERTIFIED (exact; complete list of 7-window configurations at each field, (SB) checked by sb.py):
+   no pair of 7-windows satisfies (G1)+(G2), hence S(K,3) <= 13 = 2s + 1 at
+     D = 7431443, 143905631, 330369423 (shape (14,1,5); non-split (3,2,2) windows present),
+     D = 182521703, 460791703, 647400155 (shape (16,1,5); non-split (3,2,2) present),
+     D = 78642363, 471413243, 1194120795 (shape (18,1,7); non-split (3,3,1), (1,3,3) present)
+     D = 31990790, 88003914 (shape (24,1,10); 7 non-split (3,3,1)/(1,3,3) configurations each).
+   Method: cfg.py enumerates every case-A matrix X (diag <= 1 + u1u2, Y = (nI - X)/u2 integral) and case-B matrix
+   M (diag <= w - 1) with pencil count >= 7 that is exactly classical tp definite at D, computes the exact window
+   classes with tern.classes (repo, read-only) and adds the tau-images (case C, recomputed exactly).  pairs.py tests
+   det G_c · eps det G_{c'} ∈ K^2 (rqf.same_square_class) and Hasse invariants (PARI nfhilbert at all primes over
+   2 and the primes dividing the norms of the Gram–Schmidt diagonal and of eps), and counts the union of classes.
+   Outcome at every field: the det condition holds ONLY for pairs (A_X, C_X) with X split and its own tau-image;
+   those pairs have 13 classes (Theorem G situation); at D = 143905631 even they fail the Hasse test.  No non-split
+   configuration satisfies the det condition with any configuration.
+   Commands:  python3 cfg.py 7431443 14 1 5 ; python3 pairs.py cfg_7431443.pkl     (≈ 10 s each)
+   Completeness of the list: Prop S + Thm F setting (3-valued edge => all window values come from its frame span;
+   all integral shapes admissible at D have diag in the ranges enumerated; mats() covers GL3(Z)-signed-permutation
+   classes; X, M with pencil count < 7 cannot carry 7 classes).
+
+3. Shape-uniform version: NOT obtained.  siegel.py (closed limit-model superset, symbolic in a0) tries to exclude
+   every non-(split,split) pair for all but finitely many members by Siegel's theorem applied to N(f)(a0) ∈ Q^2,
+   f = det G_c · eps · det G_{c'}.  For (14,1,5): 592 pairs, 284 not excluded — the odd-multiplicity part of N(f)
+   has degree 2 (Pell-type, possibly infinitely many a0), because det(I + mu0 Y) has norm prod_i (1 + 2a0 λ_i -
+   c0 λ_i^2) with c0 linear in a0, which factors over the eigenvalues.  A proof needs the Hasse/2-adic part of (G1)
+   or the square-class condition in K (not only its norm).  OPEN.  HEURISTIC (gap: no structural reason identified):
+   for a non-split window, det G_c = Dch · Q(e^⊥) with e^⊥ ∉ N, an a0-dependent class unrelated to the
+   eps W-configurations; coincidence with eps det G_{c'} would be a Pell-sparse accident.
+
+4. Lemma T, case (2,3,2): congruence supplement (PROVED).  P1 = I, M = P0, A = wI - M, F-orthonormal pairs spanning
+   L_F, g_F = det(I|L_F), k_F = det(F'|L_F).  Then k_M ≡ k_A ≡ 1 (mod w), and a NON-SPLIT (2,3,2) window has
+   k_M >= w + 1 and k_A >= w + 1.
+   Proof.  On L_A in an A-orthonormal basis: M = wI|L_A - A|L_A ≡ -I2 (mod w), so k_A = det(M|L_A) ≡ 1 (mod w),
+   k_A >= 1 (M > 0).  If k_A = 1, (★) for F = A with det M + det A = w (Lemma T) gives w + β_A = w/g_A, so g_A = 1,
+   β_A = 0; then b = 0 and (as in Lemma T's last step, roles of M and A exchanged) the I- and A-orthogonal
+   complement x of L_A has I(x) = 1, x = ±e_k, M block diagonal: split.  Same for k_M.  ∎
+   Hence the open sub-cases (g_A >= 2, or g_A = 1 with L_A ≠ L_M) all have k_M, k_A >= w + 1; with g_M = 1 this
+   reads tr(I|L_M in an M-orthonormal basis) <= w - 1.  Not closed: Lemma T's remaining sub-cases stay OPEN.
+
+5. Theorem F / Theorem X for D ≡ 1 mod 4 (PROVED, routine).  Let ξ = (sqrt D - 1)/2 = [b0; u1,u2,u3,u2,u1,2b0+1]
+   (the ω-CF ending 2u0 - 1, u0 = b0 + 1).  E0 starts at 1 with direction mu0 = b0 + ω (ω = (1 + sqrt D)/2),
+   conjugate b0 + ω' = -(ξ - b0) < 0; edges E0, E1, E2 have lengths u1, u3, u1 and angles u2, u2 exactly as for
+   D ≡ 2,3 (the sail recursion 24a Lemma 3.2 and Lemmas R, W, Cor W1, Prop S, Lemma X, Lemma C, Thm G use only
+   the sail, O^vee and Δ; nothing uses D mod 4).  Positivity of G = I + mu0 Y: 1 + λ(b0 + ω) > 0 and
+   1 + λ(b0 + ω') > 0, i.e. λ ∈ (-1/[2b0+1; u1, ...], [u1; u2, u3, ...]); case B likewise with 2a0 -> 2b0+1.
+   As b0 -> ∞ these converge to the SAME closed limit bounds as in Thm F; (SB) holds for b0 large by
+   24a Lemma 3.2(a) (Q_E > sqrt(Δ)/(u_E + 2), Δ = D).  The proof of Thm F then applies verbatim, and Thm X is a
+   statement about the limit model only.  Hence: for every s = 6 shape and all but finitely many members with
+   D ≡ 1 mod 4 squarefree, S(K,3) <= 14 = 2s + 2; and Cor G1 (with the same five m = 7 shapes) holds there for
+   the scanned shapes.  With R15 Thm F1 + R16 Cor 4.2(b) (IMPORTED, ≥ 13): on each fixed shape (U, a, a) of the
+   F1 families, 13 <= S(K,3) <= 14 for all but finitely many F1 members.  The certificates in §2 are D ≡ 2,3 only.
+
+==== Referee corrections (R22 referee, independent; scripts/r22/referee/ternary/) ====
+  R22 referee of T3 (proofs.txt; cfg.py, pairs.py, sb.py) — independent; repo and T3 dir untouched.
+  (1) Gluing criterion: CORRECT, with two small additions.
+      U and V are bases of KN: (KN,B) has Gram G_c in U and eps*G_c' in V (G_c' = Gram_{eps^-1 B}(V)), so (G1) holds;
+      det(eps G') = eps^3 det G' = eps det G' mod K^x2. Citation correct: 24a Lemma 3.1 (k_E = 3, Q_E > 1) + (SB), i.e.
+      max_W c_E < Q_E for E = E0 (K(u1,u2,u3,u2)), E1 (1+u1u2), E2 (= E0 by tau). Sufficiency also correct: Lemma 3.1
+      applied in N, and in N' with frame phi(V), shows no further W / eps W values appear.
+      Add (a): why U has K-rank 3. If G = alpha I + mu Y (Y integral) were singular, -alpha/mu would be an eigenvalue of Y,
+      hence an algebraic integer, so mu | alpha. But (alpha, mu) is a Z-basis of O, so mu would be a unit, contradicting Q_E > 1.
+      Add (b): T3's lists are CLOSED-window class lists. That is harmless: the union of the two closed lists, deduplicated
+      mod K^x2, is exactly s_sq(N).
+      Configuration list complete (P5): the A/B/C cases are exhaustive. mats() lists every positive definite symmetric
+      matrix up to signed permutation; diag <= 1+u1u2 (A) and <= w-1 (B, from A = wI - M > 0); X = I mod u2. The >= 7
+      filter is on closed counts, and countA counts points, so it keeps a superset; tau keeps the closed window, so the
+      C list is complete.
+  (2) CERTIFIED S(K,3) <= 13: CORRECT (for all classical tp ternary lattices over these K).
+      Chain: (SB) [field check] -> Prop S + Thm X (algebraic, needs only (SB)) give <= 7 per half-open window, and 14 needs
+      7 + 7, each window through a 3-valued edge -> both windows in the complete list -> (G1)-det fails or union <= 13.
+      Rerun (own copies): D = 7431443, 143905631, 78642363, 31990790: cfg and pairs output identical to T3
+      (41/41/9/9 configs; det-ok pairs only (A_X, C_X) with X = [[2,3,0],[3,5,0],[0,0,15]] split, union 13; none at
+      78642363 or 31990790).
+      Independent check indep_det.py (no repo code, own Z[sqrtD] arithmetic, own CF/sail, own square-class test, own
+      enumeration of ALL admissible X/M at D, own norm-1 enumeration and exact values):
+        D = 7431443: 79236 A + 1130 B admissible; 41 configs with >= 7 classes (same as T3, incl. the 4 non-split);
+          det-ok pairs: only A_X <-> C_X, X = diag-block(...,15), union 13.
+        D = 78642363: 9 configs (all non-split), 0 det-ok pairs.
+        D = 31990790: 1463893 A + 22766 B admissible; 9 configs (all non-split, = T3), 0 det-ok pairs.
+      sbchk.py: all 11 D squarefree, = 2,3 mod 4, CF period 6 with the stated shape (u2 = 1), (SB) true, Q_E0, Q_E1 > 1.
+      The Hasse test is NOT load-bearing: the only det-ok pairs have 13 classes anyway (Hasse only removes them at 143905631).
+  (3) Lemma T supplement: CORRECT. M|L_A = wG_A - I = -I (mod w), so k_A = 1 mod w. If k_A = 1, (*) with
+      det M + det A = w forces g_A = 1 and beta_A = 0, hence b = 0, x = +-e_k, split; same for k_M; trace form w^2 - w trG + 1 checked.
+  (4) Thm F/X for D = 1 mod 4: CORRECT WITH FIX. (§3 shape-uniform correctly OPEN/HEURISTIC.)
+      Checked: xi = [b0; u1,u2,u3,u2,u1,2b0+1]; mu0 = b0 + omega = [2b0+1; u1,...] with mu0' = -(xi - b0) in (-1,0); E0 has
+      length u1; positivity interval (-1/[2b0+1;u1,...], [u1;u2,...]); the limit bounds are the same; (SB) holds a.b.f.m.
+      by Lemma 3.2(a) with Delta = D. The inputs used (23d B1, R7/R8 Thms 15.1/16.1) are stated for general K.
+      FIX 1: "the same five m = 7 shapes" is wrong for D = 1 mod 4. (7,1,5) and (9,1,5) are realisable there
+      (D = 2233: xi = [23; 7,1,5,1,7,47]; D = 769485: xi = [438; 9,1,5,1,9,877]), so all seven m = 7 shapes occur.
+      The conclusion survives: every 7-window on the 232 scanned shapes is split, so <= 13 there; <= 12 off the seven shapes.
+      FIX 2: per R21 referee / C77, F1 gives >= 13 only on the CRT-generic F1 members, not on all members of the shape
+      (U,a,a). Correct statement: 13 <= S(K,3) <= 14 for all but finitely many CRT-generic F1 members of each fixed shape
+      (U,a,a) (a >= 9 odd, D = 1 mod 4, outside the scanned range). Cor 4.2(b) is IMPORTED.

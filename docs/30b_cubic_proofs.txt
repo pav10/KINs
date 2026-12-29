@@ -1,0 +1,113 @@
+R22 / CO — generalised Theorem V (Theta in any quadratic K-algebra), run lattices, orbit index bound.   (scratch, plain text)
+K totally real, degree n, O = O_K, d = d_K, U = O^x.  M an O-lattice of rank 2 in V_K = M (x) K, B symmetric, Q(x) = B(x,x),
+Q(M) ⊆ O (integral), Q totally positive definite.  I(K) indecomposables.  KY = docs/26b Lemma 0 (PROVED): alpha ∈ I(K) ⇒ N(alpha) <= d.
+
+Setting (S).  E a quadratic etale K-algebra acting K-linearly on V_K, V_K free of rank 1 over E, every e ∈ E self-adjoint
+(B(ex,y) = B(x,ey)).  Ord := {e ∈ E : eM ⊆ M} (an O-order of E: finitely generated O-module containing O, so integral over O).
+Fix omega ∈ Ord \ K, delta := omega - conj(omega), delta^2 = tr(omega)^2 - 4 n(omega) ∈ O \ {0}.
+V := {u ∈ Ord^x : N_{E/K}u = ±1}, W := U·V.  For z ∈ M: Orb(z) := {Q(wz) : w ∈ W}.
+
+Lemma 0 (Theta).  Fix v0 ∈ V_K∖0, identify x ∈ E with x v0.  There is a unique Theta ∈ E^x with B(x,y) = Tr_{E/K}(Theta x y).
+Proof.  B(x v0, y v0) = B(xy v0, v0) (self-adjointness) =: phi(xy), phi K-linear; Tr_{E/K}(Theta ·) runs over all K-linear
+forms (E etale ⇒ trace form non-degenerate); B non-degenerate ⇒ Theta ≠ 0, and Theta not a zero divisor (else B(Theta' ·,·) = 0
+for the complementary idempotent).  ∎
+Lemma 1 (reality).  For every embedding sigma of K, E (x)_sigma R ≅ R × R and both components of Theta are > 0.
+Proof.  If E (x)_sigma R ≅ C, Q_sigma(z) = 2 Re(Theta_sigma z^2) on C takes negative values (z^2 covers C): not positive
+definite.  On R × R, Q_sigma(z) = Theta_1 z_1^2 + Theta_2 z_2^2, positive definite iff Theta_1, Theta_2 > 0.  ∎
+Lemma 2 (determinant identity).  For z ∈ E: det Gram_B(z, omega z) = N_{E/K}(Theta z^2)·delta^2.
+Proof.  At sigma (Lemma 1): Gram = Phi^T diag(Theta_1,Theta_2) Phi, Phi = [[z_1, omega_1 z_1],[z_2, omega_2 z_2]];
+det = Theta_1 Theta_2 z_1^2 z_2^2 (omega_2 - omega_1)^2.  Both sides lie in K and agree at every sigma.  ∎
+Lemma 3 (lower bound / index form).  Let z ∈ M, not a zero divisor, P := N_{E/K}(Theta z^2) (totally positive by Lemma 1).
+ (a) 4·P·delta^2 ∈ O \ 0, hence N_{K/Q}(P) >= 1/(4^n |N(delta^2)|).
+ (b) N_{K/Q}(P) = N(vol M)·[M : Oz + O omega z]^2 / |N(delta^2)|, [ : ] the Z-index, vol M the volume ideal (det G if M free).
+Proof.  (a) B(z,z), B(omega z, omega z) ∈ O and B(z, omega z) ∈ (1/2)O since omega z ∈ M and 2B(x,y) = Q(x+y) - Q(x) - Q(y);
+so 4 det Gram(z, omega z) ∈ O; non-zero since Theta, z invertible in E; Lemma 2.  (b) Oz + O omega z is free of rank 2 with
+volume (det Gram) = vol(M)·[M : Oz + O omega z]_O^2 (index ideal), and N of the index ideal is the Z-index.  ∎
+ [Check: for Theorem V of 29b (omega = T, delta^2 = 4t) this is the same mechanism without the reflection; for the run
+  lattices omega = lambda (X), delta^2 = 5, det G = N_{E/K}(Theta)·5 = gamma^2(1 + psi - psi^2), matching 29b Remark (ii).]
+Lemma 4 (cosh).  For u ∈ V and sigma_i, write u_i, u'_i for the two components of u at sigma_i (u'_i = ±1/u_i),
+ell_i(u) := 2 log|u_i|.  Then sigma_i Q(uz) = 2 sqrt(P_i) cosh(ell_i(u) - c_i), c_i := ½ log(A'_i/A_i), A_i, A'_i the two
+components of Theta z^2 (A_i A'_i = P_i).  Hence N(Q(uz)) >= sqrt(N P)·exp(sum_i |ell_i(u) - c_i|).
+(Exactly as 29b; only Lemma 1 was needed for A_i, A'_i > 0.)
+Corollary 5 (orbit window).  If Q(uz) ∈ I(K) then sum_i |ell_i(u) - c_i| <= rho_z, where
+   rho_z := log d - ½ log N(P) = log( d·sqrt|N(delta^2)| / (sqrt N(vol M)·[M : Oz + O omega z]) )  <=  log(2^n d sqrt|N(delta^2)|).
+In particular an orbit Orb(z) meets I(K) only if [M : Oz + O omega z] <= Y_M := d·sqrt|N(delta^2)|/sqrt N(vol M);
+if N(vol M) > d^2 |N(delta^2)| for some omega ∈ Ord \ K, M represents no indecomposable at all.  (PROVED)
+
+Theorem V* (PROVED; generalises 29b Theorem V; n = 3).  In setting (S) with n = 3, d > 4096, z ∈ M not a zero divisor:
+   #(Orb(z) ∩ I(K))/U^2 <= ceil(2 rho_z/mu)^3 · (1 + mu/s'),   mu = (1/3) log d - 4 log 2,
+   s' = 2 log eps_0 >= 2 log((1+sqrt5)/2) = 0.962 where eps_0 generates V ∩ k for the (unique, if any) quadratic field k ⊂ E,
+   s' = ∞ if there is none or E is split;  rho_z <= log(8 d sqrt|N(delta^2)|).
+Proof.  Lemma V0 of 29b uses only that u ∈ V is integral over O (u ∈ Ord) with N_{E/K}u = ±1, so it holds verbatim for any E;
+uniqueness of k: two quadratic subfields of a sextic E would give a quartic subfield.  V ∩ U = {±1}, so classes mod U^2 in
+Orb(z) are <= #{u ∈ V/±1 : Q(uz) ∈ I(K)}.  By Cor 5 the points ell(u) lie in the sup-cube of half-side rho_z about c; cover
+by ceil(2 rho_z/mu)^3 half-open cubes of side mu; two points in one cube have ||ell(u/u')||_inf < mu, so u/u' ∈ ±eps_0^Z
+(Lemma V0) with |j| s' < mu: at most 1 + mu/s' points per cube.  ∎
+ Remark.  Theorem V of 29b is the special case where T ∈ Ord; Theorem V* needs no diagonalisation, and the constant depends
+ only on N(delta^2) and N(vol M).  For N(vol M) <= d^{O(1)} and N(delta^2) <= d^{O(1)}: O(1 + log d/log eps_0) = O(log d).
+
+Proposition R (one quadratic unit, any degree n; PROVED).  In setting (S), suppose omega ∈ Ord ∩ k for a real quadratic field
+k ⊂ E (so E = K (x)_Q k when E is a field, and omega_i, omega'_i are the two real conjugates of omega), eps ∈ Ord ∩ O_k^x,
+eps > 1.  Then for every z ∈ M not a zero divisor,
+   #{j ∈ Z : Q(eps^j z) ∈ I(K)} <= rho_z / log eps + 1 <= (log d + n log 2 + ½ log|N(delta^2)|)/log eps + 1.
+Proof.  ell_i(eps^j) = ±2j log eps (sign depending on i only).  Cor 5 with one term: |±2j log eps - c_1| <= rho_z,
+so j lies in an interval of length rho_z/log eps.  ∎  (KY only; the values are counted with multiplicity, a fortiori classes.)
+
+Corollary R1 (twisted run lattices; PROVED).  For G = gamma(I + psi X), X = [[0,1],[1,1]], on M = O_K^2 (R17 Thm D family,
+R18 line family, R18/R19 quartic family, R20/R21 quintic families; all use this G: 25d, 26a, 27a, 29a):
+X ∈ End(M), G X symmetric (G X = gamma(X + psi(X + I))), so lambda = X acts self-adjointly, E = K[X] ≅ K (x) Q(sqrt5)
+(split iff sqrt5 ∈ K), M = O[lambda] e1 (X e1 = e2), Ord = O[lambda] (M free of rank 1 over O[lambda]), delta^2 = 5,
+Theta = gamma(3 - psi + (2psi - 1) lambda)/5, N_{E/K}Theta = det G/5.  The run values gamma p_k = Q(lambda^k e1) are one
+lambda^Z-orbit, and Prop R gives
+   #{k : gamma p_k ∈ I(K)} <= rho/log lambda + 1,  rho = log(d·5^{n/2}/sqrt N(det G))  <= (log d + n(log 2 + ½ log 5))/log lambda + 1
+   (cubic: <= 2.078 log d + 10.3; quartic: <= 2.078 log d + 13.5; quintic: <= 2.078 log d + 16.6).
+With Theorem V* (n = 3): the whole V-orbit of e1 (rank 3, not only lambda^Z) carries <= ceil(2rho/mu)^3 (1 + mu/0.962) classes.
+ CERTIFIED (rho.py): line family m = 17, 23, 29, 35: rho = 107.3, 144.8, 181.2, 219.9; run bound 224, 302, 378, 458 vs certified
+ runs 16, 22, 28, 34.  (So KY-based windows are ~14x the truth; the true run length is governed by the planar lemma, ~ log_lam v.)
+ NOT PROVED: that the run lattice has no indecomposable values outside Ord^x e1.  Cor 5 only bounds the index of other
+ orbits by Y_M = e^rho (~ e^107 at m = 17), far too weak to count them.
+
+EMPIRICAL (allval.py, exact: qfminim on the integral rank-6 trace form, KY filter, complete enumeration of 0 << b << alpha
+in O_K, square classes by nffactor):  m = 17, s = 4 line-family lattice, all vectors with Tr Q(v) <= B:
+   B = 3.7e19 / 3.7e20 / 1.2e22 / 3.7e23 (vectors mod ± 41 / 426 / 14177 / 425316):
+   indecomposable values 4 / 6 / 10 / 13, ALL with |N_{E/Q}(z)| = 1 (z ∈ Ord^x e1) and ALL in run classes.
+   (The run's traces range 1.2e18 .. 3.4e24; the scan covers 1/10 of the range in trace — partial: P5, not complete.)
+
+Orbit/E-dependence remark (HEURISTIC, roadmap).  Self-adjoint endomorphisms of (V_K, B) form a 3-dim K-space Sym = K ⊕ Sym_0,
+and -det is a TOTALLY POSITIVE DEFINITE binary form q_M on Sym_0 (a self-adjoint traceless s has real eigenvalues ±r).
+A "transfer line" (quadratic unit eps ∈ O_k acting on M, as in runs) is omega = t/2 + s with s ∈ Sym_0 ∩ (End M + ½O),
+q_M(s) = f^2 Delta_k/4.  For fixed Delta_k this has finitely many solutions (positive definite q_M; count <= #elements of norm
+N(f^2 Delta_k) in a CM order, up to roots of unity), so a binary lattice carries only O_{Delta}(1) transfer lines with unit
+eps_k, each contributing <= O(log d/log eps_k) per orbit (Prop R).  Gluing >> log d run-type families in ONE binary lattice would
+need many k with small units and q_M representing their discriminants — the cubic analogue of "many frames".  Not pursued to proof.
+
+==== Referee corrections (R22 referee, independent; scripts/r22/referee/cubic/) ====
+  AUD_CO verdict on r22/CO/proofs.txt (independent referee, 2026-12-27)
+  1 Lemmas 0-3: CORRECT. Q(x)=B(x,x) (not 2Q); Gram(z,wz) entries in O, 1/2 O, O => 4det in O. Lemma 2 at sigma:
+    Phi^T diag(Th1,Th2) Phi, det = Th1Th2 z1^2 z2^2 (w1-w2)^2 = N_{E/K}(Th z^2) delta^2 (delta^2 totally positive, no sign issue).
+    (b) vol(Oz+Owz) = vol(M)[M:..]_O^2 correct. Lemma 0 needs E commutative + self-adjoint: fine.
+  2 Cor 5: window and index bound Y_M CORRECT (z not a zero divisor). "N(vol M) > d^2 N(delta^2) => M represents no
+    indecomposable at all" WRONG for split E (zero divisors excluded from Lemma 3): M = <1, beta>, E = KxK diagonal,
+    w = diag(0,1), delta^2 = 1, N(beta) > d^2 -> criterion fires but Q(e1) = 1 in I(K). FIX: require E a field, or
+    "no indecomposable Q(z) with z not a zero divisor".
+  3 Theorem V*: CORRECT WITH FIX. Lemma V0 uses only u integral over O, N u = +-1 (T_u = u + ubar in O_K, |T_i| <= 2e^H): holds
+    for any E. k unique (4 does not divide 6); k real since E totally real (Lemma 1); s' >= 2 log phi. Fix: split case has
+    torsion +-(1,-1) in V, so count V/V_tors (values agree: depend on u^2) - same as R21 referee note. Remark "depends only on
+    N(delta^2) and N(vol)": bound as stated depends only on N(delta^2).
+  4 Prop R: CORRECT. ell_i(eps^j) = +-2j log eps; one term gives j-interval of length rho/log eps; integers in a closed
+    interval of length L <= L+1. eps^{-1} = +-eps' in Ord; N_{E/K} eps = N_{k/Q} eps = +-1.
+  5 Cor R1: CORRECT (cite fix). X^2 = X + I (min poly t^2-t-1, disc 5); GX = gamma(X + psi(X+I)) symmetric; Theta checked:
+    Tr Theta = gamma, Tr(Theta lam) = gamma psi, N(a+b lam) = a^2+ab-b^2 = 5(1+psi-psi^2) => N Theta = det G/5. Ord = O[lam]
+    exactly (e.e1 in O e1 + O e2), irrelevant for bound. Runs X^k e1 = F_{k-1}e1 + F_k e2 one lam^Z-orbit. Constants
+    10.34/13.45/16.56 recomputed. All families use G = gamma(I+psi X) (25d Thm A/D, 26a, 27a, 28a, 29a); cite 28a for R20 quintic
+    (CO lists 29a only). Quartic split case (sqrt5 in K): e1 <-> 1 not a zero divisor, fine.
+  6 rho.py: reproduced (rho 107.3/144.8/181.2/219.9; bounds 224/302/378/458); independent PARI resultant check of N(det G)
+    agrees. NB "d" there is disc of the form = disc Z[g] >= d_K: valid upper bound; label "log d" assumes index 1.
+    allval.py rerun B = 30, 300, 1e4: 41/426/14177 vectors, 4/6/10 indecomposable values, all |N(z)| = 1, 0 new classes: matches.
+    EMPIRICAL / not complete tag correct (trace-bounded scan is not class-complete: P5; 3 run classes unseen). Classes are mod
+    (K^x)^2 (nffactor): say so.
+  7 HEURISTIC remark: tag correct; Sym_0 / -det tot. pos. def. correct; "norm N(f^2 Delta_k) in a CM order" should be relative norm
+    c = f^2 Delta_k/4 over K; O_Delta(1) uniformity unproved. Name the gap: values in non-transfer W-orbits uncontrolled.
+    C89 update: may record "generalised Theorem V written; runs are single lam^Z (subset of V) orbits, <= 2.078 log d + c each,
+    PROVED". Must NOT upgrade "every existing cubic construction is O(log d)": still HEURISTIC (no proof run lattices have no
+    indecomposable values outside Ord^x e1; Y_M = e^107 at m = 17).
