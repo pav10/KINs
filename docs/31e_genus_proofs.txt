@@ -1,0 +1,147 @@
+R23/TH — R_K-sensitive extended-class count; theta < 3/8 whenever h_K >= D^delta.
+Notation as 29e/30e: K = Q(sqrt D), D squarefree (any residue), Delta = disc K, eps > 1 fundamental unit, R := log eps,
+phi(v) := log|v_1/v_2| for v in K^x (v_1, v_2 the real embeddings).  E = K(sqrt(-delta)), d = d_{E/K}, Nd := N_{K/Q} d.
+N^{(c)}(y) := #{integral ideals a of K in class c, N a < y}.  A_{iota(c)}(Y) as in 29e Lemma E.  All "<<" absolute.
+Facts used: R >= (1/2) log(D-4) (D >= 5); covolume of an ideal b in R^2 is N(b) sqrt(Delta) >= N(b) sqrt D;
+|v_1 v_2| >= N b for v in b \ 0; units +-eps^k act on phi by translation by 2kR (both signs of N eps).
+
+-----------------------------------------------------------------------------------------------------
+LEMMA L (box lemma; PROVED).  Lambda ⊂ R^2 a lattice of covolume V, B = [-b1,b1]x[-b2,b2], ||v||_B := max(|v1|/b1,|v2|/b2),
+mu a ||.||_B-shortest nonzero vector.  Then  #(Lambda ∩ B \ 0) <= 12 b1 b2 / V + #{t in Z\0 : t mu in B},
+and #{t != 0: t mu in B} <= 2/||mu||_B <= 2 sqrt(b1 b2/|mu1 mu2|)  (zero unless ||mu||_B <= 1).
+Proof.  Apply T = diag(s/b1, s/b2), s = sqrt(b1 b2) (det 1, products v1v2 preserved); B -> S = [-s,s]^2, ||.||_B -> |.|_inf/s;
+lam := |T mu|_inf.  If lam > s, S has no nonzero point.  Else: points of S off R·Tmu lie on lines w + R·Tmu at perpendicular
+offsets k·V/|Tmu|_2, k != 0; S lies within distance sqrt2 s of 0, so <= 2 sqrt2 s |Tmu|_2 / V <= 4 s lam/V such lines, each
+meeting S in <= 2s/lam + 1 lattice points (consecutive ones differ by Tmu, S has sup-diameter 2s).  Total <= 8s^2/V + 4s lam/V
+<= 12 s^2/V (lam <= s).  On R·Tmu: t Tmu with |t| lam <= s.  Finally ||mu||_B^2 >= |mu1 mu2|/(b1 b2).  ∎
+(For an ideal lattice, mu can be chosen to be a relative minimum: among ||.||_B-shortest vectors take one minimising |v1|+|v2|;
+ coordinates of distinct non-associate (±) elements of K never coincide in absolute value.)
+
+LEMMA M (relative minima; IMPORTED Voronoi / continued fractions, e.g. Buchmann–Vollmer "Binary quadratic forms" Ch. 10; re-derived).
+Let b be an integral ideal, c := [b]^{-1}, minima mu of b ordered by phi; q_mu := |N mu|/N b (integer >= 1).
+ (a) phi(mu_{i+2}) - phi(mu_i) >= 2 log 2 (mu_{i+1} = a_i mu_i ± mu_{i-1}, a_i >= 1, coordinates add in absolute value), so a
+     phi-window of length l contains <= 1.5 l + 2 minima (up to sign); one period [phi0, phi0 + 2R) contains <= 3R + 2.
+ (b) Minima in one period (mod ±) give distinct integral ideals mu b^{-1} in class c of norm q_mu, so
+     #{mu in a period: q_mu in [Q,2Q)} <= sum_{Q<=q<2Q} tau(q) <= 2Q(1 + log 2Q).
+ Hence, for P periods:  sum_{mu, q_mu <= Q*} sqrt(Q*/q_mu) <= C P sqrt(Q*(R+1)) log(2+R)          (M1)
+ (dyadic: sum_Q min(2Q(1+log 2Q), 3R+2) Q^{-1/2} << sqrt(R+1) log(2+R)).
+
+LEMMA K (per-class count of K-ideals; PROVED).  For every class c of K and every y >= 1:
+      N^{(c)}(y) <= C (log(D y))^3 ( R y/sqrt D + sqrt(R y) ).
+The error sqrt(R y) cannot be replaced by y^{1/2} D^{o(1)} in general: N^{(c)}(y) >= sum_{a in c primitive, Na <= y} floor(sqrt(y/Na))
+(ideals t·a, t in Z), and a cycle with ≍ R/log D reduced ideals of norm ≍ R gives ≍ sqrt(R y)/log D (cf. Lemma M(b)).
+Proof.  Fix integral b in c^{-1}; a -> xi with a b = (xi) is a bijection onto {xi in b : |N xi| < H}/O^x, H := y N b; take reps
+with phi(xi) in [0,2R) (each ideal twice: ±xi).  Cover by ceil(R) boxes B_j (phi in [2j,2j+2)): b1 = sqrt(H) e^{j+1},
+b2 = sqrt(H) e^{-j}, b1 b2 = eH.  Lemma L: each box holds <= 12 e y/sqrt D + 2 sqrt(e y/q_{nu_j}) points, nu_j a minimum of b in
+B_j.  nu in B_j forces |phi(nu) - (2j+1)| <= log(e y/q_nu), so a minimum serves <= log(ey) + 2 boxes and lies in
+[-log(ey), 2R + log(ey)] (P <= 2 + log(ey)/R periods).  Sum and use (M1) with Q* = e y.  ∎
+(Main-term check: the true count is ~ 2 R y/sqrt(Delta) as y -> ∞; Lemma K is sharp up to logs in both terms.)
+
+-----------------------------------------------------------------------------------------------------
+THEOREM E_R (R_K-sensitive extended-class count; PROVED).  For every quartic CM E = K(sqrt(-delta)) ⊃ K, every c in Cl K, Y >= 1:
+      A_{iota(c)}(Y) <= C (log(D Y))^{C} ( R_K Y/(D sqrt(N d)) + sqrt(Y) ).
+Since h_K R_K = sqrt(Delta) L(1,chi)/2 and L(1,chi) <= log Delta + 2 (effective), the main term is
+<= (log D)·Y/(h_K sqrt(D Nd)): this is the bound asked for in 30e §3 (with an extra (log DY)^{O(1)}), effective.
+It improves 29e Lemma E (main term Y/sqrt(D Nd)) by the factor R_K/sqrt D ≍ L(1,chi)/h_K.
+Proof.  From 29e Lemma E: A_{iota(c)}(Y) <= #{z in P\0 : N_E(z) < Z}/O^x, P = x·1 ⊕ y·f, f = sqrt(-delta), Z = Y N(a)^2,
+x = a t (N a/4 <= N x <= N a), Pi := N(x)^2 N(y)^2 N(delta) >= N(a)^4 Nd/256, and for z = xi + eta f:
+      N_E(z) = (xi_1^2 + delta_1 eta_1^2)(xi_2^2 + delta_2 eta_2^2).
+Put M0 := sqrt Z/N x in [sqrt Y, 4 sqrt Y], N0 := sqrt Z/(N(y) sqrt(N delta)) <= 16 sqrt(Y/Nd), W := M0 N0 = Z/sqrt Pi <= 64 Y/sqrt Nd.
+Axes: eta = 0 gives ideals xi x^{-1} of norm < M0: <= sum_{n<M0} tau(n); xi = 0: <= sum_{n<N0} tau(n).  Both << sqrt Y log Y.
+xi eta != 0: orbits under O^x (diagonal) -> reps with phi(eta) in [0,2R) (twice), xi free:
+   A' <= sum_{eta in y, phi(eta) in [0,2R), n := |N eta|/N y < N0} #{xi in x \ 0 : N_E(xi + eta f) < Z}.
+Fix eta.  N_E < Z implies |xi_1 xi_2| < H := M0 N x, |xi_1| < a1 := sqrt(Z/(delta_2 eta_2^2)), |xi_2| < a2 := sqrt(Z/(delta_1 eta_1^2)),
+a1 a2/H = N0/n.  Cover by K_eta + 1 <= log(N0/n) + 2 <= L := log(e^2 W) + 1 centred boxes with b1 b2 <= eH (|xi_1| <= H/a2, then
+e-adic shells in |xi_1|).  Lemma L (Lambda = x, V >= sqrt D N x): box k holds <= 12 e M0/sqrt D + 2 sqrt(e M0/q_{mu_k}) points,
+mu_k a minimum of x lying in the box, whence |phi(mu_k) - phi(eta) - c0| <= L, c0 := 1 + (1/2) log(delta_1/delta_2).
+ Term I  = sum_eta (K_eta+1)·12 e M0/sqrt D <= 24 e L M0 N^{(c2)}(N0)/sqrt D, c2 = [y]^{-1};  Lemma K:
+         I << (log DY)^4 ( R W/D + M0 sqrt(R N0)/sqrt D ).
+ Term II = sum_eta sum_k 2 sqrt(e M0/q_{mu_k}) <= sum_mu 2 sqrt(e M0/q_mu) · L · #{eta in y : n < N0, |phi(eta) - phi(mu) + c0| <= L},
+         mu over minima of x with phi(mu) in c0 + [-L, 2R+L] (<= 2 + L/R periods).  The eta-count: cover the phi-window by
+         <= L + 2 boxes with b1 b2 = e N0 N y; Lemma L (Lambda = y): <= (L+2)·12 e N0/sqrt D + sum_beta 2 sqrt(e N0/q_{nu_beta}),
+         nu_beta minima of y with |phi(nu_beta) - phi(mu) + c0| <= L'' := 2L + 2 + log(e N0).
+   IIa = L(L+2)·24e (N0/sqrt D) sum_mu sqrt(e M0/q_mu) << (log DY)^{O(1)} N0 sqrt(R M0)/sqrt D      by (M1).
+   IIb << L(L+2) sum_{(mu,nu): |phi(nu)-phi(mu)+c0| <= L''} sqrt(M0 N0/(q_mu q_nu)).
+       Pairs with q_mu in [Q1,2Q1), q_nu in [Q2,2Q2): <= min(#mu(Q1), #nu(Q2))·(3L''+2) (Lemma M(a): a window holds <= 3L''+2
+       minima of either lattice) << L''·P·min(Q1,Q2)·log(2Q1Q2) (Lemma M(b)).  sum_{Q1,Q2 dyadic} min(Q1,Q2)/sqrt(Q1 Q2)
+       << log(e M0).  So IIb << (log DY)^{O(1)} sqrt W.     [the minima-pair ("line x line") term; no R appears]
+Total: A' << (log DY)^{O(1)} ( RW/D + (M0 sqrt(R N0) + N0 sqrt(R M0))/sqrt D + sqrt W ).  AM–GM:
+M0 sqrt(R N0)/sqrt D = sqrt((RW/D)·M0) <= RW/D + M0, N0 sqrt(R M0)/sqrt D = sqrt((RW/D)·N0) <= RW/D + N0.  With the bounds on
+M0, N0, W:  A_{iota(c)}(Y) << (log DY)^{O(1)} ( R Y/(D sqrt Nd) + sqrt Y ).  ∎
+Sharpness: as Y -> ∞ (fixed E) A_{iota(c)}(Y) ~ (2pi)^2 R_E Y/(w sqrt d_E) ≍ R_K Y/(D sqrt Nd) (R_E/R_K in {1,2}); the sqrt Y
+term is attained by z = t mu + t' nu f (t, t' in Z, mu, nu minima of norm O(1), e.g. E ⊃ Q(sqrt(-delta)) for delta rational).
+So Theorem E_R is optimal up to (log DY)^{O(1)} among bounds of this shape.
+
+THEOREM U_R (PROVED).  For every classical binary M over K (any squarefree D, any det class delta, any Clifford order):
+      s□(M) << D^{o(1)} ( D^{1/3} + R_K^{1/4} D^{1/4} N(d_{E/K})^{-1/8} )  <<  D^{o(1)} ( D^{1/3} + D^{3/8} h_K^{-1/4} N(d)^{-1/8} ).
+Integral non-classical M: same (Case A constant 6 -> 24).
+Proof.  29e Thm U / 30e Thm U* verbatim with Lemma E replaced by Theorem E_R in Lemma CS:
+A_C(X)^2 <= D^{o(1)} A_{iota(Nm C)}(X^2) << D^{o(1)}(R X^2/(D sqrt Nd) + X), so A_C(X) << D^{o(1)}(sqrt R X/(sqrt D Nd^{1/4}) + sqrt X);
+s□ << D^{o(1)}(Y + sqrt R sqrt D/(Y Nd^{1/4}) + sqrt(D/Y)) (X = D/(rY) <= D); Y := max(D^{1/3}, R^{1/4} D^{1/4} Nd^{-1/8}).
+Second form: R <= sqrt(Delta)(log Delta + 2)/(2 h_K).  ∎
+LEMMA P0 (trivial R-bound; PROVED, elementary).  s□(M) <= 2s + 2 (R8 per-face), s the CF period of omega; the product of
+the complete quotients over one period is the fundamental unit eps (classical, IMPORTED Perron), and x_k x_{k+1} = a_k x_{k+1} + 1 > 2,
+so eps >= 2^{floor(s/2)}, s <= 2R/log 2 + 1, s□ <= 4R/log 2 + 4.
+COROLLARY R (PROVED).  With rho := log R_K/log D (rho in [o(1), 1/2 + o(1)]):
+      s□(M) << D^{o(1)} min( D^{rho}, D^{1/3} + D^{(1+rho)/4} N(d)^{-1/8} ),   theta(rho) <= min( rho, max(1/3, (1+rho)/4) ).
+(a) theta < 3/8 unless R_K >= D^{1/2 - o(1)}; quantitatively theta <= 3/8 - (1/2 - rho)/4 for rho >= 1/3.
+(b) In terms of h_K (effective):  h_K >= D^{eta}  ⇒  s□ << D^{o(1)}(D^{1/3} + D^{3/8 - eta/4});  theta <= max(1/3, 3/8 - eta/4).
+    theta = 1/3 (the GRH exponent of Thm G) unconditionally once h_K >= D^{1/6} (or R_K <= D^{1/3}).
+(c) New range vs R22: R22 had theta <= min(rho, 3/8) (Lemma P0 + Thm U*), i.e. < 3/8 only for R_K <= D^{3/8-eps}
+    (h_K >= D^{1/8+eps}); now < 3/8 for every R_K <= D^{1/2-eps}, i.e. (Siegel, ineffective for the converse) h_K >= D^{eps}.
+(d) The only K with theta possibly = 3/8 have h_K = D^{o(1)} and L(1,chi) = D^{o(1)}, R_K = D^{1/2+o(1)}.
+(e) Lower-bound constraint (PROVED): S(K,2) >= D^{lambda} forces R_K >= D^{lambda - o(1)} (Lemma P0) and, if lambda > 1/3,
+    R_K >= D^{4 lambda - 1 - o(1)} (U_R): any family with S >= D^{lambda}, lambda > 1/3, needs h_K <= D^{3/2 - 4 lambda + o(1)}.
+
+-----------------------------------------------------------------------------------------------------
+(3) The case h_K = D^{o(1)} (R_K ≍ sqrt D up to D^{o(1)}).
+ - Theorem E_R's main term equals Lemma E's there, and E_R is optimal up to logs (sharpness remark), so NO further saving is
+   available from extended-class counts: the whole loss is in Cauchy–Schwarz (A_C(X)^2 <= tau·A_ext(X^2)).  HEURISTIC size:
+   A_C(X) ≈ R_E X/sqrt(d_E) ≍ R X/(D sqrt Nd) vs CS output sqrt(R) X/(sqrt D Nd^{1/4}): loss sqrt(D sqrt Nd/R) ≍ h^-(E)^{1/2}
+   (gap: per-class equidistribution in Cl(E) at X ≍ D^{5/8..2/3}).
+ - "Large R => few small elements per orbit": this is exactly what E_R/Lemma K exploit (the phi-windows of length O(log D) vs the
+   period 2R); for R ≍ sqrt D it yields R Y/D ≍ Y/sqrt D, no gain over Lemma E.  Case A (edges with Q_{j+1} <= Y): the count
+   <= min(Y, s) D^{o(1)} also gives nothing at Y = D^{3/8} < s.
+ - OPEN: theta < 3/8 for h_K = D^{o(1)}.  Needs a power saving in A_C(X) beyond CS for a non-extended class C of Cl^-(E) at
+   X ≍ D^{5/8..2/3} (GRH gives 1/3, Thm G).
+(4) Lower side.  OPEN: S(K,2) >= D^{delta} infinitely often.  New constraint (e) above.  Nothing else new.
+Numerics.  All bounds asymptotic.  At D = 10^6, R^{1/4} D^{1/4} <= (sqrt D log D)^{1/4} D^{1/4} ≈ 340 before log powers, while
+S <= 2s + 2 and s <= 2R/log 2 + 1; for Richaud–Degert fields (R ≈ log 2 sqrt D) 2s + 2 is O(1).  U_R changes no table.
+
+CERTIFIED (consistency only: class groups from PARI bnfinit without bnfcertify, i.e. GRH-conditional; a ratio growing like
+sqrt D/R_K on the small-R fields would have refuted E_R's R-normalisation):
+ python3 er.py 200000 362,723,38 290,579,34 442,883,42 399,20,1 211,278354373650,19162705353 214,695359189925,47533775646
+   (delta = totally positive fundamental unit, N d in {1,4,16}).  max_c A_{iota(c)}(Y)/(R_K Y/(D sqrt Nd) + sqrt Y) at Y = 2·10^5 (>= D^2):
+   RD fields (sqrt D/R_K = 4.8..5.6): 3.46, 3.62, 3.29, 2.54; large-R fields (sqrt D/R_K = 0.5): 4.63, 4.83.
+   Lemma E ratio A/(Y/sqrt(D Nd) + sqrt Y): 0.88, 0.95, 0.82, 0.78 vs 8.17, 9.09 — Lemma E's normalisation is off by ≍ R_K/sqrt D,
+   E_R's is uniform (asymptotic constant pi^2 (R_E/R_K)/w).  Range of sqrt D/R_K small (<= 5.6): consistency, not evidence of growth rates.
+
+==== Referee corrections (R23 referee, independent; scripts/r23/referee/genus/) ====
+  R23 referee (AUD_TH) of r23/TH/proofs.txt — verdict summary
+  HEADLINE (θ < 3/8 unless R_K >= D^{1/2-o(1)}; h_K >= D^η ⇒ θ <= max(1/3, 3/8 - η/4), effective): CORRECT.
+  1 Lemma L: CORRECT. Tμ primitive (shortest); lines w + R·Tμ at offsets kV/|Tμ|_2, #{k != 0 : |k| <= √2 s|Tμ|_2/V} = 2⌊·⌋ <= 4sλ/V
+    (no +1 needed); <= 2s/λ + 1 points per line; total <= 12 s^2/V since λ <= s. ||μ||_B > 1 ⇒ Λ∩B = {0}. Line term 2⌊1/||μ||_B⌋,
+    ||μ||_B^2 >= |μ1μ2|/(b1b2). Relative-minimum choice valid (|v_i| = |w_i| both i ⇒ w = ±v in K). Random test: count/bound <= 0.73.
+  2 Lemma M: CORRECT (IMPORTED part standard). (a) |x_{i+1}| >= |x_i| + |x_{i-1}|, |y_{i-1}| >= |y_i| + |y_{i+1}| ⇒ step-2 gap > 2 log 2;
+    window <= l/log2 + 2. (b) counts ALL ideals of norm q (Σ_{d|q} χ(d) <= τ(q)), not reduced ideals in the class: valid upper bound;
+    distinctness: unit multiples shift φ by 2kR. (M1) holds (even with sqrt(log) in place of log). Numerics: 279 triples, 0 failures.
+  3 Lemma K: CORRECT. Boxes contain the φ-strips; ν ∈ B_j ⇒ |φ(ν) - (2j+1)| <= log(ey/q_ν); P <= 2 + log(ey)/R; constants absolute
+    because R >= 0.48 for all D (F2: say so; ½log(D-4) = 0 at D = 5). Main term 2Ry/√Δ (residue 2hR/√Δ = L(1,χ)), sum over classes ✓.
+    F1: the "cannot be replaced by y^{1/2}D^{o(1)}" remark is UNPROVED (needs ≍R/logD reduced ideals of norm ≍R in one class): tag
+    HEURISTIC or delete. Numerics (PARI, 12 fields, y <= 3e5): max ratio 1.99 (→ 2√D/√Δ).
+  4 Theorem E_R: CORRECT. Re-derived: a1a2/H = N0/n; box k centre log(b1/b2) = φ(η) + ½log(δ1/δ2) + log(n/N0) + 2k - 1, so
+    |φ(μ_k) - φ(η) - ½log(δ1/δ2)| <= log(e^2 W); c0 = 1 + ... is absorbed by the +1 in L. Term I = 2·L·12eM0/√D·N^{(c2)}(N0) ✓.
+    Term II regrouping by μ (mult. <= L per η) and by ν (mult. <= L+2 per μ) ✓; pair bound (3L''+2)·min(#μ(Q1), #ν(Q2)) ✓;
+    Σ min(Q1,Q2)/√(Q1Q2) << log ✓; AM–GM ✓. Orbits: φ(±ε^k η) = φ(η) + 2kR for either sign of Nε ✓. W <= 16Y/√Nd (doc: 64, harmless).
+    Asymptotic check: (2π)^2 R_E Y/(w√d_E), d_E = Δ^2 Nd, ratio → π^2(R_E/R_K)/w (Δ = 4D) — matches data (4.83 at D = 214).
+    Sharpness of √Y only for bounded δ (e.g. K(i)); fine "among bounds of this shape".
+  5 Theorem U_R / Cor R: CORRECT WITH FIX. CS assembly: A_C(X) << D^{o(1)}(√R X/(√D Nd^{1/4}) + √X), X = D/(rY) <= D, Y choice ✓.
+    hR = √Δ L(1,χ)/2 with R = log ε (ε fundamental, any norm sign) ✓; L(1,χ) <= log Δ + 2 ✓. P0: x_k x_{k+1} = a_k x_{k+1} + 1 > 2,
+    ∏ period = ε ⇒ s <= 2R/log 2 + 1 ✓. (a),(c),(d),(e) ✓ (h <= D^{3/2-4λ+o(1)} ✓).
+    F3: (b) "θ = 1/3" → "θ <= 1/3". F4: P0 uses the CLASSICAL per-face bound 2s+2; for integral non-classical M cite S_nc <= 3s+17 (R12)
+    for θ <= ρ. F5: (c) "R_K <= D^{3/8-ε} (h_K >= D^{1/8+ε})": the implication is h ⇒ R (effective), not an equivalence.
+  6 er.py: reproduced exactly at Y = 5e4 (er_out_50k.txt). New RD fields D = 2602, 2810 (√D/R ≈ 11, δ = ε², Nd = 4), Y = 2e6:
+    E_R ratio 2.79, 2.69 (rising to the asymptotic π^2/w·R_E/R_K), Lemma E ratio 0.42, 0.41 (≈ 4.9 R/√D): consistent, no growth
+    like √D/R. F6: er.py does not check δ >> 0; a wrong δ (5617+106√2810, N < 0) silently gave a non-CM E (Nd = 22471, ratio 34).
+    Add an assert x0 > 0, x0^2 - D y0^2 > 0. Classes GRH-conditional (bnfinit, no bnfcertify): consistency only.
+  Scripts: lemL_M.py, lemK.py, er_copy.py; outputs er_out_50k.txt, er_rd.txt.

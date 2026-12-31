@@ -1,0 +1,88 @@
+R23/T3 — s = 6 rank 3: gluing pairs via the curve C_F (Siegel on the FULL square condition, not on norms)
+Setting: docs/30c §1 (gluing criterion), fixed-shape family sqrt D = [a0; u1,u2,u3,u2,u1,2a0], D = 2,3 mod 4,
+P/Q = [u1;u2,u3,u2,u1], Q^2 - P Q1 = 1, mu0 = a0 + sqrt D, c0 = D - a0^2 = (2a0Q+Q1)/P.
+
+Lemma E (PROVED). eps = P mu0 + Q, sigma(eps) = eps^{-1}, T := eps + eps^{-1} = 2(P a0 + Q) in Z.
+ (sympy identity epscheck.py: eps from the edge recursion equals P*s, s = mu0 + Q/P, N = 1, for 7 shapes; in general
+ it is the standard period-unit formula, (P mu0 + Q)(P mu0' + Q) = P^2(-c0) + 2PQa0 + Q^2 = -PQ1 + Q^2 = 1.)
+ Hence O = Z + Z(eps - Q)/P and every frame Gram is linear in x := eps:  det G_A = P^-3 prod(lambda_i x + P - lambda_i Q),
+ det G_C = x^3 det G_A(1/x) (no x-factor), det G_B = P^-3 prod((u1 + nu_i n) x + ...).  F := det G_c * x * det G_c' in Q[x].
+ Also eps ≡ T + 2 mod K^x2 ((1+eps)^2 = eps(T+2)) and eps is not a square in K (fundamental), so c*eps in K^2 is
+ impossible for c in Q^x2.
+
+Prop Σ (genus criterion, PROVED).  Let R = odd-order points of F on P^1 (∞ iff deg F odd), sigma(x) = 1/x, R'' = R Δ sigma R.
+ If R, R'' ≠ ∅ then the set of members with det G_c ≡ eps det G_c' mod K^x2 is finite as soon as
+     g(C_F) = |R|/2 + |R''|/4 - 2 >= 1.
+ Proof.  Ytilde: z^2 = F(x), w^2 = F(1/x) is a V4-cover of P^1 (geometrically irreducible as R, R'' ≠ ∅); Accola:
+ g(Ytilde) = 2g(Y) + g(Y''), Y: z^2 = F, Y'': v^2 = F(x)F(1/x).  tau(x,z,w) = (1/x,w,z) is an involution with exactly
+ 4 fixed points (over x = ±1; in either parity of ord F there), so g(C_F) = (g(Ytilde) - 1)/2 for C_F = Ytilde/tau.
+ A member with F(eps0) = z0^2, z0 ∈ K, gives the K-point (eps0, z0, sigma z0), sigma-conjugate = tau-image, hence a
+ Q-point of C_F with T = x + 1/x ∈ Z.  Siegel (rational points with an integral value of a nonconstant function on a
+ curve of genus >= 1 are finite) ⇒ finitely many T, each from <= 1 member.  ∎  (Ineffective.)
+ Degenerate case R = sigma R: F ≡ c x^e Phi(T) mod squares; condition Phi ∈ Q^2 ∪ (T^2-4)Q^2 (e = 0) or
+ c(T±2)Phi ∈ Q^2 (e = 1): finite if the odd part has degree >= 3 (Siegel) or is a non-square constant; F ≡ c x with
+ c ∈ Q^x2 is impossible (eps non-square).  This is the full condition f ∈ K^2, whereas siegel.py (R22) used only N(f).
+
+Lemma τ (PROVED).  For the tau-pair (A_X, C_X): F ≡ N(det G_A) = prod_i (1 + 2a0 lambda_i - c0 lambda_i^2) =: Phi(T),
+ each factor linear in T with root T_lambda = psi(lambda) + 1/psi(lambda), psi(lambda) = Q - P/lambda.  Square factors
+ come exactly from gamma-pairs {lambda, gamma lambda}, gamma = [[-Q,P],[-Q1,Q]] (det -1, = psi_C^{-1} psi_A).  If
+ spec Y = {lambda1, gamma lambda1, lambda} (lambda ∈ Z), the D-branch (T^2-4)Phi is cubic (finite) and the main branch is
+ N(1 + lambda mu0) ∈ Q^2.  If moreover lambda = Y_ii for some i, then 1 + lambda mu0 = Q(e_i) is a window value (E0 point),
+ so the det condition forces Q(e_i) ≡ sigma Q(e_i); the second window contains eps*eps*sigma(Q(e_i)) ≡ sigma Q(e_i)
+ (G_C = eps sigma G_A), so (G2) fails.  ∎  (Theorem G is the split instance: e_3 = x.)
+
+Theorem Σ6 (PROVED given the closed limit-model configuration list of scripts/r22/ternary/siegel.py; CERTIFIED pair
+ analysis genus2.py).  For the shapes (13,1,5), (14,1,5), (15,1,5), (16,1,5), (18,1,7), (24,1,10) (all with non-split
+ 7-windows): S(K,3) <= 13 = 2s+1 for all but finitely many members with D ≡ 2,3 mod 4 (ineffective).
+ Pair statistics (ordered pairs, not both split; split-split is Theorem G):
+   (13,1,5): 35 cfgs, 256 g>=1, 4 c·eps, 4 residual     (14,1,5): 41 cfgs, 576 g>=1, 8 c·eps, 4 degen-finite, 4 residual
+   (15,1,5): 51 cfgs, 1344 g>=1, 16 c·eps, 12 degen-finite, 4 residual
+   (16,1,5): 57 cfgs, 1840 g>=1, 20 c·eps, 16 degen-finite, 4 residual
+   (18,1,7): 9 cfgs (all non-split), 41 c·eps, 40 degen-finite;  (24,1,10): same counts.
+ Residual pairs (every shape above): only the tau-pairs (A_X, C_X), X1 = [[2,3,3],[3,5,5],[3,5,9]] (X1 eigenvalue 2 = X_11,
+ lambda = n-2 = Y_11) and X3 = [[2,3,2],[3,5,3],[2,3,12]] (eigenvalue 5 = X_22, lambda = n-5 = Y_22); complement
+ lambda^2 - 14 lambda + 2 (u1-independent).  Lemma τ excludes them.  (Independently, for 7 of the 8 residuals the main
+ branch is 2-adically impossible for D ≡ 2,3 mod 4 members, obst.py; (16,1,5)/X3 is not obstructed.)
+ Commands: python3 genus2.py 16 1 5 ;  python3 obst.py 16 1 5 764 36497 300000000
+
+CERTIFIED (new field).  D = 2839830423 (shape (16,1,5), a0 = 53290; (SB) true): the non-split tau-pair (A_X3, C_X3) passes
+ the FULL (G1) test (det AND Hasse at all relevant primes) but has 12 classes (coincidences Q(e2) = 1 + 12 mu0 ≡ sigma Q(e2)
+ and one more chain value); all isometric pairs have <= 12 classes, so S(K,3) <= 13 there.  First field where a non-split
+ pair is K-isometric: (G1) alone does not exclude non-split windows; (G2) does, via Lemma τ.
+ Commands: python3 r22_cfg.py 2839830423 16 1 5 ; python3 r22_pairs.py cfg_2839830423.pkl ; python3 tauG2.py cfg_2839830423.pkl x
+
+OPEN.  Every s = 6 shape: needs (a) a shape-uniform proof that every pair with g(C_F) <= 0 and not of type c·eps is a
+ tau-pair whose residual is N(window value) (EMPIRICAL on the 6 shapes); (b) the same for D ≡ 1 mod 4 (not run; Lemma E
+ analogue expected with eps = P(b0+omega)+Q', unchecked).
+
+==== Referee corrections (R23 referee, independent; scripts/r23/referee/ternary/) ====
+  R23 referee of T3 (proofs.txt) — independent; repo and T3 dir untouched. Work: this dir (aud_genus.py, aud_tau.py, logs).
+  OVERALL: Theorem Σ6 stands (PROVED, ineffective, given R22 inputs). Two small fixes (Prop Σ genus formula, Lemma τ details).
+  
+  1 Lemma E: CORRECT. eps = P mu0 + Q = p5 + q5 sqrtD is the fundamental unit of Z[sqrtD] = O_K (D = 2,3 mod 4);
+    N = Q^2 - P Q1 = 1 identically (period 6 even, so N(eps) = -1 never occurs). (1+eps)^2 = eps(T+2) ok; eps non-square
+    (a square root would be a unit). Frame dets have Q-coefficients independent of a0; det G_C = x^3 det G_A(1/x) ok.
+  2 Prop Σ: CORRECT WITH FIX. K-point (eps0,z0,sigma z0) has sigma-image = tau-image -> Q-point of C_F = Ytilde/tau: ok.
+    Siegel form used (rational points with phi(P) in Z, phi = T nonconstant, genus >= 1 -> finite) is standard; no
+    integrality of z, w needed; T determines a0. Degenerate case (both branches c(T±2)Phi equivalent; c eps never) ok.
+    FIX: "tau has exactly 4 fixed points in either parity" is FALSE. Over x = ±1 with ord F odd the two points have
+    w/z = ±i and are swapped; #Fix = 4 - 2m, m = #{x0 = ±1 : ord_x0 F odd}; true g(C_F) = |R|/2 + |R''|/4 - 2 + m/2.
+    (Example F = (x-1)(x-2): Ytilde genus 0, #Fix = 2.) The stated formula is a LOWER bound, so every finiteness
+    conclusion survives; and m = 0 for every pair on all 6 shapes (checked, aud_genus.py), so the table is exact.
+  3 Lemma τ: CORRECT WITH FIX (presentation). Add: (1+l1 mu0)(1+gamma l1 mu0) = (l1 l1'/P^2) eps (T - T0), hence
+    N(det G_A) = N(1 + l mu0) times a rational SQUARE (needed for "main branch = N(1+l mu0) in Q^2"); D-branch cubic is
+    squarefree iff T_l != ±2 (iff l != P/(Q∓1)) — true for all 8 residuals; coincidence must be between half-open
+    counted items (cf. R20 fix to Thm G): needs l = Y_ii != 0, automatic for non-split (Y psd, Y_ii = 0 => split);
+    residual l = u1-1, u1-4 are interior E0 points. Symbolic check (aud_tau.py): gamma-pairs, residual Phi = square *
+    N(1 + Y_ii mu0) on (13..16,1,5), T_l != ±2.
+  4 Thm Σ6: CORRECT (inputs: R22 (SB) a.b.f.m., Prop S/Thm X, Thm G, cfg completeness — all R22-refereed).
+    Limit-list superset a.b.f.m.: actual eigenvalue intervals converge to the closed limit ones, endpoints are
+    non-integral rationals or 0, finitely many Y -> ok; genus2's B range mats(1,w+u2) contains cfg's mats(1,w-1).
+    Reran all 6 shapes: stats identical to proofs.txt (264/592/1376/1880/81/81 pairs; only g<=0 cases are the 4
+    degenerate tau-residuals per shape; 8 pairs/shape have g = 1 exactly, Siegel still applies). Ineffective.
+    Side claim (obst.py, not load-bearing): 7/8 residual main branches 2-adically impossible; (16,1,5)/X3 not.
+  5 CERTIFIED D = 2839830423: CORRECT. D = 3 mod 4 squarefree, (SB) true, eps = 105993928 + 1989 sqrtD.
+    r22_cfg (57 cfgs), r22_pairs (4 isometric pairs: nonsplit A/C_X3 12 classes, split X17 11) identical to T3 logs;
+    tauG2: coincidence 1 + 12 mu0 = 639481 + 12 sqrtD ≡ sigma; 764T + 36497 = 402441^2 (main branch holds). <= 12 <= 13.
+    Not re-derived with an independent code path (relies on repo tern.classes / pairs.py, R22-refereed).
+  OPEN items in proofs.txt correctly tagged OPEN/EMPIRICAL (shape-uniform residual structure; D = 1 mod 4).

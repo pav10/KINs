@@ -786,3 +786,15 @@ Setting: D ≡ 2, 3 (mod 4) squarefree, O = Z[√D].
   limsup_{s odd} S/s > 1/2 OPEN.
 - **L28.5 PROVED: S(K,2) ≪ D^{3/8+o(1)} for every real quadratic K** (Thm U*; also Thm B′, Cor B′1/B′2, GRH Thm G for D ≡ 1 mod 4).
   Lemma S: θ < 3/8 if the class meets an ideal of norm ≤ D^{1/8−ε}. OPEN: θ < 3/8 in general.
+
+## L29 R23 (docs/31_R23.md; proofs docs/31a–31e; every result independently refereed)
+- **L29.1 PROVED: θ < 3/8 unless R_K ≥ D^{1/2−o(1)}.** Thm E_R (regulator-sensitive extended-class count), Thm U_R:
+  s□ ≪ D^{o(1)}(D^{1/3} + R_K^{1/4}D^{1/4}N𝔡^{−1/8}) for every real quadratic K; effectively h_K ≥ D^η ⇒ θ ≤ max(1/3, 3/8 − η/4);
+  θ ≤ 1/3 for h_K ≥ D^{1/6}. Lower bounds S ≥ D^λ need R_K ≥ D^{λ−o(1)}. OPEN: θ < 3/8 when h_K = D^{o(1)}.
+- **L29.2 Degree 5.** PROVED: Lemma M (Δ_kl ≠ 0 for all m on the pairs used; N₂ ≥ (m−3)/2), Thm 4″ ((H5*) → (H5♮)). (H5♮) OPEN.
+- **L29.3 Run lattices.** PROVED: Lemma RL1. CERTIFIED: off-orbit indecomposable values at m = 5 (R17 family; s□ = 16, 10 classes
+  only off-orbit). s□ of run lattices for m ≥ m₀ OPEN; limsup N₂/R OPEN.
+- **L29.4 Rank 3, s = 6.** PROVED (ineffective): S(K,3) ≤ 13 a.b.f.m. on (13|14|15|16,1,5), (18,1,7), (24,1,10), D ≡ 2,3 mod 4
+  (Lemma E, Prop Σ, Lemma τ, Thm Σ6). CERTIFIED: D = 2839830423 (K-isometric non-split pair, 12 classes). OPEN: every shape; D ≡ 1 mod 4.
+- **L29.5 Odd s.** PROVED: Prop A ([Q_P]² = [f_D]), Cor B ((G)+(S)+(R)), Thm C (Aurifeuillian identity). CERTIFIED: Thm D at RD
+  r ≤ 26 (c = 4 obstruction = ambiguous class of d₁). limsup_{s odd} S/s > 1/2 OPEN.

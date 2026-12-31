@@ -1,0 +1,2 @@
+shape (24, 1, 10) P,Q,Q1 7450 299 12 configs 9 nonsplit 9
+stat {'m=0': 81, 'c*eps, c square: never': 41, 'degen finite': 40}

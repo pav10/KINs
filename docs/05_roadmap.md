@@ -207,3 +207,12 @@ Next: (H5) via a family with factorable discriminant; gluing many orbits in degr
 
 Next: (H5*); run lattices off the unit orbit; Hasse part of (G1) shape-uniformly; class of Q_P; R_K-sensitive extended count.
 
+## R23 — DONE (docs/31_R23.md, ledger L29)
+- θ < 3/8 unless R_K ≥ D^{1/2−o(1)} (regulator-sensitive count); open only for h_K = D^{o(1)}.
+- Degree 5: Δ_kl ≠ 0 proved; (H5♮).
+- Run lattices: off-orbit values exist at m = 5.
+- Rank 3: S(K,3) ≤ 13 a.b.f.m. on six non-split shapes (Siegel).
+- Odd s: class of Q_P up to 4-rank; Aurifeuillian identity; c = 4 obstruction explained.
+
+Next: θ < 3/8 for h_K = D^{o(1)}; (H5♮); run lattices for m ≥ m₀; shape-uniform Σ6 and D ≡ 1 mod 4; Theorem D in general.
+

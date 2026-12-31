@@ -1,0 +1,7 @@
+PARI stack size set to 600000000 bytes, maximum size set to 4294967296
+values 24  pairs equal mod U^2: []
+pairs equal mod U (not nec. squares): [(0, 1), (2, 3), (4, 5), (6, 7), (8, 9), (10, 11), (12, 13), (14, 15), (16, 17), (18, 19), (20, 21), (22, 23)]
+classes met on Ord^x e1: 6  classes met only off: 10  total 16
+control: indec_check(2*gam) = False  indec_check(gam+gam*fu2[0]) = False
+scan: vectors with trace <= 1000 : 180572
+scan: distinct indecomposable values 11  NOT in reported list mod U^2: {}

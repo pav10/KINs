@@ -1,0 +1,107 @@
+R23/H5 — degree 5: Delta_kl, a longer index tolerance, and the residual (H5) obstruction. (scratch; notation docs/29a, 30a)
+Scripts here: mono.py (Lemma M sanity + Delta != 0 for all pairs, odd m <= 401), tstar.py (t*_k table),
+dfac.py (disc_x f_t in Z[t]), net.py (discriminant of the 2-parameter net), tstar/... outputs in the report.
+
+0. Binet facts (PROVED). X = F_{2k-1}, Y = F_{2k}. (a) X^2 + XY - Y^2 = 1 (Cassini, index 2k-1).
+ (b) F_{n-1} - F_n/lam = lam'^n (Binet: = (-lam'^{n-1} + lam'^n/lam)/sqrt5 = -lam'^{n-1}(1+lam'^2)/sqrt5, 1+lam'^2 = sqrt5/lam),
+     so X - Y/lam = lam^{-2k}.  (c) 1/lam - phi = lam^{-m}/v =: delta (m odd; docs/29a).  Hence
+     vX - uY = v(lam^{-2k} + Y delta) = v lam^{-2k} + F_{2k} lam^{-m}  (exact, all k).
+ F_k = F(-X,Y) = B(-X,Y) - XY^4 (by (a)) = -(a_k + t b_k),
+     a_k = v^2 X^3 + u^2 X^2 Y + u^2 X Y^2 + Y^3 + X Y^4,   b_k = X Y (vX - uY).
+ Delta_kl := a_k b_l - a_l b_k = 0  iff  t*_k = t*_l, t*_k := -a_k/b_k (b_k b_l != 0).
+
+Lemma M (PROVED, all odd m >= 11).  (i) For 1 <= k <= K: a_k, b_k > 0 and t*_1 > t*_2 > ... > t*_K (all < 0).
+ (ii) For k <= -1: a_k > 0 > b_k, so t*_k > 0.  Hence Delta_kl != 0 for all k != l in {-1} ∪ [1, K] (more generally,
+ for k >= 1 > l, and for 1 <= k < l <= K).
+ Proof. (i) X, Y >= 1 and vX - uY > 0 by 0(c): b_k > 0; a_k > 0 termwise.  For 1 <= k < K put X' = F_{2k+1}, Y' = F_{2k+2}.
+  X'/X = 1 + F_{2k}/F_{2k-1} in [2, lam^2) (F_{2k}/F_{2k-1} in [1, lam): odd-index convergents lie below lam);
+  Y'/Y = 1 + F_{2k+1}/F_{2k} in [2.5, 3].  Every monomial of a_k has total degree >= 3 in (X, Y) with positive coefficient,
+  so a_{k+1}/a_k >= 2^3 = 8.  b_{k+1}/b_k = (X'Y'/XY)(lam^{-2k-2} + Y'delta)/(lam^{-2k} + Y delta) < 3 lam^2 (lam^{-2} + Y' delta lam^{2k}).
+  Y' delta lam^{2k} = F_{2k+2} lam^{2k-m}/v <= lam^{4k+3-2m} (F_n <= lam^{n-1}, v >= lam^{m-2}); k+1 <= K gives
+  lam^{4k+4} <= v^2/3.6 <= 1.0001 lam^{2m}/18, so this is < 0.035.  Hence b_{k+1}/b_k < 7.86 * 0.417 < 3.3 < 8 <= a_{k+1}/a_k,
+  i.e. a_{k+1}/b_{k+1} > a_k/b_k: t*_{k+1} < t*_k.
+ (ii) k = -j, j >= 1: X = F_{2j+1} > Z := F_{2j} = -Y > 0.  b_k = -XZ(vX + uZ) < 0.  a_k = X^2(v^2 X - u^2 Z) + Z^2(u^2 X - Z) + X Z^4
+  > 0 since v > u, X > Z, u >= 2.  QED
+ CERTIFIED (mono.py, < 2 s): all inequalities of (i), signs of (ii), and moreover Delta_kl != 0 for ALL pairs k != l in
+  [-K, K]∖{0}, every odd m in [11, 401] (extends pairs.py's m <= 201).
+ EMPIRICAL (tstar.py): t*_{-j}/v -> 1.0652.. is NOT monotone in j (minimum near lam^{4j} ~ v), so the negative side cannot be
+  handled by monotonicity; a collision t*_{-j} = t*_{-j'} would need an exact coincidence across the minimum: OPEN, harmless.
+ Consequence (PROVED): Lemma N applies to every pair in P := {-1} ∪ [1, K]: the exceptional set E(m) (t ∈ W failing the
+  norm test on P) has #E(m) = v^{o(1)}; for t ∉ E(m) the K+1 classes gamma p_k, k ∈ P, are pairwise distinct mod K^x2.
+  So Cor 5' holds with N_2 >= K + 1 >= (m - 3)/2 and WITHOUT the Delta_kl caveat (the previous m - 5 needed Delta_kl != 0
+  on the whole run: still CERTIFIED for m <= 401, OPEN in general for the negative side).
+
+Theorem 4'' (shorter runs tolerate larger index; PROVED).  m >= 31 odd, t ∈ W, f_idx = [O_K : Z[theta]] cube-free.  Let
+   K' := max{k >= 0 : lam^{4k} <= v^2/3.6 and 70 f_idx lam^{2k} <= v^2}.
+ Then gamma p_k is indecomposable in O_K for |k| <= K'.  Proof: Theorem 4' (docs/30a, with referee fix F1) verbatim with S
+ replaced by S_k := max_i sigma_i(p_k) < lam^{2|k|}: z4-step needs N S_k L4 < v^2 (N | f_idx, L4 <= 69.6): true as
+ f_idx lam^{2K'} 69.6 < v^2; z3-step needs N S_k L3 < v^2: L3 <= 4.7 < 69.6; integrality: Lemma D (d = 2) + cube-free;
+ z2-step: |z2| < S_k/1.092 < v; the run part (R16 Lemma 4) only needs |k| <= K.  QED
+ Remarks. (1) Since p^3 | f_idx <= v^2/70 forces p < v^{2/3}, "cube-free" is a condition on primes p < v^{2/3} only
+  (if f_idx > v^2/70 then K' = 0 anyway).  (2) K' >= min(K, floor(log_{lam^2}(v^2/(70 f_idx)))).
+ Cor 4'' (PROVED reduction).  With E(m) as above (pairs in {-1} ∪ [1, K']):  t ∈ W ∖ E(m), f_idx(t) cube-free  ⇒
+   N_2(K_t) >= K' + 1 >= min((m - 3)/2, log_lam(v^2/f_idx(t))/2 - 5)  (log_lam 70 < 8.83).
+ Hence (H5♮) ⇒ sup N_2 = ∞ in degree 5, where
+   (H5♮) for infinitely many odd m some t ∈ W ∖ E(m) has f_idx(t) cube-free and f_idx(t) <= v^2/g(v), for some g -> ∞;
+ and with g = v^delta, N_2 >= (delta/2) log_lam v - O(1) >> delta log d_K.  (H5♮) is strictly weaker than (H5*)
+ (f_idx <= v/38): e.g. one prime p ∈ (v/38, v^{2-delta}) dividing f_idx exactly is now allowed.  (H5♮): OPEN.
+
+Why (H5♮)/(H5*) stays OPEN (analysis; HEURISTIC where marked).
+ (A) Small and medium primes.  p | f_idx(t) ⇒ p^2 | D(t) := disc_x f_t (deg_t D = 8).  For p <= |W| ~ 0.12 v the trivial count
+  #{t ∈ W : p^j | D(t)} <= rho(p^j)(|W|/p^j + 1) summed over p <= |W|, j >= 2 gives sum_{t ∈ W} log f_idx^{(<= |W|)}(t) = O(|W|),
+  so the part of f_idx from primes <= |W| is v^{o(1)} for all but o(|W|) t, and the cube condition (p < v^{2/3}) is
+  likewise sieved — HEURISTIC, gap: uniform bound rho(p^j) <= 8 needs p ∤ lead_t(D) disc_t(D) and D squarefree in t; the
+  O(log v) exceptional primes (incl. p | v, cf. certificate m = 15, t = 280 with gcd(idx, v) = 5) need a local argument.
+ (B) Large primes p > |W| (up to v^8): each kills <= rho(p^2) values of W (t ≡ critical value of x -> f_0(x)/h(x) mod p^2,
+  h = x(vx+u)(x^2-x-1), as f_t = f_0 - t h is a pencil), but excluding them for most t is the square-free problem for a
+  degree-8 polynomial whose values are ~ v^16 on a range of length ~ v.  Square-free values are known unconditionally only for
+  degree <= 3 (Hooley/Erdős; IMPORTED), k-free for k >= (3d+1)/4 (Browning, Arch. Math. 2011, IMPORTED, not re-verified: d = 8 gives k >= 7, and needs a FIXED
+  polynomial, n <= X with f(n) ~ X^d — our D has coefficients v^{O(1)}, i.e. "effective degree" 16).  Heath-Brown's
+  Thm 15 (Annals 2002, uniform in coefficients; IMPORTED) applied to r y^2 = D(t) only excludes p > v^{7.75+eps}.
+ (C) Factorisation route (quartic analogue Q5): REFUTED for this family at the tested m: D(t) is irreducible of degree 8 over Q
+  at m = 13, 17 (CERTIFIED, dfac.py; lead_t(D) contains v^2: 233^2, 1597^2).  The full 2-parameter net of Lemma 0,
+  f = (x^2-x-1)(x^2 + (v^2-1)x - 1 + x(vx+u)(b x + c)) + x (b = v, c = -v-t recovers f_t), has D(b,c) irreducible of total degree 8
+  at m = 13 (CERTIFIED, net.py), top form = const * [c(ub - vc)(b^2 - bc - c^2)]^2 (= disc of the degenerate member (bx+c)h);
+  two-variable square-free results (Greaves: binary FORMS of degree <= 6, fixed form) do not apply (inhomogeneous, degree 8,
+  coefficients growing with m, box side ~ v).
+ (D) Volume heuristic (HEURISTIC): extra points of J in {0 << b << p_k} are expected only when f_idx >~ v^5/lam^{6k}; the proof
+  reaches v^2/lam^{2k}.  Closing this gap would not remove (B) (f_idx can be as large as v^8).
+ Conclusion: unconditional sup N_2 = ∞ in degree 5 is NOT obtained; the remaining input is exactly a "few t with a large
+ square factor of D(t)" statement (B).
+
+==== Referee corrections (R23 referee, independent; scripts/r23/referee/quintic/) ====
+  R23 AUD_H5 — referee verdict on r23/H5/proofs.txt (Lemma M, Thm 4'', Cor 4'', (H5♮), Section 3)
+  OVERALL: Lemma M CORRECT (closes the Delta_kl gap of R22 Lemma N/Cor 5' on P = {-1} ∪ [1,K]); Thm 4'' CORRECT;
+   Cor 4''/(H5♮) CORRECT WITH FIX (cosmetic); certificates RERUN, identical; Section 3 tags CORRECT, one wording fix.
+   sup N_2 = oo in degree 5 remains CONDITIONAL ((H5♮) OPEN).
+  1 Lemma M  CORRECT. F_k = F(-X,Y) = B(-X,Y) - XY^4 (Cassini X^2+XY-Y^2 = F_{2k-1}F_{2k+1}-F_{2k}^2 = 1) re-derived;
+    a_k, b_k match the form evaluated at t = 0, 1 (myM.py, every k in [-K,K]∖0, odd m <= 401). Binet X - Y/lam = lam'^{2k}
+    = lam^{-2k}, 1/lam - phi = lam^{-m}/v, vX - uY = v lam^{-2k} + F_{2k} lam^{-m} checked (400 digits, all k). Ratios:
+    X'/X in [2,lam^2), Y'/Y in [2.618,3]; a_{k+1} >= 8a_k (monomials of degree >= 3); Y'delta lam^{2k} <= lam^{4k+3-2m}
+    <= 1.0001/(18 lam) = 0.0343; b-ratio < 7.854*0.417 = 3.28 < 3.3 (observed max 2.64, max Y'delta lam^2k 0.0031).
+    k <= -1: X = F_{2j+1} > Z = F_{2j}, b_k = -XZ(vX+uZ) < 0, a_k decomposition exact and > 0.
+    Delta_kl = b_k b_l (t*_l - t*_k): sign separation (t* < 0 on k >= 1, > 0 on k <= -1) + strict decrease on [1,K]
+    => Delta != 0 on P. Count: 2K+1 >= m-4 => K+1 >= (m-3)/2. Dropping k = 0 and k <= -2 is consistent (Lemma N only
+    needs pairs in P; classes gamma p_k, k ∈ P, all in the run |k| <= K). mono.py's K (via L_{4K}) equals the proof's
+    K (exact lam^{4K} test) for all odd m <= 401.
+  2 Thm 4''  CORRECT. 29a layer lemma is stated per p (S = max_i sigma_i(p); b ∈ J, 0 << b << p gives 0 < sigma_i(b) < S),
+    and gamma p_k = b'+c' <=> p_k = zeta psi b' + zeta psi c'; so S_k per k is legitimate; S_k < lam^{2|k|} (max at lam
+    for k >= 1, at lam' for k <= -1: lam'^{2k}). z4: N S_k L4 <= f_idx lam^{2k} 69.6 < v^2; z3: L3 <= 4.7 < 70 so the
+    same hypothesis covers it (R22 fix F1 is absorbed); integrality Lemma D (d=2) + cube-free; z2: |z| < 0.48v < v.
+    Remarks (1)-(2) correct; FIX (cosmetic): if 70 f_idx > v^2 the set defining K' is empty (not "K' = 0").
+    Cor 4'': K'+1 >= log_lam(v^2/f_idx)/2 - 4.41 (stated -5: fine). FIXES: (a) define E(m) with the t-independent P =
+    {-1} ∪ [1,K] (superset of pairs; #E(m) = v^{o(1)} unchanged); (b) k = -1 is in the run only if K' >= 1, so
+    N_2 >= K'+1 needs K' >= 1 (else N_2 >= 1 trivially). (H5♮) ⇒ sup N_2 = oo and g = v^delta ⇒ N_2 >> delta log d_K
+    (d_K <= 5^10 v^16) correct; (H5*) ⇒ (H5♮) (g = 37v) correct; "strictly weaker" = "implied by", not provable.
+  3 CERTIFIED  mono.py rerun (odd m <= 401, 3 s): all asserts, 0 Delta = 0 pairs. dfac.py 13 17: deg_t 8, irreducible over Q,
+    lead 2^8 3^4 5 233^2 / 3^2 5 7^2 47^2 1597^2. net.py: B_t recovered, D(b,c) irreducible, total degree 8, top form
+    [c(144b-233c)(b^2-bc-c^2)]^2. All identical to the claims.
+  4 Section 3  Tags correct. Browning (Arch. Math. 96, 2011): k >= (3d+1)/4, d = 8 -> k >= 7: matches (IMPORTED, not re-
+    verified). Heath-Brown Annals 2002 Thm 15 (curves in lopsided boxes, exp(log B1 log B2/log T)): rederived the v^{7.75}
+    threshold: s Y^2 = D(t), B1 = v, B2 = v^8/sqrt s gives v^{1/2+eps} per s, sum over s <= v^16/P^2 is o(v) iff
+    P > v^{7.75+eps} — consistent (needs s Y^2 - D(t) abs. irreducible, i.e. D not const*square: true at m = 13, 17).
+    FIX: (C) "REFUTED" -> "factorisation route unavailable at m = 13, 17 (CERTIFIED); general m OPEN".
+  Independent run: m = 17, t = 715, idx = 419 (prime, > v/38 = 42.0): K = 6, K' = 4 predicted (also by Remark 2);
+    ind5.py complete enumeration: k = -8..8 indecomposable, ±9 DEC, 17 classes, no same-class pair. Prediction holds
+    (lower bound; true run = m, so Thm 4'' is far from sharp here, consistent with the volume heuristic (D)).
+  Scripts: myM.py (independent Lemma M), one.py (idx, K, K'), ind5.py rerun (copied) — this directory.
