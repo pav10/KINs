@@ -351,3 +351,13 @@ Both runs need cypari2 and the sails package (read-only; SAILS_PATH, default ../
 - **genus/**: `d1.py Dmax` (Case A inputs for D ≡ 1 mod 4), `bk.py`.
 - **referee/**: `quintic/myidx.py`, ind15/ind17.log; `cubic/chk_rho.py`; `ternary/indep_det.py`, `sbchk.py`, `real1.py`;
   `odd/symT.py` (Lemma T(iv) symbolic), `rd5.py`, `cnt.py`, `ver633.py`; `genus/indep.py` (brute-force indecomposables), `lemS.py`.
+
+## AA. R23 (docs/31_R23.md), scripts in scripts/r23/
+- **genus/**: `er.py Ymax D,x0,y0 ...` (Thm E_R consistency, GRH-conditional class groups; er_out.txt), `pick.py`.
+- **quintic/**: `mono.py` (Lemma M, odd m ≤ 401), `tstar.py`, `dfac.py 13 17`, `net.py`.
+- **cubic/**: `cert_off.py` (off-orbit witnesses, standalone), `allrep.py m c1` (complete values; sails read-only), `anal.py`.
+- **ternary/**: `genus2.py u1 u2 u3` (Thm Σ6 per-pair analysis; runs1.log), `epscheck.py`, `obst.py`, `tauG2.py`, `r22_cfg.py` +
+  `r22_pairs.py` (D = 2839830423 certificate; logs).
+- **odd/**: `t1.py` (Prop A), `t3.py` (G/S/R split), `t6.py`, `t7.py` (Thms C, D).
+- **referee/**: `genus/lemL_M.py`, `lemK.py`; `quintic/myM.py`, `one.py`, `ind5.py`; `cubic/myver.py`, `post.py`; `ternary/aud_genus.py`,
+  `aud_tau.py`; `odd/indep_propA.py`, `symC.py`, `chkD.py`, `c4all.py`.

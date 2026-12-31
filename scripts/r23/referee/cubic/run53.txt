@@ -1,0 +1,14 @@
+PARI stack size set to 600000000 bytes, maximum size set to 4294967296
+certified True disc 12871980 class number 3 reg 557.0827661504584
+[U+:U^2] = 2
+indecomposables mod U+: 3074
+candidates (I/U^2 reps, possibly repeated): 6148
+vectors enumerated 7
+represented candidates: 2
+  5*a^2 + 288*a + 480  |N(z)|: [1]
+  2*a^2 + 115*a + 192  |N(z)|: [1]
+OFF-ORBIT values: 0
+run: k with gamma p_k indecomposable ->class {0: 0, 1: 1}
+  value 5*a^2 + 288*a + 480 N(beta)= 720 indec(indep)= True class 0 (run class) |N(z)| [1]
+  value 2*a^2 + 115*a + 192 N(beta)= 1500 indec(indep)= True class 1 (run class) |N(z)| [1]
+s_sq(M) = 2  run classes 2

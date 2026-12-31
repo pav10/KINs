@@ -1,0 +1,76 @@
+PARI stack size set to 600000000 bytes, maximum size set to 4294967296
+certified True disc 14360 class number 1 reg 63.42659669754378
+[U+:U^2] = 2
+indecomposables mod U+: 167
+candidates (I/U^2 reps, possibly repeated): 334
+vectors enumerated 74
+represented candidates: 24
+  a^2 + 2*a  |N(z)|: [1]
+  5*a^2 + 48*a + 80  |N(z)|: [1]
+  a^2 + 3*a + 2  |N(z)|: [1]
+  13*a^2 + 125*a + 208  |N(z)|: [1]
+  2*a^2 + 19*a + 32  |N(z)|: [1]
+  2*a^2 + 3*a - 2  |N(z)|: [1]
+  35*a^2 + 332*a + 550  |N(z)|: [4]
+  29*a^2 + 48*a - 30  |N(z)|: [4]
+  -a^2 - 6*a + 12  |N(z)|: [81]
+  -a^2 - 12*a + 8  |N(z)|: [81]
+  728*a^2 + 1487*a - 150  |N(z)|: [25]
+  3252*a^2 + 31183*a + 51820  |N(z)|: [25]
+  115*a^2 + 332*a + 184  |N(z)|: [59]
+  1331*a^2 + 12794*a + 21276  |N(z)|: [59]
+  15*a^2 + 134*a + 218  |N(z)|: [4]
+  61*a^2 + 94*a - 78  |N(z)|: [4]
+  -247*a^2 - 1663*a + 1392  |N(z)|: [4]
+  -371*a^2 - 2545*a + 1738  |N(z)|: [4]
+  358*a^2 + 1093*a + 700  |N(z)|: [25]
+  4644*a^2 + 44647*a + 74250  |N(z)|: [25]
+  194*a^2 + 515*a + 214  |N(z)|: [59]
+  1866*a^2 + 17931*a + 29816  |N(z)|: [59]
+  3009*a^2 + 5644*a - 1694  |N(z)|: [236]
+  9215*a^2 + 88200*a + 146494  |N(z)|: [236]
+OFF-ORBIT values: 18
+run: k with gamma p_k indecomposable ->class {-1: 0, 0: 1, 1: 2}
+  value a^2 + 2*a N(beta)= 20 indec(indep)= True class 3 (NEW class) |N(z)| [1]
+  value 5*a^2 + 48*a + 80 N(beta)= 20 indec(indep)= True class 1 (run class) |N(z)| [1]
+  value a^2 + 3*a + 2 N(beta)= 24 indec(indep)= True class 4 (NEW class) |N(z)| [1]
+  value 13*a^2 + 125*a + 208 N(beta)= 24 indec(indep)= True class 0 (run class) |N(z)| [1]
+  value 2*a^2 + 19*a + 32 N(beta)= 42 indec(indep)= True class 2 (run class) |N(z)| [1]
+  value 2*a^2 + 3*a - 2 N(beta)= 42 indec(indep)= True class 5 (NEW class) |N(z)| [1]
+  value 35*a^2 + 332*a + 550 N(beta)= 80 indec(indep)= True class 1 (run class) |N(z)| [4]
+  value 29*a^2 + 48*a - 30 N(beta)= 80 indec(indep)= True class 3 (NEW class) |N(z)| [4]
+  value -a^2 - 6*a + 12 N(beta)= 140 indec(indep)= True class 6 (NEW class) |N(z)| [81]
+  value -a^2 - 12*a + 8 N(beta)= 140 indec(indep)= True class 7 (NEW class) |N(z)| [81]
+  value 728*a^2 + 1487*a - 150 N(beta)= 150 indec(indep)= True class 8 (NEW class) |N(z)| [25]
+  value 3252*a^2 + 31183*a + 51820 N(beta)= 150 indec(indep)= True class 9 (NEW class) |N(z)| [25]
+  value 115*a^2 + 332*a + 184 N(beta)= 156 indec(indep)= True class 10 (NEW class) |N(z)| [59]
+  value 1331*a^2 + 12794*a + 21276 N(beta)= 156 indec(indep)= True class 11 (NEW class) |N(z)| [59]
+  value 15*a^2 + 134*a + 218 N(beta)= 168 indec(indep)= True class 2 (run class) |N(z)| [4]
+  value 61*a^2 + 94*a - 78 N(beta)= 168 indec(indep)= True class 5 (NEW class) |N(z)| [4]
+  value -247*a^2 - 1663*a + 1392 N(beta)= 168 indec(indep)= True class 5 (NEW class) |N(z)| [4]
+  value -371*a^2 - 2545*a + 1738 N(beta)= 168 indec(indep)= True class 2 (run class) |N(z)| [4]
+  value 358*a^2 + 1093*a + 700 N(beta)= 190 indec(indep)= True class 12 (NEW class) |N(z)| [25]
+  value 4644*a^2 + 44647*a + 74250 N(beta)= 190 indec(indep)= True class 13 (NEW class) |N(z)| [25]
+  value 194*a^2 + 515*a + 214 N(beta)= 218 indec(indep)= True class 14 (NEW class) |N(z)| [59]
+  value 1866*a^2 + 17931*a + 29816 N(beta)= 218 indec(indep)= True class 15 (NEW class) |N(z)| [59]
+  value 3009*a^2 + 5644*a - 1694 N(beta)= 624 indec(indep)= True class 10 (NEW class) |N(z)| [236]
+  value 9215*a^2 + 88200*a + 146494 N(beta)= 624 indec(indep)= True class 11 (NEW class) |N(z)| [236]
+s_sq(M) = 16  run classes 3
+  witness z coords (e1: zk basis, e2: zk basis): [-1, 1, 0, 0, 0, 0] |N(z)|= 4 value 35*a^2 + 332*a + 550
+  witness z coords (e1: zk basis, e2: zk basis): [-15, 6, -1, 14, -5, 1] |N(z)|= 4 value 29*a^2 + 48*a - 30
+  witness z coords (e1: zk basis, e2: zk basis): [6, 0, -1, -5, 0, 1] |N(z)|= 81 value -a^2 - 6*a + 12
+  witness z coords (e1: zk basis, e2: zk basis): [8, 1, -2, -2, -1, 1] |N(z)|= 81 value -a^2 - 12*a + 8
+  witness z coords (e1: zk basis, e2: zk basis): [30, -13, 2, 18, -10, 1] |N(z)|= 25 value 728*a^2 + 1487*a - 150
+  witness z coords (e1: zk basis, e2: zk basis): [35, 3, 4, 17, 13, 3] |N(z)|= 25 value 3252*a^2 + 31183*a + 51820
+  witness z coords (e1: zk basis, e2: zk basis): [-30, 13, -2, 12, -3, 1] |N(z)|= 59 value 115*a^2 + 332*a + 184
+  witness z coords (e1: zk basis, e2: zk basis): [6, 4, 1, 23, 6, 3] |N(z)|= 59 value 1331*a^2 + 12794*a + 21276
+  witness z coords (e1: zk basis, e2: zk basis): [0, 0, 0, -1, 1, 0] |N(z)|= 4 value 15*a^2 + 134*a + 218
+  witness z coords (e1: zk basis, e2: zk basis): [-29, 11, -2, 15, -6, 1] |N(z)|= 4 value 61*a^2 + 94*a - 78
+  witness z coords (e1: zk basis, e2: zk basis): [-134, -3, 26, 83, 3, -15] |N(z)|= 4 value -247*a^2 - 1663*a + 1392
+  witness z coords (e1: zk basis, e2: zk basis): [0, 0, 0, 37, 1, -7] |N(z)|= 4 value -371*a^2 - 2545*a + 1738
+  witness z coords (e1: zk basis, e2: zk basis): [-12, 3, -1, 30, -13, 2] |N(z)|= 25 value 358*a^2 + 1093*a + 700
+  witness z coords (e1: zk basis, e2: zk basis): [-17, -13, -3, -52, -16, -7] |N(z)|= 25 value 4644*a^2 + 44647*a + 74250
+  witness z coords (e1: zk basis, e2: zk basis): [42, -16, 3, -30, 13, -2] |N(z)|= 59 value 194*a^2 + 515*a + 214
+  witness z coords (e1: zk basis, e2: zk basis): [23, 6, 3, 29, 10, 4] |N(z)|= 59 value 1866*a^2 + 17931*a + 29816
+  witness z coords (e1: zk basis, e2: zk basis): [-179, 66, -13, 48, -23, 3] |N(z)|= 236 value 3009*a^2 + 5644*a - 1694
+  witness z coords (e1: zk basis, e2: zk basis): [-35, -3, -4, -34, -26, -6] |N(z)|= 236 value 9215*a^2 + 88200*a + 146494

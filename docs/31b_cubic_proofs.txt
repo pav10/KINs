@@ -1,0 +1,72 @@
+R23 / RL — values of the twisted run lattices off Ord^x e1.          (scratch, plain text)
+Setting: K totally real cubic, psi, gamma in K with gamma >> 0, gamma, gamma psi in O_K, all psi_i in (lam', lam),
+M = (O_K^2, G = gamma(I + psi X)), X = [[0,1],[1,1]], lam = X, E = K[lam] = K (x) Q(sqrt5), Ord = O_K[lam], M = Ord e1,
+Q(z e1) = Tr_{E/K}(Theta z^2), Theta = gamma(3 - psi + (2psi-1)lam)/5 (R22 Cor R1).  z e1 in Ord^x e1 <=> |N_{E/Q}(z)| = 1,
+N_{E/Q}(x + y lam) = N_K(x^2 + xy - y^2).
+
+Before computing.  Outcome A (an indecomposable Q(z) with |N_{E/Q} z| != 1): the statement "every indecomposable value of a
+run lattice lies on Ord^x e1" is REFUTED for the shape, so an O(log d) bound for s_sq(M) cannot come from Thm V*/Prop R
+alone and C92's HEURISTIC stays HEURISTIC.  Outcome B (none, in complete enumerations): EMPIRICAL support only.
+
+Lemma RL1 (PROVED).  If z^2 = y1 + y2 with y_i in Ord and Tr_{E/K}(Theta y_i) >> 0, then Q(z e1) is decomposable in O_K.
+ Proof.  Tr(Theta y) = B(e1, y e1) in O_K for y in Ord (G has entries in O_K; y e1 in M).  Q(z) = Tr(Theta y1) + Tr(Theta y2). ∎
+ Cor (PROVED).  (a) Q(z) indecomposable => z^2 indecomposable in the totally positive cone of Ord (Theta >> 0 in every
+ component, Lemma 1 of 30b).  (b) z in Z[lam] = O_{Q(sqrt5)} not a unit => Q(z e1) decomposable: Q(sqrt5) has only unit
+ indecomposables (lam^{2j}, lam^{2j+2} is a Z-basis spanning each sector of the tp cone), so z^2 is a sum of >= 2 tp units.
+ Neither (a) nor (b) excludes general z = x + y lam with x, y in O_K, and Theorem RL2 shows nothing like it can be true
+ for the shape in general.
+
+Theorem RL2 (REFUTED: "all indecomposable values on Ord^x e1"; CERTIFIED counterexamples).  R17 family (25d §0) with
+ m = 5 (v = 5, u = 3):
+  c1 = 1: h = g^3 + 9g^2 + 10g - 10, d_K = 14360 = disc h (Z[g] = O_K), h_K = 1, R_K = 63.43, [U+:U^2] = 2.
+   COMPLETE list of indecomposable values mod U^2 (sails: all 167 indecomposables mod U+, certified; times U+/U^2;
+   each candidate beta tested by exhaustive Fincke-Pohst for Q(z) = beta on sum_i Q_i(z)/beta_i <= 3, exact check;
+   indecomposability re-verified independently of sails): 24 values, 18 of them OFF Ord^x e1, with
+   |N_{E/Q}(z)| in {4, 25, 59, 81, 236}.  s_sq(M) = 16 (mod K^x2); classes met by Ord^x e1: 6 (run k = -1,0,1: 3);
+   10 classes are met ONLY off Ord^x e1.
+   Witnesses (coordinates in sails basis 1, g+3, g^2+7g+1; z = x e1 + y e2):
+     x = 0, y = g + 2:                                  Q = 15g^2+134g+218,  N(Q) = 168, |N_E z| = 4 (z = (g+2)·lam e1, content of norm 2)
+     x = (-30,13,-2), y = (12,-3,1):                    Q = 115g^2+332g+184, N(Q) = 156, |N_E z| = 59 (primitive, nu prime of norm 59)
+     x = (-179,66,-13), y = (48,-23,3):                 Q = 3009g^2+5644g-1694, N(Q) = 624, |N_E z| = 236
+  c1 = 2: d_K = 5432980, h_K = 1, R_K = 618.0: 12 values mod U^2, 8 off-orbit (|N_E z| in {4, 5, 20}); s_sq(M) = 8, run classes 4
+   (k = -2..1), 4 classes only off-orbit (e.g. Q = 4g^2 + 7g, N = 1225, |N_E z| = 5: nu a prime of norm 5, ramified in E).
+  c1 = 3: d_K = 12871980, h_K = 3: 2 values (run k = 0, 1), 0 off-orbit.
+ Commands (scratch): python3 cert_off.py (standalone, no sails, c1 = 1 witnesses); python3 allrep.py 5 c1 (complete list,
+ needs SAILS_PATH read-only).  Classes mod (K^x)^2 by nfroots(x^2 - a b).
+ Caveat: m = 5 is far below m0 of 25d/26a (the run is 3-4 long); the certified line-family members (m >= 17) are out of reach
+ of complete enumeration (d ~ e^164).  For them: OPEN; EMPIRICAL (allval.py, partial trace scan) none found.
+
+Consequences.
+ - C92: "every existing cubic construction is O(log d)" stays HEURISTIC, and the natural route (values only on Ord^x e1) is
+   dead in general: off-orbit values can outnumber on-orbit classes (10 vs 6 at d = 14360).
+ - Structure seen (EMPIRICAL): off-orbit z have nu = N_{E/K}(z) supported on small primes of K that split or ramify in
+   E = K(sqrt5) (norms 2, 5, 9, 59) or z = a·w with a in O_K of norm 2.  Each such W-orbit carries O(log d) values (Thm V*),
+   index <= Y_M = d 5^{3/2}/sqrt N(det G) (Cor 5): Y_M = 8.0e4 at m = 5, c1 = 1 (N det G = 4); ~e^107 at line m = 17.
+ - (2) limsup N_2/R: unchanged.  Upper count for one run lattice: s_sq(M) <= sum over W-orbits zOrd with N_E(z) <= Y_M of
+   O(log d) — no o(R) bound follows (number of candidate orbits ~ #principal Ord-ideals of norm <= Y_M).  A family with >> log d
+   orbits would need >> log d split primes P of K with N P small and Q(z_P) indecomposable; OPEN.  Data points:
+   s_sq/R = 16/63.4 = 0.25 (c1 = 1), 8/618 (c1 = 2): no evidence either way at these sizes.
+
+==== Referee corrections (R23 referee, independent; scripts/r23/referee/cubic/) ====
+  AUD_RL verdict on r23/RL/proofs.txt (independent referee, 2026-12-30). Scripts here: myver.py, ctl.py, post.py, chk2.py.
+  1 Lemma RL1 + Cor (a),(b): CORRECT. B(z1e1,z2e1)=Tr(Theta z1 z2) (lam self-adjoint, GX symmetric), so Tr(Theta y)=B(e1,ye1) in O_K
+    for y in Ord; Theta rechecked (Tr Theta = gamma, Tr Theta lam = gamma psi). (b): tp elements of Z[lam] are tp in E; Q(sqrt5) has
+    only unit indecomposables, z nonunit => z^2 = sum of >= 2 tp units.
+  2a CORRECT. m=5,c1=1: v=5,u=3,n1=2,n=10, h=y^3+9y^2+10y-10 = 25d (F1) (family is 25d §0, not 25a); psi=1-1/g is a root of f;
+    gamma=1/(zeta(psi-1))=5g^2+48g+80 >> 0, gamma psi integral, psi_i in (lam',lam); nfbasis = 1,g,g^2 (Z[g]=O_K, d=14360).
+  2b CORRECT. Own code: exact tp test (charpoly sign alternation), exhaustive BOUNDING BOX of {0<b<beta} in LLL coordinates
+    (245/216/384 points): no decomposition for the 3 witnesses; controls (2gamma etc.) do find decompositions.
+  2c CORRECT WITH FIX. E=K(sqrt5) is a sextic field, Ord=O_K[lam] an order, w in Ord^x <=> N_{E/Q}w=+-1; M=Ord e1 (Xe1=e2);
+    Ord^x has rank 5 (> U.lam^Z, rank 3) and the doc counts it correctly (6 Ord^x classes vs 3 run classes). FIX: witnesses 1 and 3
+    have content of norm 2: z1=(g+2)lam e1, Q=(g+2)^2 gamma p_1 (run class); z3=a z' with |N z'|=59 (same class as witness 2).
+    6 of the 18 off-orbit values (|N|=4) are a^2 Q(we1), w in Ord^x (on-orbit classes); 2 (|N|=236) are a^2 x the 59-values.
+    Primitive off-orbit z: 10 values = exactly the 10 new classes (prime nu of norm 9, 5, 59). c1=2: 4/8 off values have content 2.
+  2d CORRECT. Classes mod (K^x)^2: 16 total, 6 met on Ord^x e1, 10 only off (recomputed); c1=2: 8 = 4 run + 4 off-only.
+  2e CORRECT (conditional on sails' certified list mod U+, IMPORTED). allrep.py 5 1 / 5 2 / 5 3 rerun: identical (24/12/2 values,
+    s_sq 16/8/2). Candidate set complete (I mod U+ x U+/U^2); FP bound 3 exact for Q(z)=beta; 24 values pairwise distinct mod U^2
+    (pairs differ by u0 in U+\U^2, checked exactly). Independent trace scan Tr Q(z) <= 1000 (180572 vectors): no value outside list.
+    Tag: "CERTIFIED (with IMPORTED sails indecomposable list)"; witnesses alone are standalone-CERTIFIED (cert_off.py reruns).
+  3 CORRECT WITH FIX. Scope the refutation: "all indecomposable values on Ord^x e1" is refuted for the R17 shape at m=5 (c1=1,2),
+    never claimed before (30b: NOT PROVED); for m >= m0 / line family m >= 17 it is OPEN. Replace "dead in general" by "not
+    shape-uniform; any proof must use m >= m0". C92 stays HEURISTIC: right. Structure remark EMPIRICAL: right (c1=2: rel. disc of
+    E/K is one prime of norm 5, consistent with 'ramified'). Y_M = 8.03e4 (N det G = 4) and 3.88e6 (c1=2, N det G = 245) reproduced.

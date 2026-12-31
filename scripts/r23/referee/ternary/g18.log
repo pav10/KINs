@@ -1,0 +1,6 @@
+shape (18, 1, 7) P,Q,Q1 3211 170 9 configs 9 nonsplit 9
+stat {'m=0': 81, 'c*eps, c square: never': 41, 'degen finite': 40}
+
+real	0m35.770s
+user	0m35.513s
+sys	0m0.092s

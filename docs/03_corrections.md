@@ -363,3 +363,26 @@ settles each shape" (odd part of degree 2).
 C95. **29d Remark R3 / R21 referee next step: "two-parameter shapes of Richaud–Degert form give small t".** Qualify: uniform-in-r RD
 structure forces |l| ≤ (e−1)/2 (Cor T1), and small regulator means large class number; points also need [Q_P] in one of ≲ τ(el)
 target classes (HEURISTIC). The c = 4 family has no admissible points at all (CERTIFIED r ≤ 36).
+
+C96. **30e §3 / L28.5 / CLAUDE.md: "θ < 3/8 OPEN in general; needs a per-class count with error ≈ √y".** Superseded (R23 Thm E_R,
+U_R, Cor R): the per-class error is √(R·y) (not √y) and suffices; θ < 3/8 unless R_K ≥ D^{1/2−o(1)}, and h_K ≥ D^η ⇒
+θ ≤ max(1/3, 3/8 − η/4) effectively. Only h_K = D^{o(1)} remains OPEN. Do not state "√(Ry) is optimal" (HEURISTIC).
+
+C97. **30a / L28.1 / CLAUDE.md: "(H5*) (index ≤ v/37) and Δ_kl ≠ 0 HEURISTIC in general".** Superseded (R23 Lemma M, Thm 4″):
+Δ_kl ≠ 0 PROVED on {−1} ∪ [1, K] for all odd m ≥ 11 (N₂ ≥ (m − 3)/2); the open hypothesis is (H5♮) (index cube-free ≤ v²/g(v)).
+The bound m − 5 still needs the negative side (CERTIFIED m ≤ 401). "Factorisation route REFUTED" is too strong: unavailable at
+m = 13, 17 (CERTIFIED), general m OPEN.
+
+C98. **Do not use "run lattices have indecomposable values only on Ord^×e₁" (30b; allval.py EMPIRICAL at m = 17) as evidence for
+s□ = O(log d).** It fails for R17-family members at m = 5 (R23 Thm RL2, CERTIFIED: 10 of 16 classes only off-orbit). The statement
+is not shape-uniform; m ≥ m₀ OPEN; C92's HEURISTIC stays.
+
+C99. **30c / C94 / R22 §3: "284 of 592 pairs not excluded at (14,1,5)" and "non-split windows fail (G1)".** The 284 reflected testing
+N(F) only; with F(ε) ∈ K² all non-τ pairs are finite or impossible (R23 Thm Σ6). (G1) can hold for a non-split pair (CERTIFIED,
+D = 2839830423); it is (G2) that excludes it. The 2-adic obstruction does not exclude (16,1,5)/X3. The genus formula of the R23 draft
+of Prop Σ omitted +m/2.
+
+C100. **30d / C95: "the c = 4 obstruction" (cause unspecified) and R23 draft claims.** The obstruction is not a genus obstruction for
+the (G)+(S)-passing n ∈ {8, 40} (also −8, −40 at r = 1, 21): it is the ambiguous class of the Aurifeuillian factor d₁ in
+Cl⁺[2] ∩ Cl⁺² (CERTIFIED, RD r ≤ 26). Do not state "same with f₋₈" at r = 6, 11, 16, 26 (genus fails there), an integer
+factorisation A_r = C·U_r·V_r for general RD families, or A_r = 5d₁d₂ for r ≢ 1 mod 5. √A(1 + ε^k) is not narrowly principal.

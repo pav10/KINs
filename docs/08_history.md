@@ -136,3 +136,9 @@
    - Generalised Theorem V: all runs O(log d).
    - Rank 3: gluing criterion, ≤ 13 at 11 non-split fields, D ≡ 1 mod 4.
    - Odd s: Lemma T; the Richaud–Degert route closed.
+32. R23: five agents, five referees.
+   - θ < 3/8 unless R_K ≥ D^{1/2−o(1)}.
+   - Degree 5: (H5♮).
+   - Run lattices: off-orbit values at m = 5.
+   - Rank 3: Siegel-based ≤ 13 on six shapes.
+   - Odd s: the class of Q_P and the c = 4 obstruction.
